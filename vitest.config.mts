@@ -1,6 +1,7 @@
 import { fileURLToPath } from "node:url"
 import { defineConfig } from "vitest/config"
 import react from "@vitejs/plugin-react"
+import tailwindcss from "@tailwindcss/vite"
 import { playwright } from "@vitest/browser-playwright"
 
 const alias = {
@@ -20,10 +21,11 @@ export default defineConfig({
         },
       },
       {
-        plugins: [react()],
+        plugins: [react(), tailwindcss()],
         resolve: { alias },
         test: {
           name: "browser",
+          setupFiles: ["./tests/browser/setup.ts"],
           include: ["tests/browser/**/*.test.tsx"],
           browser: {
             enabled: true,

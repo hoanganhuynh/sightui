@@ -13,6 +13,7 @@
 # testing
 /coverage
 /.vitest/
+/tests/browser/__screenshots__/
 
 # next.js
 /.next/

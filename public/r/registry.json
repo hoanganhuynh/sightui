@@ -1,0 +1,73 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "sightui",
+  "homepage": "https://sightui.dev",
+  "items": [
+    {
+      "name": "core",
+      "type": "registry:lib",
+      "title": "SightUI Core",
+      "description": "Shared types, coordinate mapping, frame matching, and detection filtering for camera AI interfaces.",
+      "files": [
+        {
+          "path": "registry/sightui/lib/sightui.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "--color-sight-critical": "var(--sight-critical)",
+          "--color-sight-warning": "var(--sight-warning)",
+          "--color-sight-ok": "var(--sight-ok)",
+          "--color-sight-active": "var(--sight-active)"
+        },
+        "light": {
+          "--sight-critical": "#DC2626",
+          "--sight-warning": "#B45309",
+          "--sight-ok": "#15803D",
+          "--sight-active": "#2563EB"
+        },
+        "dark": {
+          "--sight-critical": "#F87171",
+          "--sight-warning": "#FBBF24",
+          "--sight-ok": "#4ADE80",
+          "--sight-active": "#60A5FA"
+        }
+      }
+    },
+    {
+      "name": "adapters",
+      "type": "registry:lib",
+      "title": "SightUI Adapters",
+      "description": "Adapters converting Ultralytics YOLO and Roboflow Supervision JSON outputs into SightUI detections.",
+      "registryDependencies": [
+        "@sightui/core"
+      ],
+      "files": [
+        {
+          "path": "registry/sightui/lib/sightui-adapters.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "detection-overlay",
+      "type": "registry:ui",
+      "title": "Detection Overlay",
+      "description": "Frame-synchronized bounding box overlay for live and recorded video or image streams.",
+      "registryDependencies": [
+        "@sightui/core"
+      ],
+      "files": [
+        {
+          "path": "registry/sightui/ui/detection-overlay.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/sightui/hooks/use-video-detections.ts",
+          "type": "registry:hook"
+        }
+      ]
+    }
+  ]
+}

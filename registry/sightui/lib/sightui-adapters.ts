@@ -135,7 +135,7 @@ export function fromUltralytics(
     throw new DetectionFormatError("rows", "expected an array")
   }
   if (!("normalized" in opts && opts.normalized)) {
-    requirePositiveSize(opts)
+    requirePositiveSize(opts as Size)
   }
 
   const detections: Detection[] = []

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "all",
+  "title": "SightUI All Free Components",
+  "description": "All 11 free MIT SightUI camera AI components, adapters, and core helpers.",
+  "registryDependencies": [
+    "@sightui/core",
+    "@sightui/adapters",
+    "@sightui/detection-overlay",
+    "@sightui/privacy-mask",
+    "@sightui/class-filter",
+    "@sightui/camera-tile",
+    "@sightui/camera-grid",
+    "@sightui/event-list",
+    "@sightui/vision-answer",
+    "@sightui/capture-guide",
+    "@sightui/machine-status",
+    "@sightui/glance-cue"
+  ],
+  "files": [],
+  "type": "registry:ui"
+}

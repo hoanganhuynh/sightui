@@ -68,6 +68,147 @@
           "type": "registry:hook"
         }
       ]
+    },
+    {
+      "name": "privacy-mask",
+      "type": "registry:ui",
+      "title": "Privacy Mask",
+      "description": "UI-level solid or blur masking for detected faces and license plates with hold-over tracking.",
+      "registryDependencies": [
+        "@sightui/core"
+      ],
+      "files": [
+        {
+          "path": "registry/sightui/ui/privacy-mask.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "class-filter",
+      "type": "registry:ui",
+      "title": "Class Filter",
+      "description": "Filter object classes and confidence threshold while keeping newly appearing classes visible.",
+      "registryDependencies": [
+        "@sightui/core"
+      ],
+      "files": [
+        {
+          "path": "registry/sightui/ui/class-filter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "camera-tile",
+      "type": "registry:ui",
+      "title": "Camera Tile",
+      "description": "Single stream frame with status indicator, timezone-aware timestamp, and offline retry.",
+      "files": [
+        {
+          "path": "registry/sightui/ui/camera-tile.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "camera-grid",
+      "type": "registry:ui",
+      "title": "Camera Grid",
+      "description": "Paginated 1, 4, or 9-cell camera wall with per-cell error isolation and keyboard expand/collapse.",
+      "files": [
+        {
+          "path": "registry/sightui/ui/camera-grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "event-list",
+      "type": "registry:ui",
+      "title": "Event List",
+      "description": "Chronological camera event feed with scroll preservation and keyboard navigation.",
+      "registryDependencies": [
+        "@sightui/core"
+      ],
+      "files": [
+        {
+          "path": "registry/sightui/ui/event-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "vision-answer",
+      "type": "registry:ui",
+      "title": "Vision Answer",
+      "description": "Natural-language Q&A panel over camera footage with timestamped evidence links and uncertainty state.",
+      "registryDependencies": [
+        "@sightui/core"
+      ],
+      "files": [
+        {
+          "path": "registry/sightui/ui/vision-answer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "capture-guide",
+      "type": "registry:ui",
+      "title": "Capture Guide",
+      "description": "Framing reticle and permission guide for handheld camera capture with debounced hints.",
+      "files": [
+        {
+          "path": "registry/sightui/ui/capture-guide.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "machine-status",
+      "type": "registry:ui",
+      "title": "Machine Status",
+      "description": "Supervisory status card for robots, drones, and autonomous vehicles with approval gates and stop button.",
+      "files": [
+        {
+          "path": "registry/sightui/ui/machine-status.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "glance-cue",
+      "type": "registry:ui",
+      "title": "Glance Cue",
+      "description": "Single high-legibility HUD cue for automotive and smart-glasses overlays.",
+      "files": [
+        {
+          "path": "registry/sightui/ui/glance-cue.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "all",
+      "type": "registry:ui",
+      "title": "SightUI All Free Components",
+      "description": "All 11 free MIT SightUI camera AI components, adapters, and core helpers.",
+      "registryDependencies": [
+        "@sightui/core",
+        "@sightui/adapters",
+        "@sightui/detection-overlay",
+        "@sightui/privacy-mask",
+        "@sightui/class-filter",
+        "@sightui/camera-tile",
+        "@sightui/camera-grid",
+        "@sightui/event-list",
+        "@sightui/vision-answer",
+        "@sightui/capture-guide",
+        "@sightui/machine-status",
+        "@sightui/glance-cue"
+      ],
+      "files": []
     }
   ]
 }

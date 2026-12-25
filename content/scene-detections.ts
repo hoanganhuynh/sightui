@@ -17,7 +17,8 @@ export const SCENE_DETECTIONS = {
     { id: "staff-1", label: "cashier", confidence: 0.88, box: [0.53, 0.302, 0.083, 0.245] },
   ],
   gate: [
-    { id: "truck-1", label: "box truck", confidence: 0.95, box: [0.459, 0.16, 0.221, 0.32] },
+    { id: "truck-1", label: "box truck", confidence: 0.96, box: [0.119, 0.092, 0.605, 0.68] },
+    { id: "gate-1", label: "exit gate", confidence: 0.93, box: [0.7, 0.495, 0.052, 0.195] },
   ],
   construction: [
     { id: "car-1", label: "pickup", confidence: 0.94, box: [0.05, 0.285, 0.258, 0.24] },

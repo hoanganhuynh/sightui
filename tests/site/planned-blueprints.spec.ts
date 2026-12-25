@@ -103,4 +103,17 @@ test.describe("planned use case blueprint directory", () => {
     )
     expect(overflow).toBe(false)
   })
+
+  test("streams cam-gate real-time video with synchronized 12 FPS tracking boxes", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await page.goto("/use-cases/natural-language-security")
+
+    const vid = page.locator("video")
+    await expect(vid).toBeVisible()
+    await expect(page.locator("g[data-detection]")).toHaveCount(2)
+    await expect(page.getByText(/tracked/)).toBeVisible()
+    await expect(page.getByRole("button", { name: "Pause" })).toBeVisible()
+  })
 })

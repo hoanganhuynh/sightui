@@ -4,6 +4,7 @@ import type { MachineMode } from "@/registry/sightui/ui/machine-status"
 import type { Cue } from "@/registry/sightui/ui/glance-cue"
 import { HERO_FRAMES } from "@/content/hero-tracks"
 import { PRIVACY_FRAMES } from "@/content/privacy-tracks"
+import { CAM_GATE_FRAMES } from "@/content/cam-gate-tracks"
 import { SCENE_DETECTIONS } from "@/content/scene-detections"
 
 export type CameraKind = "cctv" | "phone" | "robot" | "drone" | "vehicle" | "glasses"
@@ -156,6 +157,8 @@ export const useCases: UseCase[] = [
     device: "Gate and perimeter cameras + vision-language search service",
     image: "/demo/cam-gate.webp",
     imageAlt: "Logistics yard exit gate with a white box truck passing a raised barrier",
+    video: { mp4: "/demo/cam-gate.mp4", webm: "/demo/cam-gate.webm" },
+    frames: CAM_GATE_FRAMES,
     aspect: "video",
     problem:
       "Motion alarms fire for dogs and falling leaves, so guards ignore them. When something does happen, finding it means scrubbing hours of video.",

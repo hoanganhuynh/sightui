@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
 import { cn } from "@/lib/utils"
 import {
   boxToView,
@@ -26,7 +26,13 @@ type HeldMask = {
   id?: string
   label: string
   box: Detection["box"]
-  expiresAt: number
+}
+
+type MaskTrackerState = {
+  snapshotKey: string
+  active: Detection[]
+  held: HeldMask[]
+  seq: number
 }
 
 function readMediaIntrinsicSize(
@@ -57,6 +63,8 @@ function supportsBackdropFilter(): boolean {
   )
 }
 
+const subscribeNoop = () => () => {}
+
 const DEFAULT_MASK_LABELS = ["face", "plate"]
 
 /**
@@ -78,15 +86,12 @@ export function PrivacyMask({
     view: { width: 0, height: 0 },
     media: { width: 0, height: 0 },
   })
-  const [canBlur, setCanBlur] = useState<boolean>(false)
-  const [held, setHeld] = useState<HeldMask[]>([])
 
-  const prevActiveRef = useRef<Detection[]>([])
-  const keySeqRef = useRef(0)
-
-  useEffect(() => {
-    setCanBlur(mode === "blur" && supportsBackdropFilter())
-  }, [mode])
+  const canBlur = useSyncExternalStore(
+    subscribeNoop,
+    () => mode === "blur" && supportsBackdropFilter(),
+    () => false
+  )
 
   useEffect(() => {
     const container = containerRef.current
@@ -149,14 +154,28 @@ export function PrivacyMask({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [detections, labelKey])
 
-  useEffect(() => {
-    const now = Date.now()
-    const prevActive = prevActiveRef.current
-    const maskSet = new Set(labels)
+  const snapshotKey = useMemo(
+    () =>
+      `${labelKey}|${holdMs}|${active
+        .map((d) => `${d.id ?? ""}:${d.label}:${d.box.join(",")}`)
+        .join(";")}`,
+    [labelKey, holdMs, active]
+  )
 
+  const [tracker, setTracker] = useState<MaskTrackerState>(() => ({
+    snapshotKey,
+    active,
+    held: [],
+    seq: 0,
+  }))
+
+  if (tracker.snapshotKey !== snapshotKey) {
+    const maskSet = new Set(labels)
+    let nextSeq = tracker.seq
     const newlyHeld: HeldMask[] = []
+
     if (holdMs > 0) {
-      for (const prev of prevActive) {
+      for (const prev of tracker.active) {
         if (!maskSet.has(prev.label)) continue
         const stillPresent = prev.id
           ? active.some((a) => a.id === prev.id && a.label === prev.label)
@@ -167,48 +186,54 @@ export function PrivacyMask({
                 boxesOverlap(a.box, prev.box)
             )
         if (!stillPresent) {
-          keySeqRef.current += 1
+          nextSeq += 1
           newlyHeld.push({
             key: prev.id
-              ? `held:${prev.label}:${prev.id}`
-              : `held:${prev.label}:${keySeqRef.current}`,
+              ? `held:${prev.label}:${prev.id}:${nextSeq}`
+              : `held:${prev.label}:${nextSeq}`,
             id: prev.id,
             label: prev.label,
             box: prev.box,
-            expiresAt: now + holdMs,
           })
         }
       }
     }
 
-    setHeld((prevHeld) => {
-      const surviving = prevHeld.filter((h) => {
-        if (h.expiresAt <= now || !maskSet.has(h.label)) return false
-        if (h.id) {
-          return !active.some((a) => a.id === h.id && a.label === h.label)
-        }
-        return !active.some(
-          (a) => !a.id && a.label === h.label && boxesOverlap(a.box, h.box)
-        )
-      })
-      return [...surviving, ...newlyHeld]
+    const surviving = tracker.held.filter((h) => {
+      if (!maskSet.has(h.label)) return false
+      if (h.id) {
+        return !active.some((a) => a.id === h.id && a.label === h.label)
+      }
+      return !active.some(
+        (a) => !a.id && a.label === h.label && boxesOverlap(a.box, h.box)
+      )
     })
 
-    prevActiveRef.current = active
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active, holdMs, labelKey])
+    setTracker({
+      snapshotKey,
+      active,
+      held: [...surviving, ...newlyHeld],
+      seq: nextSeq,
+    })
+  }
+
+  const heldKeys = tracker.held.map((h) => h.key).join("\0")
 
   useEffect(() => {
-    if (held.length === 0) return
-    const now = Date.now()
-    const nextExpiry = Math.min(...held.map((h) => h.expiresAt))
-    const delay = Math.max(0, nextExpiry - now)
-    const timer = setTimeout(() => {
-      const cutoff = Date.now()
-      setHeld((prev) => prev.filter((h) => h.expiresAt > cutoff))
-    }, delay)
-    return () => clearTimeout(timer)
-  }, [held])
+    if (tracker.held.length === 0) return
+    const timers = tracker.held.map((item) =>
+      setTimeout(() => {
+        setTracker((prev) => ({
+          ...prev,
+          held: prev.held.filter((h) => h.key !== item.key),
+        }))
+      }, Math.max(0, holdMs))
+    )
+    return () => {
+      for (const timer of timers) clearTimeout(timer)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [heldKeys, holdMs])
 
   const frame = fitRect(sizes.media, sizes.view, fit)
   const effectiveMode: "solid" | "blur" =
@@ -220,7 +245,7 @@ export function PrivacyMask({
       label: d.label,
       box: d.box,
     })),
-    ...held.map((h) => ({
+    ...tracker.held.map((h) => ({
       key: h.key,
       label: h.label,
       box: h.box,

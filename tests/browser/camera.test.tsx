@@ -4,7 +4,7 @@ import { render } from "vitest-browser-react"
 import { CameraTile } from "@/registry/sightui/ui/camera-tile"
 import { CameraGrid } from "@/registry/sightui/ui/camera-grid"
 
-function ThrowingCamera() {
+function ThrowingCamera(): never {
   throw new Error("Stream decode crash")
 }
 

@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SightUI
 
-## Getting Started
+**UI components for apps that see.** Real-time React UI components for camera AI interfaces across CCTV/traffic, handheld phone capture, robots/drones, vehicles, and smart glasses.
 
-First, run the development server:
+SightUI covers the live camera and AI vision interaction layer only — bring your own charts and analytics dashboards for reporting.
+
+## Components (MIT)
+
+- **Core & Shared:** `core`, `adapters` (Ultralytics YOLO & Roboflow Supervision), `detection-overlay`, `privacy-mask`, `class-filter`, `vision-answer`
+- **Watch (CCTV & Traffic):** `camera-tile`, `camera-grid`, `event-list`
+- **Aim (Phone):** `capture-guide`
+- **Supervise (Robots & Drones):** `machine-status`
+- **Glance (Vehicles & Smart Glasses):** `glance-cue`
+
+## Install via shadcn CLI
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npx shadcn@latest registry add @sightui=https://sightui.dev/r/{name}.json
+npx shadcn@latest add @sightui/all
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Development
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run dev            # Run local Next.js docs & demo site
+npm run registry:build # Build public/r/*.json registry payloads
+npm test               # Run Vitest unit & real-Chromium browser tests
+npm run build          # Generate agent docs (public/llms.txt, public/components/*.md) + static export in out/
+npx playwright test    # Run Playwright E2E, axe-core WCAG 2.1 AA, and performance tests
+npm run smoke -- all   # Install all components into a fresh Next.js project and build
+```

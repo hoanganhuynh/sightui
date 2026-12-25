@@ -44,7 +44,8 @@ export type MachineStatusProps = {
   className?: string
 }
 
-function formatAge(iso: string, nowMs: number): string {
+function formatAge(iso: string, nowMs: number | null): string {
+  if (nowMs === null) return iso
   const parsed = Date.parse(iso)
   if (Number.isNaN(parsed)) return iso
   const diffSec = Math.max(0, Math.round((nowMs - parsed) / 1000))
@@ -76,19 +77,34 @@ export function MachineStatus({
   labels,
   className,
 }: MachineStatusProps) {
-  const [nowMs, setNowMs] = useState(() => Date.now())
+  const [nowMs, setNowMs] = useState<number | null>(null)
 
   useEffect(() => {
-    if (!request?.expiresAt) return
-    const expiryMs = Date.parse(request.expiresAt)
-    if (Number.isNaN(expiryMs) || expiryMs <= Date.now()) return
-    const timer = setTimeout(() => setNowMs(Date.now()), expiryMs - Date.now())
-    return () => clearTimeout(timer)
+    const initTimer = setTimeout(() => {
+      setNowMs(Date.now())
+    }, 0)
+
+    let expiryTimer: ReturnType<typeof setTimeout> | undefined
+    if (request?.expiresAt) {
+      const expiryMs = Date.parse(request.expiresAt)
+      if (!Number.isNaN(expiryMs) && expiryMs > Date.now()) {
+        expiryTimer = setTimeout(
+          () => setNowMs(Date.now()),
+          expiryMs - Date.now()
+        )
+      }
+    }
+
+    return () => {
+      clearTimeout(initTimer)
+      if (expiryTimer !== undefined) clearTimeout(expiryTimer)
+    }
   }, [request?.expiresAt])
 
   const isLost = mode === "lost"
   const isExpired = Boolean(
-    request?.expiresAt &&
+    nowMs !== null &&
+      request?.expiresAt &&
       !Number.isNaN(Date.parse(request.expiresAt)) &&
       Date.parse(request.expiresAt) <= nowMs
   )
@@ -208,7 +224,7 @@ export function MachineStatus({
           <button
             type="button"
             onClick={onStop}
-            className="inline-flex h-9 min-h-[44px] sm:min-h-9 w-full items-center justify-center rounded-full border border-[var(--sight-critical,#F87171)]/60 bg-[var(--sight-critical,#F87171)]/15 px-4 text-[13px] font-medium text-[var(--sight-critical,#F87171)] transition-colors hover:bg-[var(--sight-critical,#F87171)]/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="inline-flex h-9 min-h-[44px] sm:min-h-9 w-full items-center justify-center rounded-full border-2 border-[var(--sight-critical,#F87171)] bg-background px-4 text-[13px] font-medium text-[var(--sight-critical,#F87171)] transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             {isLost
               ? labels?.stopLost ?? "Stop (may not reach the machine)"

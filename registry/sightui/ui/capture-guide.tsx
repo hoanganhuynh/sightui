@@ -59,18 +59,23 @@ export function CaptureGuide({
   className,
 }: CaptureGuideProps) {
   const hintText = hint ? labels?.hints?.[hint] ?? DEFAULT_HINTS[hint] : ""
-  const [announcedHint, setAnnouncedHint] = useState("")
+  const [announced, setAnnounced] = useState<{ key: string; text: string }>({
+    key: "",
+    text: "",
+  })
+
+  const liveKey = state === "aligning" ? hintText : ""
 
   useEffect(() => {
-    if (state !== "aligning" || !hintText) {
-      setAnnouncedHint("")
-      return
-    }
+    if (!liveKey) return
     const timer = setTimeout(() => {
-      setAnnouncedHint(hintText)
+      setAnnounced({ key: liveKey, text: liveKey })
     }, 300)
     return () => clearTimeout(timer)
-  }, [state, hintText])
+  }, [liveKey])
+
+  const announcedHint =
+    state === "aligning" && announced.key === liveKey ? announced.text : ""
 
   const pct =
     typeof progress === "number" && Number.isFinite(progress)

@@ -99,10 +99,13 @@ export function GlanceCue({
   // Drop dismissed IDs once the caller removes them from `cues` so future cues with the same id can display again.
   useEffect(() => {
     const present = new Set(cues.map((c) => c.id))
-    setDismissedIds((prev) => {
-      const next = prev.filter((id) => present.has(id))
-      return next.length === prev.length ? prev : next
-    })
+    const timer = setTimeout(() => {
+      setDismissedIds((prev) => {
+        const next = prev.filter((id) => present.has(id))
+        return next.length === prev.length ? prev : next
+      })
+    }, 0)
+    return () => clearTimeout(timer)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeIdsKey])
 

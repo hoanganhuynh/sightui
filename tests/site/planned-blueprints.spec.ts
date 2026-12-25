@@ -104,16 +104,24 @@ test.describe("planned use case blueprint directory", () => {
     expect(overflow).toBe(false)
   })
 
-  test("streams cam-gate real-time video with synchronized 12 FPS tracking boxes", async ({
+  test("streams cam-gate, cam-nursing, construction, and fnb real-time videos with 12 FPS tracking", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 })
-    await page.goto("/use-cases/natural-language-security")
 
-    const vid = page.locator("video")
-    await expect(vid).toBeVisible()
-    await expect(page.locator("g[data-detection]")).toHaveCount(2)
-    await expect(page.getByText(/tracked/)).toBeVisible()
-    await expect(page.getByRole("button", { name: "Pause" })).toBeVisible()
+    for (const [slug, minBoxes] of [
+      ["natural-language-security", 2],
+      ["senior-care-virtual-nurse", 1],
+      ["construction-safety-progress", 3],
+      ["fnb-loss-control", 4],
+    ] as const) {
+      await page.goto(`/use-cases/${slug}`)
+      await expect(page.locator("video")).toBeVisible()
+      await expect.poll(() => page.locator("g[data-detection]").count()).toBeGreaterThanOrEqual(
+        minBoxes
+      )
+      await expect(page.getByText(/tracked$/i)).toBeVisible()
+      await expect(page.getByRole("button", { name: "Pause" })).toBeVisible()
+    }
   })
 })

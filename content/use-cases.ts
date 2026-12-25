@@ -5,6 +5,9 @@ import type { Cue } from "@/registry/sightui/ui/glance-cue"
 import { HERO_FRAMES } from "@/content/hero-tracks"
 import { PRIVACY_FRAMES } from "@/content/privacy-tracks"
 import { CAM_GATE_FRAMES } from "@/content/cam-gate-tracks"
+import { CAM_NURSING_FRAMES } from "@/content/cam-nursing-tracks"
+import { CONSTRUCTION_FRAMES } from "@/content/construction-tracks"
+import { FNB_BAR_FRAMES } from "@/content/fnb-tracks"
 import { SCENE_DETECTIONS } from "@/content/scene-detections"
 
 export type CameraKind = "cctv" | "phone" | "robot" | "drone" | "vehicle" | "glasses"
@@ -197,6 +200,8 @@ export const useCases: UseCase[] = [
     device: "Edge AI cameras that keep only skeletons and states, never raw video",
     image: "/demo/cam-nursing.webp",
     imageAlt: "Senior living corridor camera with resident room doors",
+    video: { mp4: "/demo/cam-nursing.mp4", webm: "/demo/cam-nursing.webm" },
+    frames: CAM_NURSING_FRAMES,
     aspect: "video",
     problem:
       "Alarms usually fire after something bad has happened. Families and staff need earlier signs: slower walking, missed medicine, too long in the bathroom.",
@@ -240,8 +245,10 @@ export const useCases: UseCase[] = [
     camera: "cctv",
     industry: "Construction & PPE",
     device: "Wide-angle site cameras + BIM 3D model",
-    image: "/demo/construction-traffic.webp",
-    imageAlt: "Construction site gate with a white pickup, a yellow utility truck, a worker in a hardhat, cones and pallets",
+    image: "/demo/construction-traffic-video.webp",
+    imageAlt: "Construction site gate with a yellow utility truck reversing near PPE workers and safety cones",
+    video: { mp4: "/demo/construction-traffic.mp4", webm: "/demo/construction-traffic.webm" },
+    frames: CONSTRUCTION_FRAMES,
     aspect: "video",
     problem:
       "Supervisors can't watch every zone, and progress reports rely on manual walk-throughs. Real danger is contextual: a worker behind a reversing truck, welding near fuel, someone in a crane's blind spot.",
@@ -263,7 +270,7 @@ export const useCases: UseCase[] = [
     backend: "Golang · ONNX worker streaming DetectionFrame over SSE",
     scene: {
       type: "overlay",
-      detections: SCENE_DETECTIONS.construction,
+      detections: CONSTRUCTION_FRAMES[60]?.detections ?? [],
       insights: [
         { level: "critical", title: "Worker-3 is 4 m behind the utility truck", detail: "Sound zone speaker, warn driver" },
         { level: "ok", title: "Worker-3: hardhat and vest confirmed", detail: "PPE compliant" },
@@ -320,6 +327,8 @@ export const useCases: UseCase[] = [
     device: "Existing CCTV + one on-site AI box",
     image: "/demo/fnb-bar.webp",
     imageAlt: "Overhead camera above a café bar counter with drinks being prepared",
+    video: { mp4: "/demo/fnb-bar.mp4", webm: "/demo/fnb-bar.webm" },
+    frames: FNB_BAR_FRAMES,
     aspect: "video",
     problem:
       "Ingredients go missing between the bar and the till, queues build silently, and managers can't be everywhere.",

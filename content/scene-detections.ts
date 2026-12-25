@@ -6,8 +6,8 @@ import type { Detection } from "@/registry/sightui/lib/sightui"
  */
 export const SCENE_DETECTIONS = {
   nursing: [
-    { id: "door-104", label: "Room 104 · open", confidence: 0.91, box: [0.24, 0.195, 0.08, 0.53] },
-    { id: "door-105", label: "Room 105 · open", confidence: 0.9, box: [0.7225, 0.195, 0.078, 0.55] },
+    { id: "door-104", label: "Room 104 · open", confidence: 0.91, box: [0.233, 0.147, 0.071, 0.732] },
+    { id: "resident-1", label: "resident", confidence: 0.94, box: [0.32, 0.32, 0.101, 0.591] },
   ],
   retail: [
     { id: "p-1", label: "shopper", confidence: 0.93, box: [0.475, 0.613, 0.153, 0.387] },
@@ -38,10 +38,9 @@ export const SCENE_DETECTIONS = {
     { id: "plate-1", label: "plate", confidence: 0.91, box: [0.7961, 0.6639, 0.0922, 0.0847] },
   ],
   fnb: [
-    { id: "barista-1", label: "barista", confidence: 0.95, box: [0.258, 0.278, 0.195, 0.495] },
-    { id: "cup-1", label: "iced drink", confidence: 0.92, box: [0.348, 0.798, 0.056, 0.138] },
-    { id: "cup-2", label: "matcha", confidence: 0.91, box: [0.491, 0.672, 0.056, 0.125] },
-    { id: "cups-3", label: "cups ×5", confidence: 0.89, box: [0.57, 0.492, 0.175, 0.22] },
-    { id: "pos-1", label: "POS terminal", confidence: 0.94, box: [0.768, 0.195, 0.18, 0.25] },
+    { id: "barista-1", label: "barista", confidence: 0.95, box: [0.3, 0.015, 0.338, 0.577] },
+    { id: "cup-1", label: "matcha", confidence: 0.93, box: [0.295, 0.595, 0.095, 0.235] },
+    { id: "cup-2", label: "latte", confidence: 0.95, box: [0.435, 0.585, 0.1, 0.235] },
+    { id: "pos-1", label: "POS terminal", confidence: 0.94, box: [0.755, 0.295, 0.195, 0.515] },
   ],
 } satisfies Record<string, Detection[]>

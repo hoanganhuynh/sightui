@@ -1,6 +1,7 @@
 "use client"
 
 import { fromSupervision, fromUltralytics } from "@/registry/sightui/lib/sightui-adapters"
+import { useLang } from "@/lib/i18n"
 import type { Control, DemoValues } from "@/demos/types"
 
 const SAMPLES = {
@@ -34,6 +35,7 @@ export const controls: Control[] = [
 ]
 
 export function Demo({ values }: { values: DemoValues }) {
+  const lang = useLang()
   const key = (values.source as keyof typeof SAMPLES) ?? "ultralytics-pixels"
   const raw = SAMPLES[key]
 
@@ -53,7 +55,9 @@ export function Demo({ values }: { values: DemoValues }) {
   return (
     <div className="grid gap-3 md:grid-cols-2">
       <div className="flex flex-col gap-1.5">
-        <span className="text-xs font-medium text-muted-foreground">Model JSON input</span>
+        <span className="text-xs font-medium text-muted-foreground">
+          {lang === "vi" ? "JSON thô từ model" : "Model JSON input"}
+        </span>
         <pre
           tabIndex={0}
           aria-label="Model JSON input"
@@ -64,7 +68,11 @@ export function Demo({ values }: { values: DemoValues }) {
       </div>
       <div className="flex flex-col gap-1.5">
         <span className="text-xs font-medium text-muted-foreground">
-          {isError ? "DetectionFormatError" : "Normalized SightUI output"}
+          {isError
+            ? "DetectionFormatError"
+            : lang === "vi"
+              ? "Đầu ra SightUI đã chuẩn hoá"
+              : "Normalized SightUI output"}
         </span>
         <pre
           tabIndex={0}

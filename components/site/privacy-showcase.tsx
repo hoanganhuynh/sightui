@@ -4,8 +4,13 @@ import { useEffect, useRef, useState } from "react"
 import { useVideoDetections } from "@/registry/sightui/hooks/use-video-detections"
 import { PrivacyMask } from "@/registry/sightui/ui/privacy-mask"
 import { PRIVACY_FRAMES } from "@/content/privacy-tracks"
+import { SITE_VI } from "@/content/i18n/site-vi"
+import { useLang } from "@/lib/i18n"
+import { playSound } from "@/lib/sound"
 
 export function PrivacyShowcase() {
+  const lang = useLang()
+  const vi = lang === "vi" ? SITE_VI.privacy : null
   const [masked, setMasked] = useState(true)
   const [mode, setMode] = useState<"solid" | "blur">("solid")
   const [inView, setInView] = useState(false)
@@ -54,33 +59,43 @@ export function PrivacyShowcase() {
         <div className="flex flex-col gap-4">
           <div className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1 font-mono text-[11px] text-muted-foreground">
             <span className="size-1.5 rounded-full bg-[var(--sight-warning)]" />
-            <span>Targets: face, plate · holdMs: 1000</span>
+            <span>{vi ? vi.badge : "Targets: face, plate · holdMs: 1000"}</span>
           </div>
 
           <h2 className="text-2xl font-medium tracking-[-0.02em] text-foreground sm:text-3xl">
-            Privacy by default
+            {vi ? vi.title : "Privacy by default"}
           </h2>
           <p className="text-[15px] text-muted-foreground">
-            Faces and license plates default to solid redaction with hold-over persistence when a tracker drops frames.
+            {vi
+              ? vi.description
+              : "Faces and license plates default to solid redaction with hold-over persistence when a tracker drops frames."}
           </p>
           <p className="rounded-xl border border-border/80 bg-background/70 p-3 text-[13px] text-muted-foreground">
-            UI masking does not alter incoming video bytes — production compliance requires server-side redaction before streaming.
+            {vi
+              ? vi.disclaimer
+              : "UI masking does not alter incoming video bytes — production compliance requires server-side redaction before streaming."}
           </p>
 
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <button
               type="button"
-              onClick={() => setMasked((m) => !m)}
+              onClick={() => {
+                playSound("toggle")
+                setMasked((m) => !m)
+              }}
               className="inline-flex h-9 min-h-[44px] sm:min-h-9 items-center rounded-full bg-primary px-4 text-[13px] font-medium text-primary-foreground transition-opacity hover:opacity-90"
             >
-              {masked ? "Mask: On" : "Mask: Off"}
+              {vi ? (masked ? vi.maskOn : vi.maskOff) : masked ? "Mask: On" : "Mask: Off"}
             </button>
             <button
               type="button"
-              onClick={() => setMode((m) => (m === "solid" ? "blur" : "solid"))}
+              onClick={() => {
+                playSound("toggle")
+                setMode((m) => (m === "solid" ? "blur" : "solid"))
+              }}
               className="inline-flex h-9 min-h-[44px] sm:min-h-9 items-center rounded-full border border-border bg-secondary px-4 text-[13px] font-medium text-foreground transition-colors hover:bg-muted"
             >
-              Mode: {mode}
+              {vi ? (mode === "solid" ? vi.modeSolid : vi.modeBlur) : `Mode: ${mode}`}
             </button>
           </div>
         </div>

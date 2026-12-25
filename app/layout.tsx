@@ -5,6 +5,7 @@ import "./motion.css"
 import { siteConfig } from "@/content/site"
 import { SiteHeader } from "@/components/site/header"
 import { SiteFooter } from "@/components/site/footer"
+import { SkipLink } from "@/components/site/lang-toggle"
 
 const googleSans = Google_Sans({
   subsets: ["latin", "vietnamese"],
@@ -38,6 +39,17 @@ try {
     root.classList.add("dark");
     if (meta) meta.content = "dark";
   }
+  var qLang = new URLSearchParams(window.location.search).get("lang");
+  var savedLang = (qLang === "vi" || qLang === "en") ? qLang : localStorage.getItem("sightui-lang");
+  if (savedLang === "vi") {
+    localStorage.setItem("sightui-lang", "vi");
+    root.lang = "vi";
+    root.dataset.sightLang = "vi";
+  } else {
+    if (qLang === "en") localStorage.setItem("sightui-lang", "en");
+    root.lang = "en";
+    root.dataset.sightLang = "en";
+  }
 } catch (e) {}
 `
 
@@ -57,12 +69,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="flex min-h-screen flex-col bg-background text-foreground">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-primary-foreground"
-        >
-          Skip to content
-        </a>
+        <SkipLink />
         <SiteHeader />
         <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
           {children}

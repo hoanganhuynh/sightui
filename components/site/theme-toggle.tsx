@@ -1,6 +1,8 @@
 "use client"
 
 import { useSyncExternalStore } from "react"
+import { SITE_VI } from "@/content/i18n/site-vi"
+import { useLang } from "@/lib/i18n"
 import { playSound } from "@/lib/sound"
 
 const THEME_EVENT = "sightui-theme-change"
@@ -24,6 +26,7 @@ function getServerSnapshot(): "dark" | "light" {
 
 export function ThemeToggle() {
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
+  const lang = useLang()
 
   const toggle = () => {
     playSound("toggle")
@@ -43,7 +46,13 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+      aria-label={
+        lang === "vi"
+          ? theme === "dark"
+            ? `Sáng — ${SITE_VI.theme.toLight}`
+            : `Tối — ${SITE_VI.theme.toDark}`
+          : `Switch to ${theme === "dark" ? "light" : "dark"} theme`
+      }
       className="inline-flex size-[44px] sm:size-auto sm:h-8 shrink-0 items-center justify-center gap-1.5 rounded-full border border-border bg-card sm:px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
       {theme === "dark" ? (
@@ -56,7 +65,15 @@ export function ThemeToggle() {
           <path d="M13.5 9.8A5.5 5.5 0 0 1 6.2 2.5a5.5 5.5 0 1 0 7.3 7.3Z" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       )}
-      <span className="hidden sm:inline">{theme === "dark" ? "Light" : "Dark"}</span>
+      <span className="hidden sm:inline">
+        {lang === "vi"
+          ? theme === "dark"
+            ? SITE_VI.theme.light
+            : SITE_VI.theme.dark
+          : theme === "dark"
+            ? "Light"
+            : "Dark"}
+      </span>
     </button>
   )
 }

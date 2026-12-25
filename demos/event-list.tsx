@@ -3,6 +3,7 @@
 import { useState } from "react"
 import type { CameraEvent } from "@/registry/sightui/lib/sightui"
 import { EventList } from "@/registry/sightui/ui/event-list"
+import { useLang } from "@/lib/i18n"
 import type { Control, DemoValues } from "@/demos/types"
 
 const INITIAL_EVENTS: CameraEvent[] = [
@@ -43,6 +44,7 @@ export const controls: Control[] = [
 ]
 
 export function Demo({ values }: { values: DemoValues }) {
+  const lang = useLang()
   const [events, setEvents] = useState<CameraEvent[]>(INITIAL_EVENTS)
   const [selectedId, setSelectedId] = useState<string | null>("ev-1")
 
@@ -74,14 +76,16 @@ export function Demo({ values }: { values: DemoValues }) {
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs text-muted-foreground">
-          Use ArrowUp / ArrowDown + Enter to navigate events.
+          {lang === "vi"
+            ? "Dùng phím Mũi tên Lên / Xuống + Enter để chọn sự kiện."
+            : "Use ArrowUp / ArrowDown + Enter to navigate events."}
         </span>
         <button
           type="button"
           onClick={addLiveEvent}
           className="inline-flex h-8 items-center rounded-full border border-border bg-secondary px-3 text-xs font-medium text-foreground transition-colors hover:bg-muted"
         >
-          Simulate incoming event
+          {lang === "vi" ? "Giả lập sự kiện mới" : "Simulate incoming event"}
         </button>
       </div>
       <div className="h-[260px]">
@@ -90,8 +94,38 @@ export function Demo({ values }: { values: DemoValues }) {
           loading={values.state === "loading"}
           selectedId={selectedId}
           onSelect={(ev) => setSelectedId(ev.id)}
-          cameraNames={{ "wing-b": "Nursing Wing B", "gate-1": "South Gate", "aisle-2": "Checkout Aisle 2" }}
-          typeLabels={{ fall: "Possible fall detected", "red-light": "Red light crossing", queue: "Long checkout queue", intrusion: "Restricted zone entry" }}
+          emptyMessage={lang === "vi" ? "Chưa có sự kiện nào" : "No events yet"}
+          labels={
+            lang === "vi"
+              ? {
+                  newEvents: (count) => `${count} sự kiện mới`,
+                  critical: "Khẩn cấp",
+                  warning: "Cảnh báo",
+                  info: "Thông tin",
+                  noSnapshot: "Chưa có ảnh",
+                }
+              : undefined
+          }
+          cameraNames={
+            lang === "vi"
+              ? { "wing-b": "Khu dưỡng lão B", "gate-1": "Cổng Nam", "aisle-2": "Quầy thu ngân 2" }
+              : { "wing-b": "Nursing Wing B", "gate-1": "South Gate", "aisle-2": "Checkout Aisle 2" }
+          }
+          typeLabels={
+            lang === "vi"
+              ? {
+                  fall: "Nghi phát hiện té ngã",
+                  "red-light": "Vượt đèn đỏ",
+                  queue: "Hàng chờ quầy kéo dài",
+                  intrusion: "Vào khu vực hạn chế",
+                }
+              : {
+                  fall: "Possible fall detected",
+                  "red-light": "Red light crossing",
+                  queue: "Long checkout queue",
+                  intrusion: "Restricted zone entry",
+                }
+          }
         />
       </div>
     </div>

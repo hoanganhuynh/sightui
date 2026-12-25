@@ -1,6 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
+"use client"
+
+import { useLang } from "@/lib/i18n"
 
 export function ComponentPreview({ slug }: { slug: string }) {
+  const lang = useLang()
+  const vi = lang === "vi"
   switch (slug) {
     case "detection-overlay":
       return (
@@ -110,7 +115,9 @@ export function ComponentPreview({ slug }: { slug: string }) {
           className="flex h-48 w-full flex-col justify-between rounded-xl border border-white/10 bg-[#09090b] p-4"
         >
           <div className="flex items-center justify-between text-[11px] text-zinc-400">
-            <span className="font-mono uppercase tracking-wider">Filter rules</span>
+            <span className="font-mono uppercase tracking-wider">
+              {vi ? "Bộ lọc nhãn" : "Filter rules"}
+            </span>
             <span className="rounded-full border border-white/10 bg-zinc-900 px-2 py-0.5 font-mono text-[10px] text-zinc-300">
               deny-list
             </span>
@@ -130,7 +137,7 @@ export function ComponentPreview({ slug }: { slug: string }) {
           </div>
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center justify-between text-[11px]">
-              <span className="text-zinc-400">Confidence</span>
+              <span className="text-zinc-400">{vi ? "Độ tin cậy" : "Confidence"}</span>
               <span className="font-mono tabular-nums text-zinc-100">75%</span>
             </div>
             <div className="relative flex h-3.5 w-full items-center">
@@ -188,10 +195,10 @@ export function ComponentPreview({ slug }: { slug: string }) {
           className="flex h-48 w-full flex-col justify-between rounded-xl border border-white/10 bg-[#09090b] p-3.5"
         >
           <div className="rounded-lg border border-white/10 bg-zinc-900 px-2.5 py-1.5 text-[11px] text-zinc-200">
-            &ldquo;When did the white truck leave the lot?&rdquo;
+            &ldquo;{vi ? "Xe tải trắng rời bãi lúc nào?" : "When did the white truck leave the lot?"}&rdquo;
           </div>
           <div className="text-[11px] leading-snug text-zinc-400">
-            Exited north lane toward Westbound gate.
+            {vi ? "Đã đi qua làn Bắc hướng cổng Tây." : "Exited north lane toward Westbound gate."}
           </div>
           <div className="flex items-center gap-2.5 rounded-lg border border-white/10 bg-zinc-900/70 p-1.5">
             <img
@@ -200,7 +207,9 @@ export function ComponentPreview({ slug }: { slug: string }) {
               className="h-10 w-16 shrink-0 rounded object-cover"
             />
             <div className="min-w-0 flex-1">
-              <div className="font-mono text-[10px] text-emerald-400">Sure · Evidence</div>
+              <div className="font-mono text-[10px] text-emerald-400">
+                {vi ? "Chắc chắn · Bằng chứng" : "Sure · Evidence"}
+              </div>
               <div className="truncate font-mono text-[10px] text-zinc-300">
                 00:04.20 · lot-north
               </div>
@@ -278,21 +287,31 @@ export function ComponentPreview({ slug }: { slug: string }) {
           <div className="sight-play-slide flex items-center gap-2.5 rounded-lg border border-red-400/35 bg-zinc-900/90 p-2">
             <img src="/demo/cam-nursing.webp" alt="" className="h-8 w-12 shrink-0 rounded object-cover" />
             <div className="min-w-0 flex-1">
-              <div className="truncate text-[11px] font-medium text-zinc-100">Possible fall detected</div>
-              <div className="font-mono text-[9px] text-red-400">CRITICAL · Wing B</div>
+              <div className="truncate text-[11px] font-medium text-zinc-100">
+                {vi ? "Nghi phát hiện té ngã" : "Possible fall detected"}
+              </div>
+              <div className="font-mono text-[9px] text-red-400">
+                {vi ? "KHẨN CẤP · Khu B" : "CRITICAL · Wing B"}
+              </div>
             </div>
           </div>
           <div className="flex items-center gap-2.5 rounded-lg border border-white/10 bg-zinc-900/50 p-2">
             <img src="/demo/hero-intersection.webp" alt="" className="h-8 w-12 shrink-0 rounded object-cover" />
             <div className="min-w-0 flex-1">
-              <div className="truncate text-[11px] font-medium text-zinc-200">Red light crossing</div>
-              <div className="font-mono text-[9px] text-amber-300">WARNING · Gate 1</div>
+              <div className="truncate text-[11px] font-medium text-zinc-200">
+                {vi ? "Vượt đèn đỏ" : "Red light crossing"}
+              </div>
+              <div className="font-mono text-[9px] text-amber-300">
+                {vi ? "CẢNH BÁO · Cổng 1" : "WARNING · Gate 1"}
+              </div>
             </div>
           </div>
           <div className="flex items-center gap-2.5 rounded-lg border border-white/5 bg-zinc-900/30 p-1.5 opacity-80">
             <img src="/demo/cam-retail.webp" alt="" className="h-7 w-10 shrink-0 rounded object-cover" />
             <div className="min-w-0 flex-1">
-              <div className="truncate text-[10px] text-zinc-300">Checkout queue &gt; 4</div>
+              <div className="truncate text-[10px] text-zinc-300">
+                {vi ? "Hàng chờ thu ngân > 4" : "Checkout queue > 4"}
+              </div>
             </div>
           </div>
         </div>
@@ -311,7 +330,7 @@ export function ComponentPreview({ slug }: { slug: string }) {
           />
           <div className="absolute inset-x-0 top-2.5 flex justify-center">
             <span className="rounded-full bg-black/85 px-2.5 py-0.5 text-[10px] font-medium text-zinc-100">
-              Center brass valve
+              {vi ? "Đưa van đồng vào giữa" : "Center brass valve"}
             </span>
           </div>
           {/* Clean aiming reticle */}
@@ -341,26 +360,26 @@ export function ComponentPreview({ slug }: { slug: string }) {
           <div className="flex items-center justify-between">
             <span className="text-[12px] font-medium text-zinc-100">Rover-02</span>
             <span className="rounded-full bg-amber-400/15 px-2 py-0.5 font-mono text-[10px] text-amber-300">
-              Awaiting approval
+              {vi ? "Đang xin duyệt" : "Awaiting approval"}
             </span>
           </div>
           <div className="rounded-lg border border-white/10 bg-zinc-900/75 p-2.5">
             <div className="text-[11px] font-medium text-zinc-200">
-              Confirm path around pallet
+              {vi ? "Xác nhận đi vòng qua pallet" : "Confirm path around pallet"}
             </div>
             <div className="mt-0.5 font-mono text-[10px] text-zinc-400 tabular-nums">
-              84% bat · 38 ms · aisle 3
+              {vi ? "84% pin · 38 ms · lối 3" : "84% bat · 38 ms · aisle 3"}
             </div>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-medium text-black">
-              Approve
+              {vi ? "Duyệt" : "Approve"}
             </span>
             <span className="rounded-full border border-white/15 px-2.5 py-1 text-[10px] text-zinc-300">
-              Deny
+              {vi ? "Từ chối" : "Deny"}
             </span>
             <span className="ml-auto rounded-full bg-red-500/20 px-2.5 py-1 font-mono text-[10px] text-red-400">
-              Stop
+              {vi ? "Dừng" : "Stop"}
             </span>
           </div>
         </div>
@@ -381,10 +400,10 @@ export function ComponentPreview({ slug }: { slug: string }) {
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/45 to-black/55" />
           <div className="sight-play-cue relative flex flex-col items-center gap-1.5 rounded-2xl border border-red-400/50 bg-[#09090b]/90 px-4 py-2.5 shadow-lg">
             <span className="text-[18px] font-semibold tracking-tight text-white">
-              Blind spot right →
+              {vi ? "Điểm mù bên phải →" : "Blind spot right →"}
             </span>
             <span className="font-mono text-[9px] uppercase tracking-wider text-red-400">
-              Urgent · 5 words max
+              {vi ? "Khẩn cấp · tối đa 5 từ" : "Urgent · 5 words max"}
             </span>
           </div>
         </div>

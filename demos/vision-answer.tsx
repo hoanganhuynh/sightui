@@ -4,11 +4,12 @@
 import { useState } from "react"
 import type { VisionAnswerData } from "@/registry/sightui/lib/sightui"
 import { VisionAnswer, type VisionAnswerState } from "@/registry/sightui/ui/vision-answer"
+import { useLang } from "@/lib/i18n"
 import type { Control, DemoValues } from "@/demos/types"
 
 const SCENARIOS: Record<
   string,
-  { state: VisionAnswerState; data?: VisionAnswerData; frameSrc: string; label: string }
+  { state: VisionAnswerState; data?: VisionAnswerData; dataVi?: VisionAnswerData; frameSrc: string; label: string }
 > = {
   answered: {
     state: "answered",
@@ -17,6 +18,12 @@ const SCENARIOS: Record<
     data: {
       question: "When did the white truck leave the lot?",
       answer: "The white delivery truck exited the north gate at 1:23.",
+      certainty: "sure",
+      evidence: [{ time: 83, cameraId: "lot-north" }],
+    },
+    dataVi: {
+      question: "Xe tải trắng rời bãi lúc mấy giờ?",
+      answer: "Xe tải giao hàng màu trắng đã qua cổng Bắc lúc 1:23.",
       certainty: "sure",
       evidence: [{ time: 83, cameraId: "lot-north" }],
     },
@@ -31,6 +38,12 @@ const SCENARIOS: Record<
       certainty: "unsure",
       evidence: [{ time: 42, cameraId: "repair-cam" }],
     },
+    dataVi: {
+      question: "Van xả đã đóng kín hoàn toàn chưa?",
+      answer: "Tay vặn nghiêng gần vị trí đóng, nhưng góc tối che mất chốt khoá.",
+      certainty: "unsure",
+      evidence: [{ time: 42, cameraId: "repair-cam" }],
+    },
   },
   "no-evidence": {
     state: "answered",
@@ -39,6 +52,12 @@ const SCENARIOS: Record<
     data: {
       question: "Did anyone enter bay 4?",
       answer: "No entries were observed during the inspected window.",
+      certainty: "sure",
+      evidence: [],
+    },
+    dataVi: {
+      question: "Có ai đi vào khu 4 không?",
+      answer: "Không ghi nhận người nào bước vào trong khoảng thời gian kiểm tra.",
       certainty: "sure",
       evidence: [],
     },
@@ -53,10 +72,12 @@ export const controls: Control[] = [
 ]
 
 export function Demo({ values }: { values: DemoValues }) {
+  const lang = useLang()
   const [jumpedTo, setJumpedTo] = useState<string | null>(null)
   const [asked, setAsked] = useState<string | null>(null)
   const key = String(values.scenario ?? "answered")
   const config = SCENARIOS[key] ?? SCENARIOS.answered
+  const activeData = lang === "vi" && config.dataVi ? config.dataVi : config.data
 
   return (
     <div className="flex flex-col gap-3">
@@ -73,15 +94,38 @@ export function Demo({ values }: { values: DemoValues }) {
 
       <VisionAnswer
         state={config.state}
-        data={config.data}
-        suggestions={["When did the white truck leave?", "Any PPE violations?"]}
+        data={activeData}
+        suggestions={
+          lang === "vi"
+            ? ["Xe tải trắng rời bãi lúc nào?", "Có lỗi đồ bảo hộ không?"]
+            : ["When did the white truck leave?", "Any PPE violations?"]
+        }
+        labels={
+          lang === "vi"
+            ? {
+                placeholder: "Đặt câu hỏi về camera...",
+                ask: "Hỏi",
+                looking: "Đang rà soát luồng...",
+                unsure: "Chưa chắc chắn",
+                noEvidence: "Không tìm thấy bằng chứng trong khoảng thời gian này.",
+                retry: "Thử lại",
+                errorFallback: "Không thể truy vấn hình ảnh lúc này.",
+              }
+            : undefined
+        }
         onAsk={(q) => setAsked(q)}
-        onEvidence={(ev) => setJumpedTo(`Seeked to ${ev.time}s (${ev.cameraId ?? "main"})`)}
-        onRetry={() => setAsked("Retried query")}
+        onEvidence={(ev) =>
+          setJumpedTo(
+            lang === "vi"
+              ? `Đã tua tới giây ${ev.time} (${ev.cameraId ?? "cam chính"})`
+              : `Seeked to ${ev.time}s (${ev.cameraId ?? "main"})`
+          )
+        }
+        onRetry={() => setAsked(lang === "vi" ? "Đã gửi lại truy vấn" : "Retried query")}
       />
       {(jumpedTo || asked) && (
         <p className="text-xs text-muted-foreground tabular-nums">
-          {jumpedTo ?? `Submitted: "${asked}"`}
+          {jumpedTo ?? (lang === "vi" ? `Đã gửi: "${asked}"` : `Submitted: "${asked}"`)}
         </p>
       )}
     </div>

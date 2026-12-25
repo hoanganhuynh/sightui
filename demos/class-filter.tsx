@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react"
 import { filterDetections, type Detection, type DetectionFilter } from "@/registry/sightui/lib/sightui"
 import { ClassFilter } from "@/registry/sightui/ui/class-filter"
+import { useLang } from "@/lib/i18n"
 import type { Control, DemoValues } from "@/demos/types"
 
 const BASE_DETECTIONS: Detection[] = [
@@ -17,6 +18,7 @@ export const controls: Control[] = [
 ]
 
 export function Demo({ values }: { values: DemoValues }) {
+  const lang = useLang()
   const [filter, setFilter] = useState<DetectionFilter>({
     hidden: [],
     minConfidence: 0.5,
@@ -49,9 +51,21 @@ export function Demo({ values }: { values: DemoValues }) {
         classes={classes}
         value={effectiveValue}
         onChange={setFilter}
+        labels={
+          lang === "vi"
+            ? {
+                heading: "Lớp đối tượng",
+                selectAll: "Hiện tất cả",
+                minConfidence: "Ngưỡng tin cậy",
+                emptySelection: "Đã ẩn toàn bộ nhãn đối tượng.",
+              }
+            : undefined
+        }
       />
       <p className="text-xs text-muted-foreground tabular-nums">
-        Passing {visible.length} of {BASE_DETECTIONS.length} sample detections above {Math.round(effectiveValue.minConfidence * 100)}% confidence.
+        {lang === "vi"
+          ? `Đang lọc còn ${visible.length}/${BASE_DETECTIONS.length} đối tượng mẫu trên ngưỡng tin cậy ${Math.round(effectiveValue.minConfidence * 100)}%.`
+          : `Passing ${visible.length} of ${BASE_DETECTIONS.length} sample detections above ${Math.round(effectiveValue.minConfidence * 100)}% confidence.`}
       </p>
     </div>
   )

@@ -3,9 +3,11 @@
 import Link from "next/link"
 import { useRef, useState } from "react"
 import { siteConfig } from "@/content/site"
+import { SITE_VI } from "@/content/i18n/site-vi"
 import { CopyButton } from "@/components/site/copy-button"
 import { PlatformIcon } from "@/components/site/sight-icons"
 import { SegIndicator } from "@/components/site/motion"
+import { useLang } from "@/lib/i18n"
 import { playSound } from "@/lib/sound"
 
 type PlatformId = "react" | "mobile" | "go" | "rust" | "python"
@@ -101,10 +103,14 @@ const TABS: { id: PlatformId; label: string }[] = [
 ]
 
 export function PlatformHub() {
+  const lang = useLang()
+  const vi = lang === "vi" ? SITE_VI.stackHub : null
   const [active, setActive] = useState<PlatformId>("react")
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
   const listRef = useRef<HTMLDivElement | null>(null)
   const current = STACK_SNIPPETS[active]
+  const activeRuntime = vi ? vi.snippets[active].runtime : current.runtime
+  const activeDescription = vi ? vi.snippets[active].description : current.description
 
   const move = (idx: number) => {
     const next = TABS[idx]
@@ -119,14 +125,20 @@ export function PlatformHub() {
         <div className="flex flex-col gap-4">
           <div className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1 font-mono text-[11px] text-muted-foreground">
             <PlatformIcon platform={active} className="size-3.5 text-foreground" />
-            <span>Universal Camera Wire Contract</span>
+            <span>{vi ? vi.badge : "Universal Camera Wire Contract"}</span>
           </div>
 
           <h2 className="text-2xl font-medium tracking-[-0.02em] text-foreground sm:text-3xl">
-            Works across your entire stack
+            {vi ? vi.title : "Works across your entire stack"}
           </h2>
           <p className="text-[15px] text-muted-foreground">
-            Ship React UI in Web or Mobile apps while streaming one normalized <code className="font-mono text-xs text-foreground">0–1</code> JSON contract from Golang, Rust, Python, or edge models.
+            {vi ? (
+              vi.description
+            ) : (
+              <>
+                Ship React UI in Web or Mobile apps while streaming one normalized <code className="font-mono text-xs text-foreground">0–1</code> JSON contract from Golang, Rust, Python, or edge models.
+              </>
+            )}
           </p>
 
           <div className="flex flex-wrap gap-1.5">
@@ -136,18 +148,26 @@ export function PlatformHub() {
                 className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-2.5 py-1 text-xs text-muted-foreground"
               >
                 <PlatformIcon platform={p.id} className="size-3 text-foreground" />
-                <span>{p.label}</span>
+                <span>
+                  {lang === "vi"
+                    ? SITE_VI.platforms[p.id as keyof typeof SITE_VI.platforms] ?? p.label
+                    : p.label}
+                </span>
               </span>
             ))}
           </div>
 
           <div className="flex flex-wrap gap-2 pt-1">
-            <CopyButton text={AGENT_PROMPT} label="Copy prompt" variant="primary" />
+            <CopyButton
+              text={AGENT_PROMPT}
+              label={lang === "vi" ? SITE_VI.copy.copyPrompt : "Copy prompt"}
+              variant="primary"
+            />
             <Link
               href="/docs/how-to-use"
               className="inline-flex h-9 min-h-[44px] sm:min-h-9 items-center rounded-full border border-border bg-secondary px-4 text-[13px] font-medium text-foreground transition-colors hover:bg-muted"
             >
-              Read multi-stack docs
+              {vi ? vi.readDocs : "Read multi-stack docs"}
             </Link>
           </div>
         </div>
@@ -199,23 +219,23 @@ export function PlatformHub() {
                 )
               })}
             </div>
-            <CopyButton text={current.code} label="Copy snippet" />
+            <CopyButton text={current.code} label={lang === "vi" ? SITE_VI.copy.copySnippet : "Copy snippet"} />
           </div>
 
           <div key={active} className="sight-panel-enter flex flex-col">
             <div className="flex items-center justify-between border-b border-white/5 px-4 py-2 font-mono text-[11px] text-zinc-400">
               <span>{current.filename}</span>
-              <span>{current.runtime}</span>
+              <span>{activeRuntime}</span>
             </div>
             <pre
               tabIndex={0}
-              aria-label={`${current.runtime} integration example`}
+              aria-label={`${activeRuntime} integration example`}
               className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               <code>{current.code}</code>
             </pre>
             <div className="border-t border-white/5 bg-white/[0.02] px-4 py-2 text-[12px] text-zinc-400">
-              {current.description}
+              {activeDescription}
             </div>
           </div>
         </div>

@@ -4,52 +4,62 @@
 import { useMemo, useRef, useState, ViewTransition } from "react"
 import { ArrowRight, Sparkles } from "lucide-react"
 import { CAMERA_LABELS, SECTOR_LABELS, type Sector, type UseCase } from "@/content/use-cases"
+import { CAMERA_LABELS_VI, SECTOR_LABELS_VI, SITE_VI } from "@/content/i18n/site-vi"
+import { localizeUseCase } from "@/content/i18n/use-cases-vi"
 import { CameraKindIcon, IndustryIcon } from "@/components/site/sight-icons"
 import { MagneticLink, SegIndicator } from "@/components/site/motion"
+import { useLang } from "@/lib/i18n"
 import { playSound } from "@/lib/sound"
 
-const FILTERS: { id: "all" | Sector; label: string; icon?: string }[] = [
-  { id: "all", label: "All" },
-  { id: "fixed", label: SECTOR_LABELS.fixed, icon: "cctv" },
-  { id: "phone", label: SECTOR_LABELS.phone, icon: "phone" },
-  { id: "mobility", label: SECTOR_LABELS.mobility, icon: "vehicle" },
+const FILTERS: { id: "all" | Sector; label: string; labelVi: string; icon?: string }[] = [
+  { id: "all", label: "All", labelVi: SITE_VI.useCases.filterAll },
+  { id: "fixed", label: SECTOR_LABELS.fixed, labelVi: SECTOR_LABELS_VI.fixed, icon: "cctv" },
+  { id: "phone", label: SECTOR_LABELS.phone, labelVi: SECTOR_LABELS_VI.phone, icon: "phone" },
+  { id: "mobility", label: SECTOR_LABELS.mobility, labelVi: SECTOR_LABELS_VI.mobility, icon: "vehicle" },
 ]
 
 export function UseCaseCard({ useCase }: { useCase: UseCase }) {
+  const lang = useLang()
+  const uc = localizeUseCase(useCase, lang)
+  const cameraLabel = lang === "vi" ? CAMERA_LABELS_VI[uc.camera] : CAMERA_LABELS[uc.camera]
+
   return (
     <MagneticLink
-      href={`/use-cases/${useCase.slug}`}
-      data-use-case={useCase.slug}
+      href={`/use-cases/${uc.slug}`}
+      data-use-case={uc.slug}
       className="sight-surface sight-reveal-scale group flex flex-col overflow-hidden rounded-2xl border border-border bg-card hover:border-foreground/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
       <div className="relative aspect-video overflow-hidden bg-black">
-        <ViewTransition name={`uc-media-${useCase.slug}`} share="morph" default="none">
+        <ViewTransition name={`uc-media-${uc.slug}`} share="morph" default="none">
           <img
-            src={useCase.image}
+            src={uc.image}
             alt=""
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
         </ViewTransition>
         <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#09090b]/85 px-2.5 py-1 text-[11px] font-medium text-zinc-100">
-          <CameraKindIcon kind={useCase.camera} className="size-3" />
-          {CAMERA_LABELS[useCase.camera]}
+          <CameraKindIcon kind={uc.camera} className="size-3" />
+          {cameraLabel}
         </span>
         <div className="absolute inset-x-2.5 bottom-2.5 flex items-start gap-1.5 rounded-lg bg-[#09090b]/90 px-2.5 py-1.5 text-[11px] leading-snug text-zinc-100 ring-1 ring-white/10">
           <Sparkles aria-hidden="true" className="mt-0.5 size-3 shrink-0 text-[#60A5FA]" />
-          <span className="line-clamp-2">{useCase.withAi}</span>
+          <span className="line-clamp-2">{uc.withAi}</span>
         </div>
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
         <span className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
           <IndustryIcon domain={useCase.industry} className="size-3" />
-          {useCase.industry}
+          {uc.industry}
         </span>
-        <h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">{useCase.title}</h3>
-        <p className="line-clamp-2 text-[13px] leading-relaxed text-muted-foreground">{useCase.tagline}</p>
+        <h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">{uc.title}</h3>
+        <p className="line-clamp-2 text-[13px] leading-relaxed text-muted-foreground">{uc.tagline}</p>
         <div className="mt-auto flex items-center justify-between gap-2 border-t border-border/60 pt-2.5 text-[11px] text-muted-foreground">
-          <span>{useCase.components.length} components</span>
+          <span>
+            {uc.components.length} {lang === "vi" ? SITE_VI.useCases.componentsCount : "components"}
+          </span>
           <span className="sight-counter-lean inline-flex items-center gap-1 font-medium text-foreground">
-            See blueprint <ArrowRight aria-hidden="true" className="size-3" />
+            {lang === "vi" ? SITE_VI.useCases.seeBlueprint : "See blueprint"}{" "}
+            <ArrowRight aria-hidden="true" className="size-3" />
           </span>
         </div>
       </div>
@@ -66,6 +76,7 @@ export function UseCaseGallery({
   limit?: number
   showFilters?: boolean
 }) {
+  const lang = useLang()
   const [filter, setFilter] = useState<"all" | Sector>("all")
   const filterRef = useRef<HTMLDivElement | null>(null)
   const available = FILTERS.filter(
@@ -82,7 +93,7 @@ export function UseCaseGallery({
         <div
           ref={filterRef}
           role="group"
-          aria-label="Filter use cases by camera type"
+          aria-label={lang === "vi" ? SITE_VI.useCases.filterAria : "Filter use cases by camera type"}
           className="sight-seg flex flex-wrap gap-1.5"
         >
           <SegIndicator containerRef={filterRef} activeKey={filter} />
@@ -106,7 +117,7 @@ export function UseCaseGallery({
                 }`}
               >
                 {f.icon && <CameraKindIcon kind={f.icon} className="size-3.5" />}
-                <span>{f.label}</span>
+                <span>{lang === "vi" ? f.labelVi : f.label}</span>
                 <span className="font-mono text-[10px] tabular-nums opacity-80">{count}</span>
               </button>
             )

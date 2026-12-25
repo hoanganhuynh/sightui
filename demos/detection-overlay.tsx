@@ -4,6 +4,7 @@
 import { useMemo, useRef, useState } from "react"
 import type { Detection } from "@/registry/sightui/lib/sightui"
 import { DetectionOverlay } from "@/registry/sightui/ui/detection-overlay"
+import { useLang } from "@/lib/i18n"
 import type { Control, DemoValues } from "@/demos/types"
 
 // Coordinates matched directly to public/demo/construction-traffic.webp
@@ -54,6 +55,7 @@ export const controls: Control[] = [
 ]
 
 export function Demo({ values }: { values: DemoValues }) {
+  const lang = useLang()
   const imgRef = useRef<HTMLImageElement | null>(null)
   const [selectedId, setSelectedId] = useState<string | null>("car-1")
 
@@ -85,8 +87,12 @@ export function Demo({ values }: { values: DemoValues }) {
       </div>
       <p className="text-xs text-muted-foreground tabular-nums">
         {detections.length === 0
-          ? "No detections on this frame."
-          : `Showing ${detections.length} boxes. Click or Tab + Enter a tracked box to select (${selectedId ?? "none"}).`}
+          ? lang === "vi"
+            ? "Không có đối tượng nào trên khung hình này."
+            : "No detections on this frame."
+          : lang === "vi"
+            ? `Đang hiện ${detections.length} khung. Bấm chuột hoặc Tab + Enter để chọn đối tượng (${selectedId ?? "chưa chọn"}).`
+            : `Showing ${detections.length} boxes. Click or Tab + Enter a tracked box to select (${selectedId ?? "none"}).`}
       </p>
     </div>
   )

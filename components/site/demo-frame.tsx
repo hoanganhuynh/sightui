@@ -3,8 +3,11 @@
 import { useRef, useState, type CSSProperties } from "react"
 import { demos } from "@/demos"
 import { getDefaultValues, type DemoValues } from "@/demos/types"
+import { SITE_VI } from "@/content/i18n/site-vi"
 import { CopyButton } from "@/components/site/copy-button"
 import { SegIndicator } from "@/components/site/motion"
+import { useLang } from "@/lib/i18n"
+import { playSound } from "@/lib/sound"
 
 export function DemoFrame({
   slug,
@@ -14,6 +17,8 @@ export function DemoFrame({
   usage: string
 }) {
   const demo = demos[slug]
+  const lang = useLang()
+  const viDetail = lang === "vi" ? SITE_VI.componentDetail : null
   const [tab, setTab] = useState<"live" | "code">("live")
   const tabsRef = useRef<HTMLDivElement | null>(null)
   const [values, setValues] = useState<DemoValues>(() =>
@@ -25,6 +30,10 @@ export function DemoFrame({
   }
 
   const DemoComponent = demo.Demo
+  const controlLabel = (name: string, fallback: string) => {
+    if (lang !== "vi") return fallback
+    return SITE_VI.demoControls[name as keyof typeof SITE_VI.demoControls] ?? fallback
+  }
 
   return (
     <div className="flex flex-col gap-3">
@@ -32,7 +41,7 @@ export function DemoFrame({
         <div
           ref={tabsRef}
           role="tablist"
-          aria-label="Preview mode"
+          aria-label={lang === "vi" ? "Chế độ xem" : "Preview mode"}
           className="sight-seg inline-flex rounded-full border border-border bg-card p-1"
         >
           <SegIndicator containerRef={tabsRef} activeKey={tab} />
@@ -41,32 +50,38 @@ export function DemoFrame({
             role="tab"
             data-seg-item=""
             aria-selected={tab === "live"}
-            onClick={() => setTab("live")}
+            onClick={() => {
+              playSound("tick")
+              setTab("live")
+            }}
             className={`inline-flex h-7 items-center rounded-full px-3.5 text-xs font-medium transition-colors duration-[250ms] ${
               tab === "live"
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            Live
+            {viDetail ? viDetail.liveTab : "Live"}
           </button>
           <button
             type="button"
             role="tab"
             data-seg-item=""
             aria-selected={tab === "code"}
-            onClick={() => setTab("code")}
+            onClick={() => {
+              playSound("tick")
+              setTab("code")
+            }}
             className={`inline-flex h-7 items-center rounded-full px-3.5 text-xs font-medium transition-colors duration-[250ms] ${
               tab === "code"
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            Code
+            {viDetail ? viDetail.codeTab : "Code"}
           </button>
         </div>
 
-        <CopyButton text={usage} label="Copy code" />
+        <CopyButton text={usage} label={lang === "vi" ? SITE_VI.copy.copyCode : "Copy code"} />
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_272px]">
@@ -89,25 +104,29 @@ export function DemoFrame({
 
         <aside
           data-controls-panel=""
-          aria-label="Component controls"
+          aria-label={lang === "vi" ? "Tuỳ chỉnh thành phần" : "Component controls"}
           className="sight-surface flex min-w-0 flex-col gap-4 rounded-2xl border border-border bg-card p-4"
         >
           <div className="flex items-center justify-between border-b border-border/70 pb-3">
             <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-              Controls
+              {viDetail ? viDetail.controlsHeading : "Controls"}
             </span>
             <button
               type="button"
-              onClick={() => setValues(getDefaultValues(demo.controls))}
+              onClick={() => {
+                playSound("tick")
+                setValues(getDefaultValues(demo.controls))
+              }}
               className="rounded-full px-2 py-0.5 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
-              Reset
+              {viDetail ? viDetail.reset : "Reset"}
             </button>
           </div>
 
           {demo.controls.map((control) => {
             const id = `ctrl-${slug}-${control.name}`
             const current = values[control.name]
+            const labelText = controlLabel(control.name, control.label)
 
             if (control.type === "select") {
               return (
@@ -116,7 +135,7 @@ export function DemoFrame({
                     htmlFor={id}
                     className="text-[12px] font-medium text-muted-foreground"
                   >
-                    {control.label}
+                    {labelText}
                   </label>
                   <div className="relative">
                     <select
@@ -129,7 +148,7 @@ export function DemoFrame({
                     >
                       {control.options.map((opt) => (
                         <option key={opt} value={opt}>
-                          {opt}
+                          {lang === "vi" ? (SITE_VI.demoOptions[opt] ?? opt) : opt}
                         </option>
                       ))}
                     </select>
@@ -161,7 +180,7 @@ export function DemoFrame({
                       htmlFor={id}
                       className="font-medium text-muted-foreground"
                     >
-                      {control.label}
+                      {labelText}
                     </label>
                     <span className="rounded-md bg-secondary px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-foreground">
                       {num}
@@ -194,7 +213,7 @@ export function DemoFrame({
                 className="flex min-h-9 cursor-pointer items-center justify-between gap-2 rounded-xl border border-border/60 bg-secondary/40 px-3 text-[13px] transition-colors hover:bg-secondary/70"
               >
                 <span className="font-medium text-muted-foreground">
-                  {control.label}
+                  {labelText}
                 </span>
                 <input
                   id={id}

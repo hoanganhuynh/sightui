@@ -20,6 +20,8 @@ import { ContextIcon, PlatformIcon } from "@/components/site/sight-icons"
 import { NumberReel, SegIndicator } from "@/components/site/motion"
 import { siteConfig } from "@/content/site"
 import { HERO_FRAMES } from "@/content/hero-tracks"
+import { SITE_VI } from "@/content/i18n/site-vi"
+import { useLang } from "@/lib/i18n"
 import { playSound } from "@/lib/sound"
 
 type ContextKey = "watch-cctv" | "aim-phone" | "supervise-robot" | "glance-car" | "glance-glasses"
@@ -32,7 +34,7 @@ const CONTEXTS: { key: ContextKey; label: string; domain: string }[] = [
   { key: "glance-glasses", label: "Glance · Glasses", domain: "Hands-free AR" },
 ]
 
-const CAR_PRESETS: Record<string, { cue: Cue; reason: string }> = {
+const CAR_PRESETS: Record<"cyclist" | "brake" | "exit", { cue: Cue; reason: string }> = {
   cyclist: {
     cue: { id: "car-bs", text: "Cyclist right", level: "urgent", direction: "right" },
     reason: "Right blind-spot radar + camera fuse: closing speed +14 km/h",
@@ -48,6 +50,8 @@ const CAR_PRESETS: Record<string, { cue: Cue; reason: string }> = {
 }
 
 export function HeroSection() {
+  const lang = useLang()
+  const vi = lang === "vi" ? SITE_VI.hero : null
   const [context, setContext] = useState<ContextKey>("watch-cctv")
   const tabsRef = useRef<HTMLDivElement | null>(null)
   const [traceDone, setTraceDone] = useState(false)
@@ -182,14 +186,16 @@ export function HeroSection() {
         <div className="mx-auto max-w-4xl text-center">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card/90 px-3.5 py-1 text-xs font-medium text-muted-foreground shadow-sm">
             <span className="sight-live-pulse size-1.5 rounded-full bg-[var(--sight-ok)]" />
-            <span>MIT Open Source · Web, Mobile, Go, Rust &amp; Python · Agent-ready</span>
+            <span>
+              {vi ? vi.badge : "MIT Open Source · Web, Mobile, Go, Rust & Python · Agent-ready"}
+            </span>
           </div>
 
           <h1 className="text-balance text-[34px] font-medium leading-[1.08] tracking-[-0.03em] text-foreground md:text-[52px] md:leading-[56px]">
-            {siteConfig.tagline}
+            {vi ? vi.tagline : siteConfig.tagline}
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-            {siteConfig.description}
+            {vi ? vi.description : siteConfig.description}
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
@@ -199,7 +205,11 @@ export function HeroSection() {
                 className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-card/80 px-2.5 py-1 text-[11px] text-muted-foreground"
               >
                 <PlatformIcon platform={p.id} className="size-3 text-foreground" />
-                <span>{p.label}</span>
+                <span>
+                  {lang === "vi"
+                    ? SITE_VI.platforms[p.id as keyof typeof SITE_VI.platforms] ?? p.label
+                    : p.label}
+                </span>
               </span>
             ))}
           </div>
@@ -209,13 +219,13 @@ export function HeroSection() {
               href="/components"
               className="inline-flex h-10 min-h-[44px] sm:min-h-10 items-center justify-center rounded-full bg-primary px-5 text-[14px] font-medium text-primary-foreground transition-all duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
-              Browse components
+              {vi ? vi.browseCta : "Browse components"}
             </Link>
             <Link
               href="/docs/how-to-use"
               className="inline-flex h-10 min-h-[44px] sm:min-h-10 items-center justify-center rounded-full border border-border bg-card px-5 text-[14px] font-medium text-foreground transition-all duration-150 hover:bg-muted active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
-              Get started
+              {vi ? vi.guideCta : "Get started"}
             </Link>
           </div>
 
@@ -255,14 +265,18 @@ export function HeroSection() {
                   }`}
                 >
                   <ContextIcon contextKey={ctx.key} className="size-3.5" />
-                  <span>{ctx.label}</span>
+                  <span>{vi ? vi.contexts[ctx.key].label : ctx.label}</span>
                 </button>
               ))}
             </div>
 
             <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background/80 px-3 py-1 font-mono text-[11px] text-muted-foreground">
               <span className="sight-live-pulse size-1.5 rounded-full bg-[var(--sight-ok)]" />
-              <span>{CONTEXTS.find((c) => c.key === context)?.domain}</span>
+              <span>
+                {vi
+                  ? vi.contexts[context].domain
+                  : CONTEXTS.find((c) => c.key === context)?.domain}
+              </span>
             </div>
           </div>
 
@@ -301,7 +315,7 @@ export function HeroSection() {
                   <span className="sight-trace-corner bottom-4 left-4 border-b-2 border-l-2" style={{ animationDelay: "120ms" }} />
                   <span className="sight-trace-corner bottom-4 right-4 border-b-2 border-r-2" style={{ animationDelay: "180ms" }} />
                   <span className="absolute left-10 top-5 font-mono text-[11px] text-zinc-200">
-                    CAM-01 · 1280×720 · calibrating
+                    {vi ? vi.calibrating : "CAM-01 · 1280×720 · calibrating"}
                   </span>
                   <span className="absolute bottom-5 right-10 font-mono text-[11px] tabular-nums text-zinc-200">
                     t+{traceT.toFixed(2)}s
@@ -322,7 +336,7 @@ export function HeroSection() {
                     }}
                     className="inline-flex h-8 items-center rounded-full border border-white/20 bg-[#09090b]/90 px-3.5 text-xs font-medium text-[#FAFAFA] backdrop-blur-sm transition-transform hover:bg-[#18181c] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
                   >
-                    {isPlaying ? "Pause" : "Play"}
+                    {isPlaying ? (vi ? vi.pause : "Pause") : vi ? vi.play : "Play"}
                   </button>
                 </div>
               </div>
@@ -332,6 +346,16 @@ export function HeroSection() {
                   classes={classes}
                   value={filter}
                   onChange={setFilter}
+                  labels={
+                    lang === "vi"
+                      ? {
+                          heading: "Lớp đối tượng",
+                          selectAll: "Hiện tất cả",
+                          minConfidence: "Độ tin cậy",
+                          emptySelection: "Đã ẩn toàn bộ nhãn đối tượng.",
+                        }
+                      : undefined
+                  }
                   className="rounded-xl bg-background/80"
                 />
 
@@ -339,10 +363,10 @@ export function HeroSection() {
                 <div className="flex flex-1 flex-col justify-start gap-2.5 rounded-xl border border-border bg-background/80 p-3.5 text-xs">
                   <div className="flex items-center justify-between border-b border-border/60 pb-2">
                     <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-                      AI Scene Decisions
+                      {vi ? vi.decisionsTitle : "AI Scene Decisions"}
                     </span>
                     <span className="inline-flex items-center gap-1 font-mono text-[11px] tabular-nums text-muted-foreground">
-                      <NumberReel value={visibleDetections.length} /> tracked
+                      <NumberReel value={visibleDetections.length} /> {vi ? vi.tracked : "tracked"}
                     </span>
                   </div>
 
@@ -352,10 +376,10 @@ export function HeroSection() {
                         <AlertTriangle aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-[var(--sight-warning)]" />
                         <div className="flex flex-col gap-0.5">
                           <span className="font-medium text-foreground">
-                            Crosswalk activity detected
+                            {vi ? vi.crosswalkTitle : "Crosswalk activity detected"}
                           </span>
                           <span className="text-[11px] text-muted-foreground">
-                            Hold turning vehicles · South curb
+                            {vi ? vi.crosswalkDetail : "Hold turning vehicles · South curb"}
                           </span>
                         </div>
                       </div>
@@ -367,7 +391,7 @@ export function HeroSection() {
                         }}
                         className="shrink-0 rounded-full border border-border bg-background px-2.5 py-0.5 text-[11px] font-medium text-foreground transition-colors hover:bg-muted"
                       >
-                        {crossingAck ? "Cleared" : "Ack"}
+                        {crossingAck ? (vi ? vi.cleared : "Cleared") : vi ? vi.ack : "Ack"}
                       </button>
                     </div>
                   ) : null}
@@ -376,7 +400,7 @@ export function HeroSection() {
                     <div className="flex items-center gap-2 rounded-lg border border-border bg-card px-2.5 py-2">
                       <ShieldAlert aria-hidden="true" className="size-3.5 shrink-0 text-[var(--sight-ok)]" />
                       <span className="text-[11px] text-foreground">
-                        Delivery box truck in Westbound lane
+                        {vi ? vi.truckNotice : "Delivery box truck in Westbound lane"}
                       </span>
                     </div>
                   ) : null}
@@ -385,7 +409,7 @@ export function HeroSection() {
                     <div className="mt-auto flex flex-col gap-1.5 rounded-lg border border-border/80 bg-card/80 p-2.5">
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-[12px] font-medium text-foreground">
-                          Inspect: {activeTrack.id ?? activeTrack.label}
+                          {vi ? vi.inspect : "Inspect:"} {activeTrack.id ?? activeTrack.label}
                         </span>
                         <span className="inline-flex rounded-full bg-secondary px-2 py-0.5 font-mono text-[10px] tabular-nums text-foreground">
                           <NumberReel value={Math.round(activeTrack.confidence * 100)} />%
@@ -403,7 +427,9 @@ export function HeroSection() {
                     </div>
                   ) : (
                     <p className="text-[12px] text-muted-foreground">
-                      Adjust class toggles or confidence threshold to inspect live AI triggers.
+                      {vi
+                        ? vi.adjustHint
+                        : "Adjust class toggles or confidence threshold to inspect live AI triggers."}
                     </p>
                   )}
                 </div>
@@ -422,6 +448,20 @@ export function HeroSection() {
                   hint={aimHint}
                   shape="rect"
                   progress={aimState === "ready" ? 1 : 0.78}
+                  labels={
+                    lang === "vi"
+                      ? {
+                          ready: "Chuẩn rồi · Giữ yên",
+                          hints: {
+                            "move-closer": "Đưa máy lại gần hơn",
+                            "hold-still": "Giữ chắc tay",
+                            "move-back": "Lùi ra xa hơn",
+                            center: "Đưa vào giữa khung",
+                            "more-light": "Cần thêm ánh sáng",
+                          },
+                        }
+                      : undefined
+                  }
                 >
                   <img
                     src="/demo/repair-appliance.webp"
@@ -432,23 +472,23 @@ export function HeroSection() {
               </div>
               <div className="flex flex-col gap-3.5 p-2">
                 <span className="w-fit rounded-full border border-border bg-card px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
-                  Actionable Mobile Repair Coach
+                  {vi ? vi.aimBadge : "Actionable Mobile Repair Coach"}
                 </span>
                 <h3 className="text-lg font-medium text-foreground">
-                  Detected: 3-Way Brass Solenoid Valve (94%)
+                  {vi ? vi.aimHeading : "Detected: 3-Way Brass Solenoid Valve (94%)"}
                 </h3>
                 <div className="flex flex-col gap-2 rounded-xl border border-border bg-card p-3.5 text-xs">
                   <div className="flex items-center gap-2 text-foreground">
                     <CheckCircle2 aria-hidden="true" className="size-3.5 shrink-0 text-[var(--sight-ok)]" />
-                    <span>1. Confirm power disconnected before servicing</span>
+                    <span>{vi ? vi.aimSteps[0] : "1. Confirm power disconnected before servicing"}</span>
                   </div>
                   <div className="flex items-center gap-2 text-foreground">
                     <CheckCircle2 aria-hidden="true" className="size-3.5 shrink-0 text-[var(--sight-active)]" />
-                    <span>2. Loosen left 14 mm brass flare nut by 1/4 turn</span>
+                    <span>{vi ? vi.aimSteps[1] : "2. Loosen left 14 mm brass flare nut by 1/4 turn"}</span>
                   </div>
                   <div className="flex items-center gap-2 text-muted-foreground">
                     <Check aria-hidden="true" className="size-3.5 shrink-0" />
-                    <span>3. Verify coil resistance between 1.8–2.4 kΩ</span>
+                    <span>{vi ? vi.aimSteps[2] : "3. Verify coil resistance between 1.8–2.4 kΩ"}</span>
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -467,7 +507,7 @@ export function HeroSection() {
                           : "border-border bg-card text-muted-foreground hover:text-foreground"
                       }`}
                     >
-                      {h === "move-closer" ? "Closer distance" : "Stabilize hands"}
+                      {vi ? vi.aimButtons[h] : h === "move-closer" ? "Closer distance" : "Stabilize hands"}
                     </button>
                   ))}
                   <button
@@ -482,7 +522,7 @@ export function HeroSection() {
                         : "border-border bg-card text-muted-foreground hover:text-foreground"
                     }`}
                   >
-                    Locked · Ready
+                    {vi ? vi.aimButtons.ready : "Locked · Ready"}
                   </button>
                 </div>
               </div>
@@ -499,21 +539,45 @@ export function HeroSection() {
                   name="Picker-04"
                   mode={robotMode}
                   doing={
-                    robotMode === "stopped"
-                      ? "Halted by operator"
-                      : robotMode === "auto"
-                        ? "Bypassing pallet via Bay 2 (+8s)"
-                        : "Paused at aisle 3 intersection"
+                    vi
+                      ? robotMode === "stopped"
+                        ? vi.robotDoing.stopped
+                        : robotMode === "auto"
+                          ? vi.robotDoing.auto
+                          : vi.robotDoing.awaiting
+                      : robotMode === "stopped"
+                        ? "Halted by operator"
+                        : robotMode === "auto"
+                          ? "Bypassing pallet via Bay 2 (+8s)"
+                          : "Paused at aisle 3 intersection"
                   }
-                  next="Deliver bin B12 to packing dock"
+                  next={vi ? vi.robotNext : "Deliver bin B12 to packing dock"}
                   battery={84}
                   latencyMs={38}
+                  labels={
+                    lang === "vi"
+                      ? {
+                          auto: "Tự hành",
+                          awaiting: "Chờ duyệt",
+                          manual: "Thủ công",
+                          stopped: "Đã dừng",
+                          lost: "Mất kết nối",
+                          nextPrefix: "Tiếp theo:",
+                          approve: "Duyệt",
+                          deny: "Từ chối",
+                          expired: "Hết hạn",
+                          stop: "Dừng",
+                        }
+                      : undefined
+                  }
                   request={
                     robotMode === "awaiting"
                       ? {
                           id: "hero-req",
-                          title: "Confirm path around pallet",
-                          detail: "1.1 m clearance measured · Zero pedestrian overlap.",
+                          title: vi ? vi.robotReqTitle : "Confirm path around pallet",
+                          detail: vi
+                            ? vi.robotReqDetail
+                            : "1.1 m clearance measured · Zero pedestrian overlap.",
                         }
                       : undefined
                   }
@@ -540,11 +604,13 @@ export function HeroSection() {
                     className="h-full w-full object-cover opacity-85"
                   />
                   <span className="absolute left-2 top-2 rounded-full bg-black/85 px-2 py-0.5 font-mono text-[10px] text-emerald-400">
-                    AISLE-03 CAM
+                    {vi ? vi.robotCamera : "AISLE-03 CAM"}
                   </span>
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Turn obstacle perception into fast human exception decisions: clear bypass (+8s) or instant halt.
+                  {vi
+                    ? vi.robotCaption
+                    : "Turn obstacle perception into fast human exception decisions: clear bypass (+8s) or instant halt."}
                 </p>
                 {robotMode !== "awaiting" && (
                   <button
@@ -552,7 +618,7 @@ export function HeroSection() {
                     onClick={() => setRobotMode("awaiting")}
                     className="w-fit rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-foreground hover:bg-muted"
                   >
-                    Reset approval gate
+                    {vi ? vi.robotReset : "Reset approval gate"}
                   </button>
                 )}
               </div>
@@ -576,15 +642,21 @@ export function HeroSection() {
 
               <div className="relative z-10 flex w-full items-center justify-between gap-2">
                 <span className="rounded-full bg-[#09090b]/85 px-3 py-1 font-mono text-[11px] text-zinc-100">
-                  FORWARD ADAS HUD
+                  {vi ? vi.carHeader : "FORWARD ADAS HUD"}
                 </span>
                 <span className="rounded-full bg-[#09090b]/85 px-3 py-1 font-mono text-[11px] text-zinc-200">
-                  {CAR_PRESETS[carPreset].reason}
+                  {vi ? vi.carPresets[carPreset].reason : CAR_PRESETS[carPreset].reason}
                 </span>
               </div>
 
               <div className="relative z-10 my-auto">
-                <GlanceCue cues={[CAR_PRESETS[carPreset].cue]} />
+                <GlanceCue
+                  cues={[
+                    vi
+                      ? { ...CAR_PRESETS[carPreset].cue, text: vi.carPresets[carPreset].text }
+                      : CAR_PRESETS[carPreset].cue,
+                  ]}
+                />
               </div>
 
               <div className="relative z-10 flex flex-wrap justify-center gap-1.5">
@@ -602,11 +674,13 @@ export function HeroSection() {
                         : "border border-white/20 bg-[#09090b]/85 text-zinc-200 hover:bg-zinc-800"
                     }`}
                   >
-                    {key === "cyclist"
-                      ? "Cyclist cue"
-                      : key === "brake"
-                        ? "Slow down cue"
-                        : "Exit 200 m"}
+                    {vi
+                      ? vi.carPresets[key].label
+                      : key === "cyclist"
+                        ? "Cyclist cue"
+                        : key === "brake"
+                          ? "Slow down cue"
+                          : "Exit 200 m"}
                   </button>
                 ))}
               </div>
@@ -629,19 +703,28 @@ export function HeroSection() {
               />
               <div className="relative z-10 flex w-full items-center justify-between gap-2">
                 <span className="rounded-full bg-[#09090b]/85 px-3 py-1 font-mono text-[11px] text-zinc-100">
-                  GLASSES · SIGN TRANSLATION
+                  {vi ? vi.glassesHeader : "GLASSES · SIGN TRANSLATION"}
                 </span>
                 <span className="rounded-full bg-[#09090b]/85 px-3 py-1 font-mono text-[11px] text-zinc-200">
-                  OCR Confidence: 96% · Do not enter lane
+                  {vi ? vi.glassesConf : "OCR Confidence: 96% · Do not enter lane"}
                 </span>
               </div>
               <div className="relative z-10 my-auto">
                 <GlanceCue
-                  cues={[{ id: "glass-tr", text: "No entry", level: "info", direction: "ahead" }]}
+                  cues={[
+                    {
+                      id: "glass-tr",
+                      text: vi ? vi.glassesCue : "No entry",
+                      level: "info",
+                      direction: "ahead",
+                    },
+                  ]}
                 />
               </div>
               <div className="relative z-10 text-xs text-zinc-200">
-                Actionable translation surfaces only what wearer must act on right now.
+                {vi
+                  ? vi.glassesFooter
+                  : "Actionable translation surfaces only what wearer must act on right now."}
               </div>
             </div>
           )}

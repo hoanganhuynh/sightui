@@ -4,6 +4,9 @@
 import { useRef, useState, ViewTransition } from "react"
 import { AlertTriangle, CheckCircle2, Circle, Info, Siren, Sparkles } from "lucide-react"
 import { SegIndicator } from "@/components/site/motion"
+import { SITE_VI, WIDGET_LABELS_VI } from "@/content/i18n/site-vi"
+import { localizeUseCase } from "@/content/i18n/use-cases-vi"
+import { useLang } from "@/lib/i18n"
 import { playSound } from "@/lib/sound"
 import { DetectionOverlay } from "@/registry/sightui/ui/detection-overlay"
 import { PrivacyMask } from "@/registry/sightui/ui/privacy-mask"
@@ -22,12 +25,14 @@ const INSIGHT_STYLE: Record<Insight["level"], { icon: typeof Info; tone: string;
 }
 
 function AiToggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => void }) {
+  const lang = useLang()
+  const vi = lang === "vi" ? SITE_VI.useCases : null
   const groupRef = useRef<HTMLDivElement | null>(null)
   return (
     <div
       ref={groupRef}
       role="group"
-      aria-label="Compare plain camera with AI"
+      aria-label={vi ? vi.compareSwitchAria : "Compare plain camera with AI"}
       className="sight-seg inline-flex rounded-full border border-border bg-background p-1 text-xs"
     >
       <SegIndicator containerRef={groupRef} activeKey={String(on)} />
@@ -43,7 +48,7 @@ function AiToggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => voi
           !on ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
         }`}
       >
-        Plain camera
+        {vi ? vi.plainCamera : "Plain camera"}
       </button>
       <button
         type="button"
@@ -58,22 +63,25 @@ function AiToggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => voi
         }`}
       >
         <Sparkles aria-hidden="true" className="size-3" />
-        With SightUI + AI
+        {vi ? vi.withAi : "With SightUI + AI"}
       </button>
     </div>
   )
 }
 
 export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
+  const lang = useLang()
+  const vi = lang === "vi" ? SITE_VI.useCases : null
+  const uc = localizeUseCase(useCase, lang)
   const [aiOn, setAiOn] = useState(true)
   const [maskMode, setMaskMode] = useState<"solid" | "blur">("solid")
   const [robotMode, setRobotMode] = useState<MachineMode>(
-    useCase.scene.type === "machine" ? useCase.scene.mode : "auto"
+    uc.scene.type === "machine" ? uc.scene.mode : "auto"
   )
   const [jumped, setJumped] = useState<string | null>(null)
   const imgRef = useRef<HTMLImageElement | null>(null)
-  const scene = useCase.scene
-  const aspect = useCase.aspect === "photo" ? "aspect-[4/3]" : "aspect-video"
+  const scene = uc.scene
+  const aspect = uc.aspect === "photo" ? "aspect-[4/3]" : "aspect-video"
 
   const detections = "detections" in scene ? scene.detections : []
   const decorative = detections.map((d) => ({ ...d, id: undefined }))
@@ -83,7 +91,13 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
       return (
         <div className={`relative w-full overflow-hidden rounded-xl border border-white/10 bg-black ${aspect}`}>
           {aiOn ? (
-            <CaptureGuide state={scene.state} hint={scene.hint} shape={scene.shape ?? "rect"} progress={scene.progress}>
+            <CaptureGuide
+              state={scene.state}
+              hint={scene.hint}
+              shape={scene.shape ?? "rect"}
+              progress={scene.progress}
+              labels={lang === "vi" ? WIDGET_LABELS_VI.captureGuide : undefined}
+            >
               <ViewTransition name={`uc-media-${useCase.slug}`} share="morph" default="none">
                 <img src={useCase.image} alt={useCase.imageAlt} className="h-full w-full object-cover" />
               </ViewTransition>
@@ -115,7 +129,7 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
         )}
         <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[#09090b]/85 px-2.5 py-1 font-mono text-[11px] text-zinc-100">
           <span className={`size-1.5 rounded-full ${aiOn ? "sight-live-pulse bg-[#4ADE80]" : "bg-zinc-400"}`} />
-          {aiOn ? "AI layer on" : "Raw feed"}
+          {aiOn ? (vi ? vi.aiOn : "AI layer on") : vi ? vi.rawFeed : "Raw feed"}
         </span>
       </div>
     )
@@ -125,9 +139,13 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
     if (!aiOn) {
       return (
         <div className="flex h-full flex-col justify-center gap-2 rounded-xl border border-dashed border-border p-4">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Without AI</span>
-          <p className="text-[15px] leading-relaxed text-foreground">{useCase.withoutAi}</p>
-          <p className="text-[13px] text-muted-foreground">Switch on the AI layer to see what changes.</p>
+          <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+            {vi ? vi.withoutAiLabel : "Without AI"}
+          </span>
+          <p className="text-[15px] leading-relaxed text-foreground">{uc.withoutAi}</p>
+          <p className="text-[13px] text-muted-foreground">
+            {vi ? vi.withoutAiHint : "Switch on the AI layer to see what changes."}
+          </p>
         </div>
       )
     }
@@ -136,7 +154,9 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
       case "overlay":
         return (
           <div className="flex flex-col gap-2">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">AI decisions</span>
+            <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+              {vi ? vi.aiDecisions : "AI decisions"}
+            </span>
             {scene.insights.map((ins) => {
               const style = INSIGHT_STYLE[ins.level]
               const Icon = style.icon
@@ -155,7 +175,9 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
       case "capture":
         return (
           <div className="flex flex-col gap-2">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Guided checklist</span>
+            <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+              {vi ? vi.guidedChecklist : "Guided checklist"}
+            </span>
             {scene.checklist.map((item, i) => (
               <div key={item.label} className="sight-panel-enter flex items-start gap-2.5 rounded-xl border border-border bg-background p-3">
                 {item.done ? (
@@ -181,8 +203,13 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
                 certainty: scene.certainty,
                 evidence: scene.evidence,
               }}
+              labels={lang === "vi" ? WIDGET_LABELS_VI.visionAnswer : undefined}
               onAsk={() => {}}
-              onEvidence={(ev) => setJumped(`Jumped to evidence ${ev.cameraId ?? ""} · ${ev.time}s`)}
+              onEvidence={(ev) =>
+                setJumped(
+                  `${vi ? vi.jumpedPrefix : "Jumped to evidence"} ${ev.cameraId ?? ""} · ${ev.time}s`
+                )
+              }
               className="rounded-xl"
             />
             {jumped && <p className="text-xs text-muted-foreground tabular-nums">{jumped}</p>}
@@ -194,11 +221,24 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
             <MachineStatus
               name={scene.name}
               mode={robotMode}
-              doing={robotMode === "stopped" ? "Halted by operator" : robotMode === "auto" ? "Following approved detour" : scene.doing}
+              doing={
+                lang === "vi"
+                  ? robotMode === "stopped"
+                    ? SITE_VI.hero.robotDoing.stopped
+                    : robotMode === "auto"
+                      ? "Đang đi theo đường vòng đã duyệt"
+                      : scene.doing
+                  : robotMode === "stopped"
+                    ? "Halted by operator"
+                    : robotMode === "auto"
+                      ? "Following approved detour"
+                      : scene.doing
+              }
               next={scene.next}
               battery={scene.battery}
               latencyMs={scene.latencyMs}
               request={robotMode === "awaiting" ? scene.request : undefined}
+              labels={lang === "vi" ? WIDGET_LABELS_VI.machineStatus : undefined}
               onApprove={() => {
                 playSound("confirm")
                 setRobotMode("auto")
@@ -221,7 +261,7 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
                 }}
                 className="w-fit rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-foreground hover:bg-muted"
               >
-                Reset scenario
+                {vi ? vi.resetScenario : "Reset scenario"}
               </button>
             )}
           </div>
@@ -229,21 +269,31 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
       case "glance":
         return (
           <div className="flex flex-col gap-2">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Why this cue</span>
+            <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+              {vi ? vi.whyThisCue : "Why this cue"}
+            </span>
             <div className="sight-panel-enter rounded-xl border border-border bg-background p-3 text-[13px] text-foreground">
               {scene.reason}
             </div>
             <ul className="flex flex-col gap-1.5 text-[12px] text-muted-foreground">
-              <li>• One cue at a time, five words or fewer</li>
-              <li>• Direction shown by arrow and text</li>
-              <li>• Clears automatically when the risk is gone</li>
+              {vi ? (
+                vi.glanceBullets.map((line) => <li key={line}>{line}</li>)
+              ) : (
+                <>
+                  <li>• One cue at a time, five words or fewer</li>
+                  <li>• Direction shown by arrow and text</li>
+                  <li>• Clears automatically when the risk is gone</li>
+                </>
+              )}
             </ul>
           </div>
         )
       case "privacy":
         return (
           <div className="flex flex-col gap-2">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Masking</span>
+            <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+              {vi ? vi.maskingTitle : "Masking"}
+            </span>
             <div className="flex flex-wrap gap-1.5">
               {(["solid", "blur"] as const).map((m) => (
                 <button
@@ -258,12 +308,20 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
                     maskMode === m ? "border-foreground bg-primary text-primary-foreground" : "border-border bg-background text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {m === "solid" ? "Solid mask" : "Blur mask"}
+                  {vi
+                    ? m === "solid"
+                      ? vi.solidMask
+                      : vi.blurMask
+                    : m === "solid"
+                      ? "Solid mask"
+                      : "Blur mask"}
                 </button>
               ))}
             </div>
             <p className="rounded-xl border border-border bg-background p-3 text-[12px] text-muted-foreground">
-              UI masking does not change the video bytes. Store redacted video on the server for real compliance.
+              {vi
+                ? vi.maskDisclaimer
+                : "UI masking does not change the video bytes. Store redacted video on the server for real compliance."}
             </p>
           </div>
         )
@@ -274,6 +332,7 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
               events={scene.events}
               cameraNames={scene.cameraNames}
               typeLabels={scene.typeLabels}
+              labels={lang === "vi" ? WIDGET_LABELS_VI.eventList : undefined}
             />
           </div>
         )
@@ -284,7 +343,9 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
     <div className="sight-surface flex flex-col gap-3 rounded-2xl border border-border bg-card p-3 sm:p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <AiToggle on={aiOn} onChange={setAiOn} />
-        <span className="font-mono text-[11px] text-muted-foreground">Staged reference footage</span>
+        <span className="font-mono text-[11px] text-muted-foreground">
+          {vi ? vi.stagedNote : "Staged reference footage"}
+        </span>
       </div>
       <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
         {stage}

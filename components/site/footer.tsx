@@ -1,9 +1,16 @@
+"use client"
+
 import Link from "next/link"
 import { siteConfig } from "@/content/site"
+import { SITE_VI } from "@/content/i18n/site-vi"
+import { useLang } from "@/lib/i18n"
 import { SoundToggle } from "@/components/site/sound-toggle"
 import { ViewfinderCorners } from "@/components/site/viewfinder-mark"
 
 export function SiteFooter() {
+  const lang = useLang()
+  const copy = lang === "vi" ? SITE_VI.footer : null
+
   return (
     <footer className="border-t border-border/80 bg-background">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-12 text-[13px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
@@ -18,21 +25,23 @@ export function SiteFooter() {
             </span>
           </div>
           <p>
-            Real-time camera AI components for React. Bring your own charts for analytics.
+            {copy
+              ? copy.summary
+              : "Real-time camera AI components for React. Bring your own charts for analytics."}
           </p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap items-center gap-5">
           <Link href="/components" className="transition-colors hover:text-foreground">
-            Components
+            {copy ? copy.components : "Components"}
           </Link>
           <Link href="/use-cases" className="transition-colors hover:text-foreground">
-            Use cases
+            {copy ? copy.useCases : "Use cases"}
           </Link>
           <Link href="/docs/how-to-use" className="transition-colors hover:text-foreground">
-            How to use
+            {copy ? copy.howToUse : "How to use"}
           </Link>
           <Link href="/docs" className="transition-colors hover:text-foreground">
-            Docs
+            {copy ? copy.docs : "Docs"}
           </Link>
           <a href="/llms.txt" className="font-mono text-xs transition-colors hover:text-foreground">
             llms.txt

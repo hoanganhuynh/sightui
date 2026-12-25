@@ -1,4 +1,8 @@
+"use client"
+
 import type { PropDoc } from "@/content/components"
+import { SITE_VI } from "@/content/i18n/site-vi"
+import { useLang } from "@/lib/i18n"
 
 export function PropsTable({
   title,
@@ -7,6 +11,9 @@ export function PropsTable({
   title: string
   propsList: PropDoc[]
 }) {
+  const lang = useLang()
+  const vi = lang === "vi" ? SITE_VI.componentDetail : null
+
   return (
     <div
       tabIndex={0}
@@ -18,16 +25,16 @@ export function PropsTable({
         <thead>
           <tr className="border-b border-border text-muted-foreground">
             <th scope="col" className="px-4 py-3 font-medium">
-              Prop
+              {vi ? vi.propHeader : "Prop"}
             </th>
             <th scope="col" className="px-4 py-3 font-medium">
-              Type
+              {vi ? vi.typeHeader : "Type"}
             </th>
             <th scope="col" className="px-4 py-3 font-medium">
-              Default
+              {vi ? vi.defaultHeader : "Default"}
             </th>
             <th scope="col" className="px-4 py-3 font-medium">
-              Description
+              {vi ? vi.descHeader : "Description"}
             </th>
           </tr>
         </thead>

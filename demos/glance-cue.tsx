@@ -3,6 +3,7 @@
 
 import { useState } from "react"
 import { GlanceCue, type Cue, type CueDirection, type CueLevel } from "@/registry/sightui/ui/glance-cue"
+import { useLang } from "@/lib/i18n"
 import type { Control, DemoValues } from "@/demos/types"
 
 const TEXT_BY_LEVEL: Record<string, string> = {
@@ -12,12 +13,20 @@ const TEXT_BY_LEVEL: Record<string, string> = {
   "glasses-translate": "No entry",
 }
 
+const TEXT_BY_LEVEL_VI: Record<string, string> = {
+  urgent: "Xe điểm mù",
+  caution: "Giảm tốc phía trước",
+  info: "Rẽ ra sau 200 m",
+  "glasses-translate": "Cấm đi ngược chiều",
+}
+
 export const controls: Control[] = [
   { name: "preset", label: "Cue preset", type: "select", options: ["urgent", "caution", "info", "glasses-translate"], default: "urgent" },
   { name: "direction", label: "Direction", type: "select", options: ["right", "left", "ahead", "behind"], default: "right" },
 ]
 
 export function Demo({ values }: { values: DemoValues }) {
+  const lang = useLang()
   const [nonce, setNonce] = useState(0)
   const preset = String(values.preset ?? "urgent")
   const level: CueLevel =
@@ -28,7 +37,7 @@ export function Demo({ values }: { values: DemoValues }) {
   const cues: Cue[] = [
     {
       id: `${preset}-${nonce}`,
-      text: TEXT_BY_LEVEL[preset] ?? "Exit ahead",
+      text: lang === "vi" ? (TEXT_BY_LEVEL_VI[preset] ?? "Rẽ phía trước") : (TEXT_BY_LEVEL[preset] ?? "Exit ahead"),
       level,
       direction: values.direction as CueDirection,
     },
@@ -52,7 +61,7 @@ export function Demo({ values }: { values: DemoValues }) {
           onClick={() => setNonce((n) => n + 1)}
           className="inline-flex h-8 items-center rounded-full border border-white/25 bg-[#09090b]/85 px-3.5 text-xs font-medium text-[#FAFAFA] backdrop-blur-sm transition-colors hover:bg-zinc-800"
         >
-          Replay cue
+          {lang === "vi" ? "Phát lại tín hiệu" : "Replay cue"}
         </button>
       </div>
     </div>

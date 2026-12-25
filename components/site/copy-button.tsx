@@ -2,13 +2,15 @@
 
 import { useState } from "react"
 import { Check, Copy } from "lucide-react"
+import { SITE_VI } from "@/content/i18n/site-vi"
+import { useLang } from "@/lib/i18n"
 import { playSound } from "@/lib/sound"
 import { cn } from "@/lib/utils"
 
 export function CopyButton({
   text,
   label = "Copy",
-  copiedLabel = "Copied",
+  copiedLabel,
   variant = "secondary",
   className,
 }: {
@@ -19,6 +21,9 @@ export function CopyButton({
   className?: string
 }) {
   const [copied, setCopied] = useState(false)
+  const lang = useLang()
+  const resolvedLabel = lang === "vi" && label === "Copy" ? SITE_VI.copy.copy : label
+  const resolvedCopied = copiedLabel ?? (lang === "vi" ? SITE_VI.copy.copied : "Copied")
 
   const handleCopy = async () => {
     playSound("confirm")
@@ -58,15 +63,15 @@ export function CopyButton({
         </span>
         <span className="sight-swap">
           <span data-on={!copied} aria-hidden={copied}>
-            {label}
+            {resolvedLabel}
           </span>
           <span data-on={copied} aria-hidden={!copied}>
-            {copiedLabel}
+            {resolvedCopied}
           </span>
         </span>
       </button>
       <span role="status" aria-live="polite" className="sr-only">
-        {copied ? `${label} copied to clipboard` : ""}
+        {copied ? `${resolvedLabel} ${lang === "vi" ? "đã chép vào clipboard" : "copied to clipboard"}` : ""}
       </span>
     </>
   )

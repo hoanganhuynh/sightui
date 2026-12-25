@@ -6,15 +6,19 @@ import {
   Blocks,
   Bot,
   Box,
+  Bug,
   Camera,
   Car,
   Cat,
   Coffee,
+  Dumbbell,
+  FileText,
   Flame,
   Gift,
   HardHat,
   Leaf,
   Music,
+  Ruler,
   Scan,
   Shirt,
   ShoppingBag,
@@ -27,7 +31,7 @@ import {
 } from "lucide-react"
 
 const ANOMALY_TEXT_RE =
-  /(missing|chưa bỏ|thiếu|uncapped|no cap|defect|lỗi|fault|crack|nứt|dent|móp|scratch|xước|leak|rò|sparks|tia lửa|hot-work|fire|cháy|alert|bare hand|damp|ẩm|ố)/i
+  /(missing|missed|unscanned|low stock|bỏ sót|chưa quét|chưa bỏ|thiếu|uncapped|no cap|defect|lỗi|fault|crack|nứt|dent|móp|scratch|xước|leak|rò|sparks|tia lửa|hot-work|fire|cháy|alert|bare hand|damp|ẩm|ố|peanut|allergen|18g sugar|680mg|cook in 24h|use today|forgotten|OUT )/i
 
 export function isDetectedAnomaly(text: string): boolean {
   return ANOMALY_TEXT_RE.test(text)
@@ -50,7 +54,11 @@ export type DetectedItemKind =
   | "bot"
   | "camera"
   | "cat"
+  | "bug"
   | "leaf"
+  | "doc"
+  | "ruler"
+  | "dumbbell"
   | "music"
   | "trophy"
   | "activity"
@@ -69,7 +77,7 @@ export function resolveDetectedItemKind(text: string): DetectedItemKind {
   if (/(gift|quà|tặng)/.test(s)) {
     return "gift"
   }
-  if (/(tote|túi|bag|suitcase|ví|wallet|leather|da\b|stitch|đường chỉ|buckle|khóa)/.test(s)) {
+  if (/(tote|túi|bag|cart|basket|items|giỏ|xe đẩy|suitcase|ví|wallet|leather|da\b|stitch|đường chỉ|buckle|khóa|brand|sohn|clasp)/.test(s)) {
     return "bag"
   }
   if (/(chess|cờ|pawn|tốt|knight|mã|boardgame|fen\b|brick|lego|mảnh)/.test(s)) {
@@ -84,20 +92,20 @@ export function resolveDetectedItemKind(text: string): DetectedItemKind {
   if (/(bowl|tô\b|phở|noodle|brisket|broth|meat|thịt|veg|rau|scallion|tofu|egg|trứng|food|món|dish|thớt|cutting board|fridge|bữa)/.test(s)) {
     return "soup"
   }
-  if (/(cyclist|bike|xe đạp|scooter|xe máy)/.test(s)) {
-    return "bike"
-  }
-  if (/(truck|xe tải|trailer|van\b|forklift)/.test(s)) {
-    return "truck"
-  }
-  if (/(\bcar\b|ô tô|xe hơi|sedan|pickup|bumper|cản sau|vehicle|\bev\b|wheel|tire|lốp)/.test(s)) {
-    return "car"
-  }
   if (/(spark|tia lửa|hot-work|hàn|fire|cháy|thermal|nhiệt|drum|phuy|fuel|hóa chất|fault)/.test(s)) {
     return "flame"
   }
-  if (/(crane|cẩu|hook|móc|valve|van\b|coil|cuộn|pipe|ống|nut\b|đai ốc|wrench|solder|mỏ hàn|pcb|ổ cắm|outlet|panel|nguồn điện)/.test(s)) {
+  if (/(valve|van đồng|van nước|van khóa|van\b|phích cắm|rút phích|gioăng|cao su|vòi|crane|cẩu|hook|móc|coil|cuộn|pipe|ống|nut\b|đai ốc|ốc\b|wrench|solder|mỏ hàn|pcb|ổ cắm|outlet|panel|nguồn điện)/.test(s)) {
     return "wrench"
+  }
+  if (/(cyclist|bike|xe đạp|scooter|xe máy)/.test(s)) {
+    return "bike"
+  }
+  if (/(truck|xe tải|trailer|delivery van|cargo van|forklift)/.test(s)) {
+    return "truck"
+  }
+  if (/(\bcar\b|ô tô|xe hơi|sedan|pickup|bumper|cản sau|vehicle|\bev\b|wheel|tire|lốp|plate|biển số)/.test(s)) {
+    return "car"
   }
   if (/(robot|amr)/.test(s)) {
     return "bot"
@@ -108,13 +116,25 @@ export function resolveDetectedItemKind(text: string): DetectedItemKind {
   if (/(cat\b|mèo|dog\b|chó|pet\b|thú cưng|litter)/.test(s)) {
     return "cat"
   }
-  if (/(leaf|lá\b|plant|cây|tomato|canopy|ladybug|bọ rùa|côn trùng|insect)/.test(s)) {
+  if (/(paper|giấy|note|slip|receipt|hóa đơn|phiếu|ledger|sổ|biên bản|doc)/.test(s)) {
+    return "doc"
+  }
+  if (/(scale card|mm scale|ruler|thước|khoảng cách chụp|mốc tháng)/.test(s)) {
+    return "ruler"
+  }
+  if (/(ladybug|bọ rùa|bọ\b|côn trùng|insect|beetle|bug|rệp)/.test(s)) {
+    return "bug"
+  }
+  if (/(leaf|lá\b|plant|cây|tomato|canopy|hibiscus|spinach|cải)/.test(s)) {
     return "leaf"
+  }
+  if (/(dumbbell|barbell|tạ\b|squat|gym|kettlebell)/.test(s)) {
+    return "dumbbell"
   }
   if (/(guitar|đàn|fret|chord|hợp âm|piano|music|nhạc)/.test(s)) {
     return "music"
   }
-  if (/(racket|vợt|ball|bóng|swing|court|sân|golf|tạ|barbell|gym)/.test(s)) {
+  if (/(racket|vợt|ball|bóng|swing|court|sân|golf|paddle)/.test(s)) {
     return "trophy"
   }
   if (/(skin|da\b|pore|lỗ chân lông|pigment|mole|nốt ruồi|nail|móng|medicine|thuốc|pill|gối|khớp|knee|angle|góc)/.test(s)) {
@@ -123,7 +143,7 @@ export function resolveDetectedItemKind(text: string): DetectedItemKind {
   if (/(ppe|mũ|hardhat|helmet|slab|sàn|bim|wall|tường|door|cửa|room|phòng|bed|giường|gate|cổng)/.test(s)) {
     return "hardhat"
   }
-  if (/(person|người|worker|công nhân|shopper|khách|cashier|barista|lifter|player|student|học viên|hand|tay|posture|tư thế)/.test(s)) {
+  if (/(person|người|face|khuôn mặt|resident|cư dân|worker|công nhân|shopper|khách|cashier|barista|lifter|player|student|học viên|hand|tay|posture|tư thế)/.test(s)) {
     return "user"
   }
   return "scan"
@@ -175,8 +195,16 @@ export function DetectedObjectIcon({
       return <Camera {...props} />
     case "cat":
       return <Cat {...props} />
+    case "bug":
+      return <Bug {...props} />
     case "leaf":
       return <Leaf {...props} />
+    case "doc":
+      return <FileText {...props} />
+    case "ruler":
+      return <Ruler {...props} />
+    case "dumbbell":
+      return <Dumbbell {...props} />
     case "music":
       return <Music {...props} />
     case "trophy":

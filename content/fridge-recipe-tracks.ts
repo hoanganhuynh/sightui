@@ -1,19 +1,41 @@
 import type { DetectionFrame } from "@/registry/sightui/lib/sightui"
 
-// Tracked scallions, eggs & baby spinach drawer for R2 demo/fridge-recipe.{mp4,webm} (12 fps, 5.0s).
+// Tracked A+B+C ingredients (scallions, 12 brown eggs, baby spinach) for R2 demo/fridge-recipe.{mp4,webm} (12 fps, 5.0s).
 export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
   {
-    "time": 0.0,
+    "time": 0,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
+        "confidence": 0.95,
         "box": [
-          0.18,
-          0.22,
+          0.28,
           0.24,
-          0.24
+          0.43,
+          0.21
+        ]
+      },
+      {
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
+        "box": [
+          0.33,
+          0.58,
+          0.36,
+          0.2
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.31,
+          0.82,
+          0.38,
+          0.14
         ]
       }
     ]
@@ -22,14 +44,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 0.083,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
+        "confidence": 0.95,
         "box": [
-          0.176,
-          0.216,
-          0.295,
-          0.241
+          0.271,
+          0.232,
+          0.449,
+          0.211
+        ]
+      },
+      {
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
+        "box": [
+          0.319,
+          0.571,
+          0.381,
+          0.202
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.3,
+          0.815,
+          0.4,
+          0.145
         ]
       }
     ]
@@ -38,14 +82,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 0.167,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
+        "confidence": 0.95,
         "box": [
-          0.173,
-          0.213,
-          0.351,
-          0.242
+          0.261,
+          0.224,
+          0.468,
+          0.212
+        ]
+      },
+      {
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
+        "box": [
+          0.309,
+          0.563,
+          0.402,
+          0.205
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.29,
+          0.809,
+          0.42,
+          0.151
         ]
       }
     ]
@@ -54,14 +120,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 0.25,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
+        "confidence": 0.95,
         "box": [
-          0.169,
-          0.209,
-          0.406,
-          0.243
+          0.252,
+          0.216,
+          0.487,
+          0.212
+        ]
+      },
+      {
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
+        "box": [
+          0.298,
+          0.554,
+          0.422,
+          0.207
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.28,
+          0.804,
+          0.44,
+          0.156
         ]
       }
     ]
@@ -70,14 +158,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 0.333,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
+        "confidence": 0.95,
         "box": [
-          0.166,
-          0.206,
-          0.461,
-          0.244
+          0.242,
+          0.208,
+          0.506,
+          0.213
+        ]
+      },
+      {
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
+        "box": [
+          0.288,
+          0.545,
+          0.443,
+          0.209
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.271,
+          0.799,
+          0.46,
+          0.161
         ]
       }
     ]
@@ -86,14 +196,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 0.417,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
+        "confidence": 0.95,
         "box": [
-          0.162,
-          0.202,
-          0.516,
-          0.245
+          0.233,
+          0.2,
+          0.525,
+          0.214
+        ]
+      },
+      {
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
+        "box": [
+          0.277,
+          0.536,
+          0.464,
+          0.211
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.261,
+          0.793,
+          0.48,
+          0.167
         ]
       }
     ]
@@ -102,14 +234,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 0.5,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
+        "confidence": 0.95,
         "box": [
-          0.158,
-          0.198,
-          0.572,
-          0.245
+          0.223,
+          0.192,
+          0.544,
+          0.215
+        ]
+      },
+      {
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
+        "box": [
+          0.266,
+          0.528,
+          0.485,
+          0.214
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.251,
+          0.788,
+          0.5,
+          0.172
         ]
       }
     ]
@@ -118,14 +272,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 0.583,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
+        "confidence": 0.95,
         "box": [
-          0.155,
-          0.195,
-          0.627,
-          0.246
+          0.214,
+          0.184,
+          0.563,
+          0.215
+        ]
+      },
+      {
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
+        "box": [
+          0.256,
+          0.519,
+          0.506,
+          0.216
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.241,
+          0.783,
+          0.52,
+          0.177
         ]
       }
     ]
@@ -134,25 +310,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 0.667,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
+        "confidence": 0.95,
         "box": [
-          0.151,
-          0.191,
-          0.682,
-          0.247
+          0.204,
+          0.176,
+          0.582,
+          0.216
         ]
       },
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
-        "confidence": 0.95,
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
         "box": [
-          0.173,
-          0.493,
-          0.788,
-          0.251
+          0.245,
+          0.51,
+          0.527,
+          0.218
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.231,
+          0.778,
+          0.541,
+          0.182
         ]
       }
     ]
@@ -161,25 +348,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 0.75,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
+        "confidence": 0.95,
         "box": [
-          0.147,
-          0.187,
-          0.737,
-          0.248
+          0.195,
+          0.168,
+          0.6,
+          0.217
         ]
       },
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
-        "confidence": 0.95,
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
         "box": [
-          0.165,
-          0.484,
-          0.797,
-          0.252
+          0.235,
+          0.502,
+          0.547,
+          0.22
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.221,
+          0.772,
+          0.561,
+          0.188
         ]
       }
     ]
@@ -188,25 +386,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 0.833,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
+        "confidence": 0.95,
         "box": [
-          0.144,
-          0.184,
-          0.792,
-          0.249
+          0.185,
+          0.16,
+          0.619,
+          0.218
         ]
       },
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
-        "confidence": 0.95,
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
         "box": [
-          0.157,
-          0.475,
-          0.807,
-          0.254
+          0.224,
+          0.493,
+          0.568,
+          0.223
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.767,
+          0.581,
+          0.193
         ]
       }
     ]
@@ -215,52 +424,74 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 0.917,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
+        "confidence": 0.95,
         "box": [
-          0.14,
-          0.18,
-          0.848,
-          0.25
+          0.176,
+          0.152,
+          0.638,
+          0.218
         ]
       },
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
-        "confidence": 0.95,
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
         "box": [
-          0.149,
-          0.466,
-          0.816,
-          0.255
+          0.213,
+          0.484,
+          0.589,
+          0.225
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.202,
+          0.762,
+          0.601,
+          0.198
         ]
       }
     ]
   },
   {
-    "time": 1.0,
+    "time": 1,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
+        "confidence": 0.95,
         "box": [
-          0.129,
-          0.169,
-          0.861,
-          0.251
+          0.166,
+          0.145,
+          0.657,
+          0.219
         ]
       },
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
-        "confidence": 0.95,
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
         "box": [
-          0.141,
-          0.458,
-          0.826,
-          0.257
+          0.203,
+          0.475,
+          0.61,
+          0.227
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.192,
+          0.756,
+          0.621,
+          0.204
         ]
       }
     ]
@@ -269,25 +500,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 1.083,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
+        "confidence": 0.95,
         "box": [
-          0.119,
-          0.159,
-          0.871,
-          0.252
+          0.157,
+          0.137,
+          0.676,
+          0.22
         ]
       },
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
-        "confidence": 0.95,
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
         "box": [
-          0.133,
-          0.449,
-          0.835,
-          0.258
+          0.192,
+          0.467,
+          0.631,
+          0.23
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.182,
+          0.751,
+          0.641,
+          0.209
         ]
       }
     ]
@@ -296,25 +538,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 1.167,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
+        "confidence": 0.95,
         "box": [
-          0.107,
           0.147,
-          0.883,
-          0.253
+          0.129,
+          0.695,
+          0.221
         ]
       },
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
-        "confidence": 0.95,
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
         "box": [
-          0.125,
-          0.44,
-          0.845,
-          0.259
+          0.181,
+          0.458,
+          0.652,
+          0.232
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.172,
+          0.746,
+          0.661,
+          0.214
         ]
       }
     ]
@@ -323,36 +576,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 1.25,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
-        "box": [
-          0.096,
-          0.136,
-          0.894,
-          0.254
-        ]
-      },
-      {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.117,
-          0.431,
-          0.854,
-          0.261
+          0.138,
+          0.121,
+          0.714,
+          0.221
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.078,
-          0.736,
-          0.885,
-          0.243
+          0.171,
+          0.449,
+          0.672,
+          0.234
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.162,
+          0.74,
+          0.681,
+          0.22
         ]
       }
     ]
@@ -361,36 +614,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 1.333,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
-        "box": [
-          0.086,
-          0.126,
-          0.904,
-          0.255
-        ]
-      },
-      {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.108,
-          0.423,
-          0.863,
-          0.262
+          0.129,
+          0.113,
+          0.733,
+          0.222
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.074,
-          0.729,
-          0.893,
-          0.248
+          0.16,
+          0.441,
+          0.693,
+          0.236
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.152,
+          0.735,
+          0.701,
+          0.225
         ]
       }
     ]
@@ -399,36 +652,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 1.417,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
-        "box": [
-          0.074,
-          0.114,
-          0.916,
-          0.255
-        ]
-      },
-      {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.1,
-          0.414,
-          0.873,
-          0.263
+          0.119,
+          0.105,
+          0.752,
+          0.223
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.07,
-          0.723,
-          0.901,
-          0.254
+          0.15,
+          0.432,
+          0.714,
+          0.239
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.143,
+          0.73,
+          0.721,
+          0.23
         ]
       }
     ]
@@ -437,36 +690,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 1.5,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
-        "box": [
-          0.064,
-          0.104,
-          0.926,
-          0.256
-        ]
-      },
-      {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.092,
-          0.405,
-          0.882,
-          0.265
+          0.11,
+          0.097,
+          0.771,
+          0.224
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.066,
-          0.716,
-          0.909,
-          0.259
+          0.139,
+          0.423,
+          0.735,
+          0.241
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.133,
+          0.725,
+          0.741,
+          0.235
         ]
       }
     ]
@@ -475,36 +728,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 1.583,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
-        "box": [
-          0.053,
-          0.093,
-          0.937,
-          0.257
-        ]
-      },
-      {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.084,
-          0.396,
-          0.892,
-          0.266
+          0.1,
+          0.089,
+          0.79,
+          0.224
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.062,
-          0.71,
-          0.916,
-          0.264
+          0.129,
+          0.415,
+          0.756,
+          0.243
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.123,
+          0.719,
+          0.761,
+          0.241
         ]
       }
     ]
@@ -513,36 +766,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 1.667,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
-        "box": [
-          0.041,
-          0.081,
-          0.949,
-          0.258
-        ]
-      },
-      {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.076,
-          0.387,
-          0.901,
-          0.267
+          0.091,
+          0.081,
+          0.809,
+          0.225
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.058,
-          0.703,
-          0.924,
-          0.27
+          0.118,
+          0.406,
+          0.777,
+          0.245
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.113,
+          0.714,
+          0.782,
+          0.246
         ]
       }
     ]
@@ -551,36 +804,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 1.75,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
-        "box": [
-          0.031,
-          0.071,
-          0.959,
-          0.259
-        ]
-      },
-      {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.068,
-          0.378,
-          0.911,
-          0.269
+          0.081,
+          0.073,
+          0.828,
+          0.226
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.054,
-          0.696,
-          0.932,
-          0.275
+          0.107,
+          0.397,
+          0.797,
+          0.248
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.103,
+          0.709,
+          0.802,
+          0.251
         ]
       }
     ]
@@ -589,36 +842,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 1.833,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
-        "box": [
-          0.02,
-          0.06,
-          0.97,
-          0.26
-        ]
-      },
-      {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.06,
-          0.37,
-          0.92,
-          0.27
+          0.072,
+          0.065,
+          0.847,
+          0.227
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.05,
-          0.69,
-          0.94,
-          0.28
+          0.097,
+          0.388,
+          0.818,
+          0.25
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.093,
+          0.703,
+          0.822,
+          0.257
         ]
       }
     ]
@@ -627,74 +880,74 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 1.917,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
-        "box": [
-          0.019,
-          0.055,
-          0.969,
-          0.253
-        ]
-      },
-      {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.058,
-          0.365,
-          0.923,
-          0.269
+          0.062,
+          0.057,
+          0.866,
+          0.227
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.048,
-          0.685,
-          0.942,
-          0.284
+          0.086,
+          0.38,
+          0.839,
+          0.252
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.083,
+          0.698,
+          0.842,
+          0.262
         ]
       }
     ]
   },
   {
-    "time": 2.0,
+    "time": 2,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
-        "box": [
-          0.018,
-          0.051,
-          0.968,
-          0.247
-        ]
-      },
-      {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.055,
-          0.36,
-          0.926,
-          0.268
+          0.053,
+          0.049,
+          0.885,
+          0.228
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.046,
-          0.68,
-          0.944,
-          0.287
+          0.075,
+          0.371,
+          0.86,
+          0.255
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.074,
+          0.693,
+          0.862,
+          0.267
         ]
       }
     ]
@@ -703,36 +956,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 2.083,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
-        "box": [
-          0.017,
-          0.046,
-          0.967,
-          0.241
-        ]
-      },
-      {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.053,
-          0.355,
-          0.928,
-          0.267
+          0.043,
+          0.041,
+          0.903,
+          0.229
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.044,
-          0.675,
-          0.946,
-          0.291
+          0.065,
+          0.362,
+          0.881,
+          0.257
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.064,
+          0.687,
+          0.882,
+          0.273
         ]
       }
     ]
@@ -741,36 +994,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 2.167,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
-        "box": [
-          0.016,
-          0.042,
-          0.966,
-          0.234
-        ]
-      },
-      {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.051,
-          0.35,
-          0.931,
-          0.266
+          0.034,
+          0.033,
+          0.922,
+          0.23
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.043,
-          0.67,
-          0.947,
-          0.295
+          0.054,
+          0.353,
+          0.902,
+          0.259
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.054,
+          0.682,
+          0.902,
+          0.278
         ]
       }
     ]
@@ -779,36 +1032,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 2.25,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
-        "box": [
-          0.015,
-          0.037,
-          0.965,
-          0.228
-        ]
-      },
-      {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.049,
-          0.345,
-          0.934,
-          0.265
+          0.03,
+          0.03,
+          0.93,
+          0.23
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.041,
-          0.665,
-          0.949,
-          0.298
+          0.05,
+          0.348,
+          0.91,
+          0.26
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.05,
+          0.678,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -817,36 +1070,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 2.333,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
-        "box": [
-          0.015,
-          0.033,
-          0.965,
-          0.222
-        ]
-      },
-      {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.046,
-          0.34,
-          0.936,
-          0.265
+          0.03,
+          0.03,
+          0.93,
+          0.23
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.039,
-          0.66,
-          0.951,
-          0.302
+          0.05,
+          0.344,
+          0.91,
+          0.26
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.05,
+          0.674,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -855,36 +1108,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 2.417,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
-        "box": [
-          0.014,
-          0.028,
-          0.964,
-          0.215
-        ]
-      },
-      {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.044,
-          0.335,
-          0.939,
-          0.264
+          0.03,
+          0.03,
+          0.93,
+          0.23
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.037,
-          0.655,
-          0.953,
-          0.306
+          0.05,
+          0.34,
+          0.91,
+          0.26
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.05,
+          0.67,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -893,36 +1146,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 2.5,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
-        "box": [
-          0.013,
-          0.024,
-          0.963,
-          0.209
-        ]
-      },
-      {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.042,
-          0.33,
-          0.942,
-          0.263
+          0.03,
+          0.03,
+          0.93,
+          0.23
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.035,
-          0.65,
-          0.955,
-          0.309
+          0.05,
+          0.337,
+          0.91,
+          0.26
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.05,
+          0.667,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -931,36 +1184,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 2.583,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
-        "box": [
-          0.012,
-          0.019,
-          0.962,
-          0.203
-        ]
-      },
-      {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.04,
-          0.325,
-          0.945,
-          0.262
+          0.03,
+          0.03,
+          0.93,
+          0.23
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.034,
-          0.645,
-          0.956,
-          0.313
+          0.05,
+          0.333,
+          0.91,
+          0.26
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.05,
+          0.663,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -969,36 +1222,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 2.667,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
-        "box": [
-          0.011,
-          0.015,
-          0.961,
-          0.196
-        ]
-      },
-      {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.037,
-          0.32,
-          0.947,
-          0.261
+          0.03,
+          0.03,
+          0.93,
+          0.23
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.032,
-          0.64,
-          0.958,
-          0.316
+          0.05,
+          0.329,
+          0.91,
+          0.26
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.05,
+          0.659,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -1007,36 +1260,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 2.75,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
+        "confidence": 0.95,
         "box": [
-          0.01,
-          0.01,
-          0.96,
-          0.19
+          0.03,
+          0.03,
+          0.93,
+          0.23
         ]
       },
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
-        "confidence": 0.95,
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
         "box": [
-          0.035,
-          0.315,
-          0.95,
+          0.05,
+          0.326,
+          0.91,
           0.26
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
         "confidence": 0.96,
         "box": [
-          0.03,
-          0.635,
-          0.96,
-          0.32
+          0.05,
+          0.656,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -1045,36 +1298,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 2.833,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
-        "box": [
-          0.01,
-          0.01,
-          0.96,
-          0.181
-        ]
-      },
-      {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.033,
-          0.31,
-          0.953,
-          0.259
+          0.03,
+          0.03,
+          0.93,
+          0.23
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.028,
-          0.63,
-          0.962,
-          0.324
+          0.05,
+          0.322,
+          0.91,
+          0.26
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.05,
+          0.652,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -1083,74 +1336,74 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 2.917,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
-        "box": [
-          0.01,
-          0.01,
-          0.96,
-          0.171
-        ]
-      },
-      {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
           0.03,
-          0.305,
-          0.955,
-          0.258
+          0.03,
+          0.93,
+          0.23
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.026,
-          0.625,
-          0.964,
-          0.327
+          0.05,
+          0.318,
+          0.91,
+          0.26
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.05,
+          0.648,
+          0.91,
+          0.28
         ]
       }
     ]
   },
   {
-    "time": 3.0,
+    "time": 3,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
-        "box": [
-          0.01,
-          0.01,
-          0.96,
-          0.162
-        ]
-      },
-      {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.028,
-          0.3,
-          0.958,
-          0.257
+          0.03,
+          0.03,
+          0.93,
+          0.23
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.025,
-          0.62,
-          0.965,
-          0.331
+          0.05,
+          0.314,
+          0.91,
+          0.26
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.05,
+          0.644,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -1159,36 +1412,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 3.083,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
-        "box": [
-          0.01,
-          0.01,
-          0.96,
-          0.153
-        ]
-      },
-      {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.026,
-          0.295,
-          0.961,
-          0.256
+          0.03,
+          0.03,
+          0.93,
+          0.23
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.023,
-          0.615,
-          0.967,
-          0.334
+          0.05,
+          0.311,
+          0.91,
+          0.26
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.05,
+          0.641,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -1197,36 +1450,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 3.167,
     "detections": [
       {
-        "id": "scallions",
-        "label": "scallions \u00b7 fresh",
-        "confidence": 0.94,
-        "box": [
-          0.01,
-          0.01,
-          0.96,
-          0.144
-        ]
-      },
-      {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.024,
-          0.29,
-          0.964,
-          0.255
+          0.03,
+          0.03,
+          0.93,
+          0.23
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.021,
-          0.61,
-          0.969,
-          0.338
+          0.05,
+          0.307,
+          0.91,
+          0.26
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.05,
+          0.637,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -1235,25 +1488,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 3.25,
     "detections": [
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.021,
-          0.285,
-          0.966,
-          0.255
+          0.03,
+          0.03,
+          0.93,
+          0.23
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.019,
-          0.605,
-          0.971,
-          0.342
+          0.05,
+          0.303,
+          0.91,
+          0.26
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.05,
+          0.633,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -1262,25 +1526,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 3.333,
     "detections": [
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.019,
-          0.28,
-          0.969,
-          0.254
+          0.03,
+          0.03,
+          0.93,
+          0.23
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.017,
-          0.6,
-          0.973,
-          0.345
+          0.05,
+          0.3,
+          0.91,
+          0.26
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.05,
+          0.63,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -1289,25 +1564,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 3.417,
     "detections": [
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.017,
-          0.275,
-          0.972,
-          0.253
+          0.03,
+          0.03,
+          0.93,
+          0.23
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.016,
-          0.595,
-          0.974,
-          0.349
+          0.05,
+          0.296,
+          0.91,
+          0.26
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.05,
+          0.626,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -1316,25 +1602,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 3.5,
     "detections": [
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.015,
-          0.27,
-          0.974,
-          0.252
+          0.03,
+          0.03,
+          0.93,
+          0.23
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.014,
-          0.59,
-          0.976,
-          0.353
+          0.05,
+          0.292,
+          0.91,
+          0.26
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.05,
+          0.622,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -1343,25 +1640,36 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 3.583,
     "detections": [
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
+        "id": "scallions-a",
+        "label": "A · scallions · fresh 5d",
         "confidence": 0.95,
         "box": [
-          0.012,
-          0.265,
-          0.977,
-          0.251
+          0.03,
+          0.03,
+          0.93,
+          0.23
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
         "confidence": 0.96,
         "box": [
-          0.012,
-          0.585,
-          0.978,
-          0.356
+          0.05,
+          0.289,
+          0.91,
+          0.26
+        ]
+      },
+      {
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
+        "confidence": 0.96,
+        "box": [
+          0.05,
+          0.619,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -1370,25 +1678,25 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 3.667,
     "detections": [
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
-        "confidence": 0.95,
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.25
+          0.05,
+          0.285,
+          0.91,
+          0.26
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
         "confidence": 0.96,
         "box": [
-          0.01,
-          0.58,
-          0.98,
-          0.36
+          0.05,
+          0.615,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -1397,25 +1705,25 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 3.75,
     "detections": [
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
-        "confidence": 0.95,
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.256,
-          0.98,
-          0.249
+          0.05,
+          0.281,
+          0.91,
+          0.26
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
         "confidence": 0.96,
         "box": [
-          0.01,
-          0.577,
-          0.98,
-          0.361
+          0.05,
+          0.611,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -1424,25 +1732,25 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 3.833,
     "detections": [
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
-        "confidence": 0.95,
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.253,
-          0.98,
-          0.249
+          0.05,
+          0.277,
+          0.91,
+          0.26
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
         "confidence": 0.96,
         "box": [
-          0.01,
-          0.574,
-          0.98,
-          0.363
+          0.05,
+          0.607,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -1451,52 +1759,52 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 3.917,
     "detections": [
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
-        "confidence": 0.95,
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.249,
-          0.98,
-          0.248
+          0.05,
+          0.274,
+          0.91,
+          0.26
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
         "confidence": 0.96,
         "box": [
-          0.01,
-          0.571,
-          0.98,
-          0.364
+          0.05,
+          0.604,
+          0.91,
+          0.28
         ]
       }
     ]
   },
   {
-    "time": 4.0,
+    "time": 4,
     "detections": [
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
-        "confidence": 0.95,
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.245,
-          0.98,
-          0.247
+          0.05,
+          0.27,
+          0.91,
+          0.26
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
         "confidence": 0.96,
         "box": [
-          0.01,
-          0.568,
-          0.98,
-          0.366
+          0.05,
+          0.6,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -1505,25 +1813,25 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 4.083,
     "detections": [
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
-        "confidence": 0.95,
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.242,
-          0.98,
-          0.246
+          0.05,
+          0.266,
+          0.91,
+          0.26
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
         "confidence": 0.96,
         "box": [
-          0.01,
-          0.565,
-          0.98,
-          0.367
+          0.05,
+          0.596,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -1532,25 +1840,25 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 4.167,
     "detections": [
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
-        "confidence": 0.95,
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.238,
-          0.98,
-          0.246
+          0.05,
+          0.263,
+          0.91,
+          0.26
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
         "confidence": 0.96,
         "box": [
-          0.01,
-          0.562,
-          0.98,
-          0.369
+          0.05,
+          0.593,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -1559,25 +1867,25 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 4.25,
     "detections": [
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
-        "confidence": 0.95,
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.234,
-          0.98,
-          0.245
+          0.05,
+          0.259,
+          0.91,
+          0.26
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
         "confidence": 0.96,
         "box": [
-          0.01,
-          0.559,
-          0.98,
-          0.37
+          0.05,
+          0.589,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -1586,25 +1894,25 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 4.333,
     "detections": [
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
-        "confidence": 0.95,
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.23,
-          0.98,
-          0.244
+          0.05,
+          0.255,
+          0.91,
+          0.26
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
         "confidence": 0.96,
         "box": [
-          0.01,
-          0.556,
-          0.98,
-          0.372
+          0.05,
+          0.585,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -1613,25 +1921,25 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 4.417,
     "detections": [
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
-        "confidence": 0.95,
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.227,
-          0.98,
-          0.243
+          0.05,
+          0.251,
+          0.91,
+          0.26
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
         "confidence": 0.96,
         "box": [
-          0.01,
-          0.553,
-          0.98,
-          0.373
+          0.05,
+          0.581,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -1640,25 +1948,25 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 4.5,
     "detections": [
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
-        "confidence": 0.95,
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.223,
-          0.98,
-          0.243
+          0.05,
+          0.248,
+          0.91,
+          0.26
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
         "confidence": 0.96,
         "box": [
-          0.01,
-          0.55,
-          0.98,
-          0.375
+          0.05,
+          0.578,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -1667,25 +1975,25 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 4.583,
     "detections": [
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
-        "confidence": 0.95,
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.219,
-          0.98,
-          0.242
+          0.05,
+          0.244,
+          0.91,
+          0.26
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
         "confidence": 0.96,
         "box": [
-          0.01,
-          0.547,
-          0.98,
-          0.376
+          0.05,
+          0.574,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -1694,25 +2002,25 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 4.667,
     "detections": [
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
-        "confidence": 0.95,
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.215,
-          0.98,
-          0.241
+          0.05,
+          0.24,
+          0.91,
+          0.26
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
         "confidence": 0.96,
         "box": [
-          0.01,
-          0.544,
-          0.98,
-          0.378
+          0.05,
+          0.57,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -1721,25 +2029,25 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 4.75,
     "detections": [
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
-        "confidence": 0.95,
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.212,
-          0.98,
-          0.24
+          0.05,
+          0.237,
+          0.91,
+          0.26
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
         "confidence": 0.96,
         "box": [
-          0.01,
-          0.541,
-          0.98,
-          0.379
+          0.05,
+          0.567,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -1748,25 +2056,25 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 4.833,
     "detections": [
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
-        "confidence": 0.95,
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.21,
-          0.98,
-          0.24
+          0.05,
+          0.233,
+          0.91,
+          0.26
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
         "confidence": 0.96,
         "box": [
-          0.01,
-          0.54,
-          0.98,
-          0.38
+          0.05,
+          0.563,
+          0.91,
+          0.28
         ]
       }
     ]
@@ -1775,25 +2083,25 @@ export const FRIDGE_RECIPE_FRAMES: DetectionFrame[] = [
     "time": 4.917,
     "detections": [
       {
-        "id": "eggs-1",
-        "label": "eggs \u00b7 3 days left",
-        "confidence": 0.95,
+        "id": "eggs-b",
+        "label": "B · 12 eggs · 3d left",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.21,
-          0.98,
-          0.24
+          0.05,
+          0.229,
+          0.91,
+          0.26
         ]
       },
       {
-        "id": "spinach-1",
-        "label": "spinach \u00b7 use today",
+        "id": "spinach-c",
+        "label": "C · spinach · cook in 24h",
         "confidence": 0.96,
         "box": [
-          0.01,
-          0.54,
-          0.98,
-          0.38
+          0.05,
+          0.559,
+          0.91,
+          0.28
         ]
       }
     ]

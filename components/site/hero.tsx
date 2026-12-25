@@ -17,17 +17,17 @@ import { CaptureGuide, type CaptureHint, type CaptureState } from "@/registry/si
 import { MachineStatus, type MachineMode } from "@/registry/sightui/ui/machine-status"
 import { GlanceCue, type Cue } from "@/registry/sightui/ui/glance-cue"
 import { CopyButton } from "@/components/site/copy-button"
-import { AdaptiveVisionOverlay } from "@/components/site/adaptive-vision-overlay"
 import { FeedSafeFrame, SignalHistogram } from "@/components/site/camera-chrome"
+import { DetectedObjectIcon } from "@/components/site/object-icon"
 import { ContextIcon, PlatformIcon } from "@/components/site/sight-icons"
 import { NumberReel, SegIndicator } from "@/components/site/motion"
 import { ViewfinderCorners } from "@/components/site/viewfinder-mark"
-import { VISION_MODES, type VisionModeId } from "@/lib/use-case-taxonomy"
 import { siteConfig } from "@/content/site"
 import { HERO_FRAMES } from "@/content/hero-tracks"
 import { SITE_VI } from "@/content/i18n/site-vi"
 import { useLang } from "@/lib/i18n"
 import { playSound } from "@/lib/sound"
+import { useOlaDetections } from "@/lib/use-ola-detections"
 
 type ContextKey = "watch-cctv" | "aim-phone" | "supervise-robot" | "glance-car" | "glance-glasses"
 
@@ -76,7 +76,6 @@ export function HeroSection() {
   const [aimHint, setAimHint] = useState<CaptureHint>("move-closer")
   const [robotMode, setRobotMode] = useState<MachineMode>("awaiting")
   const [carPreset, setCarPreset] = useState<keyof typeof CAR_PRESETS>("cyclist")
-  const [heroVision, setHeroVision] = useState<VisionModeId>("zone-thermal")
 
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const stageRef = useRef<HTMLDivElement | null>(null)
@@ -180,6 +179,10 @@ export function HeroSection() {
   }, [visibleDetections])
 
   const isPlaying = inView && !reducedMotion && !userPaused
+  const smoothDetections = useOlaDetections(
+    visibleDetections,
+    isPlaying && context === "watch-cctv"
+  )
 
   return (
     <section className="relative w-full overflow-hidden border-b border-border/60">
@@ -188,7 +191,7 @@ export function HeroSection() {
         className="sight-hero-grid pointer-events-none absolute inset-x-0 top-0 h-[380px]"
       />
 
-      <div className="relative w-full px-4 pb-12 pt-8 sm:px-8 md:pt-10 lg:px-12">
+      <div className="sight-container relative pb-12 pt-8 md:pt-10">
         <div className="mx-auto max-w-4xl text-center">
           <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-border bg-card/90 px-3.5 py-1 text-xs font-medium text-muted-foreground">
             <span className="sight-live-pulse size-1.5 rounded-full bg-[var(--sight-rec)]" />
@@ -314,17 +317,9 @@ export function HeroSection() {
                   <source src="/demo/hero-traffic.mp4" type="video/mp4" />
                 </video>
 
-                <AdaptiveVisionOverlay
-                  media={videoRef}
-                  mode={heroVision}
-                  detections={visibleDetections}
-                  fit="contain"
-                  className="z-[5]"
-                />
-
                 <DetectionOverlay
                   media={videoRef}
-                  detections={visibleDetections}
+                  detections={smoothDetections}
                   fit="contain"
                   selectedId={selectedId}
                   onSelect={(d) => setSelectedId(d.id ?? null)}
@@ -351,35 +346,14 @@ export function HeroSection() {
                   <span>REC · CAM-01 · 24 FPS</span>
                 </div>
 
-                <div className="absolute bottom-3 left-3 z-10 hidden flex-wrap items-center gap-1 sm:flex">
-                  {(["zone-thermal", "laser-contour", "mesh-3d", "lidar-corridor"] as VisionModeId[]).map((mId) => {
-                    const meta = VISION_MODES.find((v) => v.id === mId)!
-                    const active = heroVision === mId
-                    return (
-                      <button
-                        key={mId}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => {
-                          playSound("tick")
-                          setHeroVision(mId)
-                        }}
-                        className={`inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 font-mono text-[10.5px] transition-colors backdrop-blur-md ${
-                          active
-                            ? "bg-white text-[#09090b] font-semibold"
-                            : "bg-[#09090b]/80 text-zinc-200 ring-1 ring-white/15 hover:bg-[#18181c]"
-                        }`}
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="size-1.5 rounded-full"
-                          style={{ backgroundColor: meta.accent }}
-                        />
-                        {lang === "vi" ? meta.shortVi : meta.shortEn}
-                      </button>
-                    )
-                  })}
-                </div>
+                {activeTrack && (
+                  <div className="pointer-events-none absolute bottom-3 left-3 z-10 hidden items-center gap-2 rounded-full bg-[#09090b]/85 px-3 py-1.5 font-mono text-[11px] text-zinc-100 ring-1 ring-white/15 backdrop-blur-md sm:inline-flex">
+                    <DetectedObjectIcon text={activeTrack.label} className="size-3.5 text-[#60A5FA]" />
+                    <span className="font-medium">{activeTrack.id ?? activeTrack.label}</span>
+                    <span className="text-zinc-400">·</span>
+                    <span className="text-[#4ADE80] tabular-nums">{Math.round(activeTrack.confidence * 100)}%</span>
+                  </div>
+                )}
 
                 <div className="absolute bottom-3 right-3 z-10">
                   <button

@@ -6,7 +6,8 @@ import { siteConfig } from "@/content/site"
 import type { UseCase } from "@/content/use-cases"
 import { DOMAIN_VI, SITE_VI } from "@/content/i18n/site-vi"
 import { HeroSection } from "@/components/site/hero"
-import { AdaptiveVisionShowcase } from "@/components/site/adaptive-vision-showcase"
+import { PostAlgorithmShowcase } from "@/components/site/post-algorithm-showcase"
+import { Scan3dShowcase } from "@/components/site/scan-3d-showcase"
 import { FourModesSection } from "@/components/site/four-modes"
 import { PrivacyShowcase } from "@/components/site/privacy-showcase"
 import { ComponentCard } from "@/components/site/component-card"
@@ -23,126 +24,136 @@ export function HomeView({ published }: { published: UseCase[] }) {
     <div className="w-full">
       <HeroSection />
 
-      <AdaptiveVisionShowcase />
+      <PostAlgorithmShowcase />
 
-      <section className="w-full px-4 pb-6 pt-12 sm:px-8 lg:px-12">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-3xl">
-            <h2 className="text-balance text-2xl font-medium tracking-[-0.03em] text-foreground sm:text-[32px]">
-              {vi ? vi.useCasesTitle : "Not just a camera. Decisions."}
-              <sup className="ml-1.5 font-mono text-[14px] font-medium text-muted-foreground">
-                {published.length}
-              </sup>
-            </h2>
-            <p className="mt-1.5 text-pretty text-[15px] text-muted-foreground">
+      <Scan3dShowcase />
+
+      <section className="w-full pb-8 pt-14">
+        <div className="sight-container">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-3xl">
+              <h2 className="text-balance text-2xl font-medium tracking-[-0.03em] text-foreground sm:text-[32px]">
+                {vi ? vi.useCasesTitle : "Not just a camera. Decisions."}
+                <sup className="ml-1.5 font-mono text-[14px] font-medium text-muted-foreground">
+                  {published.length}
+                </sup>
+              </h2>
+              <p className="mt-1.5 text-pretty text-[15px] text-muted-foreground">
+                {vi
+                  ? vi.useCasesSubtitle
+                  : "Any camera shows a picture. Each blueprint shows what AI adds on top, and which SightUI components build it."}
+              </p>
+            </div>
+            <Link
+              href="/use-cases"
+              className="text-[13px] font-medium text-foreground underline underline-offset-4 hover:text-muted-foreground"
+            >
               {vi
-                ? vi.useCasesSubtitle
-                : "Any camera shows a picture. Each blueprint shows what AI adds on top, and which SightUI components build it."}
-            </p>
+                ? `${vi.seeAllUseCases} ${published.length} ${vi.useCasesUnit}`
+                : `See all ${published.length} use cases`}
+            </Link>
           </div>
-          <Link
-            href="/use-cases"
-            className="text-[13px] font-medium text-foreground underline underline-offset-4 hover:text-muted-foreground"
-          >
-            {vi
-              ? `${vi.seeAllUseCases} ${published.length} ${vi.useCasesUnit}`
-              : `See all ${published.length} use cases`}
-          </Link>
-        </div>
-        <div className="mt-7">
-          <UseCaseGallery useCases={published} limit={8} />
+          <div className="mt-7">
+            <UseCaseGallery useCases={published} limit={6} />
+          </div>
         </div>
       </section>
 
-      <section className="w-full px-4 pb-12 pt-16 sm:px-8 lg:px-12">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h2 className="text-2xl font-medium tracking-[-0.03em] text-foreground sm:text-[32px]">
-              {vi ? vi.blocksTitle : "11 free MIT building blocks"}
-              <sup className="ml-1.5 font-mono text-[14px] font-medium text-muted-foreground">
-                11
-              </sup>
-            </h2>
-            <p className="mt-1.5 text-[15px] text-muted-foreground">
-              {vi
-                ? vi.blocksSubtitle
-                : "Copy source directly via shadcn CLI across surveillance, phone capture, robotics, and glance HUDs."}
-            </p>
+      <section className="w-full border-t border-border/60 pb-14 pt-14">
+        <div className="sight-container">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="text-2xl font-medium tracking-[-0.03em] text-foreground sm:text-[32px]">
+                {vi ? vi.blocksTitle : "11 free MIT building blocks"}
+                <sup className="ml-1.5 font-mono text-[14px] font-medium text-muted-foreground">
+                  11
+                </sup>
+              </h2>
+              <p className="mt-1.5 text-[15px] text-muted-foreground">
+                {vi
+                  ? vi.blocksSubtitle
+                  : "Copy source directly via shadcn CLI across surveillance, phone capture, robotics, and glance HUDs."}
+              </p>
+            </div>
+            <Link
+              href="/components"
+              className="text-[13px] font-medium text-foreground underline underline-offset-4 hover:text-muted-foreground"
+            >
+              {vi ? vi.viewAllComponents : "View all components"}
+            </Link>
           </div>
-          <Link
-            href="/components"
-            className="text-[13px] font-medium text-foreground underline underline-offset-4 hover:text-muted-foreground"
-          >
-            {vi ? vi.viewAllComponents : "View all components"}
-          </Link>
-        </div>
 
-        <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {components.map((item, idx) => (
-            <ComponentCard
-              key={item.slug}
-              item={item}
-              featured={idx === 0}
-              className={idx === 0 ? "md:col-span-2" : ""}
-            />
-          ))}
+          <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {components.map((item, idx) => (
+              <ComponentCard
+                key={item.slug}
+                item={item}
+                featured={idx === 0}
+                className={idx === 0 ? "md:col-span-2" : ""}
+              />
+            ))}
+          </div>
         </div>
       </section>
 
       <FourModesSection />
 
-      <section className="w-full px-4 py-12 sm:px-8 lg:px-12">
-        <div className="sight-surface grid gap-8 rounded-2xl border border-border bg-card p-6 sm:p-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center">
-          <div className="flex flex-col gap-3">
-            <span className="w-fit rounded-full border border-border bg-secondary px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
-              {vi ? vi.boundaryBadge : "Clear Architecture Boundary"}
-            </span>
-            <h2 className="text-2xl font-medium tracking-[-0.02em] text-foreground sm:text-3xl">
-              {vi ? vi.boundaryTitle : siteConfig.boundary.title}
-            </h2>
-            <p className="text-[15px] text-muted-foreground">
-              {vi ? vi.boundaryDesc : siteConfig.boundary.description}
-            </p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {siteConfig.domains.map((domain) => (
-                <Link
-                  key={domain}
-                  href="/use-cases"
-                  className="inline-flex h-7 items-center gap-1.5 rounded-full border border-border bg-background px-3 text-xs text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
-                >
-                  <IndustryIcon domain={domain} className="size-3 text-foreground/80" />
-                  <span>{lang === "vi" ? DOMAIN_VI[domain] ?? domain : domain}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid gap-3 font-mono text-xs">
-            <div className="rounded-xl border border-emerald-500/30 bg-background/80 p-4">
-              <div className="mb-2 flex items-center justify-between text-[11px] text-[var(--sight-ok)]">
-                <span>{vi ? vi.sightuiOwns : "SIGHTUI OWNS · REAL-TIME OUTCOME"}</span>
-                <span>{vi ? vi.included : "Included"}</span>
+      <section className="w-full border-t border-border/60 py-14">
+        <div className="sight-container">
+          <div className="sight-surface overflow-hidden rounded-2xl border border-border bg-card lg:grid lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:divide-x lg:divide-border/70">
+            <div className="flex flex-col justify-between gap-4 p-6 sm:p-7">
+              <div className="flex flex-col gap-3">
+                <span className="w-fit rounded-full border border-border bg-secondary px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+                  {vi ? vi.boundaryBadge : "Clear Architecture Boundary"}
+                </span>
+                <h2 className="text-balance text-2xl font-medium tracking-[-0.02em] text-foreground sm:text-[28px] sm:leading-[1.15]">
+                  {vi ? vi.boundaryTitle : siteConfig.boundary.title}
+                </h2>
+                <p className="text-pretty text-[14.5px] leading-relaxed text-muted-foreground">
+                  {vi ? vi.boundaryDesc : siteConfig.boundary.description}
+                </p>
               </div>
-              <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-foreground">
-                <span className="rounded-md bg-secondary px-2 py-1">{vi ? vi.flowNodes[0] : "Lens"}</span>
-                <span className="text-muted-foreground">→</span>
-                <span className="rounded-md bg-secondary px-2 py-1">{vi ? vi.flowNodes[1] : "AI Signal"}</span>
-                <span className="text-muted-foreground">→</span>
-                <span className="rounded-md bg-secondary px-2 py-1">{vi ? vi.flowNodes[2] : "Action"}</span>
-                <span className="text-muted-foreground">→</span>
-                <span className="rounded-md bg-secondary px-2 py-1">{vi ? vi.flowNodes[3] : "Evidence"}</span>
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {siteConfig.domains.map((domain) => (
+                  <Link
+                    key={domain}
+                    href="/use-cases"
+                    className="inline-flex h-7 items-center gap-1.5 rounded-full border border-border bg-background px-3 text-xs text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
+                  >
+                    <IndustryIcon domain={domain} className="size-3 text-foreground/80" />
+                    <span>{lang === "vi" ? DOMAIN_VI[domain] ?? domain : domain}</span>
+                  </Link>
+                ))}
               </div>
             </div>
 
-            <div className="rounded-xl border border-border bg-background/60 p-4">
-              <div className="mb-2 flex items-center justify-between text-[11px] text-muted-foreground">
-                <span>{vi ? vi.yourStack : "YOUR BACKEND & ANALYTICS STACK"}</span>
-                <span>{vi ? vi.anyLanguage : "Any Language"}</span>
+            <div className="flex flex-col divide-y divide-border/70 bg-background/40 font-mono text-xs">
+              <div className="flex flex-1 flex-col justify-center gap-2.5 p-6">
+                <div className="flex items-center justify-between text-[11px] text-[var(--sight-ok)]">
+                  <span>{vi ? vi.sightuiOwns : "SightUI owns · Real-time outcome"}</span>
+                  <span>{vi ? vi.included : "Included"}</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5 text-[11.5px] text-foreground">
+                  <span className="rounded-md border border-border bg-card px-2.5 py-1">{vi ? vi.flowNodes[0] : "Lens"}</span>
+                  <span className="text-muted-foreground">→</span>
+                  <span className="rounded-md border border-border bg-card px-2.5 py-1">{vi ? vi.flowNodes[1] : "AI Signal"}</span>
+                  <span className="text-muted-foreground">→</span>
+                  <span className="rounded-md border border-border bg-card px-2.5 py-1">{vi ? vi.flowNodes[2] : "Action"}</span>
+                  <span className="text-muted-foreground">→</span>
+                  <span className="rounded-md border border-border bg-card px-2.5 py-1">{vi ? vi.flowNodes[3] : "Evidence"}</span>
+                </div>
               </div>
-              <div className="flex flex-wrap gap-1.5 text-[11px] text-muted-foreground">
-                <span className="rounded-md border border-border px-2 py-1">Go / Rust / Python</span>
-                <span className="rounded-md border border-border px-2 py-1">RTSP / WebRTC</span>
-                <span className="rounded-md border border-border px-2 py-1">Recharts / BI</span>
+
+              <div className="flex flex-1 flex-col justify-center gap-2.5 p-6">
+                <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                  <span>{vi ? vi.yourStack : "Your backend & analytics stack"}</span>
+                  <span>{vi ? vi.anyLanguage : "Any language"}</span>
+                </div>
+                <div className="flex flex-wrap gap-1.5 text-[11.5px] text-muted-foreground">
+                  <span className="rounded-md border border-border bg-card/60 px-2.5 py-1">Go / Rust / Python</span>
+                  <span className="rounded-md border border-border bg-card/60 px-2.5 py-1">RTSP / WebRTC</span>
+                  <span className="rounded-md border border-border bg-card/60 px-2.5 py-1">Recharts / BI</span>
+                </div>
               </div>
             </div>
           </div>

@@ -13,7 +13,7 @@ export function SiteFooter() {
 
   return (
     <footer className="w-full border-t border-border/80 bg-background">
-      <div className="flex w-full flex-col gap-6 px-4 py-10 text-[13px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
+      <div className="sight-container-wide flex flex-col gap-6 py-10 text-[13px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-col gap-1.5">
           <div className="inline-flex items-center gap-2 font-medium text-foreground">
             <span className="relative inline-flex size-4 items-center justify-center">

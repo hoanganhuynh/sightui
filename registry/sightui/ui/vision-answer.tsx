@@ -137,7 +137,7 @@ export function VisionAnswer({
       )}
 
       {state === "answered" && data && (
-        <div className="flex flex-col gap-2.5 rounded-[12px] border border-border bg-background p-3.5">
+        <div className="flex flex-col gap-2.5 border-t border-border/75 pt-3">
           {data.certainty === "unsure" && (
             <div className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[var(--sight-warning,#FBBF24)]/40 px-2.5 py-0.5 text-xs font-medium text-[var(--sight-warning,#FBBF24)]">
               <span
@@ -148,7 +148,7 @@ export function VisionAnswer({
             </div>
           )}
 
-          <p className="text-[15px] leading-relaxed text-foreground">
+          <p className="text-[14px] leading-relaxed text-foreground">
             {data.answer}
           </p>
 
@@ -165,7 +165,7 @@ export function VisionAnswer({
                     key={`${ev.cameraId ?? "cam"}-${ev.time}-${idx}`}
                     type="button"
                     onClick={() => onEvidence?.(ev)}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs font-medium tabular-nums text-foreground transition-colors hover:border-[var(--sight-active,#60A5FA)] hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                    className="inline-flex h-7 items-center gap-1.5 rounded-full border border-border bg-secondary px-3 text-xs font-medium tabular-nums text-foreground transition-colors hover:border-[var(--sight-active,#60A5FA)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
                     <span>
                       {ev.cameraId

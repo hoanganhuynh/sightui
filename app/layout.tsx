@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Google_Sans, Google_Sans_Code } from "next/font/google"
 import "./globals.css"
 import "./motion.css"
@@ -6,6 +6,7 @@ import { siteConfig } from "@/content/site"
 import { SiteHeader } from "@/components/site/header"
 import { SiteFooter } from "@/components/site/footer"
 import { SkipLink } from "@/components/site/lang-toggle"
+import { MotionProvider } from "@/components/site/motion-provider"
 
 const googleSans = Google_Sans({
   subsets: ["latin", "vietnamese"],
@@ -19,12 +20,33 @@ const googleSansCode = Google_Sans_Code({
   display: "swap",
 })
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+  ],
+}
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  applicationName: siteConfig.name,
   title: {
     default: `${siteConfig.name} — ${siteConfig.tagline}`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  openGraph: {
+    type: "website",
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    description: siteConfig.description,
+  },
+  twitter: {
+    card: "summary",
+    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    description: siteConfig.description,
+  },
 }
 
 const THEME_INIT_SCRIPT = `
@@ -69,12 +91,14 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="flex min-h-screen flex-col bg-background text-foreground">
-        <SkipLink />
-        <SiteHeader />
-        <main id="main-content" tabIndex={-1} className="w-full flex-1 focus:outline-none">
-          {children}
-        </main>
-        <SiteFooter />
+        <MotionProvider>
+          <SkipLink />
+          <SiteHeader />
+          <main id="main-content" tabIndex={-1} className="w-full flex-1 focus:outline-none">
+            {children}
+          </main>
+          <SiteFooter />
+        </MotionProvider>
       </body>
     </html>
   )

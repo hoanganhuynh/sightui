@@ -51,16 +51,23 @@ export function DocsView() {
   const vi = lang === "vi" ? SITE_VI.docs : null
 
   return (
-    <div className="w-full px-4 py-10 sm:px-8 lg:px-12">
-      <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 font-mono text-[11px] text-muted-foreground">
-        <span>{vi ? vi.badge : "Web · ReactJS · Mobile · Golang · Rust · Python"}</span>
-      </div>
-      <h1 className="text-[36px] font-medium leading-[1.1] tracking-[-0.03em] text-foreground md:text-[44px]">
-        {vi ? vi.title : "Documentation"}
-      </h1>
-      <p className="mt-3 text-[15px] text-muted-foreground">
-        {vi ? vi.intro : siteConfig.boundary.description}
-      </p>
+    <div className="sight-container py-8">
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-[240px_minmax(0,1fr)]">
+        <aside className="hidden min-w-0 md:block md:border-r md:border-border/70 md:pr-5">
+          <DocsSidebar current="/docs" />
+        </aside>
+
+        <article className="min-w-0 max-w-3xl">
+          <DocsMobileNav title={vi ? vi.title : "Documentation"} />
+          <div className="mt-2 mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 font-mono text-[11px] text-muted-foreground md:mt-0">
+            <span>{vi ? vi.badge : "Web · ReactJS · Mobile · Golang · Rust · Python"}</span>
+          </div>
+          <h1 className="text-[36px] font-medium leading-[1.1] tracking-[-0.03em] text-foreground md:text-[44px]">
+            {vi ? vi.title : "Documentation"}
+          </h1>
+          <p className="mt-3 text-[15px] text-muted-foreground">
+            {vi ? vi.intro : siteConfig.boundary.description}
+          </p>
 
       <div className="mt-10 flex flex-col gap-10">
         <section id="installation" className="flex flex-col gap-3">
@@ -159,6 +166,8 @@ export function DocsView() {
           </ul>
         </section>
       </div>
+        </article>
+      </div>
     </div>
   )
 }
@@ -241,13 +250,13 @@ export function HowToUseView() {
   const pageOrder = vi ? vi.orderItems : PAGE_ORDER_EN
 
   return (
-    <div className="w-full px-4 py-8 sm:px-8 lg:px-12">
+    <div className="sight-container py-8">
       <div className="grid grid-cols-1 gap-8 md:grid-cols-[240px_minmax(0,1fr)]">
         <aside className="hidden min-w-0 md:block md:border-r md:border-border/70 md:pr-5">
           <DocsSidebar current="/docs/how-to-use" />
         </aside>
 
-        <article className="flex min-w-0 flex-col gap-12">
+        <article className="flex min-w-0 max-w-3xl flex-col gap-12">
           <DocsMobileNav title={vi ? "Hướng dẫn" : "How to use"} />
 
           <header className="flex flex-col gap-4">

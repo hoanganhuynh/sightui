@@ -7,7 +7,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.51,
@@ -18,7 +18,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.43,
@@ -29,13 +29,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.3,
           0.39,
           0.13,
           0.08
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -45,7 +67,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.508,
@@ -56,7 +78,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.435,
@@ -67,13 +89,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.296,
           0.394,
           0.135,
           0.081
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -83,7 +127,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.506,
@@ -94,7 +138,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.439,
@@ -105,13 +149,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.293,
           0.398,
           0.14,
           0.082
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -121,7 +187,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.505,
@@ -132,7 +198,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.444,
@@ -143,13 +209,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.289,
           0.402,
           0.145,
           0.083
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -159,7 +247,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.503,
@@ -170,7 +258,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.448,
@@ -181,13 +269,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.285,
           0.406,
           0.15,
           0.084
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -197,7 +307,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.501,
@@ -208,7 +318,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.453,
@@ -219,13 +329,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.282,
           0.411,
           0.155,
           0.085
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -235,7 +367,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.499,
@@ -246,7 +378,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.457,
@@ -257,13 +389,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.278,
           0.415,
           0.16,
           0.085
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -273,7 +427,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.497,
@@ -284,7 +438,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.462,
@@ -295,13 +449,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.275,
           0.419,
           0.165,
           0.086
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -311,7 +487,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.495,
@@ -322,7 +498,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.466,
@@ -333,13 +509,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.271,
           0.423,
           0.17,
           0.087
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -349,7 +547,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.494,
@@ -360,7 +558,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.471,
@@ -371,13 +569,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.267,
           0.427,
           0.175,
           0.088
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -387,7 +607,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.492,
@@ -398,7 +618,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.475,
@@ -409,13 +629,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.264,
           0.431,
           0.18,
           0.089
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -425,7 +667,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.49,
@@ -436,7 +678,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.48,
@@ -447,13 +689,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.26,
           0.435,
           0.185,
           0.09
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -463,7 +727,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.488,
@@ -474,7 +738,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.485,
@@ -485,13 +749,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.256,
           0.439,
           0.19,
           0.091
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -501,7 +787,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.486,
@@ -512,7 +798,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.489,
@@ -523,13 +809,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.253,
           0.443,
           0.195,
           0.092
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -539,7 +847,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.484,
@@ -550,7 +858,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.494,
@@ -561,13 +869,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.249,
           0.447,
           0.2,
           0.093
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -577,7 +907,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.483,
@@ -588,7 +918,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.498,
@@ -599,13 +929,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.245,
           0.451,
           0.205,
           0.094
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -615,7 +967,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.481,
@@ -626,7 +978,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.503,
@@ -637,13 +989,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.242,
           0.456,
           0.21,
           0.095
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -653,7 +1027,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.479,
@@ -664,7 +1038,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.507,
@@ -675,13 +1049,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.238,
           0.46,
           0.215,
           0.095
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -691,7 +1087,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.477,
@@ -702,7 +1098,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.512,
@@ -713,13 +1109,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.234,
           0.464,
           0.22,
           0.096
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -729,7 +1147,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.475,
@@ -740,7 +1158,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.516,
@@ -751,13 +1169,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.231,
           0.468,
           0.225,
           0.097
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -767,7 +1207,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.474,
@@ -778,7 +1218,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.521,
@@ -789,13 +1229,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.227,
           0.472,
           0.23,
           0.098
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -805,7 +1267,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.472,
@@ -816,7 +1278,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.525,
@@ -827,13 +1289,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.223,
           0.476,
           0.235,
           0.099
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -843,7 +1327,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.47,
@@ -854,7 +1338,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.53,
@@ -865,13 +1349,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.22,
           0.48,
           0.24,
           0.1
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -881,7 +1387,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.47,
@@ -892,7 +1398,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.535,
@@ -903,13 +1409,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.215,
           0.487,
           0.249,
           0.106
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -919,7 +1447,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.471,
@@ -930,7 +1458,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.539,
@@ -941,13 +1469,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.21,
           0.493,
           0.257,
           0.111
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -957,7 +1507,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.471,
@@ -968,7 +1518,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.544,
@@ -979,13 +1529,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.205,
           0.499,
           0.265,
           0.117
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -995,7 +1567,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.471,
@@ -1006,7 +1578,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.548,
@@ -1017,13 +1589,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.2,
           0.506,
           0.273,
           0.122
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1033,7 +1627,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.471,
@@ -1044,7 +1638,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.553,
@@ -1055,13 +1649,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.195,
           0.512,
           0.281,
           0.127
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1071,7 +1687,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.472,
@@ -1082,7 +1698,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.557,
@@ -1093,13 +1709,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.19,
           0.518,
           0.289,
           0.133
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1109,7 +1747,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.472,
@@ -1120,7 +1758,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.562,
@@ -1131,13 +1769,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.185,
           0.525,
           0.297,
           0.138
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1147,7 +1807,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.472,
@@ -1158,7 +1818,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.566,
@@ -1169,13 +1829,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.18,
           0.531,
           0.306,
           0.144
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1185,7 +1867,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.473,
@@ -1196,7 +1878,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.571,
@@ -1207,13 +1889,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.175,
           0.537,
           0.314,
           0.149
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1223,7 +1927,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.473,
@@ -1234,7 +1938,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.575,
@@ -1245,13 +1949,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.17,
           0.544,
           0.322,
           0.155
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1261,7 +1987,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.473,
@@ -1272,7 +1998,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.58,
@@ -1283,13 +2009,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.165,
           0.55,
           0.33,
           0.16
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1299,7 +2047,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.473,
@@ -1310,7 +2058,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.583,
@@ -1321,13 +2069,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.16,
           0.556,
           0.338,
           0.165
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1337,7 +2107,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.474,
@@ -1348,7 +2118,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.587,
@@ -1359,13 +2129,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.155,
           0.563,
           0.346,
           0.171
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1375,7 +2167,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.474,
@@ -1386,7 +2178,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.59,
@@ -1397,13 +2189,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.15,
           0.569,
           0.354,
           0.176
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1413,7 +2227,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.474,
@@ -1424,7 +2238,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.593,
@@ -1435,13 +2249,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.145,
           0.575,
           0.363,
           0.182
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1451,7 +2287,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.475,
@@ -1462,7 +2298,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.596,
@@ -1473,13 +2309,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.14,
           0.582,
           0.371,
           0.187
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1489,7 +2347,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.475,
@@ -1500,7 +2358,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.6,
@@ -1511,13 +2369,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.135,
           0.588,
           0.379,
           0.193
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1527,7 +2407,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.475,
@@ -1538,7 +2418,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.603,
@@ -1549,13 +2429,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.13,
           0.594,
           0.387,
           0.198
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1565,7 +2467,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.475,
@@ -1576,7 +2478,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.606,
@@ -1587,13 +2489,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.125,
           0.601,
           0.395,
           0.204
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1603,7 +2527,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.476,
@@ -1614,7 +2538,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.609,
@@ -1625,13 +2549,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.12,
           0.607,
           0.403,
           0.209
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1641,7 +2587,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 slowing",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.476,
@@ -1652,7 +2598,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.613,
@@ -1663,13 +2609,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.115,
           0.613,
           0.411,
           0.214
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1679,7 +2647,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 stopped at pallet",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.476,
@@ -1690,7 +2658,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.616,
@@ -1701,13 +2669,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.11,
           0.62,
           0.42,
           0.22
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1717,7 +2707,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 stopped at pallet",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.476,
@@ -1728,7 +2718,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.619,
@@ -1739,13 +2729,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.105,
           0.625,
           0.424,
           0.222
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1755,7 +2767,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 stopped at pallet",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.477,
@@ -1766,7 +2778,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.622,
@@ -1777,13 +2789,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.1,
           0.63,
           0.427,
           0.224
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1793,7 +2827,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 stopped at pallet",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.477,
@@ -1804,7 +2838,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.626,
@@ -1815,13 +2849,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.095,
           0.635,
           0.431,
           0.227
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1831,7 +2887,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 stopped at pallet",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.477,
@@ -1842,7 +2898,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.629,
@@ -1853,13 +2909,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.089,
           0.641,
           0.435,
           0.229
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1869,7 +2947,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 stopped at pallet",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.478,
@@ -1880,7 +2958,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.632,
@@ -1891,13 +2969,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.084,
           0.646,
           0.438,
           0.231
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1907,7 +3007,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 stopped at pallet",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.478,
@@ -1918,7 +3018,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.636,
@@ -1929,13 +3029,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.079,
           0.651,
           0.442,
           0.233
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1945,7 +3067,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 stopped at pallet",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.478,
@@ -1956,7 +3078,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.639,
@@ -1967,13 +3089,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.074,
           0.656,
           0.446,
           0.236
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -1983,7 +3127,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 stopped at pallet",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.478,
@@ -1994,7 +3138,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.642,
@@ -2005,13 +3149,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.069,
           0.661,
           0.45,
           0.238
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -2021,7 +3187,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 stopped at pallet",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.479,
@@ -2032,7 +3198,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.645,
@@ -2043,13 +3209,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.063,
           0.667,
           0.453,
           0.24
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -2059,7 +3247,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 stopped at pallet",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.479,
@@ -2070,7 +3258,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.649,
@@ -2081,13 +3269,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.058,
           0.672,
           0.457,
           0.242
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -2097,7 +3307,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 stopped at pallet",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.479,
@@ -2108,7 +3318,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.652,
@@ -2119,13 +3329,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.053,
           0.677,
           0.461,
           0.244
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -2135,7 +3367,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 stopped at pallet",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.48,
@@ -2146,7 +3378,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.655,
@@ -2157,13 +3389,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.048,
           0.682,
           0.465,
           0.247
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -2173,7 +3427,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 stopped at pallet",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.48,
@@ -2184,7 +3438,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.658,
@@ -2195,13 +3449,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.042,
           0.688,
           0.468,
           0.249
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -2211,7 +3487,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 stopped at pallet",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.48,
@@ -2222,7 +3498,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.66,
@@ -2233,13 +3509,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.04,
           0.69,
           0.47,
           0.25
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]
@@ -2249,7 +3547,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "amr-1",
-        "label": "robot \u00b7 stopped at pallet",
+        "label": "AMR-07 \u00b7 LiDAR SLAM",
         "confidence": 0.96,
         "box": [
           0.48,
@@ -2260,7 +3558,7 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-1",
-        "label": "worker \u00b7 hi-vis",
+        "label": "Staff \u00b7 Huy #204 \u00b7 Shift A",
         "confidence": 0.94,
         "box": [
           0.66,
@@ -2271,13 +3569,35 @@ export const WAREHOUSE_ROBOT_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "pallet-1",
-        "label": "blocked pallet",
+        "label": "blocked pallet \u00b7 alert",
         "confidence": 0.95,
         "box": [
           0.04,
           0.69,
           0.47,
           0.25
+        ]
+      },
+      {
+        "id": "rack-l12",
+        "label": "Rack L12 \u00b7 48 boxes \u00b7 24V",
+        "confidence": 0.96,
+        "box": [
+          0.03,
+          0.15,
+          0.28,
+          0.28
+        ]
+      },
+      {
+        "id": "rack-r12",
+        "label": "Rack R12 \u00b7 64 boxes \u00b7 IoT",
+        "confidence": 0.95,
+        "box": [
+          0.68,
+          0.08,
+          0.29,
+          0.36
         ]
       }
     ]

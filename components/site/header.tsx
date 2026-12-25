@@ -20,7 +20,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-30 w-full border-b border-border/80 bg-background/85 backdrop-blur-md">
-      <div className="relative flex h-14 w-full items-center justify-between gap-1.5 px-2.5 sm:h-16 sm:gap-4 sm:px-8 lg:px-12">
+      <div className="sight-container-wide relative flex h-14 items-center justify-between gap-1.5 px-2.5 sm:h-16 sm:gap-4">
         <div className="flex min-w-0 items-center gap-1 sm:gap-4">
           <Link
             href="/"

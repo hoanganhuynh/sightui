@@ -1,6 +1,7 @@
 "use client"
 
-import { useMemo, useRef, useState } from "react"
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
+import { motion } from "motion/react"
 import Link from "next/link"
 import {
   ArrowLeft,
@@ -10,10 +11,10 @@ import {
   Camera,
   CheckCircle2,
   Clock3,
+  PanelRightOpen,
   ScanEye,
   Search,
   Sparkles,
-  X,
 } from "lucide-react"
 import { CAMERA_LABELS, SECTOR_LABELS, useCases, type Sector, type UseCase } from "@/content/use-cases"
 import { getComponentBySlug } from "@/content/components"
@@ -21,19 +22,21 @@ import { localizeComponent } from "@/content/i18n/components-vi"
 import { CAMERA_LABELS_VI, SECTOR_LABELS_VI, SITE_VI } from "@/content/i18n/site-vi"
 import { localizeUseCase } from "@/content/i18n/use-cases-vi"
 import { UseCaseCard } from "@/components/site/use-case-gallery"
+import { UseCaseRightPanel } from "@/components/site/use-case-drawer"
 import { UseCaseSceneView } from "@/components/site/use-case-scene"
 import { CopyButton } from "@/components/site/copy-button"
+import { SightCompareCards } from "@/components/site/sight-compare-cards"
 import { SegIndicator } from "@/components/site/motion"
 import { CameraKindIcon, ComponentDomainIcon, IndustryIcon } from "@/components/site/sight-icons"
 import {
   TOPICS,
-  VISION_MODES,
+  UI_PATTERNS,
   getTopicMeta,
+  getUiPatternMeta,
   getUseCaseTopic,
-  getUseCaseVisionMode,
-  getVisionModeMeta,
+  getUseCaseUiPattern,
   type TopicId,
-  type VisionModeId,
+  type UiPatternId,
 } from "@/lib/use-case-taxonomy"
 import { useLang } from "@/lib/i18n"
 import { playSound } from "@/lib/sound"
@@ -57,13 +60,17 @@ const PLANNED_FILTERS: { id: "all" | Sector; labelEn: string; icon?: string }[] 
 function PlannedBlueprintDirectory({
   planned,
   topicFilter,
-  visionFilter,
+  patternFilter,
   searchQuery,
+  activeSlug,
+  onOpenPlanned,
 }: {
   planned: UseCase[]
   topicFilter: "all" | TopicId
-  visionFilter: "all" | VisionModeId
+  patternFilter: "all" | UiPatternId
   searchQuery: string
+  activeSlug?: string | null
+  onOpenPlanned: (uc: UseCase, pool: UseCase[]) => void
 }) {
   const lang = useLang()
   const vi = lang === "vi" ? SITE_VI.useCases : null
@@ -74,7 +81,7 @@ function PlannedBlueprintDirectory({
     const q = searchQuery.trim().toLowerCase()
     return planned.filter((u) => {
       if (topicFilter !== "all" && getUseCaseTopic(u) !== topicFilter) return false
-      if (visionFilter !== "all" && getUseCaseVisionMode(u) !== visionFilter) return false
+      if (patternFilter !== "all" && getUseCaseUiPattern(u) !== patternFilter) return false
       if (q) {
         const loc = localizeUseCase(u, lang)
         const hay = `${loc.title} ${loc.tagline} ${loc.industry}`.toLowerCase()
@@ -82,7 +89,7 @@ function PlannedBlueprintDirectory({
       }
       return true
     })
-  }, [planned, topicFilter, visionFilter, searchQuery, lang])
+  }, [planned, topicFilter, patternFilter, searchQuery, lang])
 
   const filtered = useMemo(
     () => (sector === "all" ? basePlanned : basePlanned.filter((u) => u.sector === sector)),
@@ -121,7 +128,7 @@ function PlannedBlueprintDirectory({
           <p className="mt-1.5 text-pretty text-[14px] leading-relaxed text-muted-foreground">
             {vi
               ? vi.plannedIntro
-              : "Every scenario below already defines its real-time AI decisions, wire flow, and SightUI primitives — drop a demo video or still into public/demo/ to promote it live."}
+              : "Every scenario below already defines its real-time AI decisions, wire flow, and SightUI primitives — click any card to inspect its UI specification in the right panel."}
           </p>
         </div>
 
@@ -148,7 +155,7 @@ function PlannedBlueprintDirectory({
                   playSound("tick")
                   setSector(f.id)
                 }}
-                className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors duration-[250ms] active:scale-[0.97] ${
+                className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors duration-[200ms] active:scale-[0.97] ${
                   selected
                     ? "border-transparent bg-primary text-primary-foreground"
                     : "border-border bg-card text-muted-foreground hover:text-foreground"
@@ -156,45 +163,63 @@ function PlannedBlueprintDirectory({
               >
                 {f.icon && <CameraKindIcon kind={f.icon} className="size-3.5" />}
                 <span>{labelForFilter(f.id, f.labelEn)}</span>
-                <span className="font-mono text-[10px] tabular-nums">{count}</span>
+                <span className={`font-mono text-[11px] tabular-nums ${selected ? "text-primary-foreground" : "text-muted-foreground"}`}>
+                  {count}
+                </span>
               </button>
             )
           })}
         </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+      <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {filtered.map((rawUc) => {
           const uc = localizeUseCase(rawUc, lang)
           const camLabel = lang === "vi" ? CAMERA_LABELS_VI[uc.camera] : CAMERA_LABELS[uc.camera]
           const topicMeta = getTopicMeta(getUseCaseTopic(rawUc))
-          const visionMeta = getVisionModeMeta(getUseCaseVisionMode(rawUc))
+          const patternMeta = getUiPatternMeta(getUseCaseUiPattern(rawUc))
+          const isSelected = activeSlug === rawUc.slug
           return (
             <article
               key={uc.slug}
               data-planned-use-case={uc.slug}
-              className="flex flex-col gap-3 rounded-2xl border border-border/80 bg-card/75 p-4 transition-colors hover:border-foreground/20"
+              onClick={(e) => {
+                if ((e.target as HTMLElement).closest("a")) return
+                playSound("tick")
+                onOpenPlanned(rawUc, filtered)
+              }}
+              className={`group flex cursor-pointer flex-col gap-3 rounded-2xl border p-4 transition-colors ${
+                isSelected
+                  ? "border-[var(--sight-active)] bg-card ring-2 ring-[var(--sight-active)]/30"
+                  : "border-border/80 bg-card/75 hover:border-foreground/25"
+              }`}
             >
               <div className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
                   <CameraKindIcon kind={uc.camera} className="size-3.5 text-muted-foreground" />
                   {rawUc.sector === "phone" ? `${camLabel} · 375×812` : camLabel}
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
                   <span
                     aria-hidden="true"
                     className="size-1.5 rounded-full"
-                    style={{ backgroundColor: visionMeta.accent }}
+                    style={{ backgroundColor: patternMeta.accent }}
                   />
-                  {lang === "vi" ? visionMeta.shortVi : visionMeta.shortEn}
+                  {lang === "vi" ? patternMeta.shortVi : patternMeta.shortEn}
                 </span>
               </div>
 
               <div>
-                <span className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
-                  <IndustryIcon domain={rawUc.industry} className="size-3" />
-                  {lang === "vi" ? topicMeta.shortVi : topicMeta.shortEn}
-                </span>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
+                    <IndustryIcon domain={rawUc.industry} className="size-3" />
+                    {lang === "vi" ? topicMeta.shortVi : topicMeta.shortEn}
+                  </span>
+                  <PanelRightOpen
+                    aria-hidden="true"
+                    className="size-3.5 text-muted-foreground transition-colors group-hover:text-foreground"
+                  />
+                </div>
                 <h3 className="mt-1 text-[15px] font-medium leading-snug tracking-[-0.015em] text-foreground">
                   {uc.title}
                 </h3>
@@ -250,22 +275,30 @@ export function UseCasesIndexView({
   const lang = useLang()
   const isVi = lang === "vi"
   const vi = isVi ? SITE_VI.useCases : null
+  const dirUid = useId()
   const [sectorFilter, setSectorFilter] = useState<"all" | Sector>("all")
   const [topicFilter, setTopicFilter] = useState<"all" | TopicId>("all")
-  const [visionFilter, setVisionFilter] = useState<"all" | VisionModeId>("all")
+  const [patternFilter, setPatternFilter] = useState<"all" | UiPatternId>("all")
   const [searchQuery, setSearchQuery] = useState("")
+  const [drawerState, setDrawerState] = useState<{
+    uc: UseCase
+    pool: UseCase[]
+    isLive: boolean
+  } | null>(null)
 
-  const planned = useMemo(() => {
-    const live = new Set(published.map((u) => u.slug))
-    return useCases.filter((u) => !live.has(u.slug))
-  }, [published])
+  const liveSet = useMemo(() => new Set(published.map((u) => u.slug)), [published])
+
+  const planned = useMemo(
+    () => useCases.filter((u) => !liveSet.has(u.slug)),
+    [liveSet]
+  )
 
   const filteredLive = useMemo(() => {
     const q = searchQuery.trim().toLowerCase()
     return published.filter((u) => {
       if (sectorFilter !== "all" && u.sector !== sectorFilter) return false
       if (topicFilter !== "all" && getUseCaseTopic(u) !== topicFilter) return false
-      if (visionFilter !== "all" && getUseCaseVisionMode(u) !== visionFilter) return false
+      if (patternFilter !== "all" && getUseCaseUiPattern(u) !== patternFilter) return false
       if (q) {
         const loc = localizeUseCase(u, lang)
         const hay = `${loc.title} ${loc.tagline} ${loc.industry} ${loc.withAi}`.toLowerCase()
@@ -273,7 +306,53 @@ export function UseCasesIndexView({
       }
       return true
     })
-  }, [published, sectorFilter, topicFilter, visionFilter, searchQuery, lang])
+  }, [published, sectorFilter, topicFilter, patternFilter, searchQuery, lang])
+
+  // Sync `?case=<slug>` query parameter so deep links & browser Back/Forward control the 50% right panel
+  useEffect(() => {
+    const syncFromUrl = () => {
+      const sp = new URLSearchParams(window.location.search)
+      const slug = sp.get("case")
+      if (!slug) {
+        setDrawerState(null)
+        return
+      }
+      const foundLive = published.find((u) => u.slug === slug)
+      if (foundLive) {
+        setDrawerState({ uc: foundLive, pool: published, isLive: true })
+        return
+      }
+      const foundPlanned = useCases.find((u) => u.slug === slug)
+      if (foundPlanned) {
+        setDrawerState({ uc: foundPlanned, pool: planned, isLive: false })
+      }
+    }
+    syncFromUrl()
+    window.addEventListener("popstate", syncFromUrl)
+    return () => window.removeEventListener("popstate", syncFromUrl)
+  }, [published, planned])
+
+  const openPanel = useCallback((uc: UseCase, pool: UseCase[], isLive: boolean) => {
+    setDrawerState({ uc, pool, isLive })
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href)
+      if (url.searchParams.get("case") !== uc.slug) {
+        url.searchParams.set("case", uc.slug)
+        window.history.pushState({}, "", url.toString())
+      }
+    }
+  }, [])
+
+  const closePanel = useCallback(() => {
+    setDrawerState((prev) => (prev ? null : prev))
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href)
+      if (url.searchParams.has("case")) {
+        url.searchParams.delete("case")
+        window.history.replaceState({}, "", url.toString())
+      }
+    }
+  }, [])
 
   const groupedByTopic = useMemo(
     () =>
@@ -287,20 +366,20 @@ export function UseCasesIndexView({
   const hasActiveFilter =
     sectorFilter !== "all" ||
     topicFilter !== "all" ||
-    visionFilter !== "all" ||
+    patternFilter !== "all" ||
     searchQuery.trim().length > 0
 
   const resetAll = () => {
     playSound("tick")
     setSectorFilter("all")
     setTopicFilter("all")
-    setVisionFilter("all")
+    setPatternFilter("all")
     setSearchQuery("")
   }
 
   return (
-    <div className="w-full px-4 py-8 sm:px-8 lg:px-12">
-      {/* Top 100%-width airy title + search row (1mockup.space style) */}
+    <div className="sight-container-wide py-8">
+      {/* Top airy header + search row */}
       <div className="flex flex-col gap-5 border-b border-border/70 pb-7 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-3xl">
           <div className="mb-2.5 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 font-mono text-[11px] text-muted-foreground">
@@ -318,9 +397,9 @@ export function UseCasesIndexView({
             </sup>
           </h1>
           <p className="mt-2.5 text-pretty text-[15px] text-muted-foreground">
-            {vi
-              ? vi.intro
-              : "A plain camera shows you a picture. Camera AI should tell you what needs attention and what to do next. Grouped by real-world topic and adaptive vision UI mode."}
+            {isVi
+              ? "Thuật toán trả về kết quả nhận diện — SightUI lo phần giao diện quyết định cho người vận hành. Bấm vào bất kỳ tình huống nào để mở bảng chi tiết 50% bên phải."
+              : "Your vision model emits detections and context — SightUI renders the operator UI. Click any scenario to open the 50% right inspector panel."}
           </p>
         </div>
 
@@ -351,7 +430,7 @@ export function UseCasesIndexView({
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[264px_minmax(0,1fr)]">
         <aside
           aria-label={isVi ? "Bộ lọc tình huống" : "Blueprint filters"}
-          className="flex flex-col gap-6 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto lg:border-r lg:border-border/70 lg:pr-6"
+          className="sight-no-scrollbar flex flex-col gap-6 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto lg:border-r lg:border-border/70 lg:pr-6"
         >
           <div className="flex items-center justify-between">
             <span className="text-[14px] font-semibold tracking-[-0.01em] text-foreground">
@@ -385,14 +464,22 @@ export function UseCasesIndexView({
                   playSound("tick")
                   setTopicFilter("all")
                 }}
-                className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12.5px] font-medium transition-colors ${
+                className={`relative inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12.5px] font-medium transition-colors ${
                   topicFilter === "all"
-                    ? "border-transparent bg-primary text-primary-foreground"
+                    ? "border-transparent text-primary-foreground"
                     : "border-border bg-card text-foreground hover:border-foreground/35"
                 }`}
               >
-                <span>{isVi ? "Mọi chủ đề" : "All topics"}</span>
-                <span className="font-mono text-[11px] tabular-nums">{published.length}</span>
+                {topicFilter === "all" && (
+                  <motion.span
+                    layoutId={`${dirUid}-sidebar-topic`}
+                    aria-hidden="true"
+                    transition={{ type: "spring", stiffness: 440, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-primary"
+                  />
+                )}
+                <span className="relative z-10">{isVi ? "Mọi chủ đề" : "All topics"}</span>
+                <span className="relative z-10 font-mono text-[11px] tabular-nums">{published.length}</span>
               </button>
               {TOPICS.map((t) => {
                 const count = published.filter((u) => getUseCaseTopic(u) === t.id).length
@@ -406,14 +493,22 @@ export function UseCasesIndexView({
                       playSound("tick")
                       setTopicFilter(t.id)
                     }}
-                    className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12.5px] font-medium transition-colors ${
+                    className={`relative inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12.5px] font-medium transition-colors ${
                       active
-                        ? "border-transparent bg-primary text-primary-foreground"
+                        ? "border-transparent text-primary-foreground"
                         : "border-border bg-card text-foreground hover:border-foreground/35"
                     }`}
                   >
-                    <span>{isVi ? t.shortVi : t.shortEn}</span>
-                    <span className={`font-mono text-[11px] tabular-nums ${active ? "text-primary-foreground" : "text-muted-foreground"}`}>
+                    {active && (
+                      <motion.span
+                        layoutId={`${dirUid}-sidebar-topic`}
+                        aria-hidden="true"
+                        transition={{ type: "spring", stiffness: 440, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-primary"
+                      />
+                    )}
+                    <span className="relative z-10">{isVi ? t.shortVi : t.shortEn}</span>
+                    <span className={`relative z-10 font-mono text-[11px] tabular-nums ${active ? "text-primary-foreground" : "text-muted-foreground"}`}>
                       {count}
                     </span>
                   </button>
@@ -422,7 +517,7 @@ export function UseCasesIndexView({
             </div>
           </div>
 
-          {/* 2. Camera device filter pills (preserves exact Playwright button names) */}
+          {/* 2. Camera device filter pills */}
           <div className="flex flex-col gap-2.5">
             <span className="text-[12.5px] font-medium text-muted-foreground">
               {isVi ? "Thiết bị Camera" : "Camera device"}
@@ -464,42 +559,42 @@ export function UseCasesIndexView({
             </div>
           </div>
 
-          {/* 3. Adaptive AI Vision UI Layer filter pills */}
+          {/* 3. Post-Algorithm SightUI Pattern filter pills */}
           <div className="flex flex-col gap-2.5">
             <span className="text-[12.5px] font-medium text-muted-foreground">
-              {isVi ? "Kiểu UI thị giác AI" : "Adaptive vision UI"}
+              {isVi ? "Mẫu giao diện đầu ra" : "Output UI pattern"}
             </span>
             <div
               role="group"
-              aria-label={isVi ? "Lọc theo lớp thị giác AI" : "Filter by adaptive vision layer"}
+              aria-label={isVi ? "Lọc theo mẫu giao diện SightUI" : "Filter by SightUI output pattern"}
               className="flex flex-wrap gap-1.5"
             >
               <button
                 type="button"
-                aria-pressed={visionFilter === "all"}
+                aria-pressed={patternFilter === "all"}
                 onClick={() => {
                   playSound("tick")
-                  setVisionFilter("all")
+                  setPatternFilter("all")
                 }}
                 className={`inline-flex h-8 items-center rounded-full border px-3 text-[12.5px] font-medium transition-colors ${
-                  visionFilter === "all"
+                  patternFilter === "all"
                     ? "border-transparent bg-primary text-primary-foreground"
                     : "border-border bg-card text-foreground hover:border-foreground/35"
                 }`}
               >
-                {isVi ? "Mọi lớp UI" : "All layers"}
+                {isVi ? "Mọi mẫu UI" : "All UI patterns"}
               </button>
-              {VISION_MODES.map((m) => {
-                const count = published.filter((u) => getUseCaseVisionMode(u) === m.id).length
-                const active = visionFilter === m.id
+              {UI_PATTERNS.map((p) => {
+                const count = published.filter((u) => getUseCaseUiPattern(u) === p.id).length
+                const active = patternFilter === p.id
                 return (
                   <button
-                    key={m.id}
+                    key={p.id}
                     type="button"
                     aria-pressed={active}
                     onClick={() => {
                       playSound("tick")
-                      setVisionFilter(m.id)
+                      setPatternFilter(p.id)
                     }}
                     className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12.5px] font-medium transition-colors ${
                       active
@@ -510,9 +605,9 @@ export function UseCasesIndexView({
                     <span
                       aria-hidden="true"
                       className="size-1.5 rounded-full"
-                      style={{ backgroundColor: m.accent }}
+                      style={{ backgroundColor: p.accent }}
                     />
-                    <span>{isVi ? m.shortVi : m.shortEn}</span>
+                    <span>{isVi ? p.shortVi : p.shortEn}</span>
                     <span className={`font-mono text-[11px] tabular-nums ${active ? "text-primary-foreground" : "text-muted-foreground"}`}>
                       {count}
                     </span>
@@ -545,9 +640,14 @@ export function UseCasesIndexView({
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-x-5 gap-y-8 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+                <div className="grid grid-cols-1 gap-x-5 gap-y-6 md:grid-cols-2 xl:grid-cols-3">
                   {items.map((u) => (
-                    <UseCaseCard key={u.slug} useCase={u} />
+                    <UseCaseCard
+                      key={u.slug}
+                      useCase={u}
+                      active={drawerState?.uc.slug === u.slug}
+                      onOpen={(clicked) => openPanel(clicked, filteredLive, true)}
+                    />
                   ))}
                 </div>
               </div>
@@ -557,11 +657,24 @@ export function UseCasesIndexView({
           <PlannedBlueprintDirectory
             planned={planned}
             topicFilter={topicFilter}
-            visionFilter={visionFilter}
+            patternFilter={patternFilter}
             searchQuery={searchQuery}
+            activeSlug={drawerState?.uc.slug}
+            onOpenPlanned={(clicked, pool) => openPanel(clicked, pool, false)}
           />
         </div>
       </div>
+
+      {/* 50%-width right slide-over inspector drawer */}
+      <UseCaseRightPanel
+        useCase={drawerState?.uc ?? null}
+        items={drawerState?.pool ?? filteredLive}
+        isLive={drawerState?.isLive ?? true}
+        onSelect={(nextUc) =>
+          openPanel(nextUc, drawerState?.pool ?? filteredLive, liveSet.has(nextUc.slug))
+        }
+        onClose={closePanel}
+      />
     </div>
   )
 }
@@ -585,10 +698,10 @@ export function UseCaseDetailView({
   const next = localizeUseCase(rawNext, lang)
   const cameraLabel = isVi ? CAMERA_LABELS_VI[uc.camera] : CAMERA_LABELS[uc.camera]
   const topicMeta = getTopicMeta(getUseCaseTopic(rawUc))
-  const visionMeta = getVisionModeMeta(getUseCaseVisionMode(rawUc))
+  const patternMeta = getUiPatternMeta(getUseCaseUiPattern(rawUc))
 
   return (
-    <div className="w-full px-4 py-8 sm:px-8 lg:px-12">
+    <div className="sight-container py-8">
       <Link
         href="/use-cases"
         className="inline-flex items-center gap-1.5 text-[13px] text-muted-foreground transition-colors hover:text-foreground"
@@ -611,9 +724,9 @@ export function UseCaseDetailView({
             <span
               aria-hidden="true"
               className="size-1.5 rounded-full"
-              style={{ backgroundColor: visionMeta.accent }}
+              style={{ backgroundColor: patternMeta.accent }}
             />
-            {isVi ? visionMeta.labelVi : visionMeta.labelEn}
+            {isVi ? patternMeta.labelVi : patternMeta.labelEn}
           </span>
         </div>
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -638,23 +751,14 @@ export function UseCaseDetailView({
         <UseCaseSceneView useCase={rawUc} />
       </div>
 
-      <section
-        aria-label={vi ? vi.compareAria : "Plain camera compared with SightUI and AI"}
-        className="mt-6 grid gap-4 md:grid-cols-2"
-      >
-        <div className="flex flex-col gap-2 rounded-2xl border border-dashed border-border p-5">
-          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-            <X aria-hidden="true" className="size-3.5" /> {vi ? vi.plainCamera : "Plain camera"}
-          </span>
-          <p className="text-[15px] leading-relaxed text-muted-foreground">{uc.withoutAi}</p>
-        </div>
-        <div className="sight-surface flex flex-col gap-2 rounded-2xl border border-[var(--sight-active)]/40 bg-card p-5">
-          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--sight-active)]">
-            <Sparkles aria-hidden="true" className="size-3.5" /> {vi ? vi.withAi : "With SightUI + AI"}
-          </span>
-          <p className="text-[15px] leading-relaxed text-foreground">{uc.withAi}</p>
-        </div>
-      </section>
+      {rawUc.sector !== "phone" && (
+        <section
+          aria-label={vi ? vi.compareAria : "Plain camera compared with SightUI and AI"}
+          className="mt-6"
+        >
+          <SightCompareCards withoutAi={uc.withoutAi} withAi={uc.withAi} />
+        </section>
+      )}
 
       <section className="mt-10 grid gap-4 lg:grid-cols-2">
         <div className="sight-surface flex flex-col gap-2 rounded-2xl border border-border bg-card p-5">

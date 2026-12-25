@@ -2,21 +2,22 @@
 "use client"
 
 import Link from "next/link"
-import { useMemo, useRef, useState, ViewTransition } from "react"
-import { ArrowRight, Play } from "lucide-react"
+import { useId, useMemo, useRef, useState, ViewTransition } from "react"
+import { motion } from "motion/react"
+import { PanelRightOpen, Play, Sparkles } from "lucide-react"
 import { CAMERA_LABELS, SECTOR_LABELS, type Sector, type UseCase } from "@/content/use-cases"
 import { CAMERA_LABELS_VI, SECTOR_LABELS_VI, SITE_VI } from "@/content/i18n/site-vi"
 import { localizeUseCase } from "@/content/i18n/use-cases-vi"
-import { AdaptiveVisionThumbPreview } from "@/components/site/adaptive-vision-overlay"
 import { FeedSafeFrame } from "@/components/site/camera-chrome"
 import { CameraKindIcon } from "@/components/site/sight-icons"
 import { SegIndicator } from "@/components/site/motion"
+import { UseCaseRightPanel } from "@/components/site/use-case-drawer"
 import {
   TOPICS,
   getTopicMeta,
+  getUiPatternMeta,
   getUseCaseTopic,
-  getUseCaseVisionMode,
-  getVisionModeMeta,
+  getUseCaseUiPattern,
   type TopicId,
 } from "@/lib/use-case-taxonomy"
 import { useLang } from "@/lib/i18n"
@@ -30,25 +31,43 @@ const FILTERS: { id: "all" | Sector; label: string; labelVi: string; icon?: stri
 ]
 
 /**
- * Clean, airy, borderless floating gallery card (1mockup.space aesthetic)
- * with live scenario-adaptive AI vision SVG overlay inside the camera viewport.
+ * Optical monitor gallery card: crisp double-framed camera bezel, honest post-algorithm
+ * SightUI pattern pill, frosted bottom AI outcome bar, and click-to-open 50% right panel.
  */
-export function UseCaseCard({ useCase }: { useCase: UseCase }) {
+export function UseCaseCard({
+  useCase,
+  active = false,
+  onOpen,
+}: {
+  useCase: UseCase
+  active?: boolean
+  onOpen?: (uc: UseCase) => void
+}) {
   const lang = useLang()
   const vi = lang === "vi"
   const uc = localizeUseCase(useCase, lang)
   const cameraLabel = vi ? CAMERA_LABELS_VI[uc.camera] : CAMERA_LABELS[uc.camera]
   const topicMeta = getTopicMeta(getUseCaseTopic(useCase))
-  const visionMode = getUseCaseVisionMode(useCase)
-  const visionMeta = getVisionModeMeta(visionMode)
+  const patternMeta = getUiPatternMeta(getUseCaseUiPattern(useCase))
 
   return (
     <Link
       href={`/use-cases/${uc.slug}`}
       data-use-case={uc.slug}
-      className="sight-reveal-scale group flex flex-col gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+      onClick={(e) => {
+        if (!onOpen) return
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+        e.preventDefault()
+        playSound("tick")
+        onOpen(useCase)
+      }}
+      className={`sight-reveal-scale group flex flex-col gap-2.5 rounded-[22px] border p-2 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+        active
+          ? "border-[var(--sight-active)] bg-card ring-2 ring-[var(--sight-active)]/35"
+          : "border-border/75 bg-card/65 hover:border-foreground/25 hover:bg-card"
+      }`}
     >
-      <div className="relative aspect-video w-full overflow-hidden rounded-[18px] border border-border/70 bg-[#09090b]">
+      <div className="relative aspect-video w-full overflow-hidden rounded-[15px] border border-white/10 bg-[#09090b]">
         <ViewTransition name={`uc-media-${uc.slug}`} share="morph" default="none">
           <img
             src={uc.image}
@@ -58,42 +77,44 @@ export function UseCaseCard({ useCase }: { useCase: UseCase }) {
         </ViewTransition>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-black/30"
         />
-        <AdaptiveVisionThumbPreview mode={visionMode} />
         <FeedSafeFrame compact />
 
-        <span className="pointer-events-none absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#09090b]/80 px-2.5 py-1 text-[11px] font-medium text-zinc-100 ring-1 ring-white/10 backdrop-blur-md">
+        {/* Top-left: Hardware Camera Type */}
+        <span className="pointer-events-none absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#09090b]/85 px-2.5 py-1 text-[11px] font-medium text-zinc-100 ring-1 ring-white/12 backdrop-blur-md">
           <CameraKindIcon kind={uc.camera} className="size-3" />
           {uc.sector === "phone" ? `${cameraLabel} · 375×812` : cameraLabel}
         </span>
 
-        <span className="pointer-events-none absolute right-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#09090b]/80 px-2.5 py-1 font-mono text-[10px] font-medium text-zinc-100 ring-1 ring-white/15 backdrop-blur-md">
+        {/* Top-right: SightUI Post-Algorithm UI Pattern + Live Video Dot */}
+        <span className="pointer-events-none absolute right-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#09090b]/85 px-2.5 py-1 font-mono text-[10px] font-medium text-zinc-100 ring-1 ring-white/15 backdrop-blur-md">
           <span
             aria-hidden="true"
             className="size-1.5 rounded-full"
-            style={{ backgroundColor: visionMeta.accent }}
+            style={{ backgroundColor: patternMeta.accent }}
           />
-          <span>{vi ? visionMeta.shortVi : visionMeta.shortEn}</span>
+          <span>{vi ? patternMeta.shortVi : patternMeta.shortEn}</span>
           {uc.video && <Play aria-hidden="true" className="ml-0.5 size-2.5 fill-[#4ADE80] text-[#4ADE80]" />}
         </span>
 
-        <div className="pointer-events-none absolute inset-x-3 bottom-2.5 flex items-center justify-between gap-2 text-[11px] text-zinc-200">
-          <span className="line-clamp-1">{uc.withAi}</span>
+        {/* Bottom Frosted AI Decision Pill */}
+        <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 flex items-center gap-1.5 rounded-lg bg-[#09090b]/82 px-2.5 py-1.5 text-[11px] text-zinc-100 ring-1 ring-white/12 backdrop-blur-md">
+          <Sparkles aria-hidden="true" className="size-3 shrink-0 text-[#60A5FA]" />
+          <span className="line-clamp-1 font-medium">{uc.withAi}</span>
         </div>
       </div>
 
-      <div className="flex flex-col gap-1 px-0.5">
-        <div className="flex items-baseline justify-between gap-3">
+      <div className="flex flex-col gap-1 px-1.5 pb-1">
+        <div className="flex items-baseline justify-between gap-2.5">
           <h3 className="truncate text-[14.5px] font-semibold tracking-[-0.02em] text-foreground">
             {uc.title}
           </h3>
-          <span className="inline-flex shrink-0 items-center gap-1 text-[12px] font-medium text-muted-foreground transition-colors group-hover:text-foreground group-hover:underline">
-            {vi ? "Chi tiết" : "Blueprint"}
-            <ArrowRight aria-hidden="true" className="size-3" />
+          <span className="inline-flex shrink-0 items-center gap-1 text-[11.5px] font-medium text-muted-foreground transition-colors group-hover:text-foreground">
+            <PanelRightOpen aria-hidden="true" className="size-3.5" />
           </span>
         </div>
-        <div className="flex items-center justify-between gap-2 text-[12.5px] text-muted-foreground">
+        <div className="flex items-center justify-between gap-2 text-[12px] text-muted-foreground">
           <span className="truncate">{vi ? topicMeta.shortVi : topicMeta.shortEn}</span>
           <span className="shrink-0 font-mono text-[11px] tabular-nums">
             {uc.components.length} {vi ? SITE_VI.useCases.componentsCount : "components"}
@@ -115,8 +136,10 @@ export function UseCaseGallery({
 }) {
   const lang = useLang()
   const vi = lang === "vi"
+  const galleryUid = useId()
   const [filter, setFilter] = useState<"all" | Sector>("all")
   const [topic, setTopic] = useState<"all" | TopicId>("all")
+  const [selectedUc, setSelectedUc] = useState<UseCase | null>(null)
   const filterRef = useRef<HTMLDivElement | null>(null)
   const available = FILTERS.filter(
     (f) => f.id === "all" || useCases.some((u) => u.sector === f.id)
@@ -160,7 +183,7 @@ export function UseCaseGallery({
                     playSound("tick")
                     setFilter(f.id)
                   }}
-                  className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors duration-[250ms] active:scale-[0.97] ${
+                  className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors duration-[200ms] active:scale-[0.97] ${
                     selected
                       ? "border-transparent bg-primary text-primary-foreground"
                       : "border-border bg-card text-muted-foreground hover:text-foreground"
@@ -168,7 +191,9 @@ export function UseCaseGallery({
                 >
                   {f.icon && <CameraKindIcon kind={f.icon} className="size-3.5" />}
                   <span>{vi ? f.labelVi : f.label}</span>
-                  <span className="font-mono text-[10px] tabular-nums">{count}</span>
+                  <span className={`font-mono text-[10px] tabular-nums ${selected ? "text-primary-foreground" : "text-muted-foreground"}`}>
+                    {count}
+                  </span>
                 </button>
               )
             })}
@@ -186,13 +211,21 @@ export function UseCaseGallery({
                 playSound("tick")
                 setTopic("all")
               }}
-              className={`inline-flex h-8 items-center rounded-full border px-3 text-xs font-medium transition-colors ${
+              className={`relative inline-flex h-8 items-center rounded-full border px-3 text-xs font-medium transition-colors ${
                 topic === "all"
-                  ? "border-foreground bg-foreground text-background"
+                  ? "border-transparent text-background"
                   : "border-border bg-card text-muted-foreground hover:text-foreground"
               }`}
             >
-              {vi ? "Mọi chủ đề" : "All topics"}
+              {topic === "all" && (
+                <motion.span
+                  layoutId={`${galleryUid}-topic-pill`}
+                  aria-hidden="true"
+                  transition={{ type: "spring", stiffness: 440, damping: 32 }}
+                  className="absolute inset-0 rounded-full bg-foreground"
+                />
+              )}
+              <span className="relative z-10">{vi ? "Mọi chủ đề" : "All topics"}</span>
             </button>
             {availableTopics.map((t) => {
               const active = topic === t.id
@@ -205,13 +238,21 @@ export function UseCaseGallery({
                     playSound("tick")
                     setTopic(t.id)
                   }}
-                  className={`inline-flex h-8 items-center rounded-full border px-3 text-xs font-medium transition-colors ${
+                  className={`relative inline-flex h-8 items-center rounded-full border px-3 text-xs font-medium transition-colors ${
                     active
-                      ? "border-foreground bg-foreground text-background"
+                      ? "border-transparent text-background"
                       : "border-border bg-card text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {vi ? t.shortVi : t.shortEn}
+                  {active && (
+                    <motion.span
+                      layoutId={`${galleryUid}-topic-pill`}
+                      aria-hidden="true"
+                      transition={{ type: "spring", stiffness: 440, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-foreground"
+                    />
+                  )}
+                  <span className="relative z-10">{vi ? t.shortVi : t.shortEn}</span>
                 </button>
               )
             })}
@@ -219,11 +260,24 @@ export function UseCaseGallery({
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-x-5 gap-y-8 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-x-5 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
         {shown.map((u) => (
-          <UseCaseCard key={u.slug} useCase={u} />
+          <UseCaseCard
+            key={u.slug}
+            useCase={u}
+            active={selectedUc?.slug === u.slug}
+            onOpen={setSelectedUc}
+          />
         ))}
       </div>
+
+      <UseCaseRightPanel
+        useCase={selectedUc}
+        items={shown}
+        isLive
+        onSelect={setSelectedUc}
+        onClose={() => setSelectedUc(null)}
+      />
     </div>
   )
 }

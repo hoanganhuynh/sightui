@@ -24,11 +24,36 @@ test.describe("use case blueprints", () => {
     await expect(page.locator("[data-use-case]")).toHaveCount(phoneCount)
   })
 
-  test("scenario-adaptive vision overlay renders tailored mode and switches live", async ({ page }) => {
-    await page.goto("/use-cases/factory-quality-control")
-    await expect(page.locator('[data-adaptive-vision="laser-contour"]')).toBeVisible()
-    await page.getByRole("button", { name: "3D Grid Mesh" }).click()
-    await expect(page.locator('[data-adaptive-vision="mesh-3d"]')).toBeVisible()
+  test("clicking any use case opens a 50%-width right slide-over panel with live UI and JSON tab", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await page.goto("/use-cases")
+    await page.locator('[data-use-case="factory-quality-control"]').click()
+
+    const drawer = page.locator('dialog[data-right-panel="50%"][open]')
+    await expect(drawer).toBeVisible()
+    await expect(drawer).toHaveAttribute("data-active-slug", "factory-quality-control")
+    expect(page.url()).toContain("case=factory-quality-control")
+
+    await expect
+      .poll(async () =>
+        drawer.evaluate((el) => {
+          const r = el.getBoundingClientRect()
+          return { width: Math.round(r.width), right: Math.round(r.right) }
+        })
+      )
+      .toEqual({ width: 640, right: 1280 })
+
+    await drawer.getByRole("button", { name: /AI Agent · JSON/i }).click()
+    await expect(drawer.locator("pre code")).toContainText("factory-quality-control")
+    await drawer.getByRole("button", { name: "User UI" }).click()
+
+    await drawer.getByRole("button", { name: "Next blueprint" }).click()
+    await expect(drawer).not.toHaveAttribute("data-active-slug", "factory-quality-control")
+
+    await drawer.getByRole("button", { name: "Close panel" }).click()
+    await expect(drawer).toBeHidden()
   })
 
   test("ecommerce packing check renders semantic item icons in video badges, live strip, and checklist", async ({
@@ -127,7 +152,7 @@ test.describe("use case blueprints", () => {
       expect(overlaps, `Overlapping detection labels on ${route}`).toBe(0)
     }
 
-    // 4. Shared-element card transition navigates smoothly via SPA + ViewTransition when supported
+    // 4. Card opens 50% right panel smoothly, and "Full page" navigates via SPA + ViewTransition
     await page.goto("/use-cases")
     await page.evaluate(() => {
       const orig = document.startViewTransition?.bind(document)
@@ -142,6 +167,9 @@ test.describe("use case blueprints", () => {
       }
     })
     await page.locator('[data-use-case="smart-traffic-signals"]').click()
+    const drawer = page.locator('dialog[data-right-panel="50%"][open]')
+    await expect(drawer).toBeVisible()
+    await drawer.getByRole("link", { name: /Full page/ }).click()
     await page.waitForURL("**/use-cases/smart-traffic-signals")
     const navStats = await page.evaluate(() => ({
       spaAlive: (window as Window & { __spaAlive?: boolean }).__spaAlive ?? false,

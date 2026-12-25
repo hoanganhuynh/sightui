@@ -40,7 +40,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-slab",
-        "label": "worker \u00b7 PPE ok",
+        "label": "L.V. Hung #108 \u00b7 7h20m",
         "confidence": 0.94,
         "box": [
           0.498,
@@ -89,7 +89,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-slab",
-        "label": "worker \u00b7 PPE ok",
+        "label": "L.V. Hung #108 \u00b7 7h20m",
         "confidence": 0.94,
         "box": [
           0.4934,
@@ -138,7 +138,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-slab",
-        "label": "worker \u00b7 PPE ok",
+        "label": "L.V. Hung #108 \u00b7 7h20m",
         "confidence": 0.94,
         "box": [
           0.4888,
@@ -187,7 +187,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-slab",
-        "label": "worker \u00b7 PPE ok",
+        "label": "L.V. Hung #108 \u00b7 7h20m",
         "confidence": 0.94,
         "box": [
           0.4842,
@@ -236,7 +236,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-slab",
-        "label": "worker \u00b7 PPE ok",
+        "label": "L.V. Hung #108 \u00b7 7h20m",
         "confidence": 0.94,
         "box": [
           0.4796,
@@ -285,7 +285,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-road",
-        "label": "worker \u00b7 PPE ok",
+        "label": "L.V. Hung #108 \u00b7 7h20m",
         "confidence": 0.92,
         "box": [
           0.6144,
@@ -334,7 +334,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-road",
-        "label": "worker \u00b7 PPE ok",
+        "label": "L.V. Hung #108 \u00b7 7h20m",
         "confidence": 0.92,
         "box": [
           0.6077,
@@ -383,7 +383,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-road",
-        "label": "worker \u00b7 PPE ok",
+        "label": "L.V. Hung #108 \u00b7 7h20m",
         "confidence": 0.92,
         "box": [
           0.6006,
@@ -432,7 +432,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-road",
-        "label": "worker \u00b7 PPE ok",
+        "label": "L.V. Hung #108 \u00b7 7h20m",
         "confidence": 0.92,
         "box": [
           0.5934,
@@ -481,7 +481,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-road",
-        "label": "worker \u00b7 PPE ok",
+        "label": "L.V. Hung #108 \u00b7 7h20m",
         "confidence": 0.92,
         "box": [
           0.5863,
@@ -530,7 +530,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-road",
-        "label": "worker \u00b7 PPE ok",
+        "label": "L.V. Hung #108 \u00b7 7h20m",
         "confidence": 0.92,
         "box": [
           0.5792,
@@ -579,7 +579,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-road",
-        "label": "worker \u00b7 PPE ok",
+        "label": "L.V. Hung #108 \u00b7 7h20m",
         "confidence": 0.92,
         "box": [
           0.572,
@@ -628,7 +628,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-road",
-        "label": "worker \u00b7 PPE ok",
+        "label": "L.V. Hung #108 \u00b7 7h20m",
         "confidence": 0.92,
         "box": [
           0.5635,
@@ -677,7 +677,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-road",
-        "label": "worker \u00b7 PPE ok",
+        "label": "L.V. Hung #108 \u00b7 7h20m",
         "confidence": 0.92,
         "box": [
           0.5551,
@@ -726,7 +726,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-road",
-        "label": "worker \u00b7 PPE ok",
+        "label": "L.V. Hung #108 \u00b7 7h20m",
         "confidence": 0.92,
         "box": [
           0.5465,
@@ -775,7 +775,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "worker-road",
-        "label": "worker \u00b7 PPE ok",
+        "label": "L.V. Hung #108 \u00b7 7h20m",
         "confidence": 0.92,
         "box": [
           0.538,
@@ -1118,7 +1118,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "welder-1",
-        "label": "welder \u00b7 crane zone",
+        "label": "L.V. Hung #108 \u00b7 crane alert",
         "confidence": 0.94,
         "box": [
           0.504,
@@ -1167,7 +1167,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "welder-1",
-        "label": "welder \u00b7 crane zone",
+        "label": "L.V. Hung #108 \u00b7 crane alert",
         "confidence": 0.94,
         "box": [
           0.5111,
@@ -1216,7 +1216,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "welder-1",
-        "label": "welder \u00b7 crane zone",
+        "label": "L.V. Hung #108 \u00b7 crane alert",
         "confidence": 0.94,
         "box": [
           0.518,
@@ -1265,7 +1265,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "welder-1",
-        "label": "welder \u00b7 crane zone",
+        "label": "L.V. Hung #108 \u00b7 crane alert",
         "confidence": 0.94,
         "box": [
           0.525,
@@ -1314,7 +1314,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "welder-1",
-        "label": "welder \u00b7 crane zone",
+        "label": "L.V. Hung #108 \u00b7 crane alert",
         "confidence": 0.94,
         "box": [
           0.5321,
@@ -1363,7 +1363,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "welder-1",
-        "label": "welder \u00b7 crane zone",
+        "label": "L.V. Hung #108 \u00b7 crane alert",
         "confidence": 0.94,
         "box": [
           0.539,
@@ -1412,7 +1412,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "welder-1",
-        "label": "welder \u00b7 crane zone",
+        "label": "L.V. Hung #108 \u00b7 crane alert",
         "confidence": 0.94,
         "box": [
           0.546,
@@ -1461,7 +1461,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "welder-1",
-        "label": "welder \u00b7 crane zone",
+        "label": "L.V. Hung #108 \u00b7 crane alert",
         "confidence": 0.94,
         "box": [
           0.5464,
@@ -1510,7 +1510,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "welder-1",
-        "label": "welder \u00b7 crane zone",
+        "label": "L.V. Hung #108 \u00b7 crane alert",
         "confidence": 0.94,
         "box": [
           0.5468,
@@ -1559,7 +1559,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "welder-1",
-        "label": "welder \u00b7 crane zone",
+        "label": "L.V. Hung #108 \u00b7 crane alert",
         "confidence": 0.94,
         "box": [
           0.5472,
@@ -1608,7 +1608,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "welder-1",
-        "label": "welder \u00b7 crane zone",
+        "label": "L.V. Hung #108 \u00b7 crane alert",
         "confidence": 0.94,
         "box": [
           0.5476,
@@ -1657,7 +1657,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "welder-1",
-        "label": "welder \u00b7 crane zone",
+        "label": "L.V. Hung #108 \u00b7 crane alert",
         "confidence": 0.94,
         "box": [
           0.548,
@@ -1706,7 +1706,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "welder-1",
-        "label": "welder \u00b7 crane zone",
+        "label": "L.V. Hung #108 \u00b7 crane alert",
         "confidence": 0.94,
         "box": [
           0.5482,
@@ -1755,7 +1755,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "welder-1",
-        "label": "welder \u00b7 crane zone",
+        "label": "L.V. Hung #108 \u00b7 crane alert",
         "confidence": 0.94,
         "box": [
           0.5483,
@@ -1804,7 +1804,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "welder-1",
-        "label": "welder \u00b7 crane zone",
+        "label": "L.V. Hung #108 \u00b7 crane alert",
         "confidence": 0.94,
         "box": [
           0.5485,
@@ -1853,7 +1853,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "welder-1",
-        "label": "welder \u00b7 crane zone",
+        "label": "L.V. Hung #108 \u00b7 crane alert",
         "confidence": 0.94,
         "box": [
           0.5486,
@@ -1902,7 +1902,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "welder-1",
-        "label": "welder \u00b7 crane zone",
+        "label": "L.V. Hung #108 \u00b7 crane alert",
         "confidence": 0.94,
         "box": [
           0.5488,
@@ -1951,7 +1951,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "welder-1",
-        "label": "welder \u00b7 crane zone",
+        "label": "L.V. Hung #108 \u00b7 crane alert",
         "confidence": 0.94,
         "box": [
           0.5489,
@@ -2000,7 +2000,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "welder-1",
-        "label": "welder \u00b7 crane zone",
+        "label": "L.V. Hung #108 \u00b7 crane alert",
         "confidence": 0.94,
         "box": [
           0.5491,
@@ -2049,7 +2049,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "welder-1",
-        "label": "welder \u00b7 crane zone",
+        "label": "L.V. Hung #108 \u00b7 crane alert",
         "confidence": 0.94,
         "box": [
           0.5492,
@@ -2098,7 +2098,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "welder-1",
-        "label": "welder \u00b7 crane zone",
+        "label": "L.V. Hung #108 \u00b7 crane alert",
         "confidence": 0.94,
         "box": [
           0.5494,
@@ -2147,7 +2147,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "welder-1",
-        "label": "welder \u00b7 crane zone",
+        "label": "L.V. Hung #108 \u00b7 crane alert",
         "confidence": 0.94,
         "box": [
           0.5495,
@@ -2196,7 +2196,7 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "welder-1",
-        "label": "welder \u00b7 crane zone",
+        "label": "L.V. Hung #108 \u00b7 crane alert",
         "confidence": 0.94,
         "box": [
           0.5497,

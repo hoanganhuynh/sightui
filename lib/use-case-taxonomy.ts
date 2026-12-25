@@ -8,14 +8,6 @@ export type TopicId =
   | "lifestyle-ar"
   | "automotive-fleet"
 
-export type VisionModeId =
-  | "mesh-3d"
-  | "laser-contour"
-  | "pose-trajectory"
-  | "zone-thermal"
-  | "ar-spatial"
-  | "lidar-corridor"
-
 export type TopicMeta = {
   id: TopicId
   labelEn: string
@@ -24,17 +16,6 @@ export type TopicMeta = {
   shortVi: string
   descriptionEn: string
   descriptionVi: string
-}
-
-export type VisionModeMeta = {
-  id: VisionModeId
-  labelEn: string
-  shortEn: string
-  labelVi: string
-  shortVi: string
-  accent: string
-  taglineEn: string
-  taglineVi: string
 }
 
 export const TOPICS: TopicMeta[] = [
@@ -94,69 +75,6 @@ export const TOPICS: TopicMeta[] = [
   },
 ]
 
-export const VISION_MODES: VisionModeMeta[] = [
-  {
-    id: "laser-contour",
-    labelEn: "Laser Scan & Contour Outline",
-    shortEn: "Laser & Contour",
-    labelVi: "Quét Laser & Viền bề mặt",
-    shortVi: "Quét Laser & Viền",
-    accent: "#38BDF8",
-    taglineEn: "Sweeping optical beam + pixel-hugging defect & micro-surface contour.",
-    taglineVi: "Tia quét quang học kết hợp đường viền bám sát vết lỗi, tem mác hoặc tổn thương.",
-  },
-  {
-    id: "mesh-3d",
-    labelEn: "3D Grid Mesh & Volume",
-    shortEn: "3D Grid Mesh",
-    labelVi: "Lưới 3D & Đo thể tích",
-    shortVi: "Lưới 3D",
-    accent: "#A78BFA",
-    taglineEn: "Warped perspective wireframe mesh, depth planes, and architectural rulers.",
-    taglineVi: "Lưới không gian 3D biến dạng theo bề mặt vật thể kèm thước đo kích thước/thể tích.",
-  },
-  {
-    id: "pose-trajectory",
-    labelEn: "Pose Skeleton & Trajectory Arc",
-    shortEn: "Pose & Arc",
-    labelVi: "Khung xương & Quỹ đạo",
-    shortVi: "Khung xương & Quỹ đạo",
-    accent: "#34D399",
-    taglineEn: "Articulated joint vectors, live angle protractors, and motion velocity ribbons.",
-    taglineVi: "Khớp xương chuyển động, thước đo góc gập khớp và dải quỹ đạo tốc độ thực.",
-  },
-  {
-    id: "zone-thermal",
-    labelEn: "Spatial Zone, Flow & Thermal",
-    shortEn: "Zone & Thermal",
-    labelVi: "Vùng đa giác, Luồng & Nhiệt",
-    shortVi: "Vùng & Nhiệt",
-    accent: "#FBBF24",
-    taglineEn: "Perspective floor polygons, dwell/thermal radar ripples, and crowd flow vectors.",
-    taglineVi: "Đa giác khoanh vùng sàn, sóng radar nhiệt độ/mật độ và vector luồng di chuyển.",
-  },
-  {
-    id: "ar-spatial",
-    labelEn: "AR Spatial Pointer & Halo",
-    shortEn: "AR Spatial",
-    labelVi: "Chỉ dẫn AR không gian",
-    shortVi: "Chỉ dẫn AR",
-    accent: "#60A5FA",
-    taglineEn: "Target-locked halo rings, 3D action vectors, and tethered spatial callout pins.",
-    taglineVi: "Vòng khóa mục tiêu, mũi tên thao tác AR trực tiếp và ghim chú thích không gian.",
-  },
-  {
-    id: "lidar-corridor",
-    labelEn: "Path Corridor & Distance Radar",
-    shortEn: "Path Corridor",
-    labelVi: "Hành lang tự hành & Cự ly",
-    shortVi: "Hành lang & Cự ly",
-    accent: "#2DD4BF",
-    taglineEn: "Forward clearance trapezoid, animated distance chevrons, and range horizons.",
-    taglineVi: "Hành lang di chuyển an toàn phía trước kèm vạch cự ly và mũi tên dẫn hướng.",
-  },
-]
-
 const SLUG_TOPIC: Record<string, TopicId> = {
   // Retail, F&B & Warehouse
   "retail-store-operations": "retail-fnb",
@@ -211,82 +129,94 @@ const SLUG_TOPIC: Record<string, TopicId> = {
   "glasses-sign-translation": "lifestyle-ar",
 }
 
-const SLUG_VISION: Record<string, VisionModeId> = {
-  // 3D Grid Mesh & Volume
-  "meal-3d-calorie-scan": "mesh-3d",
-  "interior-ar-floorplan": "mesh-3d",
-  "declutter-space-planner": "mesh-3d",
-  "resale-pricing-listing": "mesh-3d",
-  "hotel-room-inspection": "mesh-3d",
-  "apartment-defect-inspection": "mesh-3d",
-  "construction-safety-progress": "mesh-3d",
-  "pothole-flood-depth": "mesh-3d",
-  "rental-exterior-360-diff": "mesh-3d",
+export type UiPatternId =
+  | "triage"
+  | "checklist"
+  | "vlm-answer"
+  | "supervise"
+  | "glance"
+  | "redact"
 
-  // Laser Scan & Contour Outline
-  "factory-quality-control": "laser-contour",
-  "luxury-auth-check": "laser-contour",
-  "orchard-crop-doctor": "laser-contour",
-  "insurance-60s-claim": "laser-contour",
-  "clinic-treatment-tracking": "laser-contour",
-  "skin-nail-health-tracker": "laser-contour",
-  "drone-solar-inspection": "laser-contour",
-  "ecommerce-packing-check": "laser-contour",
-  "paper-ledger-ocr": "laser-contour",
+export type UiPatternMeta = {
+  id: UiPatternId
+  labelEn: string
+  shortEn: string
+  labelVi: string
+  shortVi: string
+  accent: string
+}
 
-  // Pose Skeleton & Trajectory Arc
-  "home-gym-coach": "pose-trajectory",
-  "physio-rehab-coach": "pose-trajectory",
-  "racket-swing-analyzer": "pose-trajectory",
-  "sports-ai-referee": "pose-trajectory",
-  "vocational-training-coach": "pose-trajectory",
-  "presentation-speech-coach": "pose-trajectory",
-  "music-instrument-tutor": "pose-trajectory",
-  "senior-care-virtual-nurse": "pose-trajectory",
-  "pet-health-watch": "pose-trajectory",
-  "cabin-drowsy-medical-alert": "pose-trajectory",
-  "gesture-gaze-cabin-control": "pose-trajectory",
-  "novice-driver-trip-coach": "pose-trajectory",
+export const UI_PATTERNS: UiPatternMeta[] = [
+  {
+    id: "triage",
+    labelEn: "Incident & Triage Alert",
+    shortEn: "Triage HUD",
+    labelVi: "Cảnh báo & Điều phối",
+    shortVi: "Cảnh báo AI",
+    accent: "#38BDF8",
+  },
+  {
+    id: "checklist",
+    labelEn: "Guided Capture & Checklist",
+    shortEn: "Step Checklist",
+    labelVi: "Khung dẫn & Checklist",
+    shortVi: "Checklist",
+    accent: "#4ADE80",
+  },
+  {
+    id: "vlm-answer",
+    labelEn: "VLM Scene Summary & Q&A",
+    shortEn: "VLM Summary",
+    labelVi: "Tóm tắt & Hỏi đáp VLM",
+    shortVi: "Hỏi đáp VLM",
+    accent: "#A78BFA",
+  },
+  {
+    id: "supervise",
+    labelEn: "Human-in-the-Loop Approval",
+    shortEn: "Operator Loop",
+    labelVi: "Giám sát & Phê duyệt",
+    shortVi: "Phê duyệt",
+    accent: "#2DD4BF",
+  },
+  {
+    id: "glance",
+    labelEn: "Hands-Free Glance Cue",
+    shortEn: "Glance HUD",
+    labelVi: "HUD Liếc Nhanh",
+    shortVi: "HUD Liếc",
+    accent: "#FBBF24",
+  },
+  {
+    id: "redact",
+    labelEn: "Privacy Redact & Audit Log",
+    shortEn: "Redact & Log",
+    labelVi: "Ẩn danh & Nhật ký",
+    shortVi: "Ẩn danh",
+    accent: "#F472B6",
+  },
+]
 
-  // Spatial Zone, Flow & Thermal
-  "smart-traffic-signals": "zone-thermal",
-  "natural-language-security": "zone-thermal",
-  "retail-store-operations": "zone-thermal",
-  "fnb-loss-control": "zone-thermal",
-  "ev-parking-fire-watch": "zone-thermal",
-  "kitchen-hygiene-waste": "zone-thermal",
-  "child-pet-cabin-check": "zone-thermal",
-  "cabin-comfort-auto-tune": "zone-thermal",
-  "sentry-smart-guard": "zone-thermal",
-  "valet-garage-guard": "zone-thermal",
-  "rideshare-driver-sos": "zone-thermal",
-  "rideshare-lost-item-scan": "zone-thermal",
-  "crowd-curb-parking-map": "zone-thermal",
+export function getUseCaseUiPattern(uc: Pick<UseCase, "scene">): UiPatternId {
+  switch (uc.scene.type) {
+    case "capture":
+      return "checklist"
+    case "answer":
+      return "vlm-answer"
+    case "machine":
+      return "supervise"
+    case "glance":
+      return "glance"
+    case "privacy":
+    case "events":
+      return "redact"
+    default:
+      return "triage"
+  }
+}
 
-  // AR Spatial Pointer & Halo
-  "appliance-repair-coach": "ar-spatial",
-  "fridge-recipe-waste": "ar-spatial",
-  "grocery-health-ar": "ar-spatial",
-  "field-voice-site-report": "ar-spatial",
-  "ar-tour-guide": "ar-spatial",
-  "ai-photo-director": "ar-spatial",
-  "kids-living-encyclopedia": "ar-spatial",
-  "ai-mirror-stylist": "ar-spatial",
-  "lego-boardgame-ar": "ar-spatial",
-  "glasses-sign-translation": "ar-spatial",
-  "basement-pillar-memory": "ar-spatial",
-  "roadtrip-vlog-highlight": "ar-spatial",
-
-  // Path Corridor & Distance Radar
-  "warehouse-robot-supervision": "lidar-corridor",
-  "fleet-driver-safety": "lidar-corridor",
-  "street-privacy-monitoring": "lidar-corridor",
-  "predictive-cutin-blindspot": "lidar-corridor",
-  "time-gated-traffic-signs": "lidar-corridor",
-  "parking-360-narrow-alley": "lidar-corridor",
-  "night-fog-vision-boost": "lidar-corridor",
-  "auto-crash-reconstruction": "lidar-corridor",
-  "ubi-driving-behavior-score": "lidar-corridor",
+export function getUiPatternMeta(id: UiPatternId): UiPatternMeta {
+  return UI_PATTERNS.find((p) => p.id === id) ?? UI_PATTERNS[0]
 }
 
 export function getUseCaseTopic(uc: Pick<UseCase, "slug" | "sector">): TopicId {
@@ -295,12 +225,4 @@ export function getUseCaseTopic(uc: Pick<UseCase, "slug" | "sector">): TopicId {
 
 export function getTopicMeta(id: TopicId): TopicMeta {
   return TOPICS.find((t) => t.id === id) ?? TOPICS[0]
-}
-
-export function getUseCaseVisionMode(uc: Pick<UseCase, "slug">): VisionModeId {
-  return SLUG_VISION[uc.slug] ?? "zone-thermal"
-}
-
-export function getVisionModeMeta(id: VisionModeId): VisionModeMeta {
-  return VISION_MODES.find((m) => m.id === id) ?? VISION_MODES[0]
 }

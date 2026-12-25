@@ -33,7 +33,7 @@ type MeasuredSizes = {
 }
 
 const ANOMALY_RE =
-  /\b(missing|uncapped|no cap|defect|fault|crack|cracked|dent|scratch|leak|sparks|hot-work|fire|alert|bare hand|damp|stain|overdue)\b/i
+  /\b(missing|missed|unscanned|low stock|uncapped|no cap|defect|fault|crack|cracked|dent|scratch|leak|sparks|hot-work|fire|alert|bare hand|damp|stain|overdue)\b/i
 
 type GlyphKind =
   | "shirt"
@@ -65,7 +65,7 @@ function inferGlyphKind(rawLabel: string): GlyphKind {
   if (/(phone case|clear case|iphone|phone|charger|tablet|pos\b|screen|cable|laptop|monitor)/.test(s)) {
     return "phone"
   }
-  if (/(tote|gift|bag|purse|handbag|suitcase|leather|stitch|buckle|wallet|backpack)/.test(s)) {
+  if (/(tote|gift|bag|cart|basket|items|purse|handbag|suitcase|leather|stitch|buckle|wallet|backpack)/.test(s)) {
     return "bag"
   }
   if (/(chess|pawn|knight|king|queen|boardgame|fen\b|brick|lego)/.test(s)) {
@@ -426,10 +426,10 @@ export function DetectionOverlay({
           const badgeText = labelParts.join(" ")
           const hasIcon = showIcon && badgeText.length > 0
           const iconLead = hasIcon ? 15 : 0
-          const badgeWidth = Math.max(24, badgeText.length * 6.8 + 12 + iconLead)
-          const badgeHeight = 20
+          const badgeWidth = Math.max(26, badgeText.length * 6.8 + 15 + iconLead)
+          const badgeHeight = 21
           const badgeX = Math.max(0, Math.min(r.x, Math.max(0, sizes.view.width - badgeWidth)))
-          const badgeY = r.y >= badgeHeight + 2 ? r.y - badgeHeight - 2 : r.y + 2
+          const badgeY = r.y >= badgeHeight + 3 ? r.y - badgeHeight - 3 : r.y + 3
           const glyphKind = hasIcon ? inferGlyphKind(d.label) : "reticle"
 
           return (
@@ -489,21 +489,21 @@ export function DetectionOverlay({
                 y={r.y}
                 width={r.width}
                 height={r.height}
-                fill="transparent"
+                rx={2}
+                fill={iconColor}
+                fillOpacity={isSelected ? 0.1 : isLow || isAnomaly ? 0.075 : 0.035}
                 stroke={useCorners ? "none" : strokeColor}
-                strokeWidth={strokeWidth}
+                strokeOpacity={isSelected ? 0.9 : 0.52}
+                strokeWidth={strokeWidth * 0.9}
                 strokeDasharray={(isLow || isAnomaly) && !useCorners ? "5 4" : undefined}
               />
-              {useCorners && (
-                <path
-                  d={cornersPath(r)}
-                  fill="none"
-                  stroke={strokeColor}
-                  strokeWidth={Math.max(strokeWidth, isSelected ? 2 : strokeWidth)}
-                  strokeDasharray={isLow || isAnomaly ? "5 4" : undefined}
-                  strokeLinecap="square"
-                />
-              )}
+              <path
+                d={cornersPath(r)}
+                fill="none"
+                stroke={strokeColor}
+                strokeWidth={Math.max(1.85, isSelected ? strokeWidth + 0.8 : strokeWidth + 0.4)}
+                strokeLinecap="square"
+              />
               {badgeText.length > 0 && (
                 <g data-badge="" className="pointer-events-none">
                   <rect
@@ -511,33 +511,41 @@ export function DetectionOverlay({
                     y={badgeY}
                     width={badgeWidth}
                     height={badgeHeight}
-                    rx={4.5}
-                    fill="#121212"
-                    fillOpacity={0.93}
+                    rx={5.5}
+                    fill="#09090B"
+                    fillOpacity={0.92}
                     stroke={
                       isSelected
                         ? strokeColor
-                        : isAnomaly
-                          ? "rgba(251,191,36,0.45)"
-                          : "rgba(255,255,255,0.14)"
+                        : isAnomaly || isLow
+                          ? "rgba(251,191,36,0.55)"
+                          : "rgba(255,255,255,0.18)"
                     }
-                    strokeWidth={0.85}
+                    strokeWidth={0.9}
+                  />
+                  <rect
+                    x={badgeX + 2.5}
+                    y={badgeY + 4.5}
+                    width={2}
+                    height={badgeHeight - 9}
+                    rx={1}
+                    fill={iconColor}
                   />
                   {hasIcon && (
                     <g
                       data-badge-icon={glyphKind}
-                      transform={`translate(${(badgeX + 5).toFixed(1)} ${(badgeY + 4.25).toFixed(1)}) scale(0.48)`}
+                      transform={`translate(${(badgeX + 7).toFixed(1)} ${(badgeY + 4.75).toFixed(1)}) scale(0.48)`}
                     >
                       {renderGlyphSvg(glyphKind, iconColor)}
                     </g>
                   )}
                   <text
-                    x={badgeX + 6 + iconLead}
-                    y={badgeY + 13.5}
-                    fill={isLow || isAnomaly ? "#FBBF24" : isSelected ? "#60A5FA" : "#EDEDED"}
+                    x={badgeX + 8.5 + iconLead}
+                    y={badgeY + 14.2}
+                    fill={isLow || isAnomaly ? "#FBBF24" : isSelected ? "#93C5FD" : "#F4F4F5"}
                     fontSize={11}
                     fontWeight={500}
-                    fontFamily="Inter, ui-sans-serif, system-ui, sans-serif"
+                    fontFamily="var(--font-sans), Inter, ui-sans-serif, system-ui, sans-serif"
                     style={{ fontVariantNumeric: "tabular-nums" }}
                   >
                     {badgeText}

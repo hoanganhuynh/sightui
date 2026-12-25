@@ -125,6 +125,23 @@
   body {
     @apply bg-background text-foreground text-[15px] leading-relaxed selection:bg-foreground selection:text-background;
   }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+.sight-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.sight-no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .sight-surface {
@@ -156,72 +173,65 @@ dialog.sight-dialog::backdrop {
   background-size: 18px 18px;
 }
 
-/* Scenario-adaptive AI Vision SVG motion primitives */
-@media (prefers-reduced-motion: no-preference) {
-  .sight-vision-laser {
-    animation: sight-laser-sweep 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
-  }
-  .sight-vision-dash {
-    animation: sight-dash-flow 1.8s linear infinite;
-  }
-  .sight-vision-pulse {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: sight-radar-pulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  }
-  .sight-vision-chevron {
-    animation: sight-chevron-flow 1.5s ease-in-out infinite;
-  }
-  .sight-vision-mesh {
-    animation: sight-mesh-breathe 3.6s ease-in-out infinite;
+/* 50%-width right slide-over inspector drawer (native top-layer <dialog>) */
+dialog.sight-right-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: 100vw;
+  max-width: 100vw;
+  background: transparent;
+  color: inherit;
+  overscroll-behavior: contain;
+}
+
+@media (min-width: 1024px) {
+  dialog.sight-right-drawer {
+    width: 50vw;
+    max-width: 50vw;
   }
 }
 
-@keyframes sight-laser-sweep {
+dialog.sight-right-drawer::backdrop {
+  background-color: rgba(9, 9, 11, 0.48);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.sight-right-drawer[open] {
+    animation: sight-right-drawer-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .sight-macro-sweep {
+    animation: sight-macro-sweep-y 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+  }
+}
+
+@keyframes sight-macro-sweep-y {
   0% {
-    transform: translateY(0px);
-    opacity: 0.75;
+    transform: translateY(-10px);
+    opacity: 0.72;
   }
   100% {
-    transform: translateY(340px);
-    opacity: 1;
+    transform: translateY(155px);
+    opacity: 0.98;
   }
 }
 
-@keyframes sight-dash-flow {
+@keyframes sight-right-drawer-in {
+  from {
+    opacity: 0.7;
+    transform: translateX(100%);
+  }
   to {
-    stroke-dashoffset: -32;
-  }
-}
-
-@keyframes sight-radar-pulse {
-  0%, 100% {
-    transform: scale(0.94);
-    opacity: 0.95;
-  }
-  50% {
-    transform: scale(1.1);
-    opacity: 0.55;
-  }
-}
-
-@keyframes sight-chevron-flow {
-  0%, 100% {
-    opacity: 0.35;
-    transform: translateY(8px);
-  }
-  50% {
     opacity: 1;
-    transform: translateY(-6px);
-  }
-}
-
-@keyframes sight-mesh-breathe {
-  0%, 100% {
-    opacity: 0.82;
-  }
-  50% {
-    opacity: 1;
+    transform: translateX(0);
   }
 }
 
@@ -347,12 +357,129 @@ input[type="checkbox"].sight-checkbox:focus-visible {
   outline-offset: 2px;
 }
 
+.sight-fire-vignette {
+  box-shadow:
+    inset 0 0 0 2px rgba(248, 113, 113, 0.85),
+    inset 0 0 54px rgba(220, 38, 38, 0.55);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .sight-live-pulse {
     animation: sight-pulse 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   }
   .sight-panel-enter {
     animation: sight-fade-up 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .sight-phase-scanbar {
+    animation: sight-phase-scan 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  .sight-fire-vignette {
+    animation: sight-fire-alert 1.15s ease-in-out infinite;
+  }
+  .sight-3d-scan-beam {
+    animation: sight-3d-beam-sweep 3.4s cubic-bezier(0.42, 0, 0.25, 1) infinite alternate;
+  }
+  .sight-3d-radar-wave {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: sight-3d-radar-expand 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .sight-3d-node-ripple {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sight-3d-ripple 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+}
+
+/* Balanced responsive page containers — full-bleed hairlines, bounded readable grids */
+.sight-container {
+  width: 100%;
+  max-width: 82rem; /* 1312px */
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.sight-container-wide {
+  width: 100%;
+  max-width: 90rem; /* 1440px */
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .sight-container,
+  .sight-container-wide {
+    padding-inline: 1.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sight-container,
+  .sight-container-wide {
+    padding-inline: 2.5rem;
+  }
+}
+
+@keyframes sight-3d-beam-sweep {
+  0% {
+    transform: translateY(-28%);
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(34%);
+    opacity: 0.76;
+  }
+}
+
+@keyframes sight-3d-radar-expand {
+  0% {
+    transform: scale(0.32);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+}
+
+@keyframes sight-3d-ripple {
+  0%, 100% {
+    transform: scale(0.88);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.38);
+    opacity: 0.14;
+  }
+}
+
+@keyframes sight-phase-scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(420px);
+    opacity: 0.2;
+  }
+}
+
+@keyframes sight-fire-alert {
+  0%, 100% {
+    box-shadow:
+      inset 0 0 0 2px rgba(248, 113, 113, 0.95),
+      inset 0 0 64px rgba(239, 68, 68, 0.68);
+  }
+  50% {
+    box-shadow:
+      inset 0 0 0 1.5px rgba(248, 113, 113, 0.45),
+      inset 0 0 24px rgba(220, 38, 38, 0.24);
   }
 }
 

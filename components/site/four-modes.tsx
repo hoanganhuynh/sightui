@@ -40,7 +40,8 @@ export function FourModesSection() {
   }
 
   return (
-    <section className="w-full px-4 py-14 sm:px-8 lg:px-12">
+    <section className="w-full border-t border-border/60 py-14">
+      <div className="sight-container">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
           <h2 className="text-2xl font-medium tracking-[-0.02em] text-foreground sm:text-3xl">
@@ -142,6 +143,7 @@ export function FourModesSection() {
         <div className="min-w-0">
           <ComponentPreview slug={MODE_SPOTLIGHT[activeMode.id]} />
         </div>
+      </div>
       </div>
     </section>
   )

@@ -37,7 +37,7 @@ export function ComponentsIndexView() {
     filter === "all" ? MODE_GROUPS : MODE_GROUPS.filter((g) => g.mode === filter)
 
   return (
-    <div className="w-full px-4 py-8 sm:px-8 lg:px-12">
+    <div className="sight-container-wide py-8">
       <div className="grid grid-cols-1 gap-8 md:grid-cols-[240px_minmax(0,1fr)]">
         <aside className="hidden min-w-0 md:block md:border-r md:border-border/70 md:pr-5">
           <DocsSidebar current="/components" />
@@ -133,7 +133,7 @@ export function ComponentsIndexView() {
                       {items.length} {unitLabel}
                     </span>
                   </div>
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
                     {items.map((doc) => (
                       <ComponentCard key={doc.slug} item={doc} />
                     ))}

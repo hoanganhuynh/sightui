@@ -52,7 +52,7 @@ function DirectionArrow({ direction }: { direction: CueDirection }) {
     <svg
       aria-hidden="true"
       viewBox="0 0 24 24"
-      className="size-8 shrink-0"
+      className="size-[0.95em] shrink-0"
       style={{ transform: `rotate(${rotate}deg)` }}
       fill="none"
       stroke="currentColor"
@@ -138,10 +138,17 @@ export function GlanceCue({
 
   const levelBorder =
     activeCue.level === "urgent"
-      ? "border-[var(--sight-critical,#F87171)] text-[var(--sight-critical,#F87171)]"
+      ? "border-red-400/50 text-[#FCA5A5] shadow-[0_8px_28px_rgba(239,68,68,0.28)]"
       : activeCue.level === "caution"
-        ? "border-[var(--sight-warning,#FBBF24)] text-[var(--sight-warning,#FBBF24)]"
-        : "border-white/20 text-[#EDEDED]"
+        ? "border-amber-400/45 text-[#FCD34D] shadow-[0_8px_26px_rgba(0,0,0,0.45)]"
+        : "border-white/20 text-[#EDEDED] shadow-[0_8px_24px_rgba(0,0,0,0.4)]"
+
+  const badgeTone =
+    activeCue.level === "urgent"
+      ? "border-red-400/40 bg-red-500/20 text-[#F87171]"
+      : activeCue.level === "caution"
+        ? "border-amber-400/40 bg-amber-500/15 text-[#FBBF24]"
+        : "border-white/20 bg-white/10 text-[#EDEDED]"
 
   const dirText = activeCue.direction
     ? labels?.directions?.[activeCue.direction] ??
@@ -154,20 +161,26 @@ export function GlanceCue({
       data-level={activeCue.level}
       role={activeCue.level === "urgent" ? "alert" : "status"}
       className={cn(
-        "inline-flex max-w-full items-center gap-3 rounded-[20px] border-2 bg-[#121212]/95 px-5 py-3.5 text-[#EDEDED]",
+        "inline-flex max-w-[calc(100%-1.5rem)] items-center gap-2.5 rounded-full border bg-[#09090b]/88 px-4 py-2 text-[#FAFAFA] backdrop-blur-md",
         levelBorder,
         className
       )}
     >
       {activeCue.direction && (
-        <span className="inline-flex items-center">
+        <span
+          className={cn(
+            "inline-flex shrink-0 items-center justify-center rounded-full border p-1.5",
+            badgeTone
+          )}
+          style={{ fontSize: "var(--sight-cue-size, 32px)" }}
+        >
           <DirectionArrow direction={activeCue.direction} />
           <span className="sr-only">{dirText}</span>
         </span>
       )}
       <span
-        className="font-medium tracking-[-0.02em] text-[#EDEDED]"
-        style={{ fontSize: "clamp(32px, 5vw, 40px)", lineHeight: 1.15 }}
+        className="truncate pr-1 font-medium tracking-[-0.015em] text-[#FAFAFA]"
+        style={{ fontSize: "var(--sight-cue-size, 32px)", lineHeight: 1.2 }}
       >
         {activeCue.text}
       </span>

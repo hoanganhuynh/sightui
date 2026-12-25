@@ -1,13 +1,13 @@
 import type { DetectionFrame } from "@/registry/sightui/lib/sightui"
 
-// Tracked leather stitching, metal clasp & stamp for R2 demo/luxury-auth.{mp4,webm} (12 fps, 5.0s).
+// Tracked leather stitching, metal clasp & debossed SOHN brand wordmark for R2 demo/luxury-auth.{mp4,webm} (12 fps, 5.0s).
 export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
   {
-    "time": 0.0,
+    "time": 0,
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -18,7 +18,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.63,
@@ -34,7 +34,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -45,7 +45,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.622,
@@ -61,7 +61,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -72,7 +72,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.614,
@@ -88,7 +88,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -99,7 +99,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.605,
@@ -115,7 +115,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -126,7 +126,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.597,
@@ -142,7 +142,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -153,7 +153,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.589,
@@ -169,7 +169,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -180,7 +180,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.581,
@@ -196,7 +196,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -207,7 +207,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.573,
@@ -223,7 +223,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -234,7 +234,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.564,
@@ -250,7 +250,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -261,7 +261,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.556,
@@ -277,7 +277,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -288,7 +288,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.548,
@@ -304,7 +304,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -315,7 +315,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.54,
@@ -327,11 +327,11 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     ]
   },
   {
-    "time": 1.0,
+    "time": 1,
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -342,7 +342,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.532,
@@ -358,7 +358,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -369,7 +369,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.523,
@@ -385,7 +385,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -396,7 +396,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.515,
@@ -412,7 +412,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -423,7 +423,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.507,
@@ -434,8 +434,8 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
           0.596,
           0.578,
@@ -450,7 +450,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -461,7 +461,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.499,
@@ -472,11 +472,11 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.589,
-          0.576,
+          0.588,
+          0.574,
           0.244,
           0.142
         ]
@@ -488,7 +488,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -499,7 +499,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.491,
@@ -510,12 +510,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.583,
-          0.573,
-          0.247,
+          0.582,
+          0.57,
+          0.248,
           0.143
         ]
       }
@@ -526,7 +526,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -537,7 +537,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.482,
@@ -548,12 +548,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.576,
-          0.57,
-          0.25,
+          0.574,
+          0.565,
+          0.251,
           0.145
         ]
       }
@@ -564,7 +564,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -575,7 +575,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.474,
@@ -586,12 +586,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.57,
           0.568,
-          0.252,
+          0.561,
+          0.254,
           0.146
         ]
       }
@@ -602,7 +602,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -613,7 +613,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.466,
@@ -624,12 +624,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.563,
-          0.565,
-          0.255,
+          0.56,
+          0.556,
+          0.257,
           0.147
         ]
       }
@@ -640,7 +640,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -651,7 +651,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.458,
@@ -662,12 +662,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.556,
-          0.563,
-          0.257,
+          0.553,
+          0.553,
+          0.26,
           0.149
         ]
       }
@@ -678,7 +678,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -689,7 +689,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.45,
@@ -700,12 +700,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.55,
-          0.56,
-          0.26,
+          0.546,
+          0.548,
+          0.263,
           0.15
         ]
       }
@@ -716,7 +716,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -727,7 +727,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.437,
@@ -738,23 +738,23 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.542,
-          0.562,
-          0.264,
+          0.537,
+          0.548,
+          0.267,
           0.151
         ]
       }
     ]
   },
   {
-    "time": 2.0,
+    "time": 2,
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -765,7 +765,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.425,
@@ -776,12 +776,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.534,
-          0.565,
-          0.267,
+          0.529,
+          0.549,
+          0.271,
           0.153
         ]
       }
@@ -792,7 +792,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -803,7 +803,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.413,
@@ -814,12 +814,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.527,
-          0.567,
-          0.271,
+          0.521,
+          0.55,
+          0.275,
           0.154
         ]
       }
@@ -830,7 +830,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -841,7 +841,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.401,
@@ -852,12 +852,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.519,
-          0.569,
-          0.275,
+          0.513,
+          0.55,
+          0.28,
           0.155
         ]
       }
@@ -868,7 +868,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -879,7 +879,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.388,
@@ -890,12 +890,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.511,
-          0.571,
-          0.278,
+          0.504,
+          0.55,
+          0.283,
           0.157
         ]
       }
@@ -906,7 +906,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -917,7 +917,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.376,
@@ -928,12 +928,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.504,
-          0.574,
-          0.282,
+          0.496,
+          0.551,
+          0.287,
           0.158
         ]
       }
@@ -944,7 +944,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -955,7 +955,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.364,
@@ -966,12 +966,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.496,
-          0.576,
-          0.286,
+          0.488,
+          0.552,
+          0.292,
           0.16
         ]
       }
@@ -982,7 +982,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -993,7 +993,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.352,
@@ -1004,12 +1004,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.488,
-          0.578,
-          0.289,
+          0.479,
+          0.552,
+          0.295,
           0.161
         ]
       }
@@ -1020,7 +1020,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -1031,7 +1031,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.34,
@@ -1042,12 +1042,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.48,
-          0.58,
-          0.293,
+          0.471,
+          0.552,
+          0.3,
           0.162
         ]
       }
@@ -1058,7 +1058,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -1069,7 +1069,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.327,
@@ -1080,12 +1080,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.473,
-          0.583,
-          0.296,
+          0.463,
+          0.553,
+          0.303,
           0.164
         ]
       }
@@ -1096,7 +1096,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -1107,7 +1107,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.315,
@@ -1118,12 +1118,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.465,
-          0.585,
-          0.3,
+          0.455,
+          0.554,
+          0.308,
           0.165
         ]
       }
@@ -1134,7 +1134,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -1145,7 +1145,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.303,
@@ -1156,12 +1156,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.457,
-          0.587,
-          0.304,
+          0.446,
+          0.554,
+          0.312,
           0.166
         ]
       }
@@ -1172,7 +1172,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -1183,7 +1183,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.29,
@@ -1194,23 +1194,23 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.45,
-          0.59,
-          0.307,
+          0.438,
+          0.555,
+          0.315,
           0.168
         ]
       }
     ]
   },
   {
-    "time": 3.0,
+    "time": 3,
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -1221,7 +1221,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.278,
@@ -1232,12 +1232,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.442,
-          0.592,
-          0.311,
+          0.43,
+          0.555,
+          0.32,
           0.169
         ]
       }
@@ -1248,7 +1248,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -1259,7 +1259,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.266,
@@ -1270,12 +1270,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.434,
-          0.594,
-          0.314,
+          0.421,
+          0.556,
+          0.323,
           0.17
         ]
       }
@@ -1286,7 +1286,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -1297,7 +1297,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.254,
@@ -1308,12 +1308,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.426,
-          0.596,
-          0.318,
+          0.413,
+          0.556,
+          0.328,
           0.172
         ]
       }
@@ -1324,7 +1324,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -1335,7 +1335,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.242,
@@ -1346,12 +1346,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.419,
-          0.599,
-          0.322,
+          0.405,
+          0.557,
+          0.332,
           0.173
         ]
       }
@@ -1362,7 +1362,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -1373,7 +1373,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.229,
@@ -1384,12 +1384,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.411,
-          0.601,
-          0.325,
+          0.396,
+          0.557,
+          0.335,
           0.175
         ]
       }
@@ -1400,7 +1400,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -1411,7 +1411,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.217,
@@ -1422,12 +1422,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.403,
-          0.603,
-          0.329,
+          0.388,
+          0.558,
+          0.34,
           0.176
         ]
       }
@@ -1438,7 +1438,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -1449,7 +1449,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.205,
@@ -1460,12 +1460,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.396,
-          0.605,
-          0.333,
+          0.38,
+          0.558,
+          0.344,
           0.177
         ]
       }
@@ -1476,7 +1476,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -1487,7 +1487,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.193,
@@ -1498,12 +1498,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.388,
-          0.608,
-          0.336,
+          0.372,
+          0.559,
+          0.348,
           0.179
         ]
       }
@@ -1514,7 +1514,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -1525,7 +1525,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.18,
@@ -1536,12 +1536,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.38,
-          0.61,
-          0.34,
+          0.363,
+          0.559,
+          0.352,
           0.18
         ]
       }
@@ -1552,7 +1552,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -1563,7 +1563,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.169,
@@ -1574,12 +1574,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.38,
-          0.604,
-          0.343,
+          0.363,
+          0.552,
+          0.356,
           0.181
         ]
       }
@@ -1590,7 +1590,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -1601,7 +1601,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.157,
@@ -1612,12 +1612,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.38,
-          0.597,
-          0.346,
+          0.362,
+          0.543,
+          0.359,
           0.183
         ]
       }
@@ -1628,7 +1628,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -1639,7 +1639,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.145,
@@ -1650,23 +1650,23 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.38,
-          0.59,
-          0.349,
+          0.361,
+          0.534,
+          0.362,
           0.184
         ]
       }
     ]
   },
   {
-    "time": 4.0,
+    "time": 4,
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -1677,7 +1677,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.133,
@@ -1688,12 +1688,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.38,
-          0.583,
-          0.352,
+          0.361,
+          0.525,
+          0.366,
           0.186
         ]
       }
@@ -1704,7 +1704,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -1715,7 +1715,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.121,
@@ -1726,12 +1726,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.38,
-          0.577,
-          0.355,
+          0.36,
+          0.518,
+          0.369,
           0.187
         ]
       }
@@ -1742,7 +1742,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -1753,7 +1753,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.109,
@@ -1764,12 +1764,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.38,
-          0.57,
-          0.358,
+          0.36,
+          0.509,
+          0.373,
           0.189
         ]
       }
@@ -1780,7 +1780,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -1791,7 +1791,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.097,
@@ -1802,12 +1802,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.38,
-          0.563,
-          0.361,
+          0.359,
+          0.5,
+          0.376,
           0.19
         ]
       }
@@ -1818,7 +1818,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "stitch-1",
-        "label": "stitching \u00b7 98% match",
+        "label": "pebble grain & stitch",
         "confidence": 0.96,
         "box": [
           0.01,
@@ -1829,7 +1829,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.085,
@@ -1840,12 +1840,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.38,
-          0.557,
-          0.364,
+          0.358,
+          0.492,
+          0.379,
           0.192
         ]
       }
@@ -1856,7 +1856,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.073,
@@ -1867,12 +1867,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.38,
-          0.55,
-          0.367,
+          0.358,
+          0.484,
+          0.383,
           0.193
         ]
       }
@@ -1883,7 +1883,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.061,
@@ -1894,12 +1894,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.38,
-          0.543,
-          0.37,
+          0.357,
+          0.475,
+          0.386,
           0.195
         ]
       }
@@ -1910,7 +1910,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.05,
@@ -1921,12 +1921,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.38,
-          0.537,
-          0.373,
+          0.357,
+          0.467,
+          0.39,
           0.196
         ]
       }
@@ -1937,7 +1937,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.038,
@@ -1948,12 +1948,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.38,
-          0.53,
-          0.376,
+          0.356,
+          0.458,
+          0.393,
           0.198
         ]
       }
@@ -1964,7 +1964,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.026,
@@ -1975,12 +1975,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.38,
-          0.523,
-          0.379,
+          0.356,
+          0.45,
+          0.397,
           0.199
         ]
       }
@@ -1991,7 +1991,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.02,
@@ -2002,12 +2002,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.38,
-          0.52,
-          0.38,
+          0.355,
+          0.445,
+          0.398,
           0.2
         ]
       }
@@ -2018,7 +2018,7 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
     "detections": [
       {
         "id": "clasp-1",
-        "label": "metal clasp \u00b7 auth",
+        "label": "metal clasp · auth",
         "confidence": 0.97,
         "box": [
           0.02,
@@ -2029,12 +2029,12 @@ export const LUXURY_AUTH_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "stamp-1",
-        "label": "grain emboss \u00b7 auth",
-        "confidence": 0.94,
+        "label": "Brand: SOHN · Font Auth",
+        "confidence": 0.98,
         "box": [
-          0.38,
-          0.52,
-          0.38,
+          0.355,
+          0.445,
+          0.398,
           0.2
         ]
       }

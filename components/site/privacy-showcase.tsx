@@ -1,0 +1,126 @@
+"use client"
+
+import { useEffect, useRef, useState } from "react"
+import { useVideoDetections } from "@/registry/sightui/hooks/use-video-detections"
+import { PrivacyMask } from "@/registry/sightui/ui/privacy-mask"
+import type { DetectionFrame } from "@/registry/sightui/lib/sightui"
+
+const MASK_FRAMES: DetectionFrame[] = Array.from({ length: 151 }, (_, i) => {
+  const t = i / 25
+  return {
+    time: t,
+    detections: [
+      {
+        id: "plate-demo",
+        label: "plate",
+        confidence: 0.91,
+        box: [0.1 + 0.1 * t, 0.4, 0.1, 0.1],
+      },
+    ],
+  }
+})
+
+export function PrivacyShowcase() {
+  const [masked, setMasked] = useState(true)
+  const [mode, setMode] = useState<"solid" | "blur">("solid")
+  const [inView, setInView] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(false)
+
+  const boxRef = useRef<HTMLDivElement | null>(null)
+  const videoRef = useRef<HTMLVideoElement | null>(null)
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const sync = () => setReducedMotion(mq.matches)
+    sync()
+    mq.addEventListener("change", sync)
+    return () => mq.removeEventListener("change", sync)
+  }, [])
+
+  useEffect(() => {
+    const node = boxRef.current
+    if (!node || typeof IntersectionObserver === "undefined") return
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(Boolean(entry?.isIntersecting)),
+      { threshold: 0.25 }
+    )
+    io.observe(node)
+    return () => io.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const v = videoRef.current
+    if (!v) return
+    if (inView && !reducedMotion) {
+      v.play().catch(() => {})
+    } else {
+      v.pause()
+    }
+  }, [inView, reducedMotion])
+
+  const detections = useVideoDetections(videoRef, {
+    mode: "recorded",
+    frames: MASK_FRAMES,
+  })
+
+  return (
+    <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <div className="grid gap-8 rounded-[20px] border border-border bg-card p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-center">
+        <div className="flex flex-col gap-4">
+          <h2 className="text-2xl font-medium tracking-[-0.02em] text-foreground sm:text-3xl">
+            Privacy by default
+          </h2>
+          <p className="text-[15px] text-muted-foreground">
+            Faces and license plates default to solid redaction with hold-over persistence when a tracker drops frames.
+          </p>
+          <p className="text-[13px] text-muted-foreground">
+            UI masking does not alter incoming video bytes — production compliance requires server-side redaction before streaming.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <button
+              type="button"
+              onClick={() => setMasked((m) => !m)}
+              className="inline-flex h-9 min-h-[44px] sm:min-h-9 items-center rounded-full bg-primary px-4 text-[13px] font-medium text-primary-foreground transition-opacity hover:opacity-90"
+            >
+              {masked ? "Mask: On" : "Mask: Off"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode((m) => (m === "solid" ? "blur" : "solid"))}
+              className="inline-flex h-9 min-h-[44px] sm:min-h-9 items-center rounded-full border border-border bg-background px-4 text-[13px] font-medium text-foreground transition-colors hover:bg-muted"
+            >
+              Mode: {mode}
+            </button>
+          </div>
+        </div>
+
+        <div
+          ref={boxRef}
+          className="relative aspect-video w-full overflow-hidden rounded-[12px] border border-border bg-black"
+        >
+          <video
+            ref={videoRef}
+            data-privacy-video=""
+            muted
+            loop
+            playsInline
+            preload="auto"
+            className="h-full w-full object-contain"
+          >
+            <source src="/demo/fixture.webm" type="video/webm" />
+            <source src="/demo/fixture.mp4" type="video/mp4" />
+          </video>
+          {masked && (
+            <PrivacyMask
+              media={videoRef}
+              detections={detections}
+              fit="contain"
+              mode={mode}
+            />
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}

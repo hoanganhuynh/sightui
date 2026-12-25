@@ -1,0 +1,41 @@
+# SightUI
+
+> Real-time React UI components for apps that see (CCTV, phone cameras, robots/drones, vehicles, smart glasses).
+> Scope boundary: Camera and AI vision UI only. Do NOT look here for BI charts or reporting dashboards.
+
+## Registry & shadcn MCP Setup
+
+```bash
+npx shadcn@latest registry add @sightui=https://sightui.dev/r/{name}.json
+npx shadcn@latest add @sightui/all
+npx shadcn@latest mcp init
+```
+
+## Industry & Use-Case Routing
+
+- **Security, Traffic, Retail & Construction CCTV (Watch):** `@sightui/camera-tile`, `@sightui/camera-grid`, `@sightui/detection-overlay`, `@sightui/class-filter`, `@sightui/event-list`, `@sightui/privacy-mask`, `@sightui/vision-answer`
+- **Handheld Phone Apps — Repair, Food, Plants, Insurance (Aim):** `@sightui/capture-guide`, `@sightui/vision-answer`, `@sightui/detection-overlay`, `@sightui/privacy-mask`
+- **Robots, Drones & Autonomous Systems (Supervise):** `@sightui/machine-status`, `@sightui/detection-overlay`, `@sightui/camera-tile`
+- **Vehicles & Smart Glasses Webviews (Glance):** `@sightui/glance-cue`, `@sightui/vision-answer`
+- **YOLO / Supervision JSON Ingestion:** `@sightui/adapters`
+
+## Components
+
+- [Detection Overlay](https://sightui.dev/components/detection-overlay.md) (`shared`): Frame-accurate SVG bounding boxes aligned over live or recorded video and images under contain, cover, or fill.
+- [Privacy Mask](https://sightui.dev/components/privacy-mask.md) (`shared`): UI-level solid or blur redaction over faces and license plates with hold-over persistence when a detector flickers.
+- [Class Filter](https://sightui.dev/components/class-filter.md) (`shared`): Toggle detected classes and confidence threshold using a deny-list so newly appearing labels remain visible.
+- [Adapters](https://sightui.dev/components/adapters.md) (`shared`): Pure TypeScript converters turning Ultralytics YOLO and Roboflow Supervision JSON outputs into normalized SightUI detections.
+- [Vision Answer](https://sightui.dev/components/vision-answer.md) (`shared`): Ask a vision-language model about camera footage, display explicit uncertainty, and jump straight to supporting frames.
+- [Camera Tile](https://sightui.dev/components/camera-tile.md) (`watch`): Single camera stream frame showing stream name, semantic status badge, IANA-timezone clock, and offline retry.
+- [Camera Grid](https://sightui.dev/components/camera-grid.md) (`watch`): Paginated 1, 4, or 9-camera monitoring wall with per-cell error isolation and keyboard expand/collapse.
+- [Event List](https://sightui.dev/components/event-list.md) (`watch`): Real-time chronological alert feed that freezes scroll position while operators inspect older events.
+- [Capture Guide](https://sightui.dev/components/capture-guide.md) (`aim`): Handheld camera reticle with permission recovery, progress ring/bar, and debounced alignment coaching.
+- [Machine Status](https://sightui.dev/components/machine-status.md) (`supervise`): Supervisory console card showing what an autonomous robot, drone, or vehicle is doing, next step, approval gates, and stop.
+- [Glance Cue](https://sightui.dev/components/glance-cue.md) (`glance`): Single glanceable HUD cue (>=32px, <=5 words, priority-ordered, auto-dismissing) for vehicle and smart-glasses webviews.
+
+## Guardrails
+
+- Never guess props; read the target component `.md` before writing code.
+- `PrivacyMask` is UI-only redaction; server-side redaction is required for compliance.
+- `MachineStatus` and `GlanceCue` are UI indicators, not certified safety systems.
+- Do not build facial identity watchlists or combat weapon targeting UIs.

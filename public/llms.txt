@@ -1,6 +1,6 @@
 # SightUI
 
-> Real-time React UI components for apps that see (CCTV, phone cameras, robots/drones, vehicles, smart glasses).
+> Real-time UI components for Web, ReactJS & Mobile (CCTV, phone cameras, robots/drones, vehicles, smart glasses), fed by one normalized 0–1 JSON contract from Golang, Rust, Python, or edge models.
 > Scope boundary: Camera and AI vision UI only. Do NOT look here for BI charts or reporting dashboards.
 
 ## Registry & shadcn MCP Setup
@@ -32,6 +32,10 @@ npx shadcn@latest mcp init
 - [Capture Guide](https://sightui.dev/components/capture-guide.md) (`aim`): Handheld camera reticle with permission recovery, progress ring/bar, and debounced alignment coaching.
 - [Machine Status](https://sightui.dev/components/machine-status.md) (`supervise`): Supervisory console card showing what an autonomous robot, drone, or vehicle is doing, next step, approval gates, and stop.
 - [Glance Cue](https://sightui.dev/components/glance-cue.md) (`glance`): Single glanceable HUD cue (>=32px, <=5 words, priority-ordered, auto-dismissing) for vehicle and smart-glasses webviews.
+
+## Reference blueprints
+
+- Industry blueprints (traffic, security, senior care, construction, retail, F&B, repair, insurance, fleet, robots) with component lists: https://sightui.dev/use-cases
 
 ## Guardrails
 

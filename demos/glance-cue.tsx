@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client"
 
 import { useState } from "react"
@@ -21,6 +22,8 @@ export function Demo({ values }: { values: DemoValues }) {
   const preset = String(values.preset ?? "urgent")
   const level: CueLevel =
     preset === "urgent" ? "urgent" : preset === "caution" ? "caution" : "info"
+  const backdrop =
+    preset === "glasses-translate" ? "/demo/glasses-street.webp" : "/demo/car-dashcam.webp"
 
   const cues: Cue[] = [
     {
@@ -32,15 +35,26 @@ export function Demo({ values }: { values: DemoValues }) {
   ]
 
   return (
-    <div className="flex flex-col items-center gap-4 rounded-[12px] border border-border bg-black p-8">
-      <GlanceCue cues={cues} />
-      <button
-        type="button"
-        onClick={() => setNonce((n) => n + 1)}
-        className="inline-flex h-8 items-center rounded-full border border-white/20 px-3 text-xs text-[#EDEDED] hover:bg-white/10"
-      >
-        Replay cue
-      </button>
+    <div className="relative flex min-h-[280px] flex-col items-center justify-center gap-4 overflow-hidden rounded-xl border border-white/10 bg-black p-8">
+      <img
+        src={backdrop}
+        alt=""
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/55"
+      />
+      <div className="relative z-10 flex flex-col items-center gap-4">
+        <GlanceCue cues={cues} />
+        <button
+          type="button"
+          onClick={() => setNonce((n) => n + 1)}
+          className="inline-flex h-8 items-center rounded-full border border-white/25 bg-[#09090b]/85 px-3.5 text-xs font-medium text-[#FAFAFA] backdrop-blur-sm transition-colors hover:bg-zinc-800"
+        >
+          Replay cue
+        </button>
+      </div>
     </div>
   )
 }

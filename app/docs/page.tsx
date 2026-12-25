@@ -5,7 +5,7 @@ import { CopyButton } from "@/components/site/copy-button"
 export const metadata: Metadata = {
   title: "Docs",
   description:
-    "Install SightUI via shadcn CLI, convert YOLO or Supervision outputs, and follow camera privacy guidelines.",
+    "Install SightUI via shadcn CLI, integrate Web, ReactJS, Mobile, Golang, Rust, or Python YOLO/Supervision backends, and follow camera privacy guidelines.",
 }
 
 const INSTALL_CMD = `${siteConfig.registryAddCommand}
@@ -26,26 +26,31 @@ type Detection = {
 
 type DetectionFrame = { time: number; detections: Detection[] }`
 
-const PYTHON_SNIPPET = `# Ultralytics YOLO -> JSON
-from ultralytics import YOLO
-import json
-
+const MULTI_BACKEND_SNIPPET = `# 1. Python (Ultralytics YOLO / Supervision)
 results = YOLO("yolo11n.pt")("frame.jpg")
-with open("detections.json", "w") as f:
-    json.dump(results[0].summary(), f)
+# -> fromUltralytics(results[0].summary(), { width: 1920, height: 1080 })
 
-# Roboflow Supervision -> JSONSink
-import supervision as sv
+// 2. Golang WebSocket JSON Emitter
+type DetectionFrame struct {
+    Time       float64 \`json:"time"\`
+    Detections []struct {
+        ID         string     \`json:"id,omitempty"\`
+        Label      string     \`json:"label"\`
+        Confidence float64    \`json:"confidence"\`
+        Box        [4]float64 \`json:"box"\` // normalized [0..1]
+    } \`json:"detections"\`
+}
 
-sink = sv.JSONSink("supervision.json")
-with sink:
-    for frame_index, frame in enumerate(frames):
-        detections = sv.Detections.from_ultralytics(model(frame)[0])
-        sink.append(detections, custom_data={"frame_index": frame_index})`
+// 3. Rust serde Emitter (axum / tokio / ort)
+#[derive(serde::Serialize)]
+pub struct DetectionFrame { pub time: f64, pub detections: Vec<Detection> }`
 
 export default function DocsPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+      <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 font-mono text-[11px] text-muted-foreground">
+        <span>Web · ReactJS · Mobile · Golang · Rust · Python</span>
+      </div>
       <h1 className="text-[36px] font-medium leading-[1.1] tracking-[-0.03em] text-foreground md:text-[44px]">
         Documentation
       </h1>
@@ -57,9 +62,9 @@ export default function DocsPage() {
         <section id="installation" className="flex flex-col gap-3">
           <h2 className="text-xl font-medium text-foreground">1. Installation</h2>
           <p className="text-[15px] text-muted-foreground">
-            SightUI installs directly as React + TypeScript source into your repository via the shadcn CLI. Every component depends only on React and your local <code className="font-mono text-xs">cn</code> helper.
+            SightUI installs directly as React + TypeScript source into your repository via the shadcn CLI, ready for Web apps, Electron, or React Native / Mobile WebViews.
           </p>
-          <div className="flex flex-col gap-3 rounded-[20px] border border-border bg-card p-4">
+          <div className="sight-surface flex flex-col gap-3 rounded-2xl border border-border bg-card p-4">
             <pre
               tabIndex={0}
               aria-label="Installation commands"
@@ -76,12 +81,12 @@ export default function DocsPage() {
         <section id="data-format" className="flex flex-col gap-3">
           <h2 className="text-xl font-medium text-foreground">2. Common data format</h2>
           <p className="text-[15px] text-muted-foreground">
-            All coordinates are normalized from 0 to 1 relative to the source media frame so resizing containers or switching between <code className="font-mono text-xs">contain</code> and <code className="font-mono text-xs">cover</code> never shifts boxes.
+            All coordinates are normalized from 0 to 1 relative to the source media frame so resizing containers across Web or Mobile viewports or switching between <code className="font-mono text-xs">contain</code> and <code className="font-mono text-xs">cover</code> never shifts boxes.
           </p>
           <pre
             tabIndex={0}
             aria-label="Common detection TypeScript schema"
-            className="overflow-x-auto rounded-[20px] border border-border bg-card p-4 font-mono text-xs leading-relaxed text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="sight-surface overflow-x-auto rounded-2xl border border-border bg-card p-4 font-mono text-xs leading-relaxed text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <code>{SCHEMA_SNIPPET}</code>
           </pre>
@@ -89,17 +94,17 @@ export default function DocsPage() {
 
         <section id="adapters" className="flex flex-col gap-3">
           <h2 className="text-xl font-medium text-foreground">
-            3. Connecting YOLO &amp; Supervision
+            3. Connecting YOLO, Golang, Rust &amp; Mobile
           </h2>
           <p className="text-[15px] text-muted-foreground">
-            Export raw detections from Python and convert them in TypeScript with <code className="font-mono text-xs">fromUltralytics</code> or <code className="font-mono text-xs">fromSupervision</code>. Mismatched pixel vs normalized inputs throw a <code className="font-mono text-xs">DetectionFormatError</code> with the exact fix.
+            Stream normalized <code className="font-mono text-xs">DetectionFrame</code> JSON over WebSocket/SSE from Golang, Rust, or edge runtimes, or convert raw Python exports from Ultralytics YOLO and Roboflow Supervision in TypeScript with <code className="font-mono text-xs">fromUltralytics</code> and <code className="font-mono text-xs">fromSupervision</code>.
           </p>
           <pre
             tabIndex={0}
-            aria-label="Python export snippet for Ultralytics YOLO and Supervision"
-            className="overflow-x-auto rounded-[20px] border border-border bg-card p-4 font-mono text-xs leading-relaxed text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            aria-label="Multi-platform integration snippets for Python YOLO, Golang, and Rust"
+            className="sight-surface overflow-x-auto rounded-2xl border border-border bg-card p-4 font-mono text-xs leading-relaxed text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
-            <code>{PYTHON_SNIPPET}</code>
+            <code>{MULTI_BACKEND_SNIPPET}</code>
           </pre>
         </section>
 

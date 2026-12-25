@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client"
 
 import { CaptureGuide, type CaptureHint, type CaptureState } from "@/registry/sightui/ui/capture-guide"
@@ -20,9 +21,11 @@ export function Demo({ values }: { values: DemoValues }) {
         progress={Number(values.progress ?? 0.6)}
         onRetry={() => {}}
       >
-        <div className="flex h-full w-full items-center justify-center bg-neutral-900 text-xs text-neutral-500">
-          Handheld camera feed (repair / plant / inspection)
-        </div>
+        <img
+          src="/demo/repair-appliance.webp"
+          alt="Opened espresso machine rear panel centered on brass solenoid valve"
+          className="h-full w-full object-cover"
+        />
       </CaptureGuide>
     </div>
   )

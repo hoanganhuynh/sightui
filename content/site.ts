@@ -2,14 +2,22 @@ export const siteConfig = {
   name: "SightUI",
   tagline: "UI components for apps that see",
   description:
-    "Real-time camera overlays, capture guides, vision Q&A & machine HUDs across industries. Bring your own charts for analytics.",
+    "Real-time camera AI interfaces for Web, ReactJS & Mobile — fed by one normalized JSON/WebSocket schema from Golang, Rust, Python, or edge models. Bring your own charts for analytics.",
   url: "https://sightui.dev",
   registryAddCommand:
     "npx shadcn@latest registry add @sightui=https://sightui.dev/r/{name}.json",
   installAllCommand: "npx shadcn@latest add @sightui/all",
   nav: [
     { title: "Components", href: "/components" },
-    { title: "Docs", href: "/docs" },
+    { title: "Use cases", href: "/use-cases" },
+    { title: "How to use", href: "/docs/how-to-use" },
+  ],
+  platforms: [
+    { id: "react", label: "Web & ReactJS" },
+    { id: "mobile", label: "Mobile Apps" },
+    { id: "go", label: "Golang" },
+    { id: "rust", label: "Rust" },
+    { id: "python", label: "Python / YOLO" },
   ],
   modes: [
     {
@@ -53,8 +61,8 @@ export const siteConfig = {
     "Automotive & Glasses",
   ],
   boundary: {
-    title: "Camera AI UI only",
+    title: "Camera AI UI only — every stack welcome",
     description:
-      "SightUI owns everything from opening the lens to reviewing real-time detections, answering questions about footage, masking sensitive areas, and gating machine actions. Reporting dashboards, KPI charts, and BI tables belong in Recharts, Tremor, or shadcn charts.",
+      "SightUI owns everything from opening the lens to real-time AI insights, vision Q&A, privacy masking, and human approvals. Your inference backend can run in Golang, Rust, Python, or edge ONNX, while BI dashboards stay in Recharts or Tremor.",
   },
 }

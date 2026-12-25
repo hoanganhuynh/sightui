@@ -11,7 +11,7 @@ export function PropsTable({
     <div
       tabIndex={0}
       aria-label={`${title} props table`}
-      className="overflow-x-auto rounded-[20px] border border-border bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      className="sight-surface overflow-x-auto rounded-2xl border border-border bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
       <table className="w-full min-w-[540px] border-collapse text-left text-[13px]">
         <caption className="sr-only">{title} props</caption>

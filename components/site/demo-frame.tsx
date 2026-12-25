@@ -1,9 +1,10 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState, type CSSProperties } from "react"
 import { demos } from "@/demos"
 import { getDefaultValues, type DemoValues } from "@/demos/types"
 import { CopyButton } from "@/components/site/copy-button"
+import { SegIndicator } from "@/components/site/motion"
 
 export function DemoFrame({
   slug,
@@ -14,6 +15,7 @@ export function DemoFrame({
 }) {
   const demo = demos[slug]
   const [tab, setTab] = useState<"live" | "code">("live")
+  const tabsRef = useRef<HTMLDivElement | null>(null)
   const [values, setValues] = useState<DemoValues>(() =>
     demo ? getDefaultValues(demo.controls) : {}
   )
@@ -28,16 +30,19 @@ export function DemoFrame({
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-3">
         <div
+          ref={tabsRef}
           role="tablist"
           aria-label="Preview mode"
-          className="inline-flex rounded-full border border-border bg-card p-1"
+          className="sight-seg inline-flex rounded-full border border-border bg-card p-1"
         >
+          <SegIndicator containerRef={tabsRef} activeKey={tab} />
           <button
             type="button"
             role="tab"
+            data-seg-item=""
             aria-selected={tab === "live"}
             onClick={() => setTab("live")}
-            className={`inline-flex h-7 items-center rounded-full px-3.5 text-xs font-medium transition-colors ${
+            className={`inline-flex h-7 items-center rounded-full px-3.5 text-xs font-medium transition-colors duration-[250ms] ${
               tab === "live"
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground"
@@ -48,9 +53,10 @@ export function DemoFrame({
           <button
             type="button"
             role="tab"
+            data-seg-item=""
             aria-selected={tab === "code"}
             onClick={() => setTab("code")}
-            className={`inline-flex h-7 items-center rounded-full px-3.5 text-xs font-medium transition-colors ${
+            className={`inline-flex h-7 items-center rounded-full px-3.5 text-xs font-medium transition-colors duration-[250ms] ${
               tab === "code"
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground"
@@ -63,10 +69,10 @@ export function DemoFrame({
         <CopyButton text={usage} label="Copy code" />
       </div>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_260px]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_272px]">
         <div
           data-demo-stage=""
-          className="min-w-0 rounded-[20px] border border-border bg-card p-4 sm:p-5"
+          className="sight-surface min-w-0 rounded-2xl border border-border bg-card p-4 sm:p-5"
         >
           {tab === "live" ? (
             <DemoComponent values={values} />
@@ -74,7 +80,7 @@ export function DemoFrame({
             <pre
               tabIndex={0}
               aria-label="Component usage example"
-              className="overflow-x-auto rounded-[12px] bg-background p-4 text-xs leading-relaxed text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="overflow-x-auto rounded-xl border border-border bg-background p-4 font-mono text-xs leading-relaxed text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               <code>{usage}</code>
             </pre>
@@ -84,16 +90,16 @@ export function DemoFrame({
         <aside
           data-controls-panel=""
           aria-label="Component controls"
-          className="flex min-w-0 flex-col gap-4 rounded-[20px] border border-border bg-card p-4"
+          className="sight-surface flex min-w-0 flex-col gap-4 rounded-2xl border border-border bg-card p-4"
         >
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+          <div className="flex items-center justify-between border-b border-border/70 pb-3">
+            <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
               Controls
             </span>
             <button
               type="button"
               onClick={() => setValues(getDefaultValues(demo.controls))}
-              className="text-xs text-muted-foreground hover:text-foreground"
+              className="rounded-full px-2 py-0.5 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               Reset
             </button>
@@ -108,40 +114,58 @@ export function DemoFrame({
                 <div key={control.name} className="flex flex-col gap-1.5">
                   <label
                     htmlFor={id}
-                    className="text-[13px] font-medium text-muted-foreground"
+                    className="text-[12px] font-medium text-muted-foreground"
                   >
                     {control.label}
                   </label>
-                  <select
-                    id={id}
-                    value={String(current ?? control.default)}
-                    onChange={(e) =>
-                      setValues((v) => ({ ...v, [control.name]: e.target.value }))
-                    }
-                    className="h-9 w-full rounded-full border border-input bg-background px-3 text-[13px] text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                  >
-                    {control.options.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
+                  <div className="relative">
+                    <select
+                      id={id}
+                      value={String(current ?? control.default)}
+                      onChange={(e) =>
+                        setValues((v) => ({ ...v, [control.name]: e.target.value }))
+                      }
+                      className="h-9 w-full cursor-pointer appearance-none rounded-xl border border-input bg-secondary/70 pl-3 pr-8 text-[13px] text-foreground transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                    >
+                      {control.options.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 16 16"
+                      className="pointer-events-none absolute right-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                    >
+                      <path d="m4.5 6.5 3.5 3.5 3.5-3.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </div>
                 </div>
               )
             }
 
             if (control.type === "range") {
               const num = Number(current ?? control.default)
+              const pct =
+                control.max > control.min
+                  ? ((num - control.min) / (control.max - control.min)) * 100
+                  : 0
               return (
-                <div key={control.name} className="flex flex-col gap-1.5">
-                  <div className="flex items-center justify-between text-[13px]">
+                <div key={control.name} className="flex flex-col gap-1">
+                  <div className="flex items-center justify-between text-[12px]">
                     <label
                       htmlFor={id}
                       className="font-medium text-muted-foreground"
                     >
                       {control.label}
                     </label>
-                    <span className="tabular-nums text-foreground">{num}</span>
+                    <span className="rounded-md bg-secondary px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-foreground">
+                      {num}
+                    </span>
                   </div>
                   <input
                     id={id}
@@ -156,7 +180,8 @@ export function DemoFrame({
                         [control.name]: Number(e.target.value),
                       }))
                     }
-                    className="w-full cursor-pointer accent-[var(--sight-active,#60A5FA)]"
+                    style={{ "--slider-pct": `${pct}%` } as CSSProperties}
+                    className="sight-range w-full cursor-pointer accent-[var(--sight-active,#60A5FA)]"
                   />
                 </div>
               )
@@ -166,7 +191,7 @@ export function DemoFrame({
               <label
                 key={control.name}
                 htmlFor={id}
-                className="flex min-h-9 cursor-pointer items-center justify-between gap-2 text-[13px]"
+                className="flex min-h-9 cursor-pointer items-center justify-between gap-2 rounded-xl border border-border/60 bg-secondary/40 px-3 text-[13px] transition-colors hover:bg-secondary/70"
               >
                 <span className="font-medium text-muted-foreground">
                   {control.label}
@@ -178,7 +203,7 @@ export function DemoFrame({
                   onChange={(e) =>
                     setValues((v) => ({ ...v, [control.name]: e.target.checked }))
                   }
-                  className="size-4 accent-[var(--sight-active,#60A5FA)]"
+                  className="sight-checkbox size-4 accent-[var(--sight-active,#60A5FA)]"
                 />
               </label>
             )

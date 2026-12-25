@@ -1,47 +1,26 @@
+/* eslint-disable @next/next/no-img-element */
 "use client"
 
 import Link from "next/link"
 import { useEffect, useMemo, useRef, useState } from "react"
+import { AlertTriangle, Check, CheckCircle2, ShieldAlert } from "lucide-react"
 import {
   filterDetections,
   labelCounts,
   type DetectionFilter,
-  type DetectionFrame,
 } from "@/registry/sightui/lib/sightui"
 import { useVideoDetections } from "@/registry/sightui/hooks/use-video-detections"
 import { DetectionOverlay } from "@/registry/sightui/ui/detection-overlay"
 import { ClassFilter } from "@/registry/sightui/ui/class-filter"
-import { CaptureGuide } from "@/registry/sightui/ui/capture-guide"
-import { MachineStatus } from "@/registry/sightui/ui/machine-status"
-import { GlanceCue } from "@/registry/sightui/ui/glance-cue"
+import { CaptureGuide, type CaptureHint, type CaptureState } from "@/registry/sightui/ui/capture-guide"
+import { MachineStatus, type MachineMode } from "@/registry/sightui/ui/machine-status"
+import { GlanceCue, type Cue } from "@/registry/sightui/ui/glance-cue"
+import { CopyButton } from "@/components/site/copy-button"
+import { ContextIcon, PlatformIcon } from "@/components/site/sight-icons"
+import { NumberReel, SegIndicator } from "@/components/site/motion"
 import { siteConfig } from "@/content/site"
-
-const HERO_FRAMES: DetectionFrame[] = Array.from({ length: 151 }, (_, i) => {
-  const t = i / 25
-  return {
-    time: t,
-    detections: [
-      {
-        id: "car-1",
-        label: "car",
-        confidence: 0.94,
-        box: [0.1 + 0.1 * t, 0.4, 0.1, 0.1],
-      },
-      {
-        id: "truck-1",
-        label: "truck",
-        confidence: 0.88,
-        box: [0.68, 0.48, 0.18, 0.2],
-      },
-      {
-        id: "person-1",
-        label: "person",
-        confidence: 0.48,
-        box: [0.22, 0.52, 0.06, 0.22],
-      },
-    ],
-  }
-})
+import { HERO_FRAMES } from "@/content/hero-tracks"
+import { playSound } from "@/lib/sound"
 
 type ContextKey = "watch-cctv" | "aim-phone" | "supervise-robot" | "glance-car" | "glance-glasses"
 
@@ -53,8 +32,26 @@ const CONTEXTS: { key: ContextKey; label: string; domain: string }[] = [
   { key: "glance-glasses", label: "Glance · Glasses", domain: "Hands-free AR" },
 ]
 
+const CAR_PRESETS: Record<string, { cue: Cue; reason: string }> = {
+  cyclist: {
+    cue: { id: "car-bs", text: "Cyclist right", level: "urgent", direction: "right" },
+    reason: "Right blind-spot radar + camera fuse: closing speed +14 km/h",
+  },
+  brake: {
+    cue: { id: "car-br", text: "Slow down ahead", level: "caution", direction: "ahead" },
+    reason: "Lead sedan brake lights detected · 22 m gap",
+  },
+  exit: {
+    cue: { id: "car-ex", text: "Exit 200 m", level: "info", direction: "right" },
+    reason: "Navigation lane guidance · clears automatically after 4s",
+  },
+}
+
 export function HeroSection() {
   const [context, setContext] = useState<ContextKey>("watch-cctv")
+  const tabsRef = useRef<HTMLDivElement | null>(null)
+  const [traceDone, setTraceDone] = useState(false)
+  const [traceT, setTraceT] = useState(0)
   const [filter, setFilter] = useState<DetectionFilter>({
     hidden: [],
     minConfidence: 0.5,
@@ -63,6 +60,13 @@ export function HeroSection() {
   const [userPaused, setUserPaused] = useState(false)
   const [inView, setInView] = useState(true)
   const [reducedMotion, setReducedMotion] = useState(false)
+  const [crossingAck, setCrossingAck] = useState(false)
+
+  // Interactive states for non-CCTV hero tabs
+  const [aimState, setAimState] = useState<CaptureState>("aligning")
+  const [aimHint, setAimHint] = useState<CaptureHint>("move-closer")
+  const [robotMode, setRobotMode] = useState<MachineMode>("awaiting")
+  const [carPreset, setCarPreset] = useState<keyof typeof CAR_PRESETS>("cyclist")
 
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const stageRef = useRef<HTMLDivElement | null>(null)
@@ -73,6 +77,36 @@ export function HeroSection() {
     syncMotion()
     mq.addEventListener("change", syncMotion)
     return () => mq.removeEventListener("change", syncMotion)
+  }, [])
+
+  // Viewfinder trace → render: hold the calibration overlay until the feed is ready (min 900 ms)
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // CSS hides the trace overlay for reduced-motion users; nothing to animate.
+      return
+    }
+    const start = performance.now()
+    let ready = false
+    const video = videoRef.current
+    const onReady = () => {
+      ready = true
+    }
+    if (video) {
+      if (video.readyState >= 2) ready = true
+      video.addEventListener("loadeddata", onReady)
+    }
+    const id = window.setInterval(() => {
+      const elapsed = performance.now() - start
+      setTraceT(elapsed / 1000)
+      if ((ready && elapsed > 900) || elapsed > 2500) {
+        setTraceDone(true)
+        window.clearInterval(id)
+      }
+    }, 80)
+    return () => {
+      window.clearInterval(id)
+      video?.removeEventListener("loadeddata", onReady)
+    }
   }, [])
 
   useEffect(() => {
@@ -109,7 +143,7 @@ export function HeroSection() {
         : [
             { label: "car", count: 1 },
             { label: "truck", count: 1 },
-            { label: "person", count: 1 },
+            { label: "person", count: 2 },
           ],
     [rawDetections]
   )
@@ -119,154 +153,499 @@ export function HeroSection() {
     [rawDetections, filter]
   )
 
+  const activeTrack = useMemo(
+    () =>
+      visibleDetections.find((d) => d.id === selectedId) ??
+      visibleDetections[0] ??
+      null,
+    [visibleDetections, selectedId]
+  )
+
+  // Live actionable AI outcomes derived from active visible detections
+  const liveInsights = useMemo(() => {
+    const hasPerson = visibleDetections.some((d) => d.label === "person")
+    const hasTruck = visibleDetections.some((d) => d.label === "truck")
+    const hasCar = visibleDetections.some((d) => d.label === "car")
+    return { hasPerson, hasTruck, hasCar }
+  }, [visibleDetections])
+
   const isPlaying = inView && !reducedMotion && !userPaused
 
   return (
-    <section className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 md:pt-16">
-      <div className="mx-auto max-w-3xl text-center">
-        <h1 className="text-[36px] font-medium leading-[1.08] tracking-[-0.03em] text-foreground md:text-[52px] md:leading-[56px]">
-          {siteConfig.tagline}
-        </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-          {siteConfig.description}
-        </p>
+    <section className="relative overflow-hidden border-b border-border/60">
+      <div
+        aria-hidden="true"
+        className="sight-hero-grid pointer-events-none absolute inset-x-0 top-0 h-[440px]"
+      />
 
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            href="/components"
-            className="inline-flex h-10 min-h-[44px] sm:min-h-10 items-center justify-center rounded-full bg-primary px-5 text-[14px] font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          >
-            Browse components
-          </Link>
-          <Link
-            href="/docs"
-            className="inline-flex h-10 min-h-[44px] sm:min-h-10 items-center justify-center rounded-full border border-border bg-card px-5 text-[14px] font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          >
-            Get started
-          </Link>
-        </div>
-      </div>
+      <div className="relative mx-auto max-w-6xl px-4 pb-14 pt-10 sm:px-6 md:pt-12">
+        <div className="mx-auto max-w-4xl text-center">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card/90 px-3.5 py-1 text-xs font-medium text-muted-foreground shadow-sm">
+            <span className="sight-live-pulse size-1.5 rounded-full bg-[var(--sight-ok)]" />
+            <span>MIT Open Source · Web, Mobile, Go, Rust &amp; Python · Agent-ready</span>
+          </div>
 
-      <div className="mt-10 rounded-[20px] border border-border bg-card p-3 sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
-          <div
-            role="tablist"
-            aria-label="Camera AI industry contexts"
-            className="flex flex-wrap gap-1.5"
-          >
-            {CONTEXTS.map((ctx) => (
-              <button
-                key={ctx.key}
-                type="button"
-                role="tab"
-                aria-selected={context === ctx.key}
-                onClick={() => setContext(ctx.key)}
-                className={`inline-flex h-8 items-center rounded-full px-3.5 text-xs font-medium transition-colors ${
-                  context === ctx.key
-                    ? "bg-primary text-primary-foreground"
-                    : "border border-border bg-background text-muted-foreground hover:text-foreground"
-                }`}
+          <h1 className="text-balance text-[34px] font-medium leading-[1.08] tracking-[-0.03em] text-foreground md:text-[52px] md:leading-[56px]">
+            {siteConfig.tagline}
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+            {siteConfig.description}
+          </p>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+            {siteConfig.platforms.map((p) => (
+              <span
+                key={p.id}
+                className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-card/80 px-2.5 py-1 text-[11px] text-muted-foreground"
               >
-                {ctx.label}
-              </button>
+                <PlatformIcon platform={p.id} className="size-3 text-foreground" />
+                <span>{p.label}</span>
+              </span>
             ))}
           </div>
 
-          <span className="text-xs text-muted-foreground">
-            {CONTEXTS.find((c) => c.key === context)?.domain}
-          </span>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/components"
+              className="inline-flex h-10 min-h-[44px] sm:min-h-10 items-center justify-center rounded-full bg-primary px-5 text-[14px] font-medium text-primary-foreground transition-all duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              Browse components
+            </Link>
+            <Link
+              href="/docs/how-to-use"
+              className="inline-flex h-10 min-h-[44px] sm:min-h-10 items-center justify-center rounded-full border border-border bg-card px-5 text-[14px] font-medium text-foreground transition-all duration-150 hover:bg-muted active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              Get started
+            </Link>
+          </div>
+
+          <div className="mt-5 inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-border bg-card/90 py-1.5 pl-4 pr-2 text-xs shadow-sm">
+            <code className="truncate font-mono text-[12px] text-muted-foreground">
+              <span aria-hidden="true" className="select-none text-muted-foreground">$ </span>
+              <span className="text-foreground">{siteConfig.installAllCommand}</span>
+            </code>
+            <CopyButton text={siteConfig.installAllCommand} label="Copy" />
+          </div>
         </div>
 
-        {context === "watch-cctv" && (
-          <div ref={stageRef} className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_280px]">
-            <div className="relative aspect-video w-full overflow-hidden rounded-[12px] border border-border bg-black">
-              <video
-                ref={videoRef}
-                data-hero-video=""
-                muted
-                loop
-                playsInline
-                preload="auto"
-                className="h-full w-full object-contain"
-              >
-                <source src="/demo/fixture.webm" type="video/webm" />
-                <source src="/demo/fixture.mp4" type="video/mp4" />
-              </video>
-
-              <DetectionOverlay
-                media={videoRef}
-                detections={visibleDetections}
-                fit="contain"
-                selectedId={selectedId}
-                onSelect={(d) => setSelectedId(d.id ?? null)}
-              />
-
-              <div className="absolute bottom-3 right-3 z-10">
+        <div className="sight-surface mt-10 rounded-2xl border border-border bg-card p-3 sm:p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5">
+            <div
+              ref={tabsRef}
+              role="tablist"
+              aria-label="Camera AI industry contexts"
+              className="sight-seg inline-flex flex-wrap gap-1 rounded-full border border-border bg-background/80 p-1"
+            >
+              <SegIndicator containerRef={tabsRef} activeKey={context} />
+              {CONTEXTS.map((ctx) => (
                 <button
+                  key={ctx.key}
                   type="button"
-                  onClick={() => setUserPaused((p) => !p)}
-                  className="inline-flex h-8 items-center rounded-full border border-white/20 bg-[#121212]/90 px-3.5 text-xs font-medium text-[#EDEDED] hover:bg-[#1A1A1A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
+                  role="tab"
+                  data-seg-item=""
+                  aria-selected={context === ctx.key}
+                  onClick={() => {
+                    playSound("tick")
+                    setContext(ctx.key)
+                  }}
+                  className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors duration-[250ms] active:scale-[0.98] ${
+                    context === ctx.key
+                      ? "bg-primary text-primary-foreground"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
                 >
-                  {isPlaying ? "Pause" : "Play"}
+                  <ContextIcon contextKey={ctx.key} className="size-3.5" />
+                  <span>{ctx.label}</span>
                 </button>
-              </div>
+              ))}
             </div>
 
-            <ClassFilter
-              classes={classes}
-              value={filter}
-              onChange={setFilter}
-              className="justify-between bg-background"
-            />
+            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background/80 px-3 py-1 font-mono text-[11px] text-muted-foreground">
+              <span className="sight-live-pulse size-1.5 rounded-full bg-[var(--sight-ok)]" />
+              <span>{CONTEXTS.find((c) => c.key === context)?.domain}</span>
+            </div>
           </div>
-        )}
 
-        {context === "aim-phone" && (
-          <div className="mx-auto h-[320px] w-full max-w-md">
-            <CaptureGuide state="aligning" hint="move-closer" shape="rect" progress={0.7}>
-              <div className="flex h-full w-full items-center justify-center bg-neutral-900 text-xs text-neutral-400">
-                Appliance repair lens preview
+          {context === "watch-cctv" && (
+            <div
+              key="watch-cctv"
+              ref={stageRef}
+              className="sight-panel-enter grid grid-cols-1 gap-3.5 lg:grid-cols-[minmax(0,1fr)_316px]"
+            >
+              <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-black">
+                <video
+                  ref={videoRef}
+                  data-hero-video=""
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  className="h-full w-full object-contain"
+                >
+                  <source src="/demo/hero-traffic.webm" type="video/webm" />
+                  <source src="/demo/hero-traffic.mp4" type="video/mp4" />
+                </video>
+
+                <DetectionOverlay
+                  media={videoRef}
+                  detections={visibleDetections}
+                  fit="contain"
+                  selectedId={selectedId}
+                  onSelect={(d) => setSelectedId(d.id ?? null)}
+                />
+
+                <div aria-hidden="true" data-done={traceDone} className="sight-trace">
+                  <div className="sight-trace-grid absolute inset-0" />
+                  <span className="sight-trace-corner left-4 top-4 border-l-2 border-t-2" />
+                  <span className="sight-trace-corner right-4 top-4 border-r-2 border-t-2" style={{ animationDelay: "60ms" }} />
+                  <span className="sight-trace-corner bottom-4 left-4 border-b-2 border-l-2" style={{ animationDelay: "120ms" }} />
+                  <span className="sight-trace-corner bottom-4 right-4 border-b-2 border-r-2" style={{ animationDelay: "180ms" }} />
+                  <span className="absolute left-10 top-5 font-mono text-[11px] text-zinc-200">
+                    CAM-01 · 1280×720 · calibrating
+                  </span>
+                  <span className="absolute bottom-5 right-10 font-mono text-[11px] tabular-nums text-zinc-200">
+                    t+{traceT.toFixed(2)}s
+                  </span>
+                </div>
+
+                <div className="pointer-events-none absolute left-3 top-3 z-10 inline-flex items-center gap-2 rounded-full bg-[#09090b]/85 px-3 py-1 font-mono text-[11px] text-zinc-100 backdrop-blur-sm">
+                  <span className="sight-live-pulse size-1.5 rounded-full bg-[#4ADE80]" />
+                  <span>CAM-01 · 24 FPS</span>
+                </div>
+
+                <div className="absolute bottom-3 right-3 z-10">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playSound("toggle")
+                      setUserPaused((p) => !p)
+                    }}
+                    className="inline-flex h-8 items-center rounded-full border border-white/20 bg-[#09090b]/90 px-3.5 text-xs font-medium text-[#FAFAFA] backdrop-blur-sm transition-transform hover:bg-[#18181c] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
+                  >
+                    {isPlaying ? "Pause" : "Play"}
+                  </button>
+                </div>
               </div>
-            </CaptureGuide>
-          </div>
-        )}
 
-        {context === "supervise-robot" && (
-          <div className="mx-auto max-w-lg py-4">
-            <MachineStatus
-              name="Picker-04"
-              mode="awaiting"
-              doing="Paused at aisle 3 intersection"
-              next="Deliver bin B12 to packing dock"
-              battery={84}
-              latencyMs={38}
-              request={{
-                id: "hero-req",
-                title: "Confirm path around pallet",
-                detail: "Temporary obstruction narrows aisle 3.",
-              }}
-              onApprove={() => {}}
-              onDeny={() => {}}
-              onStop={() => {}}
-            />
-          </div>
-        )}
+              <div className="flex flex-col gap-3">
+                <ClassFilter
+                  classes={classes}
+                  value={filter}
+                  onChange={setFilter}
+                  className="rounded-xl bg-background/80"
+                />
 
-        {context === "glance-car" && (
-          <div className="flex min-h-[240px] items-center justify-center rounded-[12px] bg-black p-6">
-            <GlanceCue
-              cues={[{ id: "car-bs", text: "Cyclist right", level: "urgent", direction: "right" }]}
-            />
-          </div>
-        )}
+                {/* Actionable real-time AI decisions derived from live detections */}
+                <div className="flex flex-1 flex-col justify-start gap-2.5 rounded-xl border border-border bg-background/80 p-3.5 text-xs">
+                  <div className="flex items-center justify-between border-b border-border/60 pb-2">
+                    <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                      AI Scene Decisions
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-mono text-[11px] tabular-nums text-muted-foreground">
+                      <NumberReel value={visibleDetections.length} /> tracked
+                    </span>
+                  </div>
 
-        {context === "glance-glasses" && (
-          <div className="flex min-h-[240px] items-center justify-center rounded-[12px] bg-black p-6">
-            <GlanceCue
-              cues={[{ id: "glass-tr", text: "No entry", level: "info", direction: "ahead" }]}
-            />
-          </div>
-        )}
+                  {liveInsights.hasPerson ? (
+                    <div className="flex items-start justify-between gap-2 rounded-lg border border-[var(--sight-warning)]/35 bg-card p-2.5">
+                      <div className="flex items-start gap-2">
+                        <AlertTriangle aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-[var(--sight-warning)]" />
+                        <div className="flex flex-col gap-0.5">
+                          <span className="font-medium text-foreground">
+                            Crosswalk activity detected
+                          </span>
+                          <span className="text-[11px] text-muted-foreground">
+                            Hold turning vehicles · South curb
+                          </span>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          playSound("confirm")
+                          setCrossingAck((a) => !a)
+                        }}
+                        className="shrink-0 rounded-full border border-border bg-background px-2.5 py-0.5 text-[11px] font-medium text-foreground transition-colors hover:bg-muted"
+                      >
+                        {crossingAck ? "Cleared" : "Ack"}
+                      </button>
+                    </div>
+                  ) : null}
+
+                  {liveInsights.hasTruck ? (
+                    <div className="flex items-center gap-2 rounded-lg border border-border bg-card px-2.5 py-2">
+                      <ShieldAlert aria-hidden="true" className="size-3.5 shrink-0 text-[var(--sight-ok)]" />
+                      <span className="text-[11px] text-foreground">
+                        Delivery box truck in Westbound lane
+                      </span>
+                    </div>
+                  ) : null}
+
+                  {activeTrack ? (
+                    <div className="mt-auto flex flex-col gap-1.5 rounded-lg border border-border/80 bg-card/80 p-2.5">
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-[12px] font-medium text-foreground">
+                          Inspect: {activeTrack.id ?? activeTrack.label}
+                        </span>
+                        <span className="inline-flex rounded-full bg-secondary px-2 py-0.5 font-mono text-[10px] tabular-nums text-foreground">
+                          <NumberReel value={Math.round(activeTrack.confidence * 100)} />%
+                        </span>
+                      </div>
+                      <div className="h-1 w-full overflow-hidden rounded-full bg-secondary">
+                        <div
+                          className="h-full rounded-full bg-[var(--sight-active)] transition-all duration-150"
+                          style={{ width: `${Math.round(activeTrack.confidence * 100)}%` }}
+                        />
+                      </div>
+                      <div className="font-mono text-[10px] tabular-nums text-muted-foreground">
+                        norm [0–1]: [{activeTrack.box.map((v) => v.toFixed(2)).join(", ")}]
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="text-[12px] text-muted-foreground">
+                      Adjust class toggles or confidence threshold to inspect live AI triggers.
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {context === "aim-phone" && (
+            <div
+              key="aim-phone"
+              className="sight-panel-enter grid grid-cols-1 gap-4 rounded-xl border border-border bg-background/60 p-4 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:items-center"
+            >
+              <div className="mx-auto h-[320px] w-full max-w-md">
+                <CaptureGuide
+                  state={aimState}
+                  hint={aimHint}
+                  shape="rect"
+                  progress={aimState === "ready" ? 1 : 0.78}
+                >
+                  <img
+                    src="/demo/repair-appliance.webp"
+                    alt="Appliance repair lens preview showing brass solenoid valve"
+                    className="h-full w-full object-cover"
+                  />
+                </CaptureGuide>
+              </div>
+              <div className="flex flex-col gap-3.5 p-2">
+                <span className="w-fit rounded-full border border-border bg-card px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+                  Actionable Mobile Repair Coach
+                </span>
+                <h3 className="text-lg font-medium text-foreground">
+                  Detected: 3-Way Brass Solenoid Valve (94%)
+                </h3>
+                <div className="flex flex-col gap-2 rounded-xl border border-border bg-card p-3.5 text-xs">
+                  <div className="flex items-center gap-2 text-foreground">
+                    <CheckCircle2 aria-hidden="true" className="size-3.5 shrink-0 text-[var(--sight-ok)]" />
+                    <span>1. Confirm power disconnected before servicing</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-foreground">
+                    <CheckCircle2 aria-hidden="true" className="size-3.5 shrink-0 text-[var(--sight-active)]" />
+                    <span>2. Loosen left 14 mm brass flare nut by 1/4 turn</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-muted-foreground">
+                    <Check aria-hidden="true" className="size-3.5 shrink-0" />
+                    <span>3. Verify coil resistance between 1.8–2.4 kΩ</span>
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {(["move-closer", "hold-still"] as const).map((h) => (
+                    <button
+                      key={h}
+                      type="button"
+                      onClick={() => {
+                        playSound("tick")
+                        setAimState("aligning")
+                        setAimHint(h)
+                      }}
+                      className={`inline-flex h-8 items-center rounded-full border px-3 text-xs font-medium transition-all duration-150 active:scale-[0.97] ${
+                        aimState === "aligning" && aimHint === h
+                          ? "border-foreground bg-primary text-primary-foreground"
+                          : "border-border bg-card text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      {h === "move-closer" ? "Closer distance" : "Stabilize hands"}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playSound("confirm")
+                      setAimState("ready")
+                    }}
+                    className={`inline-flex h-8 items-center rounded-full border px-3 text-xs font-medium transition-all duration-150 active:scale-[0.97] ${
+                      aimState === "ready"
+                        ? "border-foreground bg-primary text-primary-foreground"
+                        : "border-border bg-card text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    Locked · Ready
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {context === "supervise-robot" && (
+            <div
+              key="supervise-robot"
+              className="sight-panel-enter grid grid-cols-1 gap-4 rounded-xl border border-border bg-background/60 p-4 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-center"
+            >
+              <div className="mx-auto w-full max-w-lg py-2">
+                <MachineStatus
+                  name="Picker-04"
+                  mode={robotMode}
+                  doing={
+                    robotMode === "stopped"
+                      ? "Halted by operator"
+                      : robotMode === "auto"
+                        ? "Bypassing pallet via Bay 2 (+8s)"
+                        : "Paused at aisle 3 intersection"
+                  }
+                  next="Deliver bin B12 to packing dock"
+                  battery={84}
+                  latencyMs={38}
+                  request={
+                    robotMode === "awaiting"
+                      ? {
+                          id: "hero-req",
+                          title: "Confirm path around pallet",
+                          detail: "1.1 m clearance measured · Zero pedestrian overlap.",
+                        }
+                      : undefined
+                  }
+                  onApprove={() => {
+                    playSound("confirm")
+                    setRobotMode("auto")
+                  }}
+                  onDeny={() => {
+                    playSound("toggle")
+                    setRobotMode("manual")
+                  }}
+                  onStop={() => {
+                    playSound("alert")
+                    setRobotMode("stopped")
+                  }}
+                />
+              </div>
+
+              <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4">
+                <div className="relative aspect-video overflow-hidden rounded-lg border border-border bg-black">
+                  <img
+                    src="/demo/cam-retail.webp"
+                    alt="Warehouse aisle supervisory camera view"
+                    className="h-full w-full object-cover opacity-85"
+                  />
+                  <span className="absolute left-2 top-2 rounded-full bg-black/85 px-2 py-0.5 font-mono text-[10px] text-emerald-400">
+                    AISLE-03 CAM
+                  </span>
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Turn obstacle perception into fast human exception decisions: clear bypass (+8s) or instant halt.
+                </p>
+                {robotMode !== "awaiting" && (
+                  <button
+                    type="button"
+                    onClick={() => setRobotMode("awaiting")}
+                    className="w-fit rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-foreground hover:bg-muted"
+                  >
+                    Reset approval gate
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
+          {context === "glance-car" && (
+            <div
+              key="glance-car"
+              className="sight-panel-enter relative flex aspect-video max-h-[380px] w-full flex-col items-center justify-between overflow-hidden rounded-xl border border-white/10 bg-black p-6"
+            >
+              <img
+                src="/demo/car-dashcam.webp"
+                alt="Driver dashcam view with cyclist in right bike lane"
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-70"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/50"
+              />
+
+              <div className="relative z-10 flex w-full items-center justify-between gap-2">
+                <span className="rounded-full bg-[#09090b]/85 px-3 py-1 font-mono text-[11px] text-zinc-100">
+                  FORWARD ADAS HUD
+                </span>
+                <span className="rounded-full bg-[#09090b]/85 px-3 py-1 font-mono text-[11px] text-zinc-200">
+                  {CAR_PRESETS[carPreset].reason}
+                </span>
+              </div>
+
+              <div className="relative z-10 my-auto">
+                <GlanceCue cues={[CAR_PRESETS[carPreset].cue]} />
+              </div>
+
+              <div className="relative z-10 flex flex-wrap justify-center gap-1.5">
+                {(Object.keys(CAR_PRESETS) as Array<keyof typeof CAR_PRESETS>).map((key) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => {
+                      playSound("tick")
+                      setCarPreset(key)
+                    }}
+                    className={`rounded-full px-3 py-1 text-xs font-medium transition-all duration-150 active:scale-[0.97] ${
+                      carPreset === key
+                        ? "bg-white text-black"
+                        : "border border-white/20 bg-[#09090b]/85 text-zinc-200 hover:bg-zinc-800"
+                    }`}
+                  >
+                    {key === "cyclist"
+                      ? "Cyclist cue"
+                      : key === "brake"
+                        ? "Slow down cue"
+                        : "Exit 200 m"}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {context === "glance-glasses" && (
+            <div
+              key="glance-glasses"
+              className="sight-panel-enter relative flex aspect-video max-h-[380px] w-full flex-col items-center justify-between overflow-hidden rounded-xl border border-white/10 bg-black p-6"
+            >
+              <img
+                src="/demo/glasses-street.webp"
+                alt="Smart glasses first-person view facing a No Entry sign"
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-70"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/50"
+              />
+              <div className="relative z-10 flex w-full items-center justify-between gap-2">
+                <span className="rounded-full bg-[#09090b]/85 px-3 py-1 font-mono text-[11px] text-zinc-100">
+                  GLASSES · SIGN TRANSLATION
+                </span>
+                <span className="rounded-full bg-[#09090b]/85 px-3 py-1 font-mono text-[11px] text-zinc-200">
+                  OCR Confidence: 96% · Do not enter lane
+                </span>
+              </div>
+              <div className="relative z-10 my-auto">
+                <GlanceCue
+                  cues={[{ id: "glass-tr", text: "No entry", level: "info", direction: "ahead" }]}
+                />
+              </div>
+              <div className="relative z-10 text-xs text-zinc-200">
+                Actionable translation surfaces only what wearer must act on right now.
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   )

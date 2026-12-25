@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client"
 
 import { useRef } from "react"
@@ -5,13 +6,10 @@ import type { Detection } from "@/registry/sightui/lib/sightui"
 import { PrivacyMask } from "@/registry/sightui/ui/privacy-mask"
 import type { Control, DemoValues } from "@/demos/types"
 
-const SCENE = `data:image/svg+xml;utf8,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#18181b"/><circle cx="290" cy="210" r="54" fill="#71717a"/><rect x="236" y="276" width="108" height="150" rx="18" fill="#52525b"/><rect x="520" y="250" width="260" height="130" rx="14" fill="#3f3f46"/><rect x="590" y="340" width="120" height="34" rx="4" fill="#a1a1aa"/></svg>'
-)}`
-
+// Coordinates matched directly to public/demo/privacy-street.webp
 const ALL_DETECTIONS: Detection[] = [
-  { id: "face-1", label: "face", confidence: 0.92, box: [0.24, 0.28, 0.12, 0.21] },
-  { id: "plate-1", label: "plate", confidence: 0.89, box: [0.61, 0.625, 0.135, 0.07] },
+  { id: "face-1", label: "face", confidence: 0.94, box: [0.2532, 0.2128, 0.0472, 0.1075] },
+  { id: "plate-1", label: "plate", confidence: 0.91, box: [0.7961, 0.6639, 0.0922, 0.0847] },
 ]
 
 export const controls: Control[] = [
@@ -26,12 +24,11 @@ export function Demo({ values }: { values: DemoValues }) {
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="relative aspect-video w-full overflow-hidden rounded-[12px] border border-border bg-black">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
+      <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-black">
         <img
           ref={imgRef}
-          src={SCENE}
-          alt="Street silhouette scene with redacted face and license plate"
+          src="/demo/privacy-street.webp"
+          alt="Street crosswalk camera showing sedan license plate and pedestrian face under redaction"
           className="h-full w-full object-contain"
         />
         <PrivacyMask
@@ -43,7 +40,7 @@ export function Demo({ values }: { values: DemoValues }) {
         />
       </div>
       <p className="text-xs text-muted-foreground">
-        Toggle &ldquo;Simulate missed frame&rdquo; to observe the 1000 ms hold-over keeping sensitive regions covered.
+        Toggle &ldquo;Simulate missed frame&rdquo; to observe the 1000 ms hold-over keeping face and license plate covered.
       </p>
     </div>
   )

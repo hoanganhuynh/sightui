@@ -1,26 +1,43 @@
 import Link from "next/link"
 import { siteConfig } from "@/content/site"
+import { SoundToggle } from "@/components/site/sound-toggle"
+import { ViewfinderCorners } from "@/components/site/viewfinder-mark"
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-background">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10 text-[13px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <div className="flex flex-col gap-1">
-          <span className="font-medium text-foreground">{siteConfig.name}</span>
-          <span>
-            MIT licensed camera AI components. Bring your own charts for analytics.
-          </span>
+    <footer className="border-t border-border/80 bg-background">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-12 text-[13px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="flex flex-col gap-1.5">
+          <div className="inline-flex items-center gap-2 font-medium text-foreground">
+            <span className="relative inline-flex size-4 items-center justify-center">
+              <ViewfinderCorners size={5} />
+            </span>
+            <span>{siteConfig.name}</span>
+            <span className="rounded-full border border-border bg-card px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
+              MIT
+            </span>
+          </div>
+          <p>
+            Real-time camera AI components for React. Bring your own charts for analytics.
+          </p>
         </div>
-        <nav aria-label="Footer" className="flex flex-wrap items-center gap-4">
-          <Link href="/components" className="hover:text-foreground">
+        <nav aria-label="Footer" className="flex flex-wrap items-center gap-5">
+          <Link href="/components" className="transition-colors hover:text-foreground">
             Components
           </Link>
-          <Link href="/docs" className="hover:text-foreground">
+          <Link href="/use-cases" className="transition-colors hover:text-foreground">
+            Use cases
+          </Link>
+          <Link href="/docs/how-to-use" className="transition-colors hover:text-foreground">
+            How to use
+          </Link>
+          <Link href="/docs" className="transition-colors hover:text-foreground">
             Docs
           </Link>
-          <a href="/llms.txt" className="hover:text-foreground">
+          <a href="/llms.txt" className="font-mono text-xs transition-colors hover:text-foreground">
             llms.txt
           </a>
+          <SoundToggle className="sm:hidden" />
         </nav>
       </div>
     </footer>

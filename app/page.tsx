@@ -5,26 +5,40 @@ import { HeroSection } from "@/components/site/hero"
 import { FourModesSection } from "@/components/site/four-modes"
 import { PrivacyShowcase } from "@/components/site/privacy-showcase"
 import { ComponentCard } from "@/components/site/component-card"
-import { CopyButton } from "@/components/site/copy-button"
-
-const YOLO_SNIPPET = `# 1. Export Ultralytics YOLO detections
-rows = model(frame)[0].summary()
-
-# 2. Convert in React with SightUI
-import { fromUltralytics } from "@/lib/sightui-adapters"
-const detections = fromUltralytics(rows, { width: 1920, height: 1080 })`
-
-const AGENT_PROMPT = `Install all free SightUI camera AI components in this project:
-npx shadcn@latest registry add @sightui=https://sightui.dev/r/{name}.json
-npx shadcn@latest add @sightui/all
-Read https://sightui.dev/llms.txt before writing code. Do not guess props.`
+import { PlatformHub } from "@/components/site/platform-hub"
+import { IndustryIcon } from "@/components/site/sight-icons"
+import { UseCaseGallery } from "@/components/site/use-case-gallery"
+import { getPublishedUseCases } from "@/lib/use-cases-server"
 
 export default function HomePage() {
+  const published = getPublishedUseCases()
   return (
     <div>
       <HeroSection />
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 pb-4 pt-16 sm:px-6">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl">
+            <h2 className="text-balance text-2xl font-medium tracking-[-0.02em] text-foreground sm:text-3xl">
+              Not just a camera. Decisions.
+            </h2>
+            <p className="mt-1.5 text-pretty text-[15px] text-muted-foreground">
+              Any camera shows a picture. Each blueprint shows what AI adds on top, and which SightUI components build it.
+            </p>
+          </div>
+          <Link
+            href="/use-cases"
+            className="text-[13px] font-medium text-foreground underline underline-offset-4 hover:text-muted-foreground"
+          >
+            See all {published.length} use cases
+          </Link>
+        </div>
+        <div className="mt-7">
+          <UseCaseGallery useCases={published} limit={6} />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-12 pt-16 sm:px-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="text-2xl font-medium tracking-[-0.02em] text-foreground sm:text-3xl">
@@ -42,70 +56,82 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-          {components.map((item) => (
-            <ComponentCard key={item.slug} item={item} />
+        {/* First item spans 2 cols on md/lg so 11 items form balanced grid rows with zero orphan card */}
+        <div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {components.map((item, idx) => (
+            <ComponentCard
+              key={item.slug}
+              item={item}
+              featured={idx === 0}
+              className={idx === 0 ? "md:col-span-2 lg:col-span-2" : ""}
+            />
           ))}
         </div>
       </section>
 
       <FourModesSection />
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <div className="rounded-[20px] border border-border bg-card p-6 sm:p-8">
-          <div className="max-w-2xl">
-            <h2 className="text-2xl font-medium tracking-[-0.02em] text-foreground">
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className="sight-surface grid gap-8 rounded-2xl border border-border bg-card p-6 sm:p-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center">
+          <div className="flex flex-col gap-3">
+            <span className="w-fit rounded-full border border-border bg-secondary px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+              Clear Architecture Boundary
+            </span>
+            <h2 className="text-2xl font-medium tracking-[-0.02em] text-foreground sm:text-3xl">
               {siteConfig.boundary.title}
             </h2>
-            <p className="mt-2 text-[15px] text-muted-foreground">
+            <p className="text-[15px] text-muted-foreground">
               {siteConfig.boundary.description}
             </p>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {siteConfig.domains.map((domain) => (
+                <Link
+                  key={domain}
+                  href={`/components?domain=${encodeURIComponent(domain)}`}
+                  className="inline-flex h-7 items-center gap-1.5 rounded-full border border-border bg-background px-3 text-xs text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
+                >
+                  <IndustryIcon domain={domain} className="size-3 text-foreground/80" />
+                  <span>{domain}</span>
+                </Link>
+              ))}
+            </div>
           </div>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {siteConfig.domains.map((domain) => (
-              <Link
-                key={domain}
-                href={`/components?domain=${encodeURIComponent(domain)}`}
-                className="inline-flex h-8 items-center rounded-full border border-border bg-background px-3 text-xs text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {domain}
-              </Link>
-            ))}
+
+          <div className="grid gap-3 font-mono text-xs">
+            <div className="rounded-xl border border-emerald-500/30 bg-background/80 p-4">
+              <div className="mb-2 flex items-center justify-between text-[11px] text-[var(--sight-ok)]">
+                <span>SIGHTUI OWNS · REAL-TIME OUTCOME</span>
+                <span>Included</span>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-foreground">
+                <span className="rounded-md bg-secondary px-2 py-1">Lens</span>
+                <span className="text-muted-foreground">→</span>
+                <span className="rounded-md bg-secondary px-2 py-1">AI Signal</span>
+                <span className="text-muted-foreground">→</span>
+                <span className="rounded-md bg-secondary px-2 py-1">Action</span>
+                <span className="text-muted-foreground">→</span>
+                <span className="rounded-md bg-secondary px-2 py-1">Evidence</span>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-border bg-background/60 p-4">
+              <div className="mb-2 flex items-center justify-between text-[11px] text-muted-foreground">
+                <span>YOUR BACKEND &amp; ANALYTICS STACK</span>
+                <span>Any Language</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5 text-[11px] text-muted-foreground">
+                <span className="rounded-md border border-border px-2 py-1">Go / Rust / Python</span>
+                <span className="rounded-md border border-border px-2 py-1">RTSP / WebRTC</span>
+                <span className="rounded-md border border-border px-2 py-1">Recharts / BI</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <PrivacyShowcase />
 
-      <section className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6">
-        <div className="grid gap-6 rounded-[20px] border border-border bg-card p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-center">
-          <div className="flex flex-col gap-3">
-            <h2 className="text-2xl font-medium tracking-[-0.02em] text-foreground">
-              Works with your model
-            </h2>
-            <p className="text-[15px] text-muted-foreground">
-              Bring YOLO, Supervision, or any vision-language model. SightUI normalizes bounding coordinates so resized streams never drift.
-            </p>
-            <div className="flex flex-wrap gap-2 pt-1">
-              <CopyButton text={AGENT_PROMPT} label="Copy prompt" variant="primary" />
-              <Link
-                href="/docs"
-                className="inline-flex h-9 min-h-[44px] sm:min-h-9 items-center rounded-full border border-border bg-background px-4 text-[13px] font-medium text-foreground hover:bg-muted"
-              >
-                Read docs
-              </Link>
-            </div>
-          </div>
-
-          <pre
-            tabIndex={0}
-            aria-label="YOLO Python and TypeScript integration example"
-            className="overflow-x-auto rounded-[12px] border border-border bg-background p-4 text-xs leading-relaxed text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          >
-            <code>{YOLO_SNIPPET}</code>
-          </pre>
-        </div>
-      </section>
+      <PlatformHub />
     </div>
   )
 }

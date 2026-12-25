@@ -1,13 +1,20 @@
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import { Google_Sans, Google_Sans_Code } from "next/font/google"
 import "./globals.css"
+import "./motion.css"
 import { siteConfig } from "@/content/site"
 import { SiteHeader } from "@/components/site/header"
 import { SiteFooter } from "@/components/site/footer"
 
-const inter = Inter({
-  subsets: ["latin"],
+const googleSans = Google_Sans({
+  subsets: ["latin", "vietnamese"],
   variable: "--font-sans",
+  display: "swap",
+})
+
+const googleSansCode = Google_Sans_Code({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-mono",
   display: "swap",
 })
 
@@ -40,7 +47,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} dark`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${googleSans.variable} ${googleSansCode.variable} dark`}
+      suppressHydrationWarning
+    >
       <head>
         <meta name="color-scheme" content="dark light" />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />

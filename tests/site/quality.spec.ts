@@ -1,8 +1,23 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
+import fs from "node:fs"
+import path from "node:path"
 import { components } from "../../content/components"
+import { useCases } from "../../content/use-cases"
 
-const ROUTES = ["/", "/components", "/docs", ...components.map((c) => `/components/${c.slug}`)]
+const PUBLISHED_USE_CASES = useCases.filter((u) =>
+  fs.existsSync(path.join(process.cwd(), "public", u.image.replace(/^\//, "")))
+)
+
+const ROUTES = [
+  "/",
+  "/components",
+  "/docs",
+  "/docs/how-to-use",
+  "/use-cases",
+  ...components.map((c) => `/components/${c.slug}`),
+  ...PUBLISHED_USE_CASES.map((u) => `/use-cases/${u.slug}`),
+]
 const VIEWPORTS = [
   { name: "mobile", width: 375, height: 812 },
   { name: "desktop", width: 1280, height: 800 },

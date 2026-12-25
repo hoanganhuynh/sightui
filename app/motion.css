@@ -1,0 +1,308 @@
+/* ───────────── Motion system ─────────────
+   Composited properties only (transform, translate, scale, opacity, small blur).
+   Every effect is opt-in under prefers-reduced-motion: no-preference. */
+
+/* 1. Magnetic lift cards: JS writes --mx/--my (px) on pointer move */
+.sight-magnetic {
+  translate: var(--mx, 0px) var(--my, 0px);
+  transition:
+    translate var(--duration-medium) var(--ease-magnetic),
+    transform var(--duration-medium) var(--ease-bounce),
+    border-color var(--duration-quick) ease,
+    background-color var(--duration-quick) ease;
+}
+.sight-magnetic .sight-counter-lean {
+  translate: calc(var(--mx, 0px) * -0.5) calc(var(--my, 0px) * -0.5);
+  transition: translate 0.55s var(--ease-magnetic);
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .sight-magnetic:hover,
+  .sight-magnetic:focus-visible {
+    transform: translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sight-magnetic,
+  .sight-magnetic .sight-counter-lean {
+    translate: none;
+  }
+}
+
+/* 2. Blur-up image reveal (one-shot, small surfaces) */
+@media (prefers-reduced-motion: no-preference) {
+  .sight-blur-up {
+    animation: sight-blur-up var(--duration-slow) var(--ease-smooth-out) both;
+  }
+}
+@keyframes sight-blur-up {
+  from {
+    filter: blur(8px);
+    scale: 1.04;
+  }
+  to {
+    filter: blur(0);
+    scale: 1;
+  }
+}
+
+/* 3. Sliding segmented-control indicator */
+.sight-seg {
+  position: relative;
+  isolation: isolate;
+}
+.sight-seg-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  border-radius: 999px;
+  background: var(--primary);
+  translate: var(--seg-x, 0px) var(--seg-y, 0px);
+  width: var(--seg-w, 0px);
+  height: var(--seg-h, 0px);
+  opacity: var(--seg-ready, 0);
+}
+/* Before hydration the active item paints its own background; once measured the indicator takes over */
+.sight-seg[data-seg-ready="true"] [data-seg-item] {
+  background-color: transparent !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sight-seg-indicator[data-animate="true"] {
+    transition:
+      translate var(--duration-fast) var(--ease-smooth-out),
+      width var(--duration-fast) var(--ease-smooth-out),
+      height var(--duration-fast) var(--ease-smooth-out);
+  }
+}
+.sight-seg-indicator.sight-seg-light {
+  background: #fafafa;
+}
+
+/* 4. Cross-blur icon/label swap (copy → copied) */
+.sight-swap {
+  display: inline-grid;
+}
+.sight-swap > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity 200ms ease,
+    scale 200ms ease,
+    filter 200ms ease;
+}
+.sight-swap > [data-on="false"] {
+  opacity: 0;
+  scale: 0.4;
+  filter: blur(var(--blur-medium));
+}
+
+/* 5. Rolling digit reel */
+.sight-reel {
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  overflow: hidden;
+  height: 1em;
+}
+.sight-reel-col {
+  display: flex;
+  flex-direction: column;
+  translate: 0 calc(var(--digit, 0) * -1em);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sight-reel-col {
+    transition: translate var(--duration-slow) var(--ease-smooth-out);
+  }
+}
+.sight-reel-col > span {
+  height: 1em;
+}
+
+/* 6. Viewfinder trace → render reveal (hero camera stage) */
+.sight-trace {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background-color: #09090b;
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.16) 1px, transparent 0);
+  background-size: 18px 18px;
+  color: #d4d4d8;
+}
+.sight-trace[data-done="true"] {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--duration-fast) var(--ease-smooth-out),
+    visibility 0s linear var(--duration-fast);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sight-trace {
+    display: none;
+  }
+}
+.sight-trace-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: rgba(255, 255, 255, 0.75);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sight-trace-corner {
+    animation: sight-corner-in var(--duration-slow) var(--ease-smooth-out) both;
+  }
+  .sight-trace-grid {
+    animation: sight-grid-sweep 900ms var(--ease-smooth-out) both;
+  }
+}
+@keyframes sight-corner-in {
+  from {
+    scale: 1.6;
+    opacity: 0;
+  }
+}
+@keyframes sight-grid-sweep {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* 7. Hover-to-play previews (only while the user points at a card) */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .group:hover .sight-play-lock,
+  .group:focus-visible .sight-play-lock {
+    animation: sight-lock 420ms var(--ease-bounce) both;
+  }
+  .group:hover .sight-play-fill,
+  .group:focus-visible .sight-play-fill {
+    animation: sight-fill 900ms var(--ease-smooth-out) both;
+  }
+  .group:hover .sight-play-slide,
+  .group:focus-visible .sight-play-slide {
+    animation: sight-slide-in 350ms var(--ease-smooth-out) both;
+  }
+  .group:hover .sight-play-thumb,
+  .group:focus-visible .sight-play-thumb {
+    animation: sight-thumb 1.2s var(--ease-smooth-out) both;
+  }
+  .group:hover .sight-play-thumb-fill,
+  .group:focus-visible .sight-play-thumb-fill {
+    animation: sight-thumb-fill 1.2s var(--ease-smooth-out) both;
+  }
+  .group:hover .sight-play-cue,
+  .group:focus-visible .sight-play-cue {
+    animation: sight-cue-in 300ms var(--ease-smooth-out) both;
+  }
+}
+@keyframes sight-lock {
+  from {
+    scale: 1.12;
+  }
+}
+@keyframes sight-fill {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes sight-slide-in {
+  from {
+    translate: 0 -10px;
+  }
+}
+@keyframes sight-thumb {
+  from {
+    translate: -100% 0;
+  }
+}
+@keyframes sight-thumb-fill {
+  from {
+    scale: 0.5 1;
+  }
+}
+@keyframes sight-cue-in {
+  from {
+    scale: var(--scale-pre);
+    filter: blur(var(--blur-medium));
+  }
+}
+
+/* 8. Scroll reveal (progressive enhancement, transform only so text never fades) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .sight-reveal {
+      animation: sight-reveal auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    /* Cards already use translate for the magnetic lean, so they reveal with scale only */
+    .sight-reveal-scale {
+      animation: sight-reveal-scale auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+@keyframes sight-reveal-scale {
+  from {
+    scale: 0.94;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes sight-reveal {
+  from {
+    translate: 0 28px;
+    scale: 0.98;
+  }
+  to {
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+/* 9. Brand mark: viewfinder corners open on hover */
+.sight-brand-corner {
+  transition: translate var(--duration-slow) var(--ease-smooth-out);
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .sight-brand:hover .sight-brand-corner[data-c="tl"] { translate: -2px -2px; }
+  .sight-brand:hover .sight-brand-corner[data-c="tr"] { translate: 2px -2px; }
+  .sight-brand:hover .sight-brand-corner[data-c="bl"] { translate: -2px 2px; }
+  .sight-brand:hover .sight-brand-corner[data-c="br"] { translate: 2px 2px; }
+}
+
+/* 10. Page-to-page shared element morph (React <ViewTransition>) */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(.morph) {
+  animation-duration: var(--duration-slow);
+  animation-timing-function: var(--ease-smooth-out);
+}
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  animation-duration: var(--duration-slow);
+  animation-timing-function: var(--ease-smooth-out);
+  height: 100%;
+  object-fit: cover;
+}
+::view-transition-image-pair(.morph) {
+  animation-name: sight-via-blur;
+  animation-duration: var(--duration-slow);
+}
+@keyframes sight-via-blur {
+  30% {
+    filter: blur(3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

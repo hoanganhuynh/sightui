@@ -81,7 +81,7 @@ export function renderLlmsTxt(docs: ComponentDoc[]): string {
   lines.push("# SightUI")
   lines.push("")
   lines.push(
-    "> Real-time React UI components for apps that see (CCTV, phone cameras, robots/drones, vehicles, smart glasses)."
+    "> Real-time UI components for Web, ReactJS & Mobile (CCTV, phone cameras, robots/drones, vehicles, smart glasses), fed by one normalized 0–1 JSON contract from Golang, Rust, Python, or edge models."
   )
   lines.push(
     "> Scope boundary: Camera and AI vision UI only. Do NOT look here for BI charts or reporting dashboards."
@@ -122,6 +122,12 @@ export function renderLlmsTxt(docs: ComponentDoc[]): string {
       `- [${doc.title}](https://sightui.dev/components/${doc.slug}.md) (\`${doc.mode}\`): ${doc.summary}`
     )
   }
+  lines.push("")
+  lines.push("## Reference blueprints")
+  lines.push("")
+  lines.push(
+    "- Industry blueprints (traffic, security, senior care, construction, retail, F&B, repair, insurance, fleet, robots) with component lists: https://sightui.dev/use-cases"
+  )
   lines.push("")
   lines.push("## Guardrails")
   lines.push("")

@@ -13,6 +13,7 @@ const INITIAL_EVENTS: CameraEvent[] = [
     severity: "critical",
     status: "new",
     startedAt: "2026-12-24T09:12:05Z",
+    snapshotUrl: "/demo/cam-nursing.webp",
     detections: [],
   },
   {
@@ -22,6 +23,7 @@ const INITIAL_EVENTS: CameraEvent[] = [
     severity: "warning",
     status: "new",
     startedAt: "2026-12-24T09:08:40Z",
+    snapshotUrl: "/demo/cam-gate.webp",
     detections: [],
   },
   {
@@ -31,6 +33,7 @@ const INITIAL_EVENTS: CameraEvent[] = [
     severity: "info",
     status: "confirmed",
     startedAt: "2026-12-24T09:02:11Z",
+    snapshotUrl: "/demo/cam-retail.webp",
     detections: [],
   },
 ]
@@ -60,6 +63,7 @@ export function Demo({ values }: { values: DemoValues }) {
         severity: "critical",
         status: "new",
         startedAt: new Date(Date.UTC(2026, 11, 24, 9, 15 + idx, 0)).toISOString(),
+        snapshotUrl: "/demo/construction-traffic.webp",
         detections: [],
       },
       ...prev,
@@ -75,7 +79,7 @@ export function Demo({ values }: { values: DemoValues }) {
         <button
           type="button"
           onClick={addLiveEvent}
-          className="inline-flex h-8 items-center rounded-full border border-border bg-background px-3 text-xs font-medium text-foreground hover:bg-muted"
+          className="inline-flex h-8 items-center rounded-full border border-border bg-secondary px-3 text-xs font-medium text-foreground transition-colors hover:bg-muted"
         >
           Simulate incoming event
         </button>

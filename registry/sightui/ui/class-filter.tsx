@@ -88,7 +88,7 @@ export function ClassFilter({
                 type="checkbox"
                 checked={checked}
                 onChange={() => toggleLabel(item.label)}
-                className="size-4 shrink-0 accent-[var(--sight-active,#60A5FA)]"
+                className="sight-checkbox size-4 shrink-0 accent-[var(--sight-active,#60A5FA)]"
               />
               <span className="truncate">{display}</span>
               <span className="tabular-nums text-xs text-muted-foreground">
@@ -118,7 +118,12 @@ export function ClassFilter({
           onChange={(e) =>
             onChange({ ...value, minConfidence: Number(e.target.value) })
           }
-          className="w-full cursor-pointer accent-[var(--sight-active,#60A5FA)]"
+          style={
+            {
+              "--slider-pct": `${Math.round(value.minConfidence * 100)}%`,
+            } as React.CSSProperties
+          }
+          className="sight-range w-full cursor-pointer accent-[var(--sight-active,#60A5FA)]"
         />
       </div>
     </div>

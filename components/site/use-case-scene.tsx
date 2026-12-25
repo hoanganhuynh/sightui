@@ -1,0 +1,295 @@
+/* eslint-disable @next/next/no-img-element */
+"use client"
+
+import { useRef, useState, ViewTransition } from "react"
+import { AlertTriangle, CheckCircle2, Circle, Info, Siren, Sparkles } from "lucide-react"
+import { SegIndicator } from "@/components/site/motion"
+import { playSound } from "@/lib/sound"
+import { DetectionOverlay } from "@/registry/sightui/ui/detection-overlay"
+import { PrivacyMask } from "@/registry/sightui/ui/privacy-mask"
+import { CaptureGuide } from "@/registry/sightui/ui/capture-guide"
+import { VisionAnswer } from "@/registry/sightui/ui/vision-answer"
+import { MachineStatus, type MachineMode } from "@/registry/sightui/ui/machine-status"
+import { GlanceCue } from "@/registry/sightui/ui/glance-cue"
+import { EventList } from "@/registry/sightui/ui/event-list"
+import type { Insight, UseCase } from "@/content/use-cases"
+
+const INSIGHT_STYLE: Record<Insight["level"], { icon: typeof Info; tone: string; border: string }> = {
+  critical: { icon: Siren, tone: "text-[var(--sight-critical)]", border: "border-[var(--sight-critical)]/40" },
+  warning: { icon: AlertTriangle, tone: "text-[var(--sight-warning)]", border: "border-[var(--sight-warning)]/40" },
+  ok: { icon: CheckCircle2, tone: "text-[var(--sight-ok)]", border: "border-border" },
+  info: { icon: Info, tone: "text-[var(--sight-active)]", border: "border-border" },
+}
+
+function AiToggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => void }) {
+  const groupRef = useRef<HTMLDivElement | null>(null)
+  return (
+    <div
+      ref={groupRef}
+      role="group"
+      aria-label="Compare plain camera with AI"
+      className="sight-seg inline-flex rounded-full border border-border bg-background p-1 text-xs"
+    >
+      <SegIndicator containerRef={groupRef} activeKey={String(on)} />
+      <button
+        type="button"
+        data-seg-item=""
+        aria-pressed={!on}
+        onClick={() => {
+          playSound("toggle")
+          onChange(false)
+        }}
+        className={`inline-flex h-7 items-center rounded-full px-3 font-medium transition-colors duration-[250ms] ${
+          !on ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+        }`}
+      >
+        Plain camera
+      </button>
+      <button
+        type="button"
+        data-seg-item=""
+        aria-pressed={on}
+        onClick={() => {
+          playSound("toggle")
+          onChange(true)
+        }}
+        className={`inline-flex h-7 items-center gap-1.5 rounded-full px-3 font-medium transition-colors duration-[250ms] ${
+          on ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+        }`}
+      >
+        <Sparkles aria-hidden="true" className="size-3" />
+        With SightUI + AI
+      </button>
+    </div>
+  )
+}
+
+export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
+  const [aiOn, setAiOn] = useState(true)
+  const [maskMode, setMaskMode] = useState<"solid" | "blur">("solid")
+  const [robotMode, setRobotMode] = useState<MachineMode>(
+    useCase.scene.type === "machine" ? useCase.scene.mode : "auto"
+  )
+  const [jumped, setJumped] = useState<string | null>(null)
+  const imgRef = useRef<HTMLImageElement | null>(null)
+  const scene = useCase.scene
+  const aspect = useCase.aspect === "photo" ? "aspect-[4/3]" : "aspect-video"
+
+  const detections = "detections" in scene ? scene.detections : []
+  const decorative = detections.map((d) => ({ ...d, id: undefined }))
+
+  const stage = (() => {
+    if (scene.type === "capture") {
+      return (
+        <div className={`relative w-full overflow-hidden rounded-xl border border-white/10 bg-black ${aspect}`}>
+          {aiOn ? (
+            <CaptureGuide state={scene.state} hint={scene.hint} shape={scene.shape ?? "rect"} progress={scene.progress}>
+              <ViewTransition name={`uc-media-${useCase.slug}`} share="morph" default="none">
+                <img src={useCase.image} alt={useCase.imageAlt} className="h-full w-full object-cover" />
+              </ViewTransition>
+            </CaptureGuide>
+          ) : (
+            <ViewTransition name={`uc-media-${useCase.slug}`} share="morph" default="none">
+              <img src={useCase.image} alt={useCase.imageAlt} className="h-full w-full object-cover" />
+            </ViewTransition>
+          )}
+        </div>
+      )
+    }
+
+    return (
+      <div className={`relative w-full overflow-hidden rounded-xl border border-white/10 bg-black ${aspect}`}>
+        <ViewTransition name={`uc-media-${useCase.slug}`} share="morph" default="none">
+          <img ref={imgRef} src={useCase.image} alt={useCase.imageAlt} className="h-full w-full object-contain" />
+        </ViewTransition>
+        {aiOn && scene.type === "privacy" && (
+          <PrivacyMask media={imgRef} detections={detections} fit="contain" mode={maskMode} />
+        )}
+        {aiOn && scene.type !== "privacy" && decorative.length > 0 && (
+          <DetectionOverlay media={imgRef} detections={decorative} fit="contain" />
+        )}
+        {aiOn && scene.type === "glance" && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center">
+            <GlanceCue cues={[scene.cue]} />
+          </div>
+        )}
+        <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[#09090b]/85 px-2.5 py-1 font-mono text-[11px] text-zinc-100">
+          <span className={`size-1.5 rounded-full ${aiOn ? "sight-live-pulse bg-[#4ADE80]" : "bg-zinc-400"}`} />
+          {aiOn ? "AI layer on" : "Raw feed"}
+        </span>
+      </div>
+    )
+  })()
+
+  const panel = (() => {
+    if (!aiOn) {
+      return (
+        <div className="flex h-full flex-col justify-center gap-2 rounded-xl border border-dashed border-border p-4">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Without AI</span>
+          <p className="text-[15px] leading-relaxed text-foreground">{useCase.withoutAi}</p>
+          <p className="text-[13px] text-muted-foreground">Switch on the AI layer to see what changes.</p>
+        </div>
+      )
+    }
+
+    switch (scene.type) {
+      case "overlay":
+        return (
+          <div className="flex flex-col gap-2">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">AI decisions</span>
+            {scene.insights.map((ins) => {
+              const style = INSIGHT_STYLE[ins.level]
+              const Icon = style.icon
+              return (
+                <div key={ins.title} className={`sight-panel-enter flex items-start gap-2.5 rounded-xl border bg-background p-3 ${style.border}`}>
+                  <Icon aria-hidden="true" className={`mt-0.5 size-4 shrink-0 ${style.tone}`} />
+                  <div className="flex flex-col gap-0.5">
+                    <span className="text-[13px] font-medium text-foreground">{ins.title}</span>
+                    <span className="text-[12px] text-muted-foreground">{ins.detail}</span>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        )
+      case "capture":
+        return (
+          <div className="flex flex-col gap-2">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Guided checklist</span>
+            {scene.checklist.map((item, i) => (
+              <div key={item.label} className="sight-panel-enter flex items-start gap-2.5 rounded-xl border border-border bg-background p-3">
+                {item.done ? (
+                  <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[var(--sight-ok)]" />
+                ) : (
+                  <Circle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                )}
+                <span className={`text-[13px] ${item.done ? "text-foreground" : "text-muted-foreground"}`}>
+                  {i + 1}. {item.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        )
+      case "answer":
+        return (
+          <div className="flex flex-col gap-2">
+            <VisionAnswer
+              state="answered"
+              data={{
+                question: scene.question,
+                answer: scene.answer,
+                certainty: scene.certainty,
+                evidence: scene.evidence,
+              }}
+              onAsk={() => {}}
+              onEvidence={(ev) => setJumped(`Jumped to evidence ${ev.cameraId ?? ""} · ${ev.time}s`)}
+              className="rounded-xl"
+            />
+            {jumped && <p className="text-xs text-muted-foreground tabular-nums">{jumped}</p>}
+          </div>
+        )
+      case "machine":
+        return (
+          <div className="flex flex-col gap-2">
+            <MachineStatus
+              name={scene.name}
+              mode={robotMode}
+              doing={robotMode === "stopped" ? "Halted by operator" : robotMode === "auto" ? "Following approved detour" : scene.doing}
+              next={scene.next}
+              battery={scene.battery}
+              latencyMs={scene.latencyMs}
+              request={robotMode === "awaiting" ? scene.request : undefined}
+              onApprove={() => {
+                playSound("confirm")
+                setRobotMode("auto")
+              }}
+              onDeny={() => {
+                playSound("toggle")
+                setRobotMode("manual")
+              }}
+              onStop={() => {
+                playSound("alert")
+                setRobotMode("stopped")
+              }}
+            />
+            {robotMode !== scene.mode && (
+              <button
+                type="button"
+                onClick={() => {
+                  playSound("tick")
+                  setRobotMode(scene.mode)
+                }}
+                className="w-fit rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-foreground hover:bg-muted"
+              >
+                Reset scenario
+              </button>
+            )}
+          </div>
+        )
+      case "glance":
+        return (
+          <div className="flex flex-col gap-2">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Why this cue</span>
+            <div className="sight-panel-enter rounded-xl border border-border bg-background p-3 text-[13px] text-foreground">
+              {scene.reason}
+            </div>
+            <ul className="flex flex-col gap-1.5 text-[12px] text-muted-foreground">
+              <li>• One cue at a time, five words or fewer</li>
+              <li>• Direction shown by arrow and text</li>
+              <li>• Clears automatically when the risk is gone</li>
+            </ul>
+          </div>
+        )
+      case "privacy":
+        return (
+          <div className="flex flex-col gap-2">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Masking</span>
+            <div className="flex flex-wrap gap-1.5">
+              {(["solid", "blur"] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  aria-pressed={maskMode === m}
+                  onClick={() => {
+                    playSound("toggle")
+                    setMaskMode(m)
+                  }}
+                  className={`inline-flex h-8 items-center rounded-full border px-3 text-xs font-medium transition-colors ${
+                    maskMode === m ? "border-foreground bg-primary text-primary-foreground" : "border-border bg-background text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {m === "solid" ? "Solid mask" : "Blur mask"}
+                </button>
+              ))}
+            </div>
+            <p className="rounded-xl border border-border bg-background p-3 text-[12px] text-muted-foreground">
+              UI masking does not change the video bytes. Store redacted video on the server for real compliance.
+            </p>
+          </div>
+        )
+      case "events":
+        return (
+          <div className="h-[260px]">
+            <EventList
+              events={scene.events}
+              cameraNames={scene.cameraNames}
+              typeLabels={scene.typeLabels}
+            />
+          </div>
+        )
+    }
+  })()
+
+  return (
+    <div className="sight-surface flex flex-col gap-3 rounded-2xl border border-border bg-card p-3 sm:p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <AiToggle on={aiOn} onChange={setAiOn} />
+        <span className="font-mono text-[11px] text-muted-foreground">Staged reference footage</span>
+      </div>
+      <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+        {stage}
+        <div className="min-w-0">{panel}</div>
+      </div>
+    </div>
+  )
+}

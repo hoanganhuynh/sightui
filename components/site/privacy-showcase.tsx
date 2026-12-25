@@ -3,22 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { useVideoDetections } from "@/registry/sightui/hooks/use-video-detections"
 import { PrivacyMask } from "@/registry/sightui/ui/privacy-mask"
-import type { DetectionFrame } from "@/registry/sightui/lib/sightui"
-
-const MASK_FRAMES: DetectionFrame[] = Array.from({ length: 151 }, (_, i) => {
-  const t = i / 25
-  return {
-    time: t,
-    detections: [
-      {
-        id: "plate-demo",
-        label: "plate",
-        confidence: 0.91,
-        box: [0.1 + 0.1 * t, 0.4, 0.1, 0.1],
-      },
-    ],
-  }
-})
+import { PRIVACY_FRAMES } from "@/content/privacy-tracks"
 
 export function PrivacyShowcase() {
   const [masked, setMasked] = useState(true)
@@ -60,20 +45,25 @@ export function PrivacyShowcase() {
 
   const detections = useVideoDetections(videoRef, {
     mode: "recorded",
-    frames: MASK_FRAMES,
+    frames: PRIVACY_FRAMES,
   })
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-      <div className="grid gap-8 rounded-[20px] border border-border bg-card p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-center">
+    <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <div className="sight-surface grid gap-8 rounded-2xl border border-border bg-card p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:items-center">
         <div className="flex flex-col gap-4">
+          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1 font-mono text-[11px] text-muted-foreground">
+            <span className="size-1.5 rounded-full bg-[var(--sight-warning)]" />
+            <span>Targets: face, plate · holdMs: 1000</span>
+          </div>
+
           <h2 className="text-2xl font-medium tracking-[-0.02em] text-foreground sm:text-3xl">
             Privacy by default
           </h2>
           <p className="text-[15px] text-muted-foreground">
             Faces and license plates default to solid redaction with hold-over persistence when a tracker drops frames.
           </p>
-          <p className="text-[13px] text-muted-foreground">
+          <p className="rounded-xl border border-border/80 bg-background/70 p-3 text-[13px] text-muted-foreground">
             UI masking does not alter incoming video bytes — production compliance requires server-side redaction before streaming.
           </p>
 
@@ -88,7 +78,7 @@ export function PrivacyShowcase() {
             <button
               type="button"
               onClick={() => setMode((m) => (m === "solid" ? "blur" : "solid"))}
-              className="inline-flex h-9 min-h-[44px] sm:min-h-9 items-center rounded-full border border-border bg-background px-4 text-[13px] font-medium text-foreground transition-colors hover:bg-muted"
+              className="inline-flex h-9 min-h-[44px] sm:min-h-9 items-center rounded-full border border-border bg-secondary px-4 text-[13px] font-medium text-foreground transition-colors hover:bg-muted"
             >
               Mode: {mode}
             </button>
@@ -97,19 +87,20 @@ export function PrivacyShowcase() {
 
         <div
           ref={boxRef}
-          className="relative aspect-video w-full overflow-hidden rounded-[12px] border border-border bg-black"
+          className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-black shadow-lg"
         >
           <video
             ref={videoRef}
             data-privacy-video=""
+            poster="/demo/privacy-street.webp"
             muted
             loop
             playsInline
             preload="auto"
             className="h-full w-full object-contain"
           >
-            <source src="/demo/fixture.webm" type="video/webm" />
-            <source src="/demo/fixture.mp4" type="video/mp4" />
+            <source src="/demo/privacy-street.webm" type="video/webm" />
+            <source src="/demo/privacy-street.mp4" type="video/mp4" />
           </video>
           {masked && (
             <PrivacyMask

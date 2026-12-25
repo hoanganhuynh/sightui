@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client"
 
 import { useMemo, useRef, useState } from "react"
@@ -5,35 +6,37 @@ import type { Detection } from "@/registry/sightui/lib/sightui"
 import { DetectionOverlay } from "@/registry/sightui/ui/detection-overlay"
 import type { Control, DemoValues } from "@/demos/types"
 
-const BASE_SCENE = `data:image/svg+xml;utf8,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#18181b"/><rect x="0" y="340" width="960" height="200" fill="#27272a"/><line x1="0" y1="435" x2="960" y2="435" stroke="#52525b" stroke-width="4" stroke-dasharray="28 22"/><rect x="130" y="250" width="170" height="105" rx="10" fill="#3f3f46"/><rect x="440" y="210" width="220" height="145" rx="12" fill="#3f3f46"/><circle cx="770" cy="275" r="24" fill="#52525b"/><rect x="752" y="302" width="36" height="72" rx="8" fill="#52525b"/></svg>'
-)}`
-
-function makeSyntheticDetections(count: number): Detection[] {
+// Coordinates matched directly to public/demo/construction-traffic.webp
+function makeSceneDetections(count: number): Detection[] {
   const seed: Detection[] = [
-    { id: "car-1", label: "car", confidence: 0.94, box: [0.135, 0.46, 0.177, 0.195] },
-    { id: "truck-2", label: "truck", confidence: 0.88, box: [0.458, 0.39, 0.23, 0.268] },
-    { id: "ped-3", label: "person", confidence: 0.44, box: [0.77, 0.46, 0.06, 0.23] },
-    { id: "sign-4", label: "hardhat", confidence: 0.78, box: [0.775, 0.455, 0.045, 0.055] },
-    { id: "cone-5", label: "cone", confidence: 0.66, box: [0.36, 0.63, 0.05, 0.1] },
+    { id: "car-1", label: "car", confidence: 0.94, box: [0.05, 0.295, 0.258, 0.23] },
+    { id: "truck-2", label: "truck", confidence: 0.89, box: [0.558, 0.252, 0.224, 0.24] },
+    { id: "ped-3", label: "person", confidence: 0.46, box: [0.77, 0.455, 0.068, 0.26] },
+    { id: "gate-4", label: "gate", confidence: 0.88, box: [0.395, 0.14, 0.16, 0.14] },
+    { id: "pallet-5", label: "pallet", confidence: 0.85, box: [0.89, 0.372, 0.075, 0.218] },
+    { id: "cone-6", label: "cone", confidence: 0.77, box: [0.884, 0.568, 0.034, 0.102] },
+    { id: "trailer-7", label: "trailer", confidence: 0.84, box: [0.165, 0.145, 0.142, 0.105] },
+    { id: "pickup-8", label: "pickup", confidence: 0.81, box: [0.018, 0.168, 0.088, 0.062] },
+    { id: "cabin-9", label: "cabin", confidence: 0.82, box: [0.6, 0.115, 0.105, 0.07] },
+    { id: "barrier-10", label: "barrier", confidence: 0.78, box: [0.815, 0.27, 0.065, 0.085] },
   ]
   if (count === 0) return []
   if (count === 1) return [seed[0]]
-  if (count <= 5) return seed.slice(0, count)
+  if (count <= seed.length) return seed.slice(0, count)
   const items: Detection[] = [...seed]
   const labels = ["car", "truck", "person", "pallet", "forklift"]
   for (let i = seed.length; i < count; i++) {
-    const col = (i - seed.length) % 5
-    const row = Math.floor((i - seed.length) / 5)
+    const col = (i - seed.length) % 6
+    const row = Math.floor((i - seed.length) / 6)
     items.push({
       id: `obj-${i}`,
       label: labels[i % labels.length],
-      confidence: i % 4 === 0 ? 0.42 : 0.76 + (i % 20) * 0.01,
+      confidence: i % 4 === 0 ? 0.42 : 0.74 + (i % 20) * 0.01,
       box: [
-        0.08 + col * 0.17 + (row % 2) * 0.03,
-        0.12 + (row * 0.16) % 0.68,
-        0.11,
-        0.12,
+        0.04 + col * 0.155 + (row % 2) * 0.02,
+        0.58 + (row * 0.08) % 0.32,
+        0.09,
+        0.085,
       ],
     })
   }
@@ -55,16 +58,15 @@ export function Demo({ values }: { values: DemoValues }) {
   const [selectedId, setSelectedId] = useState<string | null>("car-1")
 
   const density = Number(values.density ?? "10")
-  const detections = useMemo(() => makeSyntheticDetections(density), [density])
+  const detections = useMemo(() => makeSceneDetections(density), [density])
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="relative aspect-video w-full overflow-hidden rounded-[12px] border border-border bg-black">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
+      <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-black">
         <img
           ref={imgRef}
-          src={BASE_SCENE}
-          alt="Construction and traffic perimeter preview"
+          src="/demo/construction-traffic.webp"
+          alt="Construction perimeter gate with pickup car, utility truck, worker, and safety cones"
           style={{ objectFit: values.fit as "contain" | "cover" | "fill" }}
           className="h-full w-full"
         />

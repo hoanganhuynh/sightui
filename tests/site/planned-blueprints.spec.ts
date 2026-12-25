@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
 
 test.describe("planned use case blueprint directory", () => {
-  test("displays all 32 planned blueprints alongside 32 live cards and filters cleanly", async ({
+  test("displays all 22 planned blueprints alongside 42 live cards and filters cleanly", async ({
     page,
   }) => {
     const errors: string[] = []
@@ -11,8 +11,8 @@ test.describe("planned use case blueprint directory", () => {
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.goto("/use-cases")
 
-    await expect(page.locator("[data-use-case]")).toHaveCount(32)
-    await expect(page.locator("[data-planned-use-case]")).toHaveCount(32)
+    await expect(page.locator("[data-use-case]")).toHaveCount(42)
+    await expect(page.locator("[data-planned-use-case]")).toHaveCount(22)
 
     await page.getByRole("button", { name: /Fleet & Wearables/ }).click()
     await expect(page.locator("[data-planned-use-case]")).toHaveCount(20)
@@ -20,13 +20,13 @@ test.describe("planned use case blueprint directory", () => {
     await expect(page.locator('[data-planned-use-case="ubi-driving-behavior-score"]')).toBeVisible()
 
     await page.getByRole("button", { name: /Handheld & AR/ }).click()
-    await expect(page.locator("[data-planned-use-case]")).toHaveCount(12)
-    await expect(page.locator('[data-planned-use-case="meal-3d-calorie-scan"]')).toBeVisible()
-    await expect(page.locator('[data-planned-use-case="lego-boardgame-ar"]')).toBeVisible()
+    await expect(page.locator("[data-planned-use-case]")).toHaveCount(2)
+    await expect(page.locator('[data-planned-use-case="paper-ledger-ocr"]')).toBeVisible()
+    await expect(page.locator('[data-planned-use-case="ai-photo-director"]')).toBeVisible()
 
     // Planned cards link directly to interactive SightUI component docs
     const link = page
-      .locator('[data-planned-use-case="meal-3d-calorie-scan"]')
+      .locator('[data-planned-use-case="paper-ledger-ocr"]')
       .getByRole("link", { name: "Detection Overlay" })
     await expect(link).toHaveAttribute("href", "/components/detection-overlay")
 
@@ -42,16 +42,16 @@ test.describe("planned use case blueprint directory", () => {
 
     // Verify full bilingual planned catalog in Vietnamese
     await page.goto("/use-cases?lang=vi")
-    await expect(page.locator("[data-use-case]")).toHaveCount(32)
-    await expect(page.locator("[data-planned-use-case]")).toHaveCount(32)
+    await expect(page.locator("[data-use-case]")).toHaveCount(42)
+    await expect(page.locator("[data-planned-use-case]")).toHaveCount(22)
 
     await page.getByRole("button", { name: /Xe cộ & Thiết bị đeo/ }).click()
     await expect(page.locator("[data-planned-use-case]")).toHaveCount(20)
     await expect(page.locator('[data-planned-use-case="sentry-smart-guard"]')).toBeVisible()
 
     await page.getByRole("button", { name: /Cầm tay & AR/ }).click()
-    await expect(page.locator("[data-planned-use-case]")).toHaveCount(12)
-    await expect(page.locator('[data-planned-use-case="meal-3d-calorie-scan"]')).toBeVisible()
+    await expect(page.locator("[data-planned-use-case]")).toHaveCount(2)
+    await expect(page.locator('[data-planned-use-case="paper-ledger-ocr"]')).toBeVisible()
 
     await page
       .getByRole("group", { name: "Lọc các bản thiết kế chờ tư liệu theo nhóm camera" })
@@ -149,6 +149,16 @@ test.describe("planned use case blueprint directory", () => {
       ["luxury-auth-check", 2],
       ["declutter-space-planner", 1],
       ["home-gym-coach", 3],
+      ["racket-swing-analyzer", 2],
+      ["meal-3d-calorie-scan", 3],
+      ["apartment-defect-inspection", 2],
+      ["field-voice-site-report", 2],
+      ["interior-ar-floorplan", 1],
+      ["music-instrument-tutor", 3],
+      ["ar-tour-guide", 1],
+      ["kids-living-encyclopedia", 2],
+      ["ai-mirror-stylist", 3],
+      ["lego-boardgame-ar", 2],
       ["skin-nail-health-tracker", 3],
       ["presentation-speech-coach", 4],
       ["fleet-driver-safety", 1],

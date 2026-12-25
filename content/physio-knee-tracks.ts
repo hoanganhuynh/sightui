@@ -29,7 +29,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -67,7 +67,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -105,7 +105,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -143,7 +143,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -181,7 +181,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -219,7 +219,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -257,7 +257,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -295,7 +295,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -333,7 +333,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -371,7 +371,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -409,7 +409,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -447,7 +447,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -485,7 +485,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -523,7 +523,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -561,7 +561,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -599,7 +599,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -637,7 +637,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -675,7 +675,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -713,7 +713,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -751,7 +751,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -789,7 +789,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -827,7 +827,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -865,7 +865,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -903,7 +903,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -941,7 +941,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -979,7 +979,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1017,7 +1017,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1055,7 +1055,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1093,7 +1093,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1131,7 +1131,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1169,7 +1169,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1207,7 +1207,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1245,7 +1245,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1283,7 +1283,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1321,7 +1321,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1359,7 +1359,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1397,7 +1397,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1435,7 +1435,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1473,7 +1473,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1511,7 +1511,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1549,7 +1549,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1587,7 +1587,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1625,7 +1625,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1663,7 +1663,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1701,7 +1701,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1739,7 +1739,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1777,7 +1777,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1815,7 +1815,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1853,7 +1853,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1891,7 +1891,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1929,7 +1929,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -1967,7 +1967,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -2005,7 +2005,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -2043,7 +2043,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -2081,7 +2081,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -2119,7 +2119,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -2157,7 +2157,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -2195,7 +2195,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -2233,7 +2233,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,
@@ -2271,7 +2271,7 @@ export const PHYSIO_KNEE_FRAMES: DetectionFrame[] = [
       },
       {
         "id": "hand-rest",
-        "label": "armrest posture",
+        "label": "armrest",
         "confidence": 0.91,
         "box": [
           0.65,

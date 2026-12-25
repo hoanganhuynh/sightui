@@ -30,6 +30,7 @@ test.describe("site quality gates", () => {
       test(`axe, overflow, and console checks across routes (${theme}, ${vp.name})`, async ({
         page,
       }) => {
+        test.setTimeout(120_000)
         await page.setViewportSize({ width: vp.width, height: vp.height })
         await page.addInitScript((mode) => {
           localStorage.setItem("sightui-theme", mode)

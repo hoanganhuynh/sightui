@@ -33,6 +33,16 @@ import { RESALE_LISTING_FRAMES } from "@/content/resale-listing-tracks"
 import { LUXURY_AUTH_FRAMES } from "@/content/luxury-auth-tracks"
 import { DECLUTTER_SPACE_FRAMES } from "@/content/declutter-space-tracks"
 import { HOME_GYM_FRAMES } from "@/content/home-gym-tracks"
+import { RACKET_SWING_FRAMES } from "@/content/racket-swing-tracks"
+import { MEAL_3D_SCAN_FRAMES } from "@/content/meal-3d-scan-tracks"
+import { APARTMENT_DEFECT_FRAMES } from "@/content/apartment-defect-tracks"
+import { FIELD_VOICE_REPORT_FRAMES } from "@/content/field-voice-report-tracks"
+import { INTERIOR_AR_FLOORPLAN_FRAMES } from "@/content/interior-ar-floorplan-tracks"
+import { MUSIC_TUTOR_FRAMES } from "@/content/music-tutor-tracks"
+import { AR_TOUR_GUIDE_FRAMES } from "@/content/ar-tour-guide-tracks"
+import { KIDS_ENCYCLOPEDIA_FRAMES } from "@/content/kids-encyclopedia-tracks"
+import { AI_MIRROR_STYLIST_FRAMES } from "@/content/ai-mirror-stylist-tracks"
+import { LEGO_BOARDGAME_FRAMES } from "@/content/lego-boardgame-tracks"
 import { SCENE_DETECTIONS } from "@/content/scene-detections"
 import { r2Video } from "@/lib/media"
 
@@ -1218,6 +1228,8 @@ export const useCases: UseCase[] = [
     device: "Smartphone camera · High-FPS swing capture",
     image: "/demo/racket-swing.webp",
     imageAlt: "Side-view phone recording of a pickleball player hitting a forehand drive with motion arc on court",
+    video: r2Video("racket-swing"),
+    frames: RACKET_SWING_FRAMES,
     aspect: "photo",
     problem: "Amateur players watch raw slow-mo clips and spot ten flaws at once, never knowing which root habit causes netted shots.",
     withoutAi: "Scrubbing blurry frame sequences endlessly with no comparison to clean hip-shoulder separation.",
@@ -1257,6 +1269,8 @@ export const useCases: UseCase[] = [
     device: "Smartphone camera · Multi-angle arc",
     image: "/demo/meal-3d-scan.webp",
     imageAlt: "Phone tilted above a steaming ceramic bowl of Vietnamese pho with beef slices, rice noodles, and herbs",
+    video: r2Video("meal-3d-scan"),
+    frames: MEAL_3D_SCAN_FRAMES,
     aspect: "photo",
     problem: "Single top-down meal photos hide bowl depth, broth oil, and noodle density — causing ±45% calorie errors in nutrition apps.",
     withoutAi: "Manually typing '1 medium bowl noodles' and guessing grams on every restaurant meal.",
@@ -1377,6 +1391,8 @@ export const useCases: UseCase[] = [
     device: "Smartphone camera · Room walkthrough",
     image: "/demo/apartment-defect.webp",
     imageAlt: "Phone screen pointing at the corner of an empty sunlit apartment wall highlighting a hairline plaster crack and water stain",
+    video: r2Video("apartment-defect"),
+    frames: APARTMENT_DEFECT_FRAMES,
     aspect: "photo",
     problem: "Tenants lose security deposits over pre-existing wall scuffs or overlook hidden AC pipe leaks and ceiling mold until move-in week.",
     withoutAi: "Taking 60 unorganized camera-roll photos with zero room labels that landlords dispute a year later.",
@@ -1416,6 +1432,8 @@ export const useCases: UseCase[] = [
     device: "Smartphone · Simultaneous video + voice note",
     image: "/demo/field-voice-report.webp",
     imageAlt: "Electrician filming an open commercial breaker panel with one hand showing labeled fault zones on screen",
+    video: r2Video("field-voice-report"),
+    frames: FIELD_VOICE_REPORT_FRAMES,
     aspect: "photo",
     problem: "Site engineers finish ten dirty inspections, then spend two hours back in the truck resizing photos and typing Word reports.",
     withoutAi: "Scrubbing videos manually and guessing which cropped photo matched which floor or breaker ID.",
@@ -1454,6 +1472,8 @@ export const useCases: UseCase[] = [
     device: "Smartphone depth camera · Corner walk",
     image: "/demo/interior-ar-floorplan.webp",
     imageAlt: "Empty apartment living room viewed through AR measuring camera marking wall width, window sill height, and wall sockets",
+    video: r2Video("interior-ar-floorplan"),
+    frames: INTERIOR_AR_FLOORPLAN_FRAMES,
     aspect: "photo",
     problem: "Curtain, kitchen cabinetry, and flooring installers burn hours driving across town just to pull basic tape measurements before quoting.",
     withoutAi: "Scribbling numbers on paper scraps, forgetting socket heights, and delaying quotes by three days.",
@@ -1493,6 +1513,8 @@ export const useCases: UseCase[] = [
     device: "Smartphone camera + mic · Chord posture feedback",
     image: "/demo/music-tutor.webp",
     imageAlt: "Phone angled on a music stand watching acoustic guitar left-hand chord fingering on frets",
+    video: r2Video("music-tutor"),
+    frames: MUSIC_TUTOR_FRAMES,
     aspect: "photo",
     problem: "Audio-only tuner apps know a B-string buzzed, yet beginners repeat the exact flattened knuckle or muted fret for weeks without seeing why.",
     withoutAi: "Self-taught players develop hard-to-unlearn wrist tension or wonder why barre chords rattle.",
@@ -1570,6 +1592,8 @@ export const useCases: UseCase[] = [
     device: "Smartphone camera · AR viewpoint",
     image: "/demo/ar-tour-guide.webp",
     imageAlt: "Phone pointed at a historic carved temple gate and handwritten street food signboard with compact translation tags",
+    video: r2Video("ar-tour-guide"),
+    frames: AR_TOUR_GUIDE_FRAMES,
     aspect: "photo",
     problem: "Travelers stare at foreign plaques, street stalls, or architectural details and waste half the visit typing descriptions into search engines.",
     withoutAi: "Taking photos, switching between translation and search apps, and crowding around unreadable museum cards.",
@@ -1645,6 +1669,8 @@ export const useCases: UseCase[] = [
     device: "Smartphone camera · Kid-safe guided lens",
     image: "/demo/kids-encyclopedia.webp",
     imageAlt: "Child holding a phone camera near a green hibiscus leaf and ladybug in a sunny garden",
+    video: r2Video("kids-encyclopedia"),
+    frames: KIDS_ENCYCLOPEDIA_FRAMES,
     aspect: "photo",
     problem: "Young kids ask a hundred 'why' questions on backyard walks while parents either pull them onto generic search screens or lose the curious moment.",
     withoutAi: "Unlocking text-heavy wiki pages covered in ads instead of answering visually at the child's eye level.",
@@ -1684,6 +1710,8 @@ export const useCases: UseCase[] = [
     device: "Smartphone prop · Full-length mirror check",
     image: "/demo/ai-mirror-stylist.webp",
     imageAlt: "Phone on a dresser stand viewing an outfit in a full-length bedroom mirror",
+    video: r2Video("ai-mirror-stylist"),
+    frames: AI_MIRROR_STYLIST_FRAMES,
     aspect: "photo",
     problem: "People own full closets yet still panic at 7:45 AM wondering whether a blazer-shoe combo fits a client meeting and evening rain.",
     withoutAi: "Changing three times on the bedroom floor or buying redundant basics just to feel sure.",
@@ -1723,6 +1751,8 @@ export const useCases: UseCase[] = [
     device: "Smartphone camera · Tabletop overhead AR",
     image: "/demo/lego-boardgame.webp",
     imageAlt: "Phone pointing down at a scattered pile of colorful building bricks and an adjacent wooden chessboard on a table",
+    video: r2Video("lego-boardgame"),
+    frames: LEGO_BOARDGAME_FRAMES,
     aspect: "photo",
     problem: "Searching through 900 mixed bricks for one 1×2 dark-grey hinge — or manually reconstructing every real chessboard move into an engine — kills flow.",
     withoutAi: "Digging finger-by-finger through trays or transcribing thirty moves into an analysis app by hand.",

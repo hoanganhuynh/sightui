@@ -1,30 +1,41 @@
 import type { DetectionFrame } from "@/registry/sightui/lib/sightui"
 
-// Tracked conveyor belt, verified caps & missing-cap rejects for R2 demo/factory-qc.{mp4,webm} (12 fps, 10.0s).
+// Tracked overhead conveyor bottles & uncapped rejects for R2 demo/factory-qc.{mp4,webm}?v=2 (12 fps, 5.0s).
 export const FACTORY_QC_FRAMES: DetectionFrame[] = [
   {
     "time": 0.0,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-top-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.41,
+          0.11,
+          0.08,
+          0.14
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
+        "id": "cap-mid-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.97,
         "box": [
-          0.73,
-          0.28,
+          0.57,
+          0.43,
+          0.09,
+          0.13
+        ]
+      },
+      {
+        "id": "cap-bot-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
+          0.4,
+          0.72,
           0.08,
-          0.16
+          0.15
         ]
       }
     ]
@@ -33,25 +44,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 0.083,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-top-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.39,
+          0.11,
+          0.083,
+          0.14
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
+        "id": "cap-mid-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.97,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.548,
+          0.43,
+          0.09,
+          0.13
+        ]
+      },
+      {
+        "id": "cap-bot-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
+          0.38,
+          0.72,
+          0.083,
+          0.15
         ]
       }
     ]
@@ -60,25 +82,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 0.167,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-top-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.37,
+          0.11,
+          0.087,
+          0.14
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
+        "id": "cap-mid-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.97,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.527,
+          0.43,
+          0.09,
+          0.13
+        ]
+      },
+      {
+        "id": "cap-bot-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
+          0.36,
+          0.72,
+          0.087,
+          0.15
         ]
       }
     ]
@@ -87,25 +120,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 0.25,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-top-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.35,
+          0.11,
+          0.09,
+          0.14
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
+        "id": "cap-mid-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.97,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.505,
+          0.43,
+          0.09,
+          0.13
+        ]
+      },
+      {
+        "id": "cap-bot-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
+          0.34,
+          0.72,
+          0.09,
+          0.15
         ]
       }
     ]
@@ -114,25 +158,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 0.333,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-top-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.33,
+          0.11,
+          0.093,
+          0.14
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
+        "id": "cap-mid-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.97,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.483,
+          0.43,
+          0.09,
+          0.13
+        ]
+      },
+      {
+        "id": "cap-bot-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
+          0.32,
+          0.72,
+          0.093,
+          0.15
         ]
       }
     ]
@@ -141,25 +196,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 0.417,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-top-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.31,
+          0.11,
+          0.097,
+          0.14
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
+        "id": "cap-mid-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.97,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.462,
+          0.43,
+          0.09,
+          0.13
+        ]
+      },
+      {
+        "id": "cap-bot-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
+          0.3,
+          0.72,
+          0.097,
+          0.15
         ]
       }
     ]
@@ -168,25 +234,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 0.5,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-top-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.29,
+          0.11,
+          0.1,
+          0.14
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
+        "id": "cap-mid-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.97,
         "box": [
-          0.73,
+          0.44,
+          0.43,
+          0.09,
+          0.13
+        ]
+      },
+      {
+        "id": "cap-bot-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
           0.28,
-          0.08,
-          0.16
+          0.72,
+          0.1,
+          0.15
         ]
       }
     ]
@@ -195,25 +272,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 0.583,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-top-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.262,
+          0.11,
+          0.107,
+          0.14
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
+        "id": "cap-mid-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.97,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.415,
+          0.43,
+          0.092,
+          0.13
+        ]
+      },
+      {
+        "id": "cap-bot-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
+          0.253,
+          0.72,
+          0.107,
+          0.15
         ]
       }
     ]
@@ -222,25 +310,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 0.667,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-top-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.233,
+          0.11,
+          0.113,
+          0.14
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
+        "id": "cap-mid-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.97,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.39,
+          0.43,
+          0.093,
+          0.13
+        ]
+      },
+      {
+        "id": "cap-bot-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
+          0.227,
+          0.72,
+          0.113,
+          0.15
         ]
       }
     ]
@@ -249,25 +348,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 0.75,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-top-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.205,
+          0.11,
+          0.12,
+          0.14
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
+        "id": "cap-mid-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.97,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.365,
+          0.43,
+          0.095,
+          0.13
+        ]
+      },
+      {
+        "id": "cap-bot-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
+          0.2,
+          0.72,
+          0.12,
+          0.15
         ]
       }
     ]
@@ -276,25 +386,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 0.833,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-top-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.177,
+          0.11,
+          0.127,
+          0.14
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
+        "id": "cap-mid-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.97,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.34,
+          0.43,
+          0.097,
+          0.13
+        ]
+      },
+      {
+        "id": "cap-bot-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
+          0.173,
+          0.72,
+          0.127,
+          0.15
         ]
       }
     ]
@@ -303,25 +424,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 0.917,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-top-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.148,
+          0.11,
+          0.133,
+          0.14
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
+        "id": "cap-mid-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.97,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.315,
+          0.43,
+          0.098,
+          0.13
+        ]
+      },
+      {
+        "id": "cap-bot-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
+          0.147,
+          0.72,
+          0.133,
+          0.15
         ]
       }
     ]
@@ -330,25 +462,47 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 1.0,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-top-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.12,
+          0.11,
+          0.14,
+          0.14
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
+        "id": "cap-mid-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.97,
+        "box": [
+          0.29,
+          0.43,
+          0.1,
+          0.13
+        ]
+      },
+      {
+        "id": "cap-bot-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
+          0.12,
+          0.72,
+          0.14,
+          0.15
+        ]
+      },
+      {
+        "id": "cap-mid-2",
+        "label": "bottle \u00b7 cap ok",
         "confidence": 0.96,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.64,
+          0.43,
+          0.1,
+          0.13
         ]
       }
     ]
@@ -357,25 +511,47 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 1.083,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-top-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.096,
+          0.11,
+          0.138,
+          0.14
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
+        "id": "cap-mid-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.97,
+        "box": [
+          0.265,
+          0.43,
+          0.103,
+          0.13
+        ]
+      },
+      {
+        "id": "cap-bot-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
+          0.096,
+          0.72,
+          0.138,
+          0.15
+        ]
+      },
+      {
+        "id": "cap-mid-2",
+        "label": "bottle \u00b7 cap ok",
         "confidence": 0.96,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.615,
+          0.43,
+          0.097,
+          0.13
         ]
       }
     ]
@@ -384,25 +560,47 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 1.167,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-top-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.072,
+          0.11,
+          0.135,
+          0.14
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
+        "id": "cap-mid-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.97,
+        "box": [
+          0.24,
+          0.43,
+          0.107,
+          0.13
+        ]
+      },
+      {
+        "id": "cap-bot-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
+          0.072,
+          0.72,
+          0.135,
+          0.15
+        ]
+      },
+      {
+        "id": "cap-mid-2",
+        "label": "bottle \u00b7 cap ok",
         "confidence": 0.96,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.59,
+          0.43,
+          0.093,
+          0.13
         ]
       }
     ]
@@ -411,25 +609,47 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 1.25,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-top-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.049,
+          0.11,
+          0.133,
+          0.14
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
+        "id": "cap-mid-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.97,
+        "box": [
+          0.215,
+          0.43,
+          0.11,
+          0.13
+        ]
+      },
+      {
+        "id": "cap-bot-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
+          0.049,
+          0.72,
+          0.133,
+          0.15
+        ]
+      },
+      {
+        "id": "cap-mid-2",
+        "label": "bottle \u00b7 cap ok",
         "confidence": 0.96,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.565,
+          0.43,
+          0.09,
+          0.13
         ]
       }
     ]
@@ -438,25 +658,47 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 1.333,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-top-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.025,
+          0.11,
+          0.131,
+          0.14
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
+        "id": "cap-mid-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.97,
+        "box": [
+          0.19,
+          0.43,
+          0.113,
+          0.13
+        ]
+      },
+      {
+        "id": "cap-bot-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
+          0.025,
+          0.72,
+          0.131,
+          0.15
+        ]
+      },
+      {
+        "id": "cap-mid-2",
+        "label": "bottle \u00b7 cap ok",
         "confidence": 0.96,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.54,
+          0.43,
+          0.087,
+          0.13
         ]
       }
     ]
@@ -465,25 +707,25 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 1.417,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-mid-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.97,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.165,
+          0.43,
+          0.117,
+          0.13
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
+        "id": "cap-mid-2",
+        "label": "bottle \u00b7 cap ok",
         "confidence": 0.96,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.515,
+          0.43,
+          0.083,
+          0.13
         ]
       }
     ]
@@ -492,25 +734,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 1.5,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-mid-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.97,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.14,
+          0.43,
+          0.12,
+          0.13
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
+        "id": "cap-mid-2",
+        "label": "bottle \u00b7 cap ok",
         "confidence": 0.96,
         "box": [
-          0.73,
-          0.28,
+          0.49,
+          0.43,
           0.08,
-          0.16
+          0.13
+        ]
+      },
+      {
+        "id": "cap-bot-2",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
+          0.39,
+          0.72,
+          0.09,
+          0.15
         ]
       }
     ]
@@ -519,25 +772,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 1.583,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-mid-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.97,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.116,
+          0.43,
+          0.12,
+          0.13
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
+        "id": "cap-mid-2",
+        "label": "bottle \u00b7 cap ok",
         "confidence": 0.96,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.465,
+          0.43,
+          0.082,
+          0.13
+        ]
+      },
+      {
+        "id": "cap-bot-2",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
+          0.365,
+          0.72,
+          0.093,
+          0.15
         ]
       }
     ]
@@ -546,25 +810,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 1.667,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-mid-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.97,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.092,
+          0.43,
+          0.12,
+          0.13
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
+        "id": "cap-mid-2",
+        "label": "bottle \u00b7 cap ok",
         "confidence": 0.96,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.44,
+          0.43,
+          0.083,
+          0.13
+        ]
+      },
+      {
+        "id": "cap-bot-2",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
+          0.34,
+          0.72,
+          0.097,
+          0.15
         ]
       }
     ]
@@ -573,25 +848,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 1.75,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-mid-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.97,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.069,
+          0.43,
+          0.12,
+          0.13
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
+        "id": "cap-mid-2",
+        "label": "bottle \u00b7 cap ok",
         "confidence": 0.96,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.415,
+          0.43,
+          0.085,
+          0.13
+        ]
+      },
+      {
+        "id": "cap-bot-2",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
+          0.315,
+          0.72,
+          0.1,
+          0.15
         ]
       }
     ]
@@ -600,25 +886,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 1.833,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-mid-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.97,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.045,
+          0.43,
+          0.12,
+          0.13
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
+        "id": "cap-mid-2",
+        "label": "bottle \u00b7 cap ok",
         "confidence": 0.96,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.39,
+          0.43,
+          0.087,
+          0.13
+        ]
+      },
+      {
+        "id": "cap-bot-2",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
+          0.29,
+          0.72,
+          0.103,
+          0.15
         ]
       }
     ]
@@ -627,25 +924,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 1.917,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-mid-1",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.97,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.021,
+          0.43,
+          0.12,
+          0.13
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
+        "id": "cap-mid-2",
+        "label": "bottle \u00b7 cap ok",
         "confidence": 0.96,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.365,
+          0.43,
+          0.088,
+          0.13
+        ]
+      },
+      {
+        "id": "cap-bot-2",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
+          0.265,
+          0.72,
+          0.107,
+          0.15
         ]
       }
     ]
@@ -654,25 +962,25 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 2.0,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-mid-2",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.34,
+          0.43,
+          0.09,
+          0.13
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
+        "id": "cap-bot-2",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.24,
+          0.72,
+          0.11,
+          0.15
         ]
       }
     ]
@@ -681,25 +989,25 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 2.083,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-mid-2",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.312,
+          0.43,
+          0.095,
+          0.13
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
+        "id": "cap-bot-2",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.215,
+          0.72,
+          0.113,
+          0.15
         ]
       }
     ]
@@ -708,25 +1016,25 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 2.167,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-mid-2",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.283,
+          0.43,
+          0.1,
+          0.13
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
+        "id": "cap-bot-2",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.19,
+          0.72,
+          0.117,
+          0.15
         ]
       }
     ]
@@ -735,25 +1043,25 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 2.25,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-mid-2",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.255,
+          0.43,
+          0.105,
+          0.13
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
+        "id": "cap-bot-2",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.165,
+          0.72,
+          0.12,
+          0.15
         ]
       }
     ]
@@ -762,35 +1070,24 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 2.333,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
+        "id": "cap-mid-2",
+        "label": "bottle \u00b7 cap ok",
         "confidence": 0.96,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.227,
+          0.43,
+          0.11,
+          0.13
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-2",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.811,
-          0.351,
-          0.109,
+          0.14,
+          0.72,
+          0.123,
           0.15
         ]
       }
@@ -800,36 +1097,25 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 2.417,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
+        "id": "cap-mid-2",
+        "label": "bottle \u00b7 cap ok",
         "confidence": 0.96,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.198,
+          0.43,
+          0.115,
+          0.13
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-2",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.788,
-          0.352,
-          0.108,
-          0.151
+          0.115,
+          0.72,
+          0.127,
+          0.15
         ]
       }
     ]
@@ -838,36 +1124,47 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 2.5,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
+        "id": "cap-mid-2",
+        "label": "bottle \u00b7 cap ok",
         "confidence": 0.96,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.17,
+          0.43,
+          0.12,
+          0.13
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-2",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.766,
-          0.353,
-          0.107,
-          0.152
+          0.09,
+          0.72,
+          0.13,
+          0.15
+        ]
+      },
+      {
+        "id": "cap-mid-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
+        "box": [
+          0.49,
+          0.42,
+          0.08,
+          0.13
+        ]
+      },
+      {
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
+        "box": [
+          0.78,
+          0.28,
+          0.16,
+          0.13
         ]
       }
     ]
@@ -876,36 +1173,47 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 2.583,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
+        "id": "cap-mid-2",
+        "label": "bottle \u00b7 cap ok",
         "confidence": 0.96,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.141,
+          0.43,
+          0.12,
+          0.13
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-2",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.744,
-          0.354,
-          0.106,
-          0.152
+          0.07,
+          0.72,
+          0.128,
+          0.15
+        ]
+      },
+      {
+        "id": "cap-mid-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
+        "box": [
+          0.465,
+          0.422,
+          0.082,
+          0.13
+        ]
+      },
+      {
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
+        "box": [
+          0.757,
+          0.28,
+          0.172,
+          0.132
         ]
       }
     ]
@@ -914,36 +1222,47 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 2.667,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
+        "id": "cap-mid-2",
+        "label": "bottle \u00b7 cap ok",
         "confidence": 0.96,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.111,
+          0.43,
+          0.12,
+          0.13
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-2",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.721,
-          0.356,
-          0.104,
-          0.153
+          0.051,
+          0.72,
+          0.125,
+          0.15
+        ]
+      },
+      {
+        "id": "cap-mid-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
+        "box": [
+          0.44,
+          0.423,
+          0.083,
+          0.13
+        ]
+      },
+      {
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
+        "box": [
+          0.733,
+          0.28,
+          0.183,
+          0.133
         ]
       }
     ]
@@ -952,36 +1271,47 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 2.75,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
+        "id": "cap-mid-2",
+        "label": "bottle \u00b7 cap ok",
         "confidence": 0.96,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.082,
+          0.43,
+          0.12,
+          0.13
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-2",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.699,
-          0.357,
-          0.103,
-          0.153
+          0.031,
+          0.72,
+          0.123,
+          0.15
+        ]
+      },
+      {
+        "id": "cap-mid-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
+        "box": [
+          0.415,
+          0.425,
+          0.085,
+          0.13
+        ]
+      },
+      {
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
+        "box": [
+          0.71,
+          0.28,
+          0.195,
+          0.135
         ]
       }
     ]
@@ -990,36 +1320,58 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 2.833,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
+        "id": "cap-mid-2",
+        "label": "bottle \u00b7 cap ok",
         "confidence": 0.96,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.052,
+          0.43,
+          0.12,
+          0.13
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-2",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.676,
-          0.358,
-          0.102,
-          0.154
+          0.012,
+          0.72,
+          0.12,
+          0.15
+        ]
+      },
+      {
+        "id": "cap-mid-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
+        "box": [
+          0.39,
+          0.427,
+          0.087,
+          0.13
+        ]
+      },
+      {
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
+        "box": [
+          0.687,
+          0.28,
+          0.207,
+          0.137
+        ]
+      },
+      {
+        "id": "defect-top",
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
+        "box": [
+          0.839,
+          0.1,
+          0.14,
+          0.15
         ]
       }
     ]
@@ -1028,36 +1380,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 2.917,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
+        "id": "cap-mid-3",
+        "label": "bottle \u00b7 cap ok",
         "confidence": 0.96,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.365,
+          0.428,
+          0.088,
+          0.13
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.654,
-          0.359,
-          0.101,
-          0.155
+          0.663,
+          0.28,
+          0.218,
+          0.138
+        ]
+      },
+      {
+        "id": "defect-top",
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
+        "box": [
+          0.82,
+          0.1,
+          0.145,
+          0.15
         ]
       }
     ]
@@ -1066,36 +1418,47 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 3.0,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
+        "id": "cap-mid-3",
+        "label": "bottle \u00b7 cap ok",
         "confidence": 0.96,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.34,
+          0.43,
+          0.09,
+          0.13
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.632,
-          0.361,
-          0.099,
-          0.155
+          0.64,
+          0.28,
+          0.23,
+          0.14
+        ]
+      },
+      {
+        "id": "defect-top",
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
+        "box": [
+          0.8,
+          0.1,
+          0.15,
+          0.15
+        ]
+      },
+      {
+        "id": "cap-bot-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
+          0.69,
+          0.72,
+          0.11,
+          0.15
         ]
       }
     ]
@@ -1104,36 +1467,47 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 3.083,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
+        "id": "cap-mid-3",
+        "label": "bottle \u00b7 cap ok",
         "confidence": 0.96,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.313,
+          0.43,
+          0.095,
+          0.13
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.609,
-          0.362,
-          0.098,
-          0.156
+          0.62,
+          0.28,
+          0.227,
+          0.14
+        ]
+      },
+      {
+        "id": "defect-top",
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
+        "box": [
+          0.78,
+          0.1,
+          0.147,
+          0.15
+        ]
+      },
+      {
+        "id": "cap-bot-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
+          0.67,
+          0.72,
+          0.107,
+          0.15
         ]
       }
     ]
@@ -1142,36 +1516,47 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 3.167,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
+        "id": "cap-mid-3",
+        "label": "bottle \u00b7 cap ok",
         "confidence": 0.96,
         "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
+          0.287,
+          0.43,
+          0.1,
+          0.13
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.587,
-          0.363,
-          0.097,
-          0.157
+          0.6,
+          0.28,
+          0.223,
+          0.14
+        ]
+      },
+      {
+        "id": "defect-top",
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
+        "box": [
+          0.76,
+          0.1,
+          0.143,
+          0.15
+        ]
+      },
+      {
+        "id": "cap-bot-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
+        "box": [
+          0.65,
+          0.72,
+          0.103,
+          0.15
         ]
       }
     ]
@@ -1180,47 +1565,47 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 3.25,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-mid-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
           0.26,
-          0.98,
-          0.38
+          0.43,
+          0.105,
+          0.13
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.73,
+          0.58,
           0.28,
-          0.08,
-          0.16
+          0.22,
+          0.14
         ]
       },
       {
         "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
         "box": [
-          0.616,
-          0.28,
-          0.08,
-          0.16
+          0.74,
+          0.1,
+          0.14,
+          0.15
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.564,
-          0.365,
-          0.095,
-          0.157
+          0.63,
+          0.72,
+          0.1,
+          0.15
         ]
       }
     ]
@@ -1229,47 +1614,47 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 3.333,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-mid-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.233,
+          0.43,
+          0.11,
+          0.13
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.73,
+          0.56,
           0.28,
-          0.08,
-          0.16
+          0.217,
+          0.14
         ]
       },
       {
         "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
         "box": [
-          0.61,
-          0.28,
-          0.08,
-          0.16
+          0.72,
+          0.1,
+          0.137,
+          0.15
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.542,
-          0.366,
-          0.094,
-          0.158
+          0.61,
+          0.72,
+          0.097,
+          0.15
         ]
       }
     ]
@@ -1278,47 +1663,47 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 3.417,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-mid-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.207,
+          0.43,
+          0.115,
+          0.13
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.73,
+          0.54,
           0.28,
-          0.08,
-          0.16
+          0.213,
+          0.14
         ]
       },
       {
         "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
         "box": [
-          0.604,
-          0.28,
-          0.08,
-          0.16
+          0.7,
+          0.1,
+          0.133,
+          0.15
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.519,
-          0.367,
+          0.59,
+          0.72,
           0.093,
-          0.159
+          0.15
         ]
       }
     ]
@@ -1327,47 +1712,47 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 3.5,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-mid-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.18,
+          0.43,
+          0.12,
+          0.13
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.73,
+          0.52,
           0.28,
-          0.08,
-          0.16
+          0.21,
+          0.14
         ]
       },
       {
         "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
         "box": [
-          0.598,
-          0.28,
-          0.08,
-          0.16
+          0.68,
+          0.1,
+          0.13,
+          0.15
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.497,
-          0.368,
-          0.092,
-          0.159
+          0.57,
+          0.72,
+          0.09,
+          0.15
         ]
       }
     ]
@@ -1376,47 +1761,47 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 3.583,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-mid-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.154,
+          0.43,
+          0.12,
+          0.13
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.73,
+          0.498,
           0.28,
-          0.08,
-          0.16
+          0.207,
+          0.14
         ]
       },
       {
         "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
         "box": [
-          0.591,
-          0.28,
-          0.08,
-          0.16
+          0.658,
+          0.1,
+          0.125,
+          0.15
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.475,
-          0.37,
-          0.09,
-          0.16
+          0.548,
+          0.72,
+          0.088,
+          0.15
         ]
       }
     ]
@@ -1425,47 +1810,47 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 3.667,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-mid-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.128,
+          0.43,
+          0.12,
+          0.13
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.73,
+          0.477,
           0.28,
-          0.08,
-          0.16
+          0.203,
+          0.14
         ]
       },
       {
         "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
         "box": [
-          0.58,
-          0.28,
-          0.08,
-          0.16
+          0.637,
+          0.1,
+          0.12,
+          0.15
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.467,
-          0.37,
-          0.09,
-          0.16
+          0.527,
+          0.72,
+          0.087,
+          0.15
         ]
       }
     ]
@@ -1474,47 +1859,47 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 3.75,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-mid-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.103,
+          0.43,
+          0.12,
+          0.13
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.73,
+          0.455,
           0.28,
-          0.08,
-          0.16
+          0.2,
+          0.14
         ]
       },
       {
         "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
         "box": [
-          0.567,
-          0.28,
-          0.08,
-          0.16
+          0.615,
+          0.1,
+          0.115,
+          0.15
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.463,
-          0.37,
-          0.089,
-          0.16
+          0.505,
+          0.72,
+          0.085,
+          0.15
         ]
       }
     ]
@@ -1523,47 +1908,47 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 3.833,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-mid-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.077,
+          0.43,
+          0.12,
+          0.13
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.73,
+          0.433,
           0.28,
-          0.08,
-          0.16
+          0.197,
+          0.14
         ]
       },
       {
         "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
         "box": [
-          0.554,
-          0.28,
-          0.08,
-          0.16
+          0.593,
+          0.1,
+          0.11,
+          0.15
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.459,
-          0.37,
-          0.089,
-          0.16
+          0.483,
+          0.72,
+          0.083,
+          0.15
         ]
       }
     ]
@@ -1572,47 +1957,47 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 3.917,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "cap-mid-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.96,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
+          0.051,
+          0.43,
+          0.12,
+          0.13
         ]
       },
       {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.73,
+          0.412,
           0.28,
-          0.08,
-          0.16
+          0.193,
+          0.14
         ]
       },
       {
         "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
         "box": [
-          0.541,
-          0.28,
-          0.08,
-          0.16
+          0.572,
+          0.1,
+          0.105,
+          0.15
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.455,
-          0.37,
-          0.088,
-          0.16
+          0.462,
+          0.72,
+          0.082,
+          0.15
         ]
       }
     ]
@@ -1621,47 +2006,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 4.0,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
+          0.39,
           0.28,
-          0.08,
-          0.16
+          0.19,
+          0.14
         ]
       },
       {
         "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
         "box": [
-          0.528,
-          0.28,
-          0.08,
-          0.16
+          0.55,
+          0.1,
+          0.1,
+          0.15
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.451,
-          0.37,
-          0.088,
-          0.16
+          0.44,
+          0.72,
+          0.08,
+          0.15
         ]
       }
     ]
@@ -1670,47 +2044,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 4.083,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
+          0.365,
           0.28,
-          0.08,
-          0.16
+          0.192,
+          0.14
         ]
       },
       {
         "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
         "box": [
-          0.515,
-          0.28,
-          0.08,
-          0.16
+          0.527,
+          0.1,
+          0.097,
+          0.15
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.447,
-          0.37,
-          0.087,
-          0.16
+          0.415,
+          0.72,
+          0.083,
+          0.15
         ]
       }
     ]
@@ -1719,47 +2082,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 4.167,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
+          0.34,
           0.28,
-          0.08,
-          0.16
+          0.193,
+          0.14
         ]
       },
       {
         "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
         "box": [
-          0.502,
-          0.28,
-          0.08,
-          0.16
+          0.503,
+          0.1,
+          0.093,
+          0.15
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.443,
-          0.37,
+          0.39,
+          0.72,
           0.087,
-          0.16
+          0.15
         ]
       }
     ]
@@ -1768,47 +2120,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 4.25,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
+          0.315,
           0.28,
-          0.08,
-          0.16
+          0.195,
+          0.14
         ]
       },
       {
         "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
         "box": [
-          0.489,
-          0.28,
-          0.08,
-          0.16
+          0.48,
+          0.1,
+          0.09,
+          0.15
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.439,
-          0.37,
-          0.087,
-          0.16
+          0.365,
+          0.72,
+          0.09,
+          0.15
         ]
       }
     ]
@@ -1817,47 +2158,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 4.333,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
+          0.29,
           0.28,
-          0.08,
-          0.16
+          0.197,
+          0.14
         ]
       },
       {
         "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
         "box": [
-          0.476,
-          0.28,
-          0.08,
-          0.16
+          0.457,
+          0.1,
+          0.087,
+          0.15
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.435,
-          0.37,
-          0.086,
-          0.16
+          0.34,
+          0.72,
+          0.093,
+          0.15
         ]
       }
     ]
@@ -1866,47 +2196,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 4.417,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
+          0.265,
           0.28,
-          0.08,
-          0.16
+          0.198,
+          0.14
         ]
       },
       {
         "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
         "box": [
-          0.463,
-          0.28,
-          0.08,
-          0.16
+          0.433,
+          0.1,
+          0.083,
+          0.15
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.431,
-          0.37,
-          0.086,
-          0.16
+          0.315,
+          0.72,
+          0.097,
+          0.15
         ]
       }
     ]
@@ -1915,47 +2234,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 4.5,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
+          0.24,
           0.28,
-          0.08,
-          0.16
+          0.2,
+          0.14
         ]
       },
       {
         "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
         "box": [
-          0.45,
-          0.28,
+          0.41,
+          0.1,
           0.08,
-          0.16
+          0.15
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.427,
-          0.37,
-          0.085,
-          0.16
+          0.29,
+          0.72,
+          0.1,
+          0.15
         ]
       }
     ]
@@ -1964,47 +2272,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 4.583,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
+          0.215,
           0.28,
-          0.08,
-          0.16
+          0.203,
+          0.14
         ]
       },
       {
         "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
         "box": [
-          0.446,
-          0.28,
-          0.08,
-          0.16
+          0.387,
+          0.1,
+          0.083,
+          0.15
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.423,
-          0.37,
-          0.085,
-          0.16
+          0.265,
+          0.72,
+          0.105,
+          0.15
         ]
       }
     ]
@@ -2013,47 +2310,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 4.667,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
+          0.19,
           0.28,
-          0.08,
-          0.16
+          0.207,
+          0.14
         ]
       },
       {
         "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
         "box": [
-          0.442,
-          0.28,
-          0.08,
-          0.16
+          0.363,
+          0.1,
+          0.087,
+          0.15
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.419,
-          0.37,
-          0.084,
-          0.16
+          0.24,
+          0.72,
+          0.11,
+          0.15
         ]
       }
     ]
@@ -2062,47 +2348,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 4.75,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
+          0.165,
           0.28,
-          0.08,
-          0.16
+          0.21,
+          0.14
         ]
       },
       {
         "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
         "box": [
-          0.438,
-          0.28,
-          0.08,
-          0.16
+          0.34,
+          0.1,
+          0.09,
+          0.15
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.416,
-          0.37,
-          0.084,
-          0.16
+          0.215,
+          0.72,
+          0.115,
+          0.15
         ]
       }
     ]
@@ -2111,47 +2386,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 4.833,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
+          0.14,
           0.28,
-          0.08,
-          0.16
+          0.213,
+          0.14
         ]
       },
       {
         "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
         "box": [
-          0.433,
-          0.28,
-          0.08,
-          0.16
+          0.317,
+          0.1,
+          0.093,
+          0.15
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.412,
-          0.37,
-          0.084,
-          0.16
+          0.19,
+          0.72,
+          0.12,
+          0.15
         ]
       }
     ]
@@ -2160,47 +2424,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 4.917,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
+          0.115,
           0.28,
-          0.08,
-          0.16
+          0.217,
+          0.14
         ]
       },
       {
         "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
         "box": [
-          0.429,
-          0.28,
-          0.08,
-          0.16
+          0.293,
+          0.1,
+          0.097,
+          0.15
         ]
       },
       {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
+        "id": "cap-bot-3",
+        "label": "bottle \u00b7 cap ok",
+        "confidence": 0.95,
         "box": [
-          0.408,
-          0.37,
-          0.083,
-          0.16
+          0.165,
+          0.72,
+          0.125,
+          0.15
         ]
       }
     ]
@@ -2209,2630 +2462,36 @@ export const FACTORY_QC_FRAMES: DetectionFrame[] = [
     "time": 5.0,
     "detections": [
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
+        "id": "defect-row2",
+        "label": "2\u00d7 bottle \u00b7 uncapped",
+        "confidence": 0.97,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
+          0.09,
           0.28,
-          0.08,
-          0.16
+          0.22,
+          0.14
         ]
       },
       {
         "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.425,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.404,
-          0.37,
-          0.083,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 5.083,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.421,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.4,
-          0.37,
-          0.082,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 5.167,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.417,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.396,
-          0.37,
-          0.082,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 5.25,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.412,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.392,
-          0.37,
-          0.081,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 5.333,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.408,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.388,
-          0.37,
-          0.081,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 5.417,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.404,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.384,
-          0.37,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 5.5,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.4,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.38,
-          0.37,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 5.583,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.396,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.369,
-          0.371,
-          0.08,
-          0.159
-        ]
-      }
-    ]
-  },
-  {
-    "time": 5.667,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.392,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.358,
-          0.372,
-          0.08,
-          0.158
-        ]
-      }
-    ]
-  },
-  {
-    "time": 5.75,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.387,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.348,
-          0.372,
-          0.08,
-          0.158
-        ]
-      }
-    ]
-  },
-  {
-    "time": 5.833,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.383,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.337,
-          0.373,
-          0.08,
-          0.157
-        ]
-      }
-    ]
-  },
-  {
-    "time": 5.917,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.379,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.326,
-          0.374,
-          0.08,
-          0.156
-        ]
-      }
-    ]
-  },
-  {
-    "time": 6.0,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.375,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.315,
-          0.375,
-          0.08,
-          0.155
-        ]
-      }
-    ]
-  },
-  {
-    "time": 6.083,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.371,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.304,
-          0.376,
-          0.08,
-          0.154
-        ]
-      }
-    ]
-  },
-  {
-    "time": 6.167,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.367,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.293,
-          0.377,
-          0.08,
-          0.153
-        ]
-      }
-    ]
-  },
-  {
-    "time": 6.25,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.362,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.282,
-          0.378,
-          0.08,
-          0.152
-        ]
-      }
-    ]
-  },
-  {
-    "time": 6.333,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.358,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.272,
-          0.378,
-          0.08,
-          0.152
-        ]
-      }
-    ]
-  },
-  {
-    "time": 6.417,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.354,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.261,
-          0.379,
-          0.08,
-          0.151
-        ]
-      }
-    ]
-  },
-  {
-    "time": 6.5,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.35,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.25,
-          0.38,
-          0.08,
+        "label": "bottle \u00b7 uncapped",
+        "confidence": 0.98,
+        "box": [
+          0.27,
+          0.1,
+          0.1,
           0.15
         ]
-      }
-    ]
-  },
-  {
-    "time": 6.583,
-    "detections": [
+      },
       {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
+        "id": "cap-bot-3",
+        "label": "bottle \u00b7 cap ok",
         "confidence": 0.95,
         "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.354,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.237,
-          0.382,
-          0.081,
-          0.149
-        ]
-      }
-    ]
-  },
-  {
-    "time": 6.667,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.358,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.223,
-          0.384,
-          0.082,
-          0.148
-        ]
-      }
-    ]
-  },
-  {
-    "time": 6.75,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.362,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.209,
-          0.386,
-          0.083,
-          0.147
-        ]
-      }
-    ]
-  },
-  {
-    "time": 6.833,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.367,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.196,
-          0.388,
-          0.084,
-          0.146
-        ]
-      }
-    ]
-  },
-  {
-    "time": 6.917,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.371,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.182,
-          0.39,
-          0.085,
-          0.145
-        ]
-      }
-    ]
-  },
-  {
-    "time": 7.0,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.375,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.169,
-          0.393,
-          0.086,
-          0.144
-        ]
-      }
-    ]
-  },
-  {
-    "time": 7.083,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.379,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.155,
-          0.395,
-          0.087,
-          0.143
-        ]
-      }
-    ]
-  },
-  {
-    "time": 7.167,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.383,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.142,
-          0.397,
-          0.088,
-          0.142
-        ]
-      }
-    ]
-  },
-  {
-    "time": 7.25,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.388,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.128,
-          0.399,
-          0.089,
-          0.141
-        ]
-      }
-    ]
-  },
-  {
-    "time": 7.333,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.388,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.118,
-          0.4,
-          0.09,
-          0.14
-        ]
-      }
-    ]
-  },
-  {
-    "time": 7.417,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.383,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.112,
-          0.4,
-          0.09,
-          0.14
-        ]
-      }
-    ]
-  },
-  {
-    "time": 7.5,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.378,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.107,
-          0.4,
-          0.09,
-          0.14
-        ]
-      }
-    ]
-  },
-  {
-    "time": 7.583,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.373,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-tipped",
-        "label": "tipped bottle \u00b7 reject",
-        "confidence": 0.93,
-        "box": [
-          0.101,
-          0.4,
-          0.09,
-          0.14
-        ]
-      }
-    ]
-  },
-  {
-    "time": 7.667,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.369,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 7.75,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.364,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 7.833,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.359,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 7.917,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.354,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 8.0,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.349,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 8.083,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.344,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 8.167,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.339,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 8.25,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.335,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 8.333,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.33,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 8.417,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.325,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 8.5,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.32,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 8.583,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.32,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 8.667,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.32,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 8.75,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.32,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 8.833,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.32,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 8.917,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.32,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 9.0,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.32,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 9.083,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.32,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 9.167,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.32,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 9.25,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.32,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 9.333,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.32,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 9.417,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.32,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 9.5,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.32,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 9.583,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.32,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 9.667,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.32,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 9.75,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.32,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 9.833,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.32,
-          0.28,
-          0.08,
-          0.16
-        ]
-      }
-    ]
-  },
-  {
-    "time": 9.917,
-    "detections": [
-      {
-        "id": "line-3",
-        "label": "conveyor \u00b7 line 3",
-        "confidence": 0.95,
-        "box": [
-          0.01,
-          0.26,
-          0.98,
-          0.38
-        ]
-      },
-      {
-        "id": "cap-ok",
-        "label": "cap ok",
-        "confidence": 0.96,
-        "box": [
-          0.73,
-          0.28,
-          0.08,
-          0.16
-        ]
-      },
-      {
-        "id": "defect-top",
-        "label": "missing cap \u00b7 reject",
-        "confidence": 0.97,
-        "box": [
-          0.32,
-          0.28,
-          0.08,
-          0.16
+          0.14,
+          0.72,
+          0.13,
+          0.15
         ]
       }
     ]

@@ -3,7 +3,8 @@
 
 import Link from "next/link"
 import { useEffect, useMemo, useRef, useState } from "react"
-import { AlertTriangle, Check, CheckCircle2, ShieldAlert } from "lucide-react"
+import { AlertTriangle, Check, CheckCircle2, ShieldAlert, Smartphone } from "lucide-react"
+import { PhoneFrame } from "@/components/site/phone-frame"
 import {
   filterDetections,
   labelCounts,
@@ -440,90 +441,161 @@ export function HeroSection() {
           {context === "aim-phone" && (
             <div
               key="aim-phone"
-              className="sight-panel-enter grid grid-cols-1 gap-4 rounded-xl border border-border bg-background/60 p-4 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:items-center"
+              className="sight-panel-enter grid grid-cols-1 gap-6 rounded-xl border border-border bg-background/60 p-4 lg:grid-cols-[375px_minmax(0,1fr)] lg:items-start"
             >
-              <div className="mx-auto h-[320px] w-full max-w-md">
-                <CaptureGuide
-                  state={aimState}
-                  hint={aimHint}
-                  shape="rect"
-                  progress={aimState === "ready" ? 1 : 0.78}
-                  labels={
-                    lang === "vi"
-                      ? {
-                          ready: "Chuẩn rồi · Giữ yên",
-                          hints: {
-                            "move-closer": "Đưa máy lại gần hơn",
-                            "hold-still": "Giữ chắc tay",
-                            "move-back": "Lùi ra xa hơn",
-                            center: "Đưa vào giữa khung",
-                            "more-light": "Cần thêm ánh sáng",
-                          },
-                        }
-                      : undefined
-                  }
-                >
-                  <img
-                    src="/demo/repair-appliance.webp"
-                    alt="Appliance repair lens preview showing brass solenoid valve"
-                    className="h-full w-full object-cover"
-                  />
-                </CaptureGuide>
-              </div>
+              <PhoneFrame
+                title={vi ? "Trợ lý sửa chữa · AR" : "Field Repair · Mobile"}
+                statusLabel={
+                  aimState === "ready"
+                    ? lang === "vi"
+                      ? "Sẵn sàng"
+                      : "Locked"
+                    : lang === "vi"
+                      ? "Đang căn"
+                      : "Aiming"
+                }
+                aiOn
+                cameraArea={
+                  <CaptureGuide
+                    state={aimState}
+                    hint={aimHint}
+                    shape="rect"
+                    progress={aimState === "ready" ? 1 : 0.78}
+                    labels={
+                      lang === "vi"
+                        ? {
+                            ready: "Chuẩn rồi · Giữ yên",
+                            hints: {
+                              "move-closer": "Đưa máy lại gần hơn",
+                              "hold-still": "Giữ chắc tay",
+                              "move-back": "Lùi ra xa hơn",
+                              center: "Đưa vào giữa khung",
+                              "more-light": "Cần thêm ánh sáng",
+                            },
+                          }
+                        : undefined
+                    }
+                    className="h-full"
+                  >
+                    <img
+                      src="/demo/repair-appliance.webp"
+                      alt="Appliance repair lens preview showing brass solenoid valve"
+                      className="h-full w-full object-cover"
+                    />
+                  </CaptureGuide>
+                }
+                bottomSheet={
+                  <div className="flex flex-col gap-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] font-medium text-zinc-200">
+                        {lang === "vi" ? "Van điện từ 3 ngả · 94%" : "3-Way Solenoid Valve · 94%"}
+                      </span>
+                      <span className="rounded-full bg-[#4ADE80]/15 px-2 py-0.5 font-mono text-[10px] text-[#4ADE80]">
+                        {aimState === "ready"
+                          ? lang === "vi"
+                            ? "Đủ nét"
+                            : "Sharp"
+                          : lang === "vi"
+                            ? "78% ổn"
+                            : "78% lock"}
+                      </span>
+                    </div>
+                    <div className="flex flex-col gap-1.5 rounded-xl border border-border bg-card p-2.5 text-xs">
+                      <div className="flex items-center gap-2 text-foreground">
+                        <CheckCircle2 aria-hidden="true" className="size-3.5 shrink-0 text-[var(--sight-ok)]" />
+                        <span>{vi ? vi.aimSteps[0] : "1. Confirm power disconnected before servicing"}</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-foreground">
+                        <CheckCircle2 aria-hidden="true" className="size-3.5 shrink-0 text-[var(--sight-active)]" />
+                        <span>{vi ? vi.aimSteps[1] : "2. Loosen left 14 mm brass flare nut by 1/4 turn"}</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-muted-foreground">
+                        <Check aria-hidden="true" className="size-3.5 shrink-0" />
+                        <span>{vi ? vi.aimSteps[2] : "3. Verify coil resistance between 1.8–2.4 kΩ"}</span>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {(["move-closer", "hold-still"] as const).map((h) => (
+                        <button
+                          key={h}
+                          type="button"
+                          onClick={() => {
+                            playSound("tick")
+                            setAimState("aligning")
+                            setAimHint(h)
+                          }}
+                          className={`inline-flex h-8 items-center rounded-full border px-2.5 text-[11px] font-medium transition-all duration-150 active:scale-[0.97] ${
+                            aimState === "aligning" && aimHint === h
+                              ? "border-foreground bg-primary text-primary-foreground"
+                              : "border-border bg-card text-muted-foreground hover:text-foreground"
+                          }`}
+                        >
+                          {vi ? vi.aimButtons[h] : h === "move-closer" ? "Closer distance" : "Stabilize hands"}
+                        </button>
+                      ))}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          playSound("confirm")
+                          setAimState("ready")
+                        }}
+                        className={`inline-flex h-8 items-center rounded-full border px-2.5 text-[11px] font-medium transition-all duration-150 active:scale-[0.97] ${
+                          aimState === "ready"
+                            ? "border-foreground bg-primary text-primary-foreground"
+                            : "border-border bg-card text-muted-foreground hover:text-foreground"
+                        }`}
+                      >
+                        {vi ? vi.aimButtons.ready : "Locked · Ready"}
+                      </button>
+                    </div>
+                  </div>
+                }
+              />
+
               <div className="flex flex-col gap-3.5 p-2">
-                <span className="w-fit rounded-full border border-border bg-card px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
-                  {vi ? vi.aimBadge : "Actionable Mobile Repair Coach"}
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="w-fit rounded-full border border-border bg-card px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+                    {vi ? vi.aimBadge : "Actionable Mobile Repair Coach"}
+                  </span>
+                  <span className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-0.5 font-mono text-[11px] text-foreground">
+                    <Smartphone aria-hidden="true" className="size-3" />
+                    375 × 812 Mobile UI
+                  </span>
+                </div>
                 <h3 className="text-lg font-medium text-foreground">
                   {vi ? vi.aimHeading : "Detected: 3-Way Brass Solenoid Valve (94%)"}
                 </h3>
-                <div className="flex flex-col gap-2 rounded-xl border border-border bg-card p-3.5 text-xs">
-                  <div className="flex items-center gap-2 text-foreground">
-                    <CheckCircle2 aria-hidden="true" className="size-3.5 shrink-0 text-[var(--sight-ok)]" />
-                    <span>{vi ? vi.aimSteps[0] : "1. Confirm power disconnected before servicing"}</span>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {lang === "vi"
+                    ? "Giao diện di động chuẩn 375×812 đặt khung căn nét ở nửa trên và checklist thao tác ngay trong vùng chạm ngón cái, tránh che khuất linh kiện đang soi."
+                    : "Framed in a 375×812 mobile canvas: Capture Guide centers the part in the top viewfinder while step-by-step instructions and touch pills sit cleanly in the lower thumb sheet."}
+                </p>
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  <div className="rounded-xl border border-border bg-card p-3.5 text-xs">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                      {lang === "vi" ? "Camera thường" : "Plain camera"}
+                    </span>
+                    <p className="mt-1 leading-snug text-muted-foreground">
+                      {lang === "vi"
+                        ? "Ảnh chụp mờ hoặc lóa đèn; người dùng phải gọi tổng đài mô tả bằng miệng."
+                        : "Out-of-focus photos that leave support guessing which fitting leaked."}
+                    </p>
                   </div>
-                  <div className="flex items-center gap-2 text-foreground">
-                    <CheckCircle2 aria-hidden="true" className="size-3.5 shrink-0 text-[var(--sight-active)]" />
-                    <span>{vi ? vi.aimSteps[1] : "2. Loosen left 14 mm brass flare nut by 1/4 turn"}</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-muted-foreground">
-                    <Check aria-hidden="true" className="size-3.5 shrink-0" />
-                    <span>{vi ? vi.aimSteps[2] : "3. Verify coil resistance between 1.8–2.4 kΩ"}</span>
+                  <div className="rounded-xl border border-border bg-card p-3.5 text-xs">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-foreground">
+                      {lang === "vi" ? "Có SightUI 375×812" : "With SightUI 375×812"}
+                    </span>
+                    <p className="mt-1 leading-snug text-foreground">
+                      {lang === "vi"
+                        ? "Dẫn khoảng cách trước khi nhận diện, giữ sạch vùng soi và hiện bước vặn ốc ngay dưới đáy."
+                        : "Coaches camera distance first, protects center sightlines, and surfaces exact wrench steps below."}
+                    </p>
                   </div>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {(["move-closer", "hold-still"] as const).map((h) => (
-                    <button
-                      key={h}
-                      type="button"
-                      onClick={() => {
-                        playSound("tick")
-                        setAimState("aligning")
-                        setAimHint(h)
-                      }}
-                      className={`inline-flex h-8 items-center rounded-full border px-3 text-xs font-medium transition-all duration-150 active:scale-[0.97] ${
-                        aimState === "aligning" && aimHint === h
-                          ? "border-foreground bg-primary text-primary-foreground"
-                          : "border-border bg-card text-muted-foreground hover:text-foreground"
-                      }`}
-                    >
-                      {vi ? vi.aimButtons[h] : h === "move-closer" ? "Closer distance" : "Stabilize hands"}
-                    </button>
-                  ))}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      playSound("confirm")
-                      setAimState("ready")
-                    }}
-                    className={`inline-flex h-8 items-center rounded-full border px-3 text-xs font-medium transition-all duration-150 active:scale-[0.97] ${
-                      aimState === "ready"
-                        ? "border-foreground bg-primary text-primary-foreground"
-                        : "border-border bg-card text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    {vi ? vi.aimButtons.ready : "Locked · Ready"}
-                  </button>
+                <div className="rounded-xl border border-border bg-card p-3.5 text-xs text-muted-foreground">
+                  {lang === "vi"
+                    ? "Thử chạm các nút trong màn hình điện thoại bên cạnh (Đưa gần hơn · Giữ ổn định · Khoá nét) để xem hướng dẫn tự cập nhật theo thời gian thực."
+                    : "Tap the thumb controls directly inside the 375×812 phone screen to watch live Capture Guide alignment cues transition."}
                 </div>
               </div>
             </div>

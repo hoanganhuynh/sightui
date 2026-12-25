@@ -319,6 +319,14 @@ export const SITE_VI = {
     plannedFilterPhone: "Cầm tay & AR",
     plannedFilterMobility: "Xe cộ & Thiết bị đeo",
     plannedComponentsLabel: "Component cấu thành:",
+    phoneUiBadge: "Giao diện di động 375×812",
+    phoneAppTitle: "Ống kính AI · Di động",
+    phoneSpecHeading: "Thiết kế đúng tỷ lệ 375×812 cho thao tác một tay",
+    phoneSpecBullets: [
+      "Khung ngắm giữ ổn định ở nửa trên màn hình để không bị ngón tay che vật thể.",
+      "Kết quả AI, checklist từng bước và nút xác nhận nằm gọn trong vùng ngón cái ở ngăn kéo đáy.",
+      "Thử chuyển công tắc Camera thường / Có SightUI + AI phía trên để kiểm tra luồng trên màn hình 375×812.",
+    ],
   },
   componentsPage: {
     badge: "MIT · 11 Thành phần",

@@ -121,7 +121,7 @@ function PlannedBlueprintDirectory({ planned }: { planned: UseCase[] }) {
               <div className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
                   <CameraKindIcon kind={uc.camera} className="size-3.5 text-muted-foreground" />
-                  {camLabel}
+                  {rawUc.sector === "phone" ? `${camLabel} · 375×812` : camLabel}
                 </span>
                 <span className="rounded-full border border-border bg-background px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
                   {vi ? vi.plannedBadge : "Awaiting footage"}

@@ -55,4 +55,43 @@ test.describe("planned use case blueprint directory", () => {
 
     expect(errors).toEqual([])
   })
+
+  test("renders phone UI flows inside exact 375x812 frame on desktop and cleanly on 375px mobile", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+
+    // 1. Live phone use case blueprint
+    await page.goto("/use-cases/appliance-repair-coach")
+    const ucFrame = page.locator('[data-phone-frame="375x812"]')
+    await expect(ucFrame).toBeVisible()
+    const ucBox = await ucFrame.boundingBox()
+    expect(ucBox?.width).toBeCloseTo(375, 1)
+    expect(ucBox?.height).toBeCloseTo(812, 1)
+
+    // 2. CaptureGuide component interactive demo
+    await page.goto("/components/capture-guide")
+    const cgFrame = page.locator('[data-phone-frame="375x812"]')
+    await expect(cgFrame).toBeVisible()
+    const cgBox = await cgFrame.boundingBox()
+    expect(cgBox?.width).toBeCloseTo(375, 1)
+    expect(cgBox?.height).toBeCloseTo(812, 1)
+
+    // 3. Homepage Hero Aim · Phone context
+    await page.goto("/")
+    await page.getByRole("tab", { name: "Aim · Phone" }).click()
+    const heroFrame = page.locator('[data-phone-frame="375x812"]')
+    await expect(heroFrame).toBeVisible()
+    const heroBox = await heroFrame.boundingBox()
+    expect(heroBox?.width).toBeCloseTo(375, 1)
+    expect(heroBox?.height).toBeCloseTo(812, 1)
+
+    // Zero horizontal overflow at 375px mobile viewport
+    await page.setViewportSize({ width: 375, height: 812 })
+    await page.goto("/use-cases/appliance-repair-coach")
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+    )
+    expect(overflow).toBe(false)
+  })
 })

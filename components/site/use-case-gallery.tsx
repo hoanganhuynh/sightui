@@ -39,7 +39,7 @@ export function UseCaseCard({ useCase }: { useCase: UseCase }) {
         </ViewTransition>
         <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#09090b]/85 px-2.5 py-1 text-[11px] font-medium text-zinc-100">
           <CameraKindIcon kind={uc.camera} className="size-3" />
-          {cameraLabel}
+          {uc.sector === "phone" ? `${cameraLabel} · 375×812` : cameraLabel}
         </span>
         {uc.video && (
           <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-[#09090b]/85 px-2 py-1 font-mono text-[10px] font-medium text-[#4ADE80] ring-1 ring-white/10">

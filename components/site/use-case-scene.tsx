@@ -2,8 +2,9 @@
 "use client"
 
 import { useEffect, useRef, useState, ViewTransition } from "react"
-import { AlertTriangle, CheckCircle2, Circle, Info, Siren, Sparkles } from "lucide-react"
+import { AlertTriangle, CheckCircle2, Circle, Info, Siren, Smartphone, Sparkles } from "lucide-react"
 import { NumberReel, SegIndicator } from "@/components/site/motion"
+import { PhoneFrame } from "@/components/site/phone-frame"
 import { SITE_VI, WIDGET_LABELS_VI } from "@/content/i18n/site-vi"
 import { localizeUseCase } from "@/content/i18n/use-cases-vi"
 import { useLang } from "@/lib/i18n"
@@ -87,6 +88,7 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const stageBoxRef = useRef<HTMLDivElement | null>(null)
   const scene = uc.scene
+  const isPhone = uc.sector === "phone"
   const aspect = uc.aspect === "photo" ? "aspect-[4/3]" : "aspect-video"
   const hasVideo = Boolean(uc.video)
 
@@ -130,9 +132,13 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
   const isPlaying = inView && !reducedMotion && !userPaused
 
   const stage = (() => {
+    const stageSizeClass = isPhone
+      ? "relative h-full w-full overflow-hidden bg-black"
+      : `relative w-full overflow-hidden rounded-xl border border-white/10 bg-black ${aspect}`
+
     if (scene.type === "capture") {
       return (
-        <div ref={stageBoxRef} className={`relative w-full overflow-hidden rounded-xl border border-white/10 bg-black ${aspect}`}>
+        <div ref={stageBoxRef} className={stageSizeClass}>
           {aiOn ? (
             <CaptureGuide
               state={scene.state}
@@ -140,6 +146,7 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
               shape={scene.shape ?? "rect"}
               progress={scene.progress}
               labels={lang === "vi" ? WIDGET_LABELS_VI.captureGuide : undefined}
+              className="h-full"
             >
               <ViewTransition name={`uc-media-${useCase.slug}`} share="morph" default="none">
                 <img src={useCase.image} alt={useCase.imageAlt} className="h-full w-full object-cover" />
@@ -155,7 +162,7 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
     }
 
     return (
-      <div ref={stageBoxRef} className={`relative w-full overflow-hidden rounded-xl border border-white/10 bg-black ${aspect}`}>
+      <div ref={stageBoxRef} className={stageSizeClass}>
         {hasVideo && uc.video ? (
           <ViewTransition name={`uc-media-${useCase.slug}`} share="morph" default="none">
             <video
@@ -425,6 +432,72 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
         )
     }
   })()
+
+  if (isPhone) {
+    const phoneBullets = vi
+      ? vi.phoneSpecBullets
+      : [
+          "Live camera feed fills the top half so fingers never block detected parts.",
+          "AI decisions, checklists, and touch actions live in the bottom thumb drawer.",
+          "Flip Plain camera vs SightUI + AI above to inspect the full 375×812 workflow.",
+        ]
+
+    return (
+      <div className="sight-surface flex flex-col gap-4 rounded-2xl border border-border bg-card p-3 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <AiToggle on={aiOn} onChange={setAiOn} />
+          <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-muted-foreground">
+            <span className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-0.5 text-foreground">
+              <Smartphone aria-hidden="true" className="size-3" />
+              {vi ? vi.phoneUiBadge : "Mobile 375×812 UI"}
+            </span>
+            <span>{vi ? vi.stagedNote : "Staged reference footage"}</span>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[375px_minmax(0,1fr)] lg:items-start">
+          <PhoneFrame
+            title={vi ? vi.phoneAppTitle : "Mobile Camera AI"}
+            statusLabel={aiOn ? (vi ? vi.aiOn : "AI layer on") : vi ? vi.rawFeed : "Raw feed"}
+            aiOn={aiOn}
+            cameraArea={stage}
+            bottomSheet={panel}
+          />
+
+          <div className="flex min-w-0 flex-col gap-3 rounded-2xl border border-border bg-background p-4 sm:p-5">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+              375 × 812 pt · Handheld UX
+            </span>
+            <h2 className="text-lg font-medium tracking-[-0.015em] text-foreground">
+              {vi ? vi.phoneSpecHeading : "Built at 375×812 for one-handed mobile reach"}
+            </h2>
+            <ul className="flex flex-col gap-2 text-[13px] leading-relaxed text-muted-foreground">
+              {phoneBullets.map((line) => (
+                <li key={line} className="flex items-start gap-2">
+                  <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[var(--sight-ok)]" />
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-1 grid grid-cols-1 gap-2.5 border-t border-border/70 pt-3 sm:grid-cols-2">
+              <div className="rounded-xl border border-border bg-card p-3">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                  {vi ? vi.plainCamera : "Plain camera"}
+                </span>
+                <p className="mt-1 text-[13px] leading-snug text-muted-foreground">{uc.withoutAi}</p>
+              </div>
+              <div className="rounded-xl border border-border bg-card p-3">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-foreground">
+                  {vi ? vi.withAi : "With SightUI + AI"}
+                </span>
+                <p className="mt-1 text-[13px] leading-snug text-foreground">{uc.withAi}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="sight-surface flex flex-col gap-3 rounded-2xl border border-border bg-card p-3 sm:p-4">

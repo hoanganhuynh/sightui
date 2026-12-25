@@ -1011,8 +1011,8 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     backend: "VLM tài liệu kết hợp bộ kiểm toán học từng dòng",
     scene: {
       type: "answer",
-      question: "Các dòng hàng trên phiếu cộng lại có khớp số tổng viết tay không?",
-      answer: "Cộng 6 dòng hàng ra tổng 1.430k. Con số tổng viết tay cuối phiếu giống 1.480k — chữ số hàng chục bị lem giữa '3' và '8', cần bạn nhìn lại 1 giây trước khi xuất bảng.",
+      question: "Các dòng trong sổ cộng lại có khớp số tổng viết tay không?",
+      answer: "Không khớp. Cộng 9 dòng ra 13.235 nhưng sổ ghi 3.104. Trên hóa đơn, vết nhòe làm hai số cuối đọc được là 83 hoặc 33. Bạn xem lại cả hai chỗ trước khi xuất bảng nhé.",
     },
   },
   "ar-tour-guide": {
@@ -1061,8 +1061,8 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     backend: "Bộ chấm bố cục & cân bằng sáng tại thiết bị",
     scene: {
       type: "glance",
-      cueText: "Bước sang phải lấy sáng",
-      reason: "Di chuyển sang phải 2 bước biến nguồn sáng cửa sổ từ ngược sáng gắt thành ánh sáng xiên 45° tôn rõ đường nét khuôn mặt.",
+      cueText: "Đi vòng sang bên",
+      reason: "Cửa kính ở sau lưng nên mặt bị tối. Đứng sang bên, chính ánh sáng cửa kính đó sẽ rọi vào mặt và tóc.",
     },
   },
   "kids-living-encyclopedia": {
@@ -1193,8 +1193,8 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     backend: "App đi kèm · OCR chạy cục bộ trên máy",
     scene: {
       type: "glance",
-      cueText: "Cấm đi ngược chiều",
-      reason: "Nhận diện biển độ tin cậy cao · lối đường một chiều",
+      cueText: "Cấm xe đi vào",
+      reason: "Biển này cấm xe, không cấm người. Bạn cứ đi bộ tiếp, lại gần thì bảng thực đơn sẽ tự mở ra.",
     },
   },
   "warehouse-robot-supervision": {
@@ -1277,8 +1277,8 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     backend: "Bộ xử lý xe NPU · Dự báo quỹ đạo trên CAN + HUD",
     scene: {
       type: "glance",
-      cueText: "Cửa xe trái sắp mở",
-      reason: "Xe sedan đỗ bên trái vừa nhả đèn phanh và có cử động tay mở cửa 1,4 giây trước khi cánh cửa bung.",
+      cueText: "Cửa xe phải đang mở",
+      reason: "Chiếc xe tối màu đỗ bên phải đang bung cửa, có tay đẩy ra. Đi lệch sang trái một chút.",
     },
   },
   "time-gated-traffic-signs": {
@@ -1303,8 +1303,8 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     scene: {
       type: "overlay",
       insights: [
-        { title: "Cấm rẽ trái đang hiệu lực tới 09:00", detail: "Khung giờ hiện tại nằm trong giờ cấm buổi sáng — giữ thẳng làn đi tiếp." },
-        { title: "Công trường rào làn cách 60 m", detail: "Cọc tiêu cam ép hẹp làn ngoài bên phải ngay sau vạch đi bộ." },
+        { title: "Cấm rẽ trái tới 09:00", detail: "Biển áp dụng từ 06:00 đến 09:00, bây giờ là 08:12 nên bạn đi thẳng nhé." },
+        { title: "Có cọc tiêu bên phải", detail: "Hàng cọc cam làm hẹp phía bên phải trước vạch qua đường." },
       ],
     },
   },
@@ -1330,8 +1330,9 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     scene: {
       type: "overlay",
       insights: [
-        { title: "Mực ngập ước tính ~28 cm vượt ngưỡng sedan", detail: "Làn trái tiệm cận họng hút gió gầm thấp — cân nhắc quay đầu hoặc bám sống đường cao." },
-        { title: "Đã xếp hàng đẩy ghim cảnh báo", detail: "Gửi thẻ tọa độ điểm ngập cho các xe đang hướng tới nút giao này." },
+        { title: "Bên phải nước ngập khoảng 28 cm", detail: "Chiếc SUV phía trước đang đứng trong nước. Quá sâu với xe gầm thấp, bạn giữ làn trái." },
+        { title: "Ổ gà ẩn trong vũng nước", detail: "Nằm đúng đường bánh xe phải. Lách qua bên trái." },
+        { title: "Sẵn sàng chia sẻ ghim", detail: "Chỉ gửi vị trí, không bao giờ gửi video." },
       ],
     },
   },
@@ -1356,8 +1357,8 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     backend: "Camera 360 BEV + mô phỏng quỹ đạo đánh lái Ackermann",
     scene: {
       type: "glance",
-      cueText: "Đánh trái · cách tường 10cm",
-      reason: "Gương phải còn dư 10 cm tới cột bê tông; giữ hết lái trái khi nhích lên 30 cm sẽ thoát góc cua sạch.",
+      cueText: "Cột bên phải · 10 cm",
+      reason: "Gương phải còn cách cột khoảng 10 cm. Giữ thẳng lái, qua cột rồi trả lái sang phải vì tường bên trái đang sát dần.",
     },
   },
   "night-fog-vision-boost": {
@@ -1382,8 +1383,8 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     scene: {
       type: "overlay",
       insights: [
-        { title: "Xe đạp không đèn ở lề phải (54 m)", detail: "Tầm nhìn cốt trong sương hạn chế — chủ động nhả ga và giữ lệch trái nhẹ." },
-        { title: "Người đi bộ mặc áo tối bên lề trái", detail: "Đã làm nổi khung đối tượng ẩn ngoài quầng sáng đèn pha." },
+        { title: "Có người đi xe đạp bên phải, không đèn trước", detail: "Khó thấy vì đèn xe ngược chiều quá chói. Giảm ga và chừa khoảng trống." },
+        { title: "Đã dịu đèn xe ngược chiều", detail: "Vạch làn bên phải được vẽ lại để bạn giữ đúng làn." },
       ],
     },
   },
@@ -1408,8 +1409,8 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     backend: "DMS trên xe · Tính PERCLOS cục bộ & kích hoạt SOS khẩn",
     scene: {
       type: "glance",
-      cueText: "Ngủ gật · Tấp lề ngay",
-      reason: "Mí mắt nhắm liên tục 1,8 giây kèm đầu gục 14° — hệ thống sẵn sàng bật đèn khẩn cấp nếu không phản hồi trong 4 giây.",
+      cueText: "Mắt nhắm · Dậy thôi",
+      reason: "Mắt nhắm lâu hơn hẳn một cái chớp, đầu lại gục xuống. Ghế rung trước; nếu không phản hồi, xe bật đèn khẩn cấp rồi gọi trợ giúp.",
     },
   },
   "child-pet-cabin-check": {
@@ -1433,8 +1434,8 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     backend: "Vi điều khiển tiết kiệm điện + gọi khẩn cấp qua LTE xe",
     scene: {
       type: "events",
-      cameraNames: { "cabin-overhead": "Trần Cabin · Sau Khóa Cửa" },
-      typeLabels: { occupancy_locked: "Phát hiện còn người/thú cưng" },
+      cameraNames: { "cabin-overhead": "Camera hàng ghế sau" },
+      typeLabels: { occupancy_locked: "Em bé và cún vẫn còn trên xe" },
     },
   },
   "cabin-comfort-auto-tune": {
@@ -1459,8 +1460,8 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     scene: {
       type: "overlay",
       insights: [
-        { title: "Đã nạp hồ sơ tiện nghi B cho người lái", detail: "Khôi phục sẵn độ cao ghế, gương hậu theo hồ sơ mã hóa cục bộ trên xe." },
-        { title: "Bật chế độ ngủ yên hàng ghế 2-phải", detail: "Đã hạ loa sau -6 dB về phía trước và giảm quạt gió vùng phải xuống mức 1." },
+        { title: "Đã trả lại vị trí ghế của bạn", detail: "Ghế và gương về đúng vị trí đã lưu, dữ liệu chỉ nằm trong xe." },
+        { title: "Đã bật vùng ngủ yên phía sau", detail: "Loa sau giảm 6 dB, quạt mức 1 trong lúc người ngồi sau đang ngủ." },
       ],
     },
   },
@@ -1485,8 +1486,8 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     backend: "Khung xương bàn tay hồng ngoại + HMI khóa theo hướng nhìn",
     scene: {
       type: "glance",
-      cueText: "Đã từ chối gọi",
-      reason: "Nhận diện cử chỉ gạt tay có chủ đích kết hợp ánh mắt liếc xác nhận, bỏ qua cử động tay ghế phụ.",
+      cueText: "Âm lượng 38%",
+      reason: "Giơ hai ngón tay và liếc nhanh vào màn hình. Phải khớp cả hai, nên cử động tay bình thường không kích hoạt gì.",
     },
   },
   "novice-driver-trip-coach": {
@@ -1510,8 +1511,8 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     backend: "Trình đánh chỉ mục 2 camera · Khoảng cách + xi-nhan + ánh nhìn",
     scene: {
       type: "answer",
-      question: "Chặng lái 35 phút hôm nay mình cần lưu ý điều gì nhất?",
-      answer: "Khoảng cách an toàn trên cao tốc giữ tốt (trung bình 2,4 giây) và vào cua khá mượt. Chỉ cần sửa phản xạ nhìn gương phải sớm hơn trước khi xi-nhan nhập làn — hai lần lúc 14:22 và 27:08 đã bật xi-nhan trước khi quay mắt nhìn gương phải.",
+      question: "Hôm nay mình nên sửa thói quen nào nhất?",
+      answer: "Bạn nhìn gương trước khi chuyển làn rất tốt. Cần sửa tay phải: tay rời vô lăng khoảng một giây ngay trước lúc nhìn gương. Giữ đủ hai tay cho tới khi nhìn xong nhé.",
     },
   },
   "sentry-smart-guard": {
@@ -1535,8 +1536,8 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     backend: "MCU tiết kiệm pin + bộ lọc tiếp xúc thân vỏ & tay nắm cửa",
     scene: {
       type: "events",
-      cameraNames: { "side-left": "Camera Hông Trái", "side-right": "Camera Hông Phải" },
-      typeLabels: { handle_pull: "Kéo tay nắm cửa", door_ding: "Xe cạnh mở cửa quẹt", passerby: "Người đi ngang (đã lọc)" },
+      cameraNames: { "side-left": "Camera hông trái" },
+      typeLabels: { handle_touch: "Có tay chạm tay nắm cửa", passerby: "Đi ngang qua, đã bỏ qua" },
     },
   },
   "auto-crash-reconstruction": {
@@ -1560,8 +1561,8 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     backend: "Két dữ liệu IMU + chọn khung nét đa frame + giải quỹ đạo 2D",
     scene: {
       type: "answer",
-      question: "Tóm tắt tốc độ, diễn biến va chạm và khung hình bằng chứng rõ nhất.",
-      answer: "Xe mình đạp phanh trước va chạm 1,6 giây từ 44 km/h xuống còn 18 km/h trong đúng làn đi thẳng. Xe cắt ngang đi qua ở tốc độ ~52 km/h ngược tín hiệu làn giao. Khung hình rõ nhất biển số xe liên quan đã được khóa tại mốc -0,4 giây.",
+      question: "Chuyện gì đã xảy ra, khung hình nào thấy rõ xe kia nhất?",
+      answer: "Một xe sedan trắng cắt qua giao lộ từ phải sang trái, đi ngang làn của bạn trong lúc bạn đi thẳng. Khung hình rõ nhất đã khóa tại giây 3,0, ngay trước lúc hai xe gần nhau nhất.",
     },
   },
   "valet-garage-guard": {
@@ -1585,8 +1586,8 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     backend: "Giám sát geofence + bộ phát hiện mở hộc đồ nội thất",
     scene: {
       type: "events",
-      cameraNames: { "front-road": "Camera Trước", "cabin-cam": "Camera Khoang Lái" },
-      typeLabels: { speed_exceeded: "Chạy quá ngưỡng Valet (>35 km/h)", zone_exit: "Ra khỏi vùng bãi 300 m", console_tamper: "Mở hộc đồ / bệ tỳ tay" },
+      cameraNames: { "front-road": "Camera trước", "cabin-cam": "Camera trong xe" },
+      typeLabels: { speed_exceeded: "Nhân viên chạy quá 35 km/h", glovebox_open: "Hộc đồ bị mở" },
     },
   },
   "basement-pillar-memory": {
@@ -1610,8 +1611,8 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     backend: "Chụp tự động lúc tắt máy + OCR mã cột đẩy về điện thoại",
     scene: {
       type: "answer",
-      question: "Xe đang đỗ chính xác ở cột nào và gần sảnh thang máy nào nhất?",
-      answer: "Xe đang đỗ tại Tầng hầm B2 · Khu Vàng · Cột E14, cách sảnh thang máy C khoảng 18 m về phía tây (đã lưu ảnh cột lúc 14:05 khi tắt máy).",
+      question: "Mình đỗ xe ở đâu?",
+      answer: "Tầng hầm B2, khu vàng, cột E14. Biển lối ra màu xanh nằm trên tường ngay bên phải cột. Ảnh đã lưu trong điện thoại.",
     },
   },
   "rideshare-driver-sos": {
@@ -1635,8 +1636,8 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     backend: "Bộ phát hiện xô xát trên máy · Truyền tải E2EE lên tổng đài",
     scene: {
       type: "events",
-      cameraNames: { "rideshare-cabin": "Xe #412 · Két Cabin" },
-      typeLabels: { cabin_altercation: "Xô xát / lao về phía tài xế" },
+      cameraNames: { "rideshare-cabin": "Xe 412 · Trong xe" },
+      typeLabels: { cabin_lean_in: "Khách phía sau chồm lên ghế trước" },
     },
   },
   "rideshare-lost-item-scan": {
@@ -1661,8 +1662,8 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     scene: {
       type: "overlay",
       insights: [
-        { title: "Phát hiện 2 món đồ vừa sót trên ghế trái", detail: "Điện thoại và ví da nằm cạnh mép nệm — hãy bấm còi nhẹ gọi hành khách quay lại ngay." },
-        { title: "Sàn ghế bên phải sạch hoàn toàn", detail: "Không thấy ba lô hay ô dù rơi dưới hộc chân phải." },
+        { title: "Khách để quên 2 món ở ghế sau", detail: "Ví nằm bên trái, điện thoại nằm bên phải. Gọi khách trước khi xe chạy." },
+        { title: "Ghế không còn gì khác", detail: "Phần còn lại của hàng ghế sau đã trống." },
       ],
     },
   },
@@ -1687,8 +1688,8 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     backend: "Đăng ký khớp mặt phẳng đa góc + VLM đối chiếu trước/sau",
     scene: {
       type: "answer",
-      question: "Thân vỏ và lốp xe lúc trả có phát sinh lỗi nào mới so với lúc giao sáng thứ Hai không?",
-      answer: "Vết xước nhẹ góc cản sau-phải khớp nguyên hồ sơ lúc giao sáng thứ Hai (không tính phí). Phát hiện duy nhất một vết quẹt mới dài 11 cm ở mép cản trước-trái; thành lốp cả 4 bánh đều nguyên vẹn.",
+      question: "So với lúc giao xe thứ Hai có vết hỏng nào mới không?",
+      answer: "Có một vết quẹt mới, dài khoảng 11 cm, ở cản trước phía dưới, ngay cạnh bánh xe. Mâm, lốp và đèn sương mù vẫn như lúc giao xe.",
     },
   },
   "crowd-curb-parking-map": {
@@ -1713,8 +1714,8 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     scene: {
       type: "overlay",
       insights: [
-        { title: "Đã đẩy ghim chỗ trống hợp lệ dài 5,8 m", detail: "Khu vực biển xanh cho phép đỗ ngày chẵn, không vướng lối ra vào — hiệu lực bản đồ 120 giây." },
-        { title: "Đã tự loại khe hở vạch đỏ phía trên", detail: "Không đưa nhầm vùng cấm dừng vào bản đồ cộng đồng." },
+        { title: "Có chỗ trống phía trước, bên phải", detail: "Dài khoảng 5,8 m, có biển cho đỗ. Ghim ở trên bản đồ 2 phút." },
+        { title: "Hai chỗ kia đã có xe", detail: "Tự bỏ qua. Chỉ chia sẻ vị trí, không chia sẻ biển số hay khuôn mặt." },
       ],
     },
   },
@@ -1739,8 +1740,8 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     backend: "Bộ chấm điểm thẩm mỹ cảnh đẹp + cao trào âm thanh tại máy",
     scene: {
       type: "answer",
-      question: "Dựng giúp clip tóm tắt 60 giây từ chặng đường biển 4 tiếng hôm nay.",
-      answer: "Đã ghép xong 7 đoạn ấn tượng nhất (tổng 58 giây): 07:12 đèo thông mờ sương (10s), 11:44 cua gắt ngắm vịnh biển (14s), 16:50 cả xe cùng hát (12s) và 17:38 hoàng hôn vách đá ven biển (22s).",
+      question: "Dựng cho mình phim 60 giây từ chuyến đi biển hôm nay.",
+      answer: "Xong rồi: 58 giây từ 7 khoảnh khắc. Mở đầu bằng đường ven đồi, dồn dần qua các khúc cua và kết ở đoạn này, khi biển mở ra trong nắng vàng.",
     },
   },
   "ubi-driving-behavior-score": {
@@ -1764,8 +1765,8 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     backend: "Telematics thị giác · IMU kết hợp bộ xác minh miễn trừ tạt đầu",
     scene: {
       type: "answer",
-      question: "Vì sao tháng này đạt mức giảm 34% phí bảo hiểm UBI?",
-      answer: "Điểm an toàn tháng: 93/100 qua 1.420 km. Giữ khoảng cách >= 2,3 giây tới 97% thời gian trên cao tốc, 0 cảnh báo dùng điện thoại, và cú phanh -0,6g lúc 08:14 sáng thứ Ba được tự động miễn trừ do né xe tải chuyển làn ẩu.",
+      question: "Vì sao tháng này mình vẫn được giảm 34%?",
+      answer: "Bạn đạt 93 trên 100 điểm. Khi chiếc hatchback xanh tạt đầu từ bên trái, bạn đã phanh và giãn lại khoảng cách, nên cú phanh đó không bị trừ điểm.",
     },
   },
 }

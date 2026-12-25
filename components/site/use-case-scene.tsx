@@ -2,6 +2,7 @@
 "use client"
 
 import { useEffect, useId, useMemo, useRef, useState, ViewTransition } from "react"
+import dynamic from "next/dynamic"
 import { motion } from "motion/react"
 import {
   AlertTriangle,
@@ -51,6 +52,7 @@ import {
 import { useLang } from "@/lib/i18n"
 import { playSound } from "@/lib/sound"
 import { useOlaDetections } from "@/lib/use-ola-detections"
+import { useTracks } from "@/lib/use-tracks"
 import { useVideoDetections } from "@/registry/sightui/hooks/use-video-detections"
 import { DetectionOverlay } from "@/registry/sightui/ui/detection-overlay"
 import { PrivacyMask } from "@/registry/sightui/ui/privacy-mask"
@@ -60,6 +62,41 @@ import { MachineStatus, type MachineMode } from "@/registry/sightui/ui/machine-s
 import { GlanceCue } from "@/registry/sightui/ui/glance-cue"
 import { EventList } from "@/registry/sightui/ui/event-list"
 import type { Insight, UseCase } from "@/content/use-cases"
+
+const ScenarioArOverlay = dynamic(
+  () => import("@/components/site/scenario-ar-overlay").then((m) => m.ScenarioArOverlay),
+  { ssr: false }
+)
+
+/**
+ * Scenarios with their own AR interface, and the phases in which their glance
+ * cue is true for the footage (null: the scene has no cue).
+ */
+const AR_SCENES: Record<string, (1 | 2 | 3)[] | null> = {
+  "predictive-cutin-blindspot": [1, 2, 3],
+  "time-gated-traffic-signs": null,
+  "pothole-flood-depth": null,
+  "parking-360-narrow-alley": [1, 2],
+  "night-fog-vision-boost": null,
+  "cabin-drowsy-medical-alert": [2],
+  "child-pet-cabin-check": null,
+  "cabin-comfort-auto-tune": null,
+  "gesture-gaze-cabin-control": [3],
+  "sentry-smart-guard": null,
+  "novice-driver-trip-coach": null,
+  "basement-pillar-memory": null,
+  "auto-crash-reconstruction": null,
+  "valet-garage-guard": null,
+  "rental-exterior-360-diff": null,
+  "rideshare-lost-item-scan": null,
+  "crowd-curb-parking-map": null,
+  "roadtrip-vlog-highlight": null,
+  "ubi-driving-behavior-score": null,
+  "rideshare-driver-sos": null,
+  "glasses-sign-translation": [2],
+  "paper-ledger-ocr": null,
+  "ai-photo-director": [1],
+}
 
 const INSIGHT_STYLE: Record<
   Insight["level"],
@@ -210,13 +247,11 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
 
   const audience = viewTab === "json" ? ("agent" as const) : ("user" as const)
   const tabUid = useId()
-  const liveFrames = useVideoDetections(videoRef, {
-    mode: "recorded",
-    frames: uc.frames ?? [],
-  })
+  const tracks = useTracks(hasVideo ? useCase.slug : null)
+  const liveFrames = useVideoDetections(videoRef, { mode: "recorded", frames: tracks })
 
-  const staticDetections = "detections" in scene ? scene.detections : []
-  const rawDetections = hasVideo && uc.frames ? liveFrames : staticDetections
+  const staticDetections = useMemo(() => ("detections" in scene ? scene.detections : []), [scene])
+  const rawDetections = hasVideo ? liveFrames : staticDetections
   const isPlaying = inView && !reducedMotion && !userPaused
   const detections = useOlaDetections(rawDetections, isPlaying && hasVideo && aiOn)
   const decorative = detections
@@ -243,13 +278,13 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
       buildAgentActionAndCode({
         slug: useCase.slug,
         components: useCase.components,
-        detections: detections.length > 0 ? detections : uc.frames?.[0]?.detections ?? [],
+        detections: detections.length > 0 ? detections : tracks[0]?.detections ?? staticDetections,
       }),
-    [useCase.slug, useCase.components, detections, uc.frames]
+    [useCase.slug, useCase.components, detections, tracks, staticDetections]
   )
 
   const samplePayload = useMemo(() => {
-    const sampleDetections = (detections.length > 0 ? detections : uc.frames?.[0]?.detections ?? []).slice(0, 4)
+    const sampleDetections = (detections.length > 0 ? detections : tracks[0]?.detections ?? staticDetections).slice(0, 4)
     const payload: Record<string, unknown> = {
       camera_id: useCase.slug,
       backend: useCase.backend,
@@ -285,7 +320,7 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
       payload.hud_cue = scene.cue
     }
     return JSON.stringify(payload, null, 2)
-  }, [detections, uc.frames, useCase.slug, useCase.backend, useCase.components, scene, robotMode])
+  }, [detections, tracks, staticDetections, useCase.slug, useCase.backend, useCase.components, scene, robotMode])
 
   const stage = (() => {
     const stageSizeClass = isPhone
@@ -293,6 +328,9 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
       : `relative w-full overflow-hidden rounded-[14px] border border-white/12 bg-black shadow-inner ${aspect}`
     const mediaFit: "contain" | "cover" = isPhone ? "cover" : "contain"
     const surfaceMode = getScenarioSurfaceMode(useCase.slug)
+
+    // A standing person: crop the floor, never the face.
+    const anchorTop = isPhone && useCase.slug === "ai-photo-director"
 
     const mediaNode = (
       <ViewTransition name={`uc-media-${useCase.slug}`} share="morph" default="none">
@@ -305,7 +343,7 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
             playsInline
             preload="auto"
             aria-label={useCase.imageAlt}
-            className={`h-full w-full ${isPhone ? "object-cover" : "object-contain"}`}
+            className={`h-full w-full ${isPhone ? "object-cover" : "object-contain"} ${anchorTop ? "object-top" : ""}`}
           >
             {uc.video.webm && <source src={uc.video.webm} type="video/webm" />}
             <source src={uc.video.mp4} type="video/mp4" />
@@ -327,6 +365,9 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
 
     const isCapture = scene.type === "capture" && !surfaceMode
     const isGlance = scene.type === "glance"
+    const hasAr = useCase.slug in AR_SCENES
+    const cuePhases = AR_SCENES[useCase.slug]
+    const showCue = !cuePhases || cuePhases.includes(activePhase)
 
     return (
       <div ref={stageBoxRef} className={stageSizeClass}>
@@ -361,7 +402,16 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
             />
           </>
         )}
-        {aiOn && scene.type !== "privacy" && decorative.length > 0 && surfaceMode ? (
+        {aiOn && hasAr && audience === "user" ? (
+          <ScenarioArOverlay
+            slug={useCase.slug}
+            media={hasVideo ? videoRef : imgRef}
+            detections={decorative}
+            phase={activePhase}
+            fit={mediaFit}
+            anchorTop={anchorTop}
+          />
+        ) : aiOn && scene.type !== "privacy" && decorative.length > 0 && surfaceMode ? (
           <ScenarioSurfaceOverlay
             slug={useCase.slug}
             media={hasVideo ? videoRef : imgRef}
@@ -398,7 +448,7 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
         {aiOn && useCase.slug === "ev-parking-fire-watch" && (
           <EvThermalPipOverlay videoRef={videoRef} detections={detections} />
         )}
-        {aiOn && isGlance && (
+        {aiOn && isGlance && showCue && (
           <div className="pointer-events-none absolute inset-x-0 bottom-3.5 z-10 flex justify-center px-3">
             <GlanceCue
               cues={[scene.cue]}
@@ -408,7 +458,7 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
         )}
         {!isPhone && (!isCapture || hasVideo) && (
           <span
-            className={`pointer-events-none absolute left-3 z-20 inline-flex items-center gap-1.5 rounded-full bg-[#09090b]/88 px-2.5 py-1 font-mono text-[11px] text-zinc-100 ring-1 ring-white/15 backdrop-blur-md ${
+            className={`pointer-events-none absolute left-3 z-20 hidden items-center gap-1.5 rounded-full bg-[#09090b]/88 px-2.5 py-1 font-mono text-[11px] text-zinc-100 ring-1 ring-white/15 backdrop-blur-md @lg:inline-flex ${
               isCapture ? "top-8" : "top-3"
             }`}
           >

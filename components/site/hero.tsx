@@ -1,10 +1,9 @@
-/* eslint-disable @next/next/no-img-element */
 "use client"
 
 import Link from "next/link"
+import dynamic from "next/dynamic"
 import { useEffect, useMemo, useRef, useState } from "react"
-import { AlertTriangle, Check, CheckCircle2, ShieldAlert, Smartphone } from "lucide-react"
-import { PhoneFrame } from "@/components/site/phone-frame"
+import { AlertTriangle, ShieldAlert } from "lucide-react"
 import {
   filterDetections,
   labelCounts,
@@ -13,9 +12,6 @@ import {
 import { useVideoDetections } from "@/registry/sightui/hooks/use-video-detections"
 import { DetectionOverlay } from "@/registry/sightui/ui/detection-overlay"
 import { ClassFilter } from "@/registry/sightui/ui/class-filter"
-import { CaptureGuide, type CaptureHint, type CaptureState } from "@/registry/sightui/ui/capture-guide"
-import { MachineStatus, type MachineMode } from "@/registry/sightui/ui/machine-status"
-import { GlanceCue, type Cue } from "@/registry/sightui/ui/glance-cue"
 import { CopyButton } from "@/components/site/copy-button"
 import { FeedSafeFrame, SignalHistogram } from "@/components/site/camera-chrome"
 import { DetectedObjectIcon } from "@/components/site/object-icon"
@@ -29,6 +25,11 @@ import { useLang } from "@/lib/i18n"
 import { playSound } from "@/lib/sound"
 import { useOlaDetections } from "@/lib/use-ola-detections"
 
+const HeroLiveTab = dynamic(() => import("@/components/site/hero-live-tabs").then((m) => m.HeroLiveTab), {
+  ssr: false,
+  loading: () => <div className="aspect-video w-full animate-pulse rounded-xl bg-muted/40" />,
+})
+
 type ContextKey = "watch-cctv" | "aim-phone" | "supervise-robot" | "glance-car" | "glance-glasses"
 
 const CONTEXTS: { key: ContextKey; label: string; domain: string; lens: string }[] = [
@@ -38,21 +39,6 @@ const CONTEXTS: { key: ContextKey; label: string; domain: string; lens: string }
   { key: "glance-car", label: "Glance · Car", domain: "Driver Assistance", lens: "16mm · ADAS" },
   { key: "glance-glasses", label: "Glance · Glasses", domain: "Hands-free AR", lens: "35mm · HUD" },
 ]
-
-const CAR_PRESETS: Record<"cyclist" | "brake" | "exit", { cue: Cue; reason: string }> = {
-  cyclist: {
-    cue: { id: "car-bs", text: "Cyclist right", level: "urgent", direction: "right" },
-    reason: "Right blind-spot radar + camera fuse: closing speed +14 km/h",
-  },
-  brake: {
-    cue: { id: "car-br", text: "Slow down ahead", level: "caution", direction: "ahead" },
-    reason: "Lead sedan brake lights detected · 22 m gap",
-  },
-  exit: {
-    cue: { id: "car-ex", text: "Exit 200 m", level: "info", direction: "right" },
-    reason: "Navigation lane guidance · clears automatically after 4s",
-  },
-}
 
 export function HeroSection() {
   const lang = useLang()
@@ -71,11 +57,6 @@ export function HeroSection() {
   const [reducedMotion, setReducedMotion] = useState(false)
   const [crossingAck, setCrossingAck] = useState(false)
 
-  // Interactive states for non-CCTV hero tabs
-  const [aimState, setAimState] = useState<CaptureState>("aligning")
-  const [aimHint, setAimHint] = useState<CaptureHint>("move-closer")
-  const [robotMode, setRobotMode] = useState<MachineMode>("awaiting")
-  const [carPreset, setCarPreset] = useState<keyof typeof CAR_PRESETS>("cyclist")
 
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const stageRef = useRef<HTMLDivElement | null>(null)
@@ -465,366 +446,9 @@ export function HeroSection() {
             </div>
           )}
 
-          {context === "aim-phone" && (
-            <div
-              key="aim-phone"
-              className="sight-panel-enter grid grid-cols-1 gap-6 rounded-xl border border-border bg-background/60 p-4 lg:grid-cols-[375px_minmax(0,1fr)] lg:items-start"
-            >
-              <PhoneFrame
-                title={vi ? "Trợ lý sửa chữa · AR" : "Field Repair · Mobile"}
-                statusLabel={
-                  aimState === "ready"
-                    ? lang === "vi"
-                      ? "Sẵn sàng"
-                      : "Locked"
-                    : lang === "vi"
-                      ? "Đang căn"
-                      : "Aiming"
-                }
-                aiOn
-                cameraArea={
-                  <CaptureGuide
-                    state={aimState}
-                    hint={aimHint}
-                    shape="rect"
-                    progress={aimState === "ready" ? 1 : 0.78}
-                    labels={
-                      lang === "vi"
-                        ? {
-                            ready: "Chuẩn rồi · Giữ yên",
-                            hints: {
-                              "move-closer": "Đưa máy lại gần hơn",
-                              "hold-still": "Giữ chắc tay",
-                              "move-back": "Lùi ra xa hơn",
-                              center: "Đưa vào giữa khung",
-                              "more-light": "Cần thêm ánh sáng",
-                            },
-                          }
-                        : undefined
-                    }
-                    className="h-full"
-                  >
-                    <img
-                      src="/demo/repair-appliance.webp"
-                      alt="Appliance repair lens preview showing brass solenoid valve"
-                      className="h-full w-full object-cover"
-                    />
-                  </CaptureGuide>
-                }
-                bottomSheet={
-                  <div className="flex flex-col gap-2.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] font-medium text-zinc-200">
-                        {lang === "vi" ? "Van điện từ 3 ngả · 94%" : "3-Way Solenoid Valve · 94%"}
-                      </span>
-                      <span className="rounded-full bg-[#4ADE80]/15 px-2 py-0.5 font-mono text-[10px] text-[#4ADE80]">
-                        {aimState === "ready"
-                          ? lang === "vi"
-                            ? "Đủ nét"
-                            : "Sharp"
-                          : lang === "vi"
-                            ? "78% ổn"
-                            : "78% lock"}
-                      </span>
-                    </div>
-                    <div className="flex flex-col gap-1.5 rounded-xl border border-border bg-card p-2.5 text-xs">
-                      <div className="flex items-center gap-2 text-foreground">
-                        <CheckCircle2 aria-hidden="true" className="size-3.5 shrink-0 text-[var(--sight-ok)]" />
-                        <span>{vi ? vi.aimSteps[0] : "1. Confirm power disconnected before servicing"}</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-foreground">
-                        <CheckCircle2 aria-hidden="true" className="size-3.5 shrink-0 text-[var(--sight-active)]" />
-                        <span>{vi ? vi.aimSteps[1] : "2. Loosen left 14 mm brass flare nut by 1/4 turn"}</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-muted-foreground">
-                        <Check aria-hidden="true" className="size-3.5 shrink-0" />
-                        <span>{vi ? vi.aimSteps[2] : "3. Verify coil resistance between 1.8–2.4 kΩ"}</span>
-                      </div>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {(["move-closer", "hold-still"] as const).map((h) => (
-                        <button
-                          key={h}
-                          type="button"
-                          onClick={() => {
-                            playSound("tick")
-                            setAimState("aligning")
-                            setAimHint(h)
-                          }}
-                          className={`inline-flex h-8 items-center rounded-full border px-2.5 text-[11px] font-medium transition-all duration-150 active:scale-[0.97] ${
-                            aimState === "aligning" && aimHint === h
-                              ? "border-foreground bg-primary text-primary-foreground"
-                              : "border-border bg-card text-muted-foreground hover:text-foreground"
-                          }`}
-                        >
-                          {vi ? vi.aimButtons[h] : h === "move-closer" ? "Closer distance" : "Stabilize hands"}
-                        </button>
-                      ))}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          playSound("confirm")
-                          setAimState("ready")
-                        }}
-                        className={`inline-flex h-8 items-center rounded-full border px-2.5 text-[11px] font-medium transition-all duration-150 active:scale-[0.97] ${
-                          aimState === "ready"
-                            ? "border-foreground bg-primary text-primary-foreground"
-                            : "border-border bg-card text-muted-foreground hover:text-foreground"
-                        }`}
-                      >
-                        {vi ? vi.aimButtons.ready : "Locked · Ready"}
-                      </button>
-                    </div>
-                  </div>
-                }
-              />
-
-              <div className="flex flex-col gap-3.5 p-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="w-fit rounded-full border border-border bg-card px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
-                    {vi ? vi.aimBadge : "Actionable Mobile Repair Coach"}
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-0.5 font-mono text-[11px] text-foreground">
-                    <Smartphone aria-hidden="true" className="size-3" />
-                    375 × 812 Mobile UI
-                  </span>
-                </div>
-                <h3 className="text-lg font-medium text-foreground">
-                  {vi ? vi.aimHeading : "Detected: 3-Way Brass Solenoid Valve (94%)"}
-                </h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {lang === "vi"
-                    ? "Giao diện di động chuẩn 375×812 đặt khung căn nét ở nửa trên và checklist thao tác ngay trong vùng chạm ngón cái, tránh che khuất linh kiện đang soi."
-                    : "Framed in a 375×812 mobile canvas: Capture Guide centers the part in the top viewfinder while step-by-step instructions and touch pills sit cleanly in the lower thumb sheet."}
-                </p>
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  <div className="rounded-xl border border-border bg-card p-3.5 text-xs">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                      {lang === "vi" ? "Camera thường" : "Plain camera"}
-                    </span>
-                    <p className="mt-1 leading-snug text-muted-foreground">
-                      {lang === "vi"
-                        ? "Ảnh chụp mờ hoặc lóa đèn; người dùng phải gọi tổng đài mô tả bằng miệng."
-                        : "Out-of-focus photos that leave support guessing which fitting leaked."}
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-border bg-card p-3.5 text-xs">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-foreground">
-                      {lang === "vi" ? "Có SightUI 375×812" : "With SightUI 375×812"}
-                    </span>
-                    <p className="mt-1 leading-snug text-foreground">
-                      {lang === "vi"
-                        ? "Dẫn khoảng cách trước khi nhận diện, giữ sạch vùng soi và hiện bước vặn ốc ngay dưới đáy."
-                        : "Coaches camera distance first, protects center sightlines, and surfaces exact wrench steps below."}
-                    </p>
-                  </div>
-                </div>
-                <div className="rounded-xl border border-border bg-card p-3.5 text-xs text-muted-foreground">
-                  {lang === "vi"
-                    ? "Thử chạm các nút trong màn hình điện thoại bên cạnh (Đưa gần hơn · Giữ ổn định · Khoá nét) để xem hướng dẫn tự cập nhật theo thời gian thực."
-                    : "Tap the thumb controls directly inside the 375×812 phone screen to watch live Capture Guide alignment cues transition."}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {context === "supervise-robot" && (
-            <div
-              key="supervise-robot"
-              className="sight-panel-enter grid grid-cols-1 gap-4 rounded-xl border border-border bg-background/60 p-4 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-center"
-            >
-              <div className="mx-auto w-full max-w-lg py-2">
-                <MachineStatus
-                  name="Picker-04"
-                  mode={robotMode}
-                  doing={
-                    vi
-                      ? robotMode === "stopped"
-                        ? vi.robotDoing.stopped
-                        : robotMode === "auto"
-                          ? vi.robotDoing.auto
-                          : vi.robotDoing.awaiting
-                      : robotMode === "stopped"
-                        ? "Halted by operator"
-                        : robotMode === "auto"
-                          ? "Bypassing pallet via Bay 2 (+8s)"
-                          : "Paused at aisle 3 intersection"
-                  }
-                  next={vi ? vi.robotNext : "Deliver bin B12 to packing dock"}
-                  battery={84}
-                  latencyMs={38}
-                  labels={
-                    lang === "vi"
-                      ? {
-                          auto: "Tự hành",
-                          awaiting: "Chờ duyệt",
-                          manual: "Thủ công",
-                          stopped: "Đã dừng",
-                          lost: "Mất kết nối",
-                          nextPrefix: "Tiếp theo:",
-                          approve: "Duyệt",
-                          deny: "Từ chối",
-                          expired: "Hết hạn",
-                          stop: "Dừng",
-                        }
-                      : undefined
-                  }
-                  request={
-                    robotMode === "awaiting"
-                      ? {
-                          id: "hero-req",
-                          title: vi ? vi.robotReqTitle : "Confirm path around pallet",
-                          detail: vi
-                            ? vi.robotReqDetail
-                            : "1.1 m clearance measured · Zero pedestrian overlap.",
-                        }
-                      : undefined
-                  }
-                  onApprove={() => {
-                    playSound("confirm")
-                    setRobotMode("auto")
-                  }}
-                  onDeny={() => {
-                    playSound("toggle")
-                    setRobotMode("manual")
-                  }}
-                  onStop={() => {
-                    playSound("alert")
-                    setRobotMode("stopped")
-                  }}
-                />
-              </div>
-
-              <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4">
-                <div className="relative aspect-video overflow-hidden rounded-lg border border-border bg-black">
-                  <img
-                    src="/demo/cam-retail.webp"
-                    alt="Warehouse aisle supervisory camera view"
-                    className="h-full w-full object-cover opacity-85"
-                  />
-                  <span className="absolute left-2 top-2 rounded-full bg-black/85 px-2 py-0.5 font-mono text-[10px] text-emerald-400">
-                    {vi ? vi.robotCamera : "AISLE-03 CAM"}
-                  </span>
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  {vi
-                    ? vi.robotCaption
-                    : "Turn obstacle perception into fast human exception decisions: clear bypass (+8s) or instant halt."}
-                </p>
-                {robotMode !== "awaiting" && (
-                  <button
-                    type="button"
-                    onClick={() => setRobotMode("awaiting")}
-                    className="w-fit rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-foreground hover:bg-muted"
-                  >
-                    {vi ? vi.robotReset : "Reset approval gate"}
-                  </button>
-                )}
-              </div>
-            </div>
-          )}
-
-          {context === "glance-car" && (
-            <div
-              key="glance-car"
-              className="sight-panel-enter relative flex aspect-video max-h-[380px] w-full flex-col items-center justify-between overflow-hidden rounded-xl border border-white/10 bg-black p-6"
-            >
-              <img
-                src="/demo/car-dashcam.webp"
-                alt="Driver dashcam view with cyclist in right bike lane"
-                className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-70"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/50"
-              />
-
-              <div className="relative z-10 flex w-full items-center justify-between gap-2">
-                <span className="rounded-full bg-[#09090b]/85 px-3 py-1 font-mono text-[11px] text-zinc-100">
-                  {vi ? vi.carHeader : "FORWARD ADAS HUD"}
-                </span>
-                <span className="rounded-full bg-[#09090b]/85 px-3 py-1 font-mono text-[11px] text-zinc-200">
-                  {vi ? vi.carPresets[carPreset].reason : CAR_PRESETS[carPreset].reason}
-                </span>
-              </div>
-
-              <div className="relative z-10 my-auto">
-                <GlanceCue
-                  cues={[
-                    vi
-                      ? { ...CAR_PRESETS[carPreset].cue, text: vi.carPresets[carPreset].text }
-                      : CAR_PRESETS[carPreset].cue,
-                  ]}
-                />
-              </div>
-
-              <div className="relative z-10 flex flex-wrap justify-center gap-1.5">
-                {(Object.keys(CAR_PRESETS) as Array<keyof typeof CAR_PRESETS>).map((key) => (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => {
-                      playSound("tick")
-                      setCarPreset(key)
-                    }}
-                    className={`rounded-full px-3 py-1 text-xs font-medium transition-all duration-150 active:scale-[0.97] ${
-                      carPreset === key
-                        ? "bg-white text-black"
-                        : "border border-white/20 bg-[#09090b]/85 text-zinc-200 hover:bg-zinc-800"
-                    }`}
-                  >
-                    {vi
-                      ? vi.carPresets[key].label
-                      : key === "cyclist"
-                        ? "Cyclist cue"
-                        : key === "brake"
-                          ? "Slow down cue"
-                          : "Exit 200 m"}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {context === "glance-glasses" && (
-            <div
-              key="glance-glasses"
-              className="sight-panel-enter relative flex aspect-video max-h-[380px] w-full flex-col items-center justify-between overflow-hidden rounded-xl border border-white/10 bg-black p-6"
-            >
-              <img
-                src="/demo/glasses-street.webp"
-                alt="Smart glasses first-person view facing a No Entry sign"
-                className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-70"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/50"
-              />
-              <div className="relative z-10 flex w-full items-center justify-between gap-2">
-                <span className="rounded-full bg-[#09090b]/85 px-3 py-1 font-mono text-[11px] text-zinc-100">
-                  {vi ? vi.glassesHeader : "GLASSES · SIGN TRANSLATION"}
-                </span>
-                <span className="rounded-full bg-[#09090b]/85 px-3 py-1 font-mono text-[11px] text-zinc-200">
-                  {vi ? vi.glassesConf : "OCR Confidence: 96% · Do not enter lane"}
-                </span>
-              </div>
-              <div className="relative z-10 my-auto">
-                <GlanceCue
-                  cues={[
-                    {
-                      id: "glass-tr",
-                      text: vi ? vi.glassesCue : "No entry",
-                      level: "info",
-                      direction: "ahead",
-                    },
-                  ]}
-                />
-              </div>
-              <div className="relative z-10 text-xs text-zinc-200">
-                {vi
-                  ? vi.glassesFooter
-                  : "Actionable translation surfaces only what wearer must act on right now."}
-              </div>
+          {context !== "watch-cctv" && (
+            <div key={context} ref={stageRef}>
+              <HeroLiveTab context={context} canPlay={inView && !reducedMotion} />
             </div>
           )}
         </div>

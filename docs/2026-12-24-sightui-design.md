@@ -2,6 +2,8 @@
 
 Ngày 24/12/2026. Trạng thái: **đã duyệt toàn bộ định hướng & mở rộng 5 loại camera (mục 2)**, cập nhật định vị kho UI Camera AI đa lĩnh vực theo hướng xử lý real-time (không làm dashboard/báo cáo). Bắt đầu dựng giai đoạn 1.
 
+Cập nhật 25/12/2026: chỉnh các mục 2, 7 và 8 theo chỉ đạo mới của anh trong `SIGHTUI_PROJECT_MEMORY.md`. Hai tài liệu còn chỗ nào lệch nhau thì theo hồ sơ đó.
+
 Ký hiệu: **[Anh]** là điều anh đã nói hoặc đã đồng ý. **[Đề xuất]** là phần em tự quyết, anh sửa được.
 
 ## 1. Mục đích
@@ -31,7 +33,7 @@ Ký hiệu: **[Anh]** là điều anh đã nói hoặc đã đồng ý. **[Đề
 
 ### 20 ứng dụng cụ thể
 
-**[Đề xuất]** Mỗi demo trên web phải lấy từ một ứng dụng trong bảng này, không dùng ví dụ trừu tượng. Dấu ★ là năm ứng dụng em chọn làm demo chính.
+**[Đề xuất]** Mỗi demo trên web phải lấy từ một ứng dụng cụ thể, không dùng ví dụ trừu tượng. Bảng này là danh sách khởi đầu; danh mục hiện hành gồm 64 tình huống nằm ở mục 5 của `SIGHTUI_PROJECT_MEMORY.md`. Dấu ★ là năm ứng dụng em chọn làm demo chính.
 
 | # | Ứng dụng | AI làm gì | Component chính |
 |---|---|---|---|
@@ -88,10 +90,10 @@ Dùng chung cho cả bốn: `detection-overlay`, `class-filter`, `privacy-mask`,
 - MCP riêng. Thử dùng MCP có sẵn của shadcn với registry của mình trước.
 
 **Điều phải tránh (có là hỏng, dù chạy đúng):**
-- Nhận dạng danh tính khuôn mặt, danh sách theo dõi người. Áp dụng cả cho mắt kính.
+- Nhận dạng danh tính người lạ, khách hàng hay người đi đường; danh sách theo dõi người. Áp dụng cả cho mắt kính. **[Anh]** Ngoại lệ: được hiển thị kết quả xác minh **nhân viên trong ca làm việc** (chân dung, tên, mã nhân viên, ca trực, vị trí) ở công trường, kho và quầy bán lẻ. SightUI chỉ hiển thị kết quả do hệ thống bên mua trả về, không tự nhận dạng.
 - Giao diện ngắm bắn, chọn mục tiêu hay điều khiển vũ khí cho robot chiến đấu. Robot thi đấu, cứu hộ, kiểm tra thì được.
 - Quảng cáo component như thiết bị an toàn. Nút dừng của `machine-status` và cảnh báo của `glance-cue` không thay được nút dừng khẩn cấp hay hệ thống an toàn đã chứng nhận.
-- Phong cách phim viễn tưởng: xanh neon, vạch quét, chữ nhấp nháy, viền phát sáng.
+- Phong cách HUD quân sự hay phim viễn tưởng nặng nề: xanh neon, chữ nhấp nháy, viền phát sáng trang trí. **[Anh]** Hiệu ứng quét bề mặt và lưới 3D thì được, theo chuẩn ở mục 7. Viền đỏ nháy chỉ dùng cho cảnh báo khẩn cấp thật, ví dụ khói hoặc quá nhiệt ở hầm sạc.
 - Logo khách hàng, lời khen hay số người dùng không có thật.
 - Demo dùng cảnh quay người thật nhận ra được mặt hoặc biển số thật.
 
@@ -249,16 +251,26 @@ type VisionAnswerData = {
 
 Mọi cặp chữ và nền ở trên đều đạt tương phản từ 4.5:1 (đã tính).
 
-- **Chữ:** chỉ Inter. Tiêu đề 52px, đậm 500, dòng 56px, khít -0.03em; trên điện thoại 36px. Nội dung 15px, chữ phụ 13px. Số thay đổi liên tục dùng `tabular-nums`.
+- **Chữ:** **[Anh]** `Google Sans` và `Google Sans Code`, đủ dấu tiếng Việt. Tiêu đề 52px, đậm 500, dòng 56px, khít -0.03em; trên điện thoại 36px. Nội dung và mô tả 13–15px, nhãn chức năng tối thiểu 11px. Số thay đổi liên tục dùng `tabular-nums`.
 - **Hình khối:** nút bo tròn cao 36px (vùng chạm 44px trên điện thoại). Thẻ bo 20px. Ô video bo 12px.
 - **Màu chỉ để báo nghĩa.** Giao diện là xám; màu đến từ video và trạng thái. Luôn kèm chữ hoặc biểu tượng, không chỉ dựa vào màu.
 - **Kiểu Liếc:** chữ từ 32px, tối đa 5 từ, mỗi lúc một tín hiệu. Mốc tham khảo: hướng dẫn tự nguyện của Mỹ giới hạn mỗi lần rời mắt khỏi đường 2 giây (https://www.transportation.gov/briefing-room/us-dot-releases-guidelines-minimize-vehicle-distractions).
-- **Chuyển động:** vào 200ms, ra 140ms. Khung nhận diện bám theo vật thì không thêm hiệu ứng, vì chậm hơn video sẽ trông như nhận diện sai. Tôn trọng `prefers-reduced-motion`.
+- **Bố cục:** **[Anh]** đường phân tầng trải hết màn hình, nội dung nằm trong khung 1312px (`.sight-container`) hoặc 1440px (`.sight-container-wide`). Không lồng nhiều hộp có viền, ưu tiên đường kẻ chia ngăn; không để thanh cuộn thừa.
+- **Chuyển động:** vào 200ms, ra 140ms. Trong `registry/sightui/*`, khung nhận diện bám theo vật thì không thêm hiệu ứng, vì chậm hơn video sẽ trông như nhận diện sai; cũng không import `motion` hay `ola`. Trang showcase được dùng `ola` để nội suy mượt giữa các mẫu 12 FPS. Tôn trọng `prefers-reduced-motion`.
 - **Nhãn trên video** luôn có nền đặc để đọc được trên mọi cảnh.
+
+### Đồ họa hậu thuật toán
+
+**[Anh]** Áp dụng cho các tình huống trên trang showcase:
+
+- **Không chỉ khoanh khung vuông.** Mỗi bài toán có đồ họa đúng chuyên môn: khung xương và góc khớp cho vận động, quét bề mặt cho da và vết móp, đường nứt vẽ đúng hình dáng, bản đồ kho nhìn từ trên cho robot.
+- **Quét 3D hiện đại và thân thiện:** góc bo tròn trắng sạch, lưới tam giác mảnh bán trong suốt, dải quét mượt, vòng lấy nét dịu, ngôn ngữ tự nhiên.
+- **Ba phase cho mọi tình huống:** quét và thu nhận → nhận diện và đo đạc → kết luận và hành động. Chạy theo tiến trình video, bấm chuyển được.
+- **Hai chế độ đầu ra:** cho người dùng thì lời đời thường kèm biểu tượng, không hiện tọa độ máy; cho AI Agent thì JSON chuẩn hóa `[0..1]`, lệnh gọi công cụ và mã TSX.
 
 ### Điểm nhận ra SightUI
 
-Bốn góc khung ngắm mảnh. Chỉ dùng ở ba chỗ: logo, thẻ component khi rê chuột, và vật thể đang chọn. Phần còn lại giữ yên tĩnh. Hero là video có nhận diện chạy thật, không dùng hiệu ứng trừu tượng.
+Bốn góc khung ngắm mảnh. Chỉ dùng ở ba chỗ: logo, thẻ component khi rê chuột, và vật thể đang chọn. Đồ họa của từng tình huống theo phần trên; phần còn lại của trang giữ yên tĩnh. Hero là video có nhận diện chạy thật, không dùng hiệu ứng trừu tượng.
 
 ## 8. Các trang
 
@@ -267,6 +279,7 @@ Bốn góc khung ngắm mảnh. Chỉ dùng ở ba chỗ: logo, thẻ component 
 | `/` | Trang chủ |
 | `/components` | Tất cả component, lọc Miễn phí / Pro |
 | `/components/[tên]` | Demo sống, bảng chỉnh, code, props, khi nào dùng / không dùng |
+| `/use-cases` và `/use-cases/[tên]` | 64 tình huống Camera AI. Bấm thẻ mở ngăn bên phải rộng 50% màn hình; tình huống điện thoại nằm trong khung iPhone 375×812; dưới mỗi khung camera có thanh 4 chỉ số |
 | `/screens` | 3 màn hình Pro |
 | `/docs` | Cài đặt, định dạng dữ liệu, nối YOLO, quyền riêng tư |
 | `/pricing` | Miễn phí, Pro, Đội, câu hỏi thường gặp |

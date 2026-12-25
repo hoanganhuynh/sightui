@@ -141,7 +141,10 @@ export function renderLlmsTxt(docs: ComponentDoc[]): string {
     "- `MachineStatus` and `GlanceCue` are UI indicators, not certified safety systems."
   )
   lines.push(
-    "- Do not build facial identity watchlists or combat weapon targeting UIs."
+    "- Do not build facial identity watchlists, UIs that identify strangers, customers, or passers-by, or combat weapon targeting UIs."
+  )
+  lines.push(
+    "- Showing on-shift staff verification (portrait, name, staff ID, shift, position) is allowed. SightUI only displays results from your backend; it never performs face recognition."
   )
   lines.push("")
   return lines.join("\n")

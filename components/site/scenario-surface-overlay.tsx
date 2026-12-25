@@ -54,7 +54,6 @@ const SCENARIO_SURFACE_MODE: Record<string, SurfaceVisualMode> = {
   // Perspective 3D object highlight (tilted desk paper, charger cord, minibar bottles & consumed slots)
   "hotel-room-inspection": "object-highlight",
   "resale-pricing-listing": "object-highlight",
-  "rideshare-lost-item-scan": "object-highlight",
 
   // Multi-item AR health/ingredient/freshness capsules + surgical HUD readouts on every jar/shelf item
   "grocery-health-ar": "grocery-ar",
@@ -64,7 +63,6 @@ const SCENARIO_SURFACE_MODE: Record<string, SurfaceVisualMode> = {
   "skin-nail-health-tracker": "surface-scan",
   "orchard-crop-doctor": "surface-scan",
   "insurance-60s-claim": "surface-scan",
-  "rental-exterior-360-diff": "surface-scan",
 
   // Jagged wall crack fracture trace + organic hatched moisture/blister stain segmentation
   "apartment-defect-inspection": "defect-trace",
@@ -92,7 +90,6 @@ const SCENARIO_SURFACE_MODE: Record<string, SurfaceVisualMode> = {
   "interior-ar-floorplan": "spatial-3d-map",
   "declutter-space-planner": "spatial-3d-map",
   "ar-tour-guide": "spatial-3d-map",
-  "glasses-sign-translation": "spatial-3d-map",
 
   // Clean single-focus AR curved rotation arrow strictly for mechanical wrench repair
   "appliance-repair-coach": "ar-pin",

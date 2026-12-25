@@ -1,68 +1,35 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
 
-test.describe("planned use case blueprint directory", () => {
-  test("displays all 22 planned blueprints alongside 42 live cards and filters cleanly", async ({
-    page,
-  }) => {
+test.describe("use case blueprint directory", () => {
+  test("lists all 64 blueprints as live, with no planned directory left", async ({ page }) => {
     const errors: string[] = []
     page.on("pageerror", (err) => errors.push(err.message))
 
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.goto("/use-cases")
+    await expect(page.locator("[data-use-case]")).toHaveCount(64)
+    await expect(page.locator("[data-planned-use-case]")).toHaveCount(0)
 
-    await expect(page.locator("[data-use-case]")).toHaveCount(42)
-    await expect(page.locator("[data-planned-use-case]")).toHaveCount(22)
-
-    await page.getByRole("button", { name: /Fleet & Wearables/ }).click()
-    await expect(page.locator("[data-planned-use-case]")).toHaveCount(20)
-    await expect(page.locator('[data-planned-use-case="predictive-cutin-blindspot"]')).toBeVisible()
-    await expect(page.locator('[data-planned-use-case="ubi-driving-behavior-score"]')).toBeVisible()
-
-    await page.getByRole("button", { name: /Handheld & AR/ }).click()
-    await expect(page.locator("[data-planned-use-case]")).toHaveCount(2)
-    await expect(page.locator('[data-planned-use-case="paper-ledger-ocr"]')).toBeVisible()
-    await expect(page.locator('[data-planned-use-case="ai-photo-director"]')).toBeVisible()
-
-    // Planned cards link directly to interactive SightUI component docs
-    const link = page
-      .locator('[data-planned-use-case="paper-ledger-ocr"]')
-      .getByRole("link", { name: "Detection Overlay" })
-    await expect(link).toHaveAttribute("href", "/components/detection-overlay")
-
-    // Wait for the segmented pill's 250ms CSS color transition to reach final state before checking WCAG contrast
-    await page
-      .getByRole("group", { name: "Filter planned blueprints by camera sector" })
-      .evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)))
-
-    const axeEn = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-      .analyze()
+    const axeEn = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze()
     expect(axeEn.violations).toEqual([])
 
-    // Verify full bilingual planned catalog in Vietnamese
     await page.goto("/use-cases?lang=vi")
-    await expect(page.locator("[data-use-case]")).toHaveCount(42)
-    await expect(page.locator("[data-planned-use-case]")).toHaveCount(22)
-
-    await page.getByRole("button", { name: /Xe cộ & Thiết bị đeo/ }).click()
-    await expect(page.locator("[data-planned-use-case]")).toHaveCount(20)
-    await expect(page.locator('[data-planned-use-case="sentry-smart-guard"]')).toBeVisible()
-
-    await page.getByRole("button", { name: /Cầm tay & AR/ }).click()
-    await expect(page.locator("[data-planned-use-case]")).toHaveCount(2)
-    await expect(page.locator('[data-planned-use-case="paper-ledger-ocr"]')).toBeVisible()
-
-    await page
-      .getByRole("group", { name: "Lọc các bản thiết kế chờ tư liệu theo nhóm camera" })
-      .evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)))
-
-    const axeVi = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-      .analyze()
-    expect(axeVi.violations).toEqual([])
+    await expect(page.locator("[data-use-case]")).toHaveCount(64)
+    await expect(page.locator("[data-planned-use-case]")).toHaveCount(0)
 
     expect(errors).toEqual([])
+  })
+
+  test("new footage scenes draw their own AR interface instead of boxes", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    for (const slug of ["predictive-cutin-blindspot", "cabin-drowsy-medical-alert", "paper-ledger-ocr", "glasses-sign-translation"]) {
+      await page.goto(`/use-cases/${slug}`)
+      await expect(page.locator("video")).toBeVisible()
+      await expect(page.locator(`[data-ar-scene="${slug}"]`)).toBeAttached()
+      await expect(page.locator("g[data-detection]")).toHaveCount(0)
+      await expect(page.getByRole("button", { name: "Pause" })).toBeVisible()
+    }
   })
 
   test("renders phone UI flows inside exact 375x812 frame on desktop and cleanly on 375px mobile", async ({

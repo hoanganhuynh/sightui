@@ -1,48 +1,7 @@
-import type { CameraEvent, Detection, DetectionFrame } from "@/registry/sightui/lib/sightui"
+import type { CameraEvent, Detection } from "@/registry/sightui/lib/sightui"
 import type { CaptureHint, CaptureState } from "@/registry/sightui/ui/capture-guide"
 import type { MachineMode } from "@/registry/sightui/ui/machine-status"
 import type { Cue } from "@/registry/sightui/ui/glance-cue"
-import { HERO_FRAMES } from "@/content/hero-tracks"
-import { PRIVACY_FRAMES } from "@/content/privacy-tracks"
-import { CAM_GATE_FRAMES } from "@/content/cam-gate-tracks"
-import { CAM_NURSING_FRAMES } from "@/content/cam-nursing-tracks"
-import { CONSTRUCTION_FRAMES } from "@/content/construction-tracks"
-import { FNB_BAR_FRAMES } from "@/content/fnb-tracks"
-import { CAM_RETAIL_FRAMES } from "@/content/cam-retail-tracks"
-import { CAR_DASHCAM_FRAMES } from "@/content/car-dashcam-tracks"
-import { SKIN_NAIL_FRAMES } from "@/content/skin-nail-tracks"
-import { PRESENTATION_COACH_FRAMES } from "@/content/presentation-coach-tracks"
-import { REPAIR_APPLIANCE_FRAMES } from "@/content/repair-appliance-tracks"
-import { PARKING_EV_FRAMES } from "@/content/parking-ev-tracks"
-import { FACTORY_QC_FRAMES } from "@/content/factory-qc-tracks"
-import { PACKING_STATION_FRAMES } from "@/content/packing-station-tracks"
-import { KITCHEN_PREP_FRAMES } from "@/content/kitchen-prep-tracks"
-import { PET_CAT_FRAMES } from "@/content/pet-cat-tracks"
-import { TRAINING_BENCH_FRAMES } from "@/content/training-bench-tracks"
-import { SPORTS_COURT_FRAMES } from "@/content/sports-court-tracks"
-import { PHYSIO_KNEE_FRAMES } from "@/content/physio-knee-tracks"
-import { PLANT_LEAF_FRAMES } from "@/content/plant-leaf-tracks"
-import { INSURANCE_DAMAGE_FRAMES } from "@/content/insurance-damage-tracks"
-import { CLINIC_SKIN_FRAMES } from "@/content/clinic-skin-tracks"
-import { HOTEL_ROOM_FRAMES } from "@/content/hotel-room-tracks"
-import { WAREHOUSE_ROBOT_FRAMES } from "@/content/warehouse-robot-tracks"
-import { DRONE_SOLAR_FRAMES } from "@/content/drone-solar-tracks"
-import { FRIDGE_RECIPE_FRAMES } from "@/content/fridge-recipe-tracks"
-import { GROCERY_HEALTH_FRAMES } from "@/content/grocery-health-tracks"
-import { RESALE_LISTING_FRAMES } from "@/content/resale-listing-tracks"
-import { LUXURY_AUTH_FRAMES } from "@/content/luxury-auth-tracks"
-import { DECLUTTER_SPACE_FRAMES } from "@/content/declutter-space-tracks"
-import { HOME_GYM_FRAMES } from "@/content/home-gym-tracks"
-import { RACKET_SWING_FRAMES } from "@/content/racket-swing-tracks"
-import { MEAL_3D_SCAN_FRAMES } from "@/content/meal-3d-scan-tracks"
-import { APARTMENT_DEFECT_FRAMES } from "@/content/apartment-defect-tracks"
-import { FIELD_VOICE_REPORT_FRAMES } from "@/content/field-voice-report-tracks"
-import { INTERIOR_AR_FLOORPLAN_FRAMES } from "@/content/interior-ar-floorplan-tracks"
-import { MUSIC_TUTOR_FRAMES } from "@/content/music-tutor-tracks"
-import { AR_TOUR_GUIDE_FRAMES } from "@/content/ar-tour-guide-tracks"
-import { KIDS_ENCYCLOPEDIA_FRAMES } from "@/content/kids-encyclopedia-tracks"
-import { AI_MIRROR_STYLIST_FRAMES } from "@/content/ai-mirror-stylist-tracks"
-import { LEGO_BOARDGAME_FRAMES } from "@/content/lego-boardgame-tracks"
 import { SCENE_DETECTIONS } from "@/content/scene-detections"
 import { r2Video } from "@/lib/media"
 
@@ -114,7 +73,6 @@ export type UseCase = {
   image: string
   imageAlt: string
   video?: { mp4: string; webm?: string }
-  frames?: DetectionFrame[]
   aspect: "video" | "photo"
   problem: string
   withoutAi: string
@@ -126,12 +84,6 @@ export type UseCase = {
   backend: string
   scene: UseCaseScene
 }
-
-const heroFrame = (HERO_FRAMES[24]?.detections ?? []).filter((d) => d.confidence >= 0.5)
-const heroVideoFrames: DetectionFrame[] = HERO_FRAMES.map((frame) => ({
-  time: frame.time,
-  detections: frame.detections.filter((d) => d.confidence >= 0.5),
-}))
 
 const ev = (
   id: string,
@@ -156,7 +108,6 @@ export const useCases: UseCase[] = [
     image: "/demo/hero-intersection.webp",
     imageAlt: "Overhead CCTV view of a city intersection with a car, a box truck, and two pedestrians",
     video: { mp4: "/demo/hero-traffic.mp4", webm: "/demo/hero-traffic.webm" },
-    frames: heroVideoFrames,
     aspect: "video",
     problem:
       "Fixed light cycles waste green time on empty roads while queues build elsewhere, and operators only learn about near-misses from complaints.",
@@ -178,7 +129,7 @@ export const useCases: UseCase[] = [
     backend: "Python · YOLO + ByteTrack on edge box, results over WebSocket",
     scene: {
       type: "overlay",
-      detections: heroFrame,
+      detections: SCENE_DETECTIONS.intersection,
       insights: [
         { level: "warning", title: "South crosswalk occupied", detail: "Extend pedestrian phase by 6 s" },
         { level: "info", title: "Westbound: 1 truck, 1 car", detail: "Queue short — give green to northbound" },
@@ -197,7 +148,6 @@ export const useCases: UseCase[] = [
     image: "/demo/cam-gate.webp",
     imageAlt: "Logistics yard exit gate with a white box truck passing a raised barrier",
     video: r2Video("cam-gate"),
-    frames: CAM_GATE_FRAMES,
     aspect: "video",
     problem:
       "Motion alarms fire for dogs and falling leaves, so guards ignore them. When something does happen, finding it means scrubbing hours of video.",
@@ -237,7 +187,6 @@ export const useCases: UseCase[] = [
     image: "/demo/cam-nursing.webp",
     imageAlt: "Senior living corridor camera with resident room doors",
     video: r2Video("cam-nursing"),
-    frames: CAM_NURSING_FRAMES,
     aspect: "video",
     problem:
       "Alarms usually fire after something bad has happened. Families and staff need earlier signs: slower walking, missed medicine, too long in the bathroom.",
@@ -284,7 +233,6 @@ export const useCases: UseCase[] = [
     image: "/demo/construction-traffic-video.webp",
     imageAlt: "Elevated construction camera overlooking Zone B concrete slab, yellow chemical drums, a suspended tower crane hook, and recognized worker Le Van Hung welding",
     video: r2Video("construction-traffic", 2),
-    frames: CONSTRUCTION_FRAMES,
     aspect: "video",
     problem:
       "Supervisors can't track every crew member's shift hours, output rate, and contextual safety risk by hand. Real site intelligence pairs portrait attendance and productivity scoring with hot-work, crane-zone, and 3D BIM progress checks.",
@@ -306,7 +254,7 @@ export const useCases: UseCase[] = [
     backend: "Golang · ONNX worker streaming DetectionFrame over SSE",
     scene: {
       type: "overlay",
-      detections: CONSTRUCTION_FRAMES[50]?.detections ?? [],
+      detections: SCENE_DETECTIONS.constructionSite,
       insights: [
         { level: "critical", title: "Hot-work sparks 1.8 m from flammable drums", detail: "Trigger Zone B siren & halt cutting near yellow storage bay" },
         { level: "warning", title: "Worker inside tower crane hook drop zone", detail: "Alert crane cab operator · lock load swing" },
@@ -325,7 +273,6 @@ export const useCases: UseCase[] = [
     image: "/demo/cam-retail.webp",
     imageAlt: "Top-down supermarket checkout camera tracking Cashier 04 shift timer, per-customer item counts, an unscanned cart item, shelf stock gap, and adjacent closed Lane 3",
     video: r2Video("cam-retail", 2),
-    frames: CAM_RETAIL_FRAMES,
     aspect: "video",
     problem:
       "Plain overhead cameras only record crowd blur. Store managers need live item attribution per customer, missed-scan alerts before checkout closes, active cashier shift duration, and proactive lane-opening cues.",
@@ -383,7 +330,6 @@ export const useCases: UseCase[] = [
     image: "/demo/fnb-bar.webp",
     imageAlt: "Overhead camera above a café bar counter with drinks being prepared",
     video: r2Video("fnb-bar"),
-    frames: FNB_BAR_FRAMES,
     aspect: "video",
     problem:
       "Ingredients go missing between the bar and the till, queues build silently, and managers can't be everywhere.",
@@ -424,7 +370,6 @@ export const useCases: UseCase[] = [
     image: "/demo/factory-qc.webp",
     imageAlt: "Top-down stainless conveyor of white bottles with blue caps passing an inspection light bar while three uncapped bottles are flagged",
     video: r2Video("factory-qc", 2),
-    frames: FACTORY_QC_FRAMES,
     aspect: "video",
     problem: "Operators can't inspect every unit at line speed. They need uncapped or defective units highlighted across the light bar early enough for the pneumatic reject gate.",
     withoutAi: "Operator watches rows of identical white bottles fly past the light bar.",
@@ -464,7 +409,6 @@ export const useCases: UseCase[] = [
     image: "/demo/parking-ev.webp",
     imageAlt: "Apartment basement parking with electric scooters and a car at charging points",
     video: r2Video("parking-ev"),
-    frames: PARKING_EV_FRAMES,
     aspect: "video",
     problem:
       "By the time smoke reaches a ceiling detector, a battery fire is already large. Garages need an earlier signal and a pinpoint location.",
@@ -511,7 +455,6 @@ export const useCases: UseCase[] = [
     image: "/demo/packing-station.webp",
     imageAlt: "Top-down camera over a packing table with an open box and products",
     video: r2Video("packing-station"),
-    frames: PACKING_STATION_FRAMES,
     aspect: "video",
     problem:
       "Wrong sizes and missing gifts cause returns and disputes, and scanning every item slows packers on sale days.",
@@ -554,7 +497,6 @@ export const useCases: UseCase[] = [
     image: "/demo/kitchen-prep.webp",
     imageAlt: "Overhead camera above a commercial kitchen prep table with cutting boards",
     video: r2Video("kitchen-prep"),
-    frames: KITCHEN_PREP_FRAMES,
     aspect: "video",
     problem: "Hygiene slips happen in seconds, and kitchens guess portion sizes without knowing what gets thrown away.",
     withoutAi: "Chef finds out about a hygiene slip during an inspection.",
@@ -594,7 +536,6 @@ export const useCases: UseCase[] = [
     image: "/demo/pet-cat.webp",
     imageAlt: "Home camera view of a cat near a litter box and food bowl",
     video: r2Video("pet-cat"),
-    frames: PET_CAT_FRAMES,
     aspect: "video",
     problem: "Cats and dogs hide illness. Owners and pet hotels need early signs, not just cute clips.",
     withoutAi: "Owner checks the app at lunch and sees a cat sleeping.",
@@ -635,7 +576,6 @@ export const useCases: UseCase[] = [
     image: "/demo/training-bench.webp",
     imageAlt: "Top-down camera over a training bench where a student assembles an electronics kit",
     video: r2Video("training-bench"),
-    frames: TRAINING_BENCH_FRAMES,
     aspect: "video",
     problem: "One instructor can't watch 20–30 students. Mistakes in order or grip go unnoticed until the end.",
     withoutAi: "Instructor walks between benches and catches some mistakes.",
@@ -677,7 +617,6 @@ export const useCases: UseCase[] = [
     image: "/demo/sports-court.webp",
     imageAlt: "Wide camera view of a pickleball court with players mid-rally",
     video: r2Video("sports-court"),
-    frames: SPORTS_COURT_FRAMES,
     aspect: "video",
     problem: "Community courts argue over line calls, and players spend hours cutting their own videos.",
     withoutAi: "Players argue about the line and record matches on a phone.",
@@ -717,7 +656,6 @@ export const useCases: UseCase[] = [
     image: "/demo/privacy-street.webp",
     imageAlt: "Street camera with a pedestrian on the sidewalk and a parked sedan",
     video: { mp4: "/demo/privacy-street.mp4", webm: "/demo/privacy-street.webm" },
-    frames: PRIVACY_FRAMES,
     aspect: "video",
     problem: "City teams need footage for safety reviews but must not expose identities to every operator.",
     withoutAi: "Every operator sees every face and plate.",
@@ -751,7 +689,6 @@ export const useCases: UseCase[] = [
     image: "/demo/repair-appliance.webp",
     imageAlt: "Phone view inside an opened espresso machine showing a brass solenoid valve",
     video: r2Video("repair-appliance"),
-    frames: REPAIR_APPLIANCE_FRAMES,
     aspect: "photo",
     problem:
       "Home visits for simple fixes are expensive, and users don't know which part is which. The phone should frame the part, name it, and show the next action.",
@@ -794,7 +731,6 @@ export const useCases: UseCase[] = [
     image: "/demo/physio-knee.webp",
     imageAlt: "Phone camera view of a person doing a seated knee extension exercise at home",
     video: r2Video("physio-knee"),
-    frames: PHYSIO_KNEE_FRAMES,
     aspect: "video",
     problem: "Patients do exercises wrong at home, and doctors only see progress at the next appointment.",
     withoutAi: "Patient follows a paper sheet and hopes the form is right.",
@@ -836,7 +772,6 @@ export const useCases: UseCase[] = [
     image: "/demo/plant-leaf.webp",
     imageAlt: "Phone close-up of a tomato leaf with brown ring-shaped spots",
     video: r2Video("plant-leaf"),
-    frames: PLANT_LEAF_FRAMES,
     aspect: "photo",
     problem:
       "Disease spreads before it's visible, whole fields get sprayed, and yield is guessed when negotiating with traders.",
@@ -876,7 +811,6 @@ export const useCases: UseCase[] = [
     image: "/demo/insurance-damage.webp",
     imageAlt: "Phone photo of a dented and scratched rear bumper on a silver hatchback",
     video: r2Video("insurance-damage"),
-    frames: INSURANCE_DAMAGE_FRAMES,
     aspect: "video",
     problem: "Drivers wait hours for an assessor after a minor scrape, and insurers fight photo fraud.",
     withoutAi: "Driver waits at the roadside for an assessor.",
@@ -918,7 +852,6 @@ export const useCases: UseCase[] = [
     image: "/demo/clinic-skin.webp",
     imageAlt: "Tablet camera close-up of a cheek under standard clinic lighting",
     video: r2Video("clinic-skin"),
-    frames: CLINIC_SKIN_FRAMES,
     aspect: "photo",
     problem: "Consultations rely on gut feeling, and before/after photos are taken at different angles and light.",
     withoutAi: "Before/after photos taken in different light, so progress is a matter of opinion.",
@@ -961,7 +894,6 @@ export const useCases: UseCase[] = [
     image: "/demo/hotel-room.webp",
     imageAlt: "Phone view of a hotel room with a bed, side table, and minibar",
     video: r2Video("hotel-room"),
-    frames: HOTEL_ROOM_FRAMES,
     aspect: "video",
     problem: "Hosts manage many rooms remotely and can't verify cleaning, minibar use, or damage quickly.",
     withoutAi: "Host drives over to inspect, or trusts the cleaner's word.",
@@ -1000,7 +932,6 @@ export const useCases: UseCase[] = [
     image: "/demo/fridge-recipe.webp",
     imageAlt: "Phone pointing into an open home refrigerator highlighting greens, chicken pack, and eggs",
     video: r2Video("fridge-recipe"),
-    frames: FRIDGE_RECIPE_FRAMES,
     aspect: "photo",
     problem: "Families throw away produce every week because older items sit behind newer groceries and nobody knows what combines into dinner.",
     withoutAi: "You stare at half-empty shelves, guess what is still safe to cook, and order takeout anyway.",
@@ -1042,7 +973,6 @@ export const useCases: UseCase[] = [
     image: "/demo/grocery-health.webp",
     imageAlt: "Phone view of cereal and sauce packages on a grocery shelf with green and red dietary badges",
     video: r2Video("grocery-health"),
-    frames: GROCERY_HEALTH_FRAMES,
     aspect: "photo",
     problem: "Reading tiny ingredient lists for diabetes, gout, celiac, or peanut allergies across dozens of brands turns quick shopping into a chore.",
     withoutAi: "Picking up every box, zooming into 6pt nutrition tables, and accidentally missing sneaky syrups or trace nuts.",
@@ -1084,7 +1014,6 @@ export const useCases: UseCase[] = [
     image: "/demo/resale-listing.webp",
     imageAlt: "Phone camera framing a used mirrorless camera and lens on a wooden desk for resale grading",
     video: r2Video("resale-listing"),
-    frames: RESALE_LISTING_FRAMES,
     aspect: "photo",
     problem: "Selling pre-owned gear stalls because photographing flaws clearly, naming exact sub-models, and pricing fairly takes twenty minutes per item.",
     withoutAi: "Blurry listings with vague descriptions draw endless haggling messages or sit unsold for months.",
@@ -1126,7 +1055,6 @@ export const useCases: UseCase[] = [
     image: "/demo/luxury-auth.webp",
     imageAlt: "Macro phone shot inspecting the stitching, gold hardware engraving, and logo stamp of a designer leather bag",
     video: r2Video("luxury-auth"),
-    frames: LUXURY_AUTH_FRAMES,
     aspect: "photo",
     problem: "Modern superfake handbags, sneakers, and watches fool naked-eye buyers; consignment shops risk costly chargebacks on one missed tell.",
     withoutAi: "Buyers guess from noisy listing pics and wait days for an email verdict from distant authenticators.",
@@ -1167,7 +1095,6 @@ export const useCases: UseCase[] = [
     image: "/demo/declutter-space.webp",
     imageAlt: "Open cluttered wardrobe shelves viewed through phone camera with measured compartment zones",
     video: r2Video("declutter-space"),
-    frames: DECLUTTER_SPACE_FRAMES,
     aspect: "photo",
     problem: "People buy plastic organizers that turn out 2 cm too deep or give up halfway through sorting an overflowing wardrobe.",
     withoutAi: "Digging out piles with a metal tape measure and returning half your container order when cabinet doors won't shut.",
@@ -1208,7 +1135,6 @@ export const useCases: UseCase[] = [
     image: "/demo/home-gym.webp",
     imageAlt: "Phone propped against a gym bottle framing a person performing a goblet squat in a bright living room",
     video: r2Video("home-gym"),
-    frames: HOME_GYM_FRAMES,
     aspect: "photo",
     problem: "Solo lifters and yogis repeat subtle hip shifts or rounded backs for months without knowing until lower-back pain flares up.",
     withoutAi: "Recording every set manually and watching it later when the fatigue habit already settled in.",
@@ -1246,7 +1172,6 @@ export const useCases: UseCase[] = [
     image: "/demo/racket-swing.webp",
     imageAlt: "Side-view phone recording of a pickleball player hitting a forehand drive with motion arc on court",
     video: r2Video("racket-swing"),
-    frames: RACKET_SWING_FRAMES,
     aspect: "photo",
     problem: "Amateur players watch raw slow-mo clips and spot ten flaws at once, never knowing which root habit causes netted shots.",
     withoutAi: "Scrubbing blurry frame sequences endlessly with no comparison to clean hip-shoulder separation.",
@@ -1287,7 +1212,6 @@ export const useCases: UseCase[] = [
     image: "/demo/meal-3d-scan.webp",
     imageAlt: "Phone tilted above a steaming ceramic bowl of Vietnamese pho with beef slices, rice noodles, and herbs",
     video: r2Video("meal-3d-scan"),
-    frames: MEAL_3D_SCAN_FRAMES,
     aspect: "photo",
     problem: "Single top-down meal photos hide bowl depth, broth oil, and noodle density — causing ±45% calorie errors in nutrition apps.",
     withoutAi: "Manually typing '1 medium bowl noodles' and guessing grams on every restaurant meal.",
@@ -1329,7 +1253,6 @@ export const useCases: UseCase[] = [
     image: "/demo/skin-nail-health.webp",
     imageAlt: "Vertical macro phone view framing a forearm skin baseline next to a millimeter reference scale card",
     video: r2Video("skin-nail-health"),
-    frames: SKIN_NAIL_FRAMES,
     aspect: "photo",
     problem: "Patients and clinicians struggle to notice subtle mole border shifts or nail discoloration over months when every phone photo uses different zoom and light.",
     withoutAi: "Buried camera-roll selfies taken at mismatched distances that make side-by-side comparison useless.",
@@ -1371,7 +1294,6 @@ export const useCases: UseCase[] = [
     image: "/demo/presentation-coach.webp",
     imageAlt: "Tripod smartphone and printed notes filming a speaker gesturing naturally during a rehearsal pitch",
     video: r2Video("presentation-coach"),
-    frames: PRESENTATION_COACH_FRAMES,
     aspect: "photo",
     problem: "Founders and language learners rarely notice rapid blinking, pacing drifts, or closed lip posture while focusing on memorizing slides.",
     withoutAi: "Rehearsing into a silent mirror or scrubbing 10-minute recordings without pinpoint timestamps.",
@@ -1409,7 +1331,6 @@ export const useCases: UseCase[] = [
     image: "/demo/apartment-defect.webp",
     imageAlt: "Phone screen pointing at the corner of an empty sunlit apartment wall highlighting a hairline plaster crack and water stain",
     video: r2Video("apartment-defect"),
-    frames: APARTMENT_DEFECT_FRAMES,
     aspect: "photo",
     problem: "Tenants lose security deposits over pre-existing wall scuffs or overlook hidden AC pipe leaks and ceiling mold until move-in week.",
     withoutAi: "Taking 60 unorganized camera-roll photos with zero room labels that landlords dispute a year later.",
@@ -1450,7 +1371,6 @@ export const useCases: UseCase[] = [
     image: "/demo/field-voice-report.webp",
     imageAlt: "Electrician filming an open commercial breaker panel with one hand showing labeled fault zones on screen",
     video: r2Video("field-voice-report"),
-    frames: FIELD_VOICE_REPORT_FRAMES,
     aspect: "photo",
     problem: "Site engineers finish ten dirty inspections, then spend two hours back in the truck resizing photos and typing Word reports.",
     withoutAi: "Scrubbing videos manually and guessing which cropped photo matched which floor or breaker ID.",
@@ -1490,7 +1410,6 @@ export const useCases: UseCase[] = [
     image: "/demo/interior-ar-floorplan.webp",
     imageAlt: "Empty apartment living room viewed through AR measuring camera marking wall width, window sill height, and wall sockets",
     video: r2Video("interior-ar-floorplan"),
-    frames: INTERIOR_AR_FLOORPLAN_FRAMES,
     aspect: "photo",
     problem: "Curtain, kitchen cabinetry, and flooring installers burn hours driving across town just to pull basic tape measurements before quoting.",
     withoutAi: "Scribbling numbers on paper scraps, forgetting socket heights, and delaying quotes by three days.",
@@ -1531,7 +1450,6 @@ export const useCases: UseCase[] = [
     image: "/demo/music-tutor.webp",
     imageAlt: "Phone angled on a music stand watching acoustic guitar left-hand chord fingering on frets",
     video: r2Video("music-tutor"),
-    frames: MUSIC_TUTOR_FRAMES,
     aspect: "photo",
     problem: "Audio-only tuner apps know a B-string buzzed, yet beginners repeat the exact flattened knuckle or muted fret for weeks without seeing why.",
     withoutAi: "Self-taught players develop hard-to-unlearn wrist tension or wonder why barre chords rattle.",
@@ -1570,7 +1488,8 @@ export const useCases: UseCase[] = [
     industry: "Retail & Warehouse",
     device: "Smartphone camera · Overhead batch capture",
     image: "/demo/paper-ledger.webp",
-    imageAlt: "Top-down phone shot scanning a stack of thermal receipts and a handwritten delivery notebook on a counter",
+    imageAlt: "Hand flattening a curled receipt on a wooden table beside a handwritten notebook of amounts",
+    video: r2Video("paper-ledger"),
     aspect: "photo",
     problem: "Small wholesalers and cafes drown in faded thermal paper and rushed handwriting that still get typed line-by-line into spreadsheets every night.",
     withoutAi: "Generic OCR scrambles curved paper lines and silently swaps a smudged '8' for '3' in accounting totals.",
@@ -1591,12 +1510,15 @@ export const useCases: UseCase[] = [
     scene: {
       type: "answer",
       detections: [
-        { id: "total-box", label: "total · 1,480k?", confidence: 0.64, box: [0.56, 0.72, 0.24, 0.1] },
+        { id: "receipt", label: "receipt · flat", confidence: 0.97, box: [0.146, 0.285, 0.316, 0.36] },
+        { id: "ledger", label: "handwritten ledger", confidence: 0.96, box: [0.47, 0.227, 0.53, 0.405] },
+        { id: "smudge", label: "smudged digit · 83?", confidence: 0.52, box: [0.335, 0.58, 0.115, 0.05] },
+        { id: "total", label: "written total · 3104", confidence: 0.94, box: [0.83, 0.505, 0.165, 0.055] },
       ],
-      question: "Do all slip rows add up cleanly?",
-      answer: "Matched 6 vendor items totaling 1,430k. Handwritten total looks like 1,480k — middle digit '3' vs '8' ink smudge flagged before export.",
+      question: "Do the notebook rows add up to the written total?",
+      answer: "No. The 9 rows add up to 13,235 but the page says 3,104. On the receipt, a smudge makes the last digits read 83 or 33. Check both before you export.",
       certainty: "unsure",
-      evidence: [{ time: 2, cameraId: "overhead-scan" }],
+      evidence: [{ time: 4.4, cameraId: "overhead-scan" }],
     },
   },
   {
@@ -1610,7 +1532,6 @@ export const useCases: UseCase[] = [
     image: "/demo/ar-tour-guide.webp",
     imageAlt: "Phone pointed at a historic carved temple gate and handwritten street food signboard with compact translation tags",
     video: r2Video("ar-tour-guide"),
-    frames: AR_TOUR_GUIDE_FRAMES,
     aspect: "photo",
     problem: "Travelers stare at foreign plaques, street stalls, or architectural details and waste half the visit typing descriptions into search engines.",
     withoutAi: "Taking photos, switching between translation and search apps, and crowding around unreadable museum cards.",
@@ -1649,7 +1570,8 @@ export const useCases: UseCase[] = [
     industry: "Automotive & Glasses",
     device: "Smartphone camera · Viewfinder director",
     image: "/demo/ai-photo-director.webp",
-    imageAlt: "Phone viewfinder framing a person standing near a sunny cafe window with rule-of-thirds and backlight indicators",
+    imageAlt: "Phone view of a woman standing with a bright window behind her, before moving to better light",
+    video: r2Video("ai-photo-director"),
     aspect: "photo",
     problem: "Asking friends or family to take a photo almost always yields cut-off shoes, crooked horizons, or dark faces against bright skies.",
     withoutAi: "Taking five awkward retakes, nagging your friend where to aim, and giving up with a bad silhouette shot.",
@@ -1670,10 +1592,12 @@ export const useCases: UseCase[] = [
     scene: {
       type: "glance",
       detections: [
-        { id: "subject", label: "subject · backlit -1.4EV", confidence: 0.96, box: [0.38, 0.2, 0.28, 0.68] },
+        { id: "person", label: "person in frame", confidence: 0.98, box: [0.37, 0.085, 0.518, 0.912] },
+        { id: "face", label: "face · good light", confidence: 0.97, box: [0.464, 0.09, 0.238, 0.198] },
+        { id: "bag", label: "shoulder bag", confidence: 0.92, box: [0.698, 0.705, 0.211, 0.146] },
       ],
-      cue: { id: "step-right", text: "Step right for light", level: "caution", direction: "right" },
-      reason: "Moving two steps right turns harsh window backlight into soft 45° side light across the subject's face.",
+      cue: { id: "walk-side", text: "Walk round to side", level: "caution", direction: "right" },
+      reason: "The window is behind them, so the face goes dark. From the side, the same window lights the face and hair.",
     },
   },
   {
@@ -1687,7 +1611,6 @@ export const useCases: UseCase[] = [
     image: "/demo/kids-encyclopedia.webp",
     imageAlt: "Child holding a phone camera near a green hibiscus leaf and ladybug in a sunny garden",
     video: r2Video("kids-encyclopedia"),
-    frames: KIDS_ENCYCLOPEDIA_FRAMES,
     aspect: "photo",
     problem: "Young kids ask a hundred 'why' questions on backyard walks while parents either pull them onto generic search screens or lose the curious moment.",
     withoutAi: "Unlocking text-heavy wiki pages covered in ads instead of answering visually at the child's eye level.",
@@ -1728,7 +1651,6 @@ export const useCases: UseCase[] = [
     image: "/demo/ai-mirror-stylist.webp",
     imageAlt: "Phone on a dresser stand viewing an outfit in a full-length bedroom mirror",
     video: r2Video("ai-mirror-stylist"),
-    frames: AI_MIRROR_STYLIST_FRAMES,
     aspect: "photo",
     problem: "People own full closets yet still panic at 7:45 AM wondering whether a blazer-shoe combo fits a client meeting and evening rain.",
     withoutAi: "Changing three times on the bedroom floor or buying redundant basics just to feel sure.",
@@ -1769,7 +1691,6 @@ export const useCases: UseCase[] = [
     image: "/demo/lego-boardgame.webp",
     imageAlt: "Phone pointing down at a scattered pile of colorful building bricks and an adjacent wooden chessboard on a table",
     video: r2Video("lego-boardgame"),
-    frames: LEGO_BOARDGAME_FRAMES,
     aspect: "photo",
     problem: "Searching through 900 mixed bricks for one 1×2 dark-grey hinge — or manually reconstructing every real chessboard move into an engine — kills flow.",
     withoutAi: "Digging finger-by-finger through trays or transcribing thirty moves into an analysis app by hand.",
@@ -1812,7 +1733,6 @@ export const useCases: UseCase[] = [
     image: "/demo/car-dashcam.webp",
     imageAlt: "Dashcam view of a city street with a cyclist in the right bike lane",
     video: r2Video("car-dashcam"),
-    frames: CAR_DASHCAM_FRAMES,
     aspect: "video",
     problem:
       "Drivers can't read dashboards while turning, and fleet managers only hear about risky driving after an accident.",
@@ -1848,7 +1768,8 @@ export const useCases: UseCase[] = [
     industry: "Automotive & Glasses",
     device: "Smart glasses + companion phone app",
     image: "/demo/glasses-street.webp",
-    imageAlt: "First-person smart glasses view of a European street with a No Entry sign",
+    imageAlt: "First-person walk down a cobbled European street toward a no entry sign and a menu board",
+    video: r2Video("glasses-street"),
     aspect: "video",
     problem: "Travellers don't want subtitles everywhere. They need the one sign that changes what they should do.",
     withoutAi: "Traveller sees a sign they can’t read.",
@@ -1869,9 +1790,12 @@ export const useCases: UseCase[] = [
     backend: "Companion app · on-device OCR",
     scene: {
       type: "glance",
-      detections: SCENE_DETECTIONS.glasses,
-      cue: { id: "sign-1", text: "No entry ahead", level: "info", direction: "ahead" },
-      reason: "Sign read with high confidence · one-way street",
+      detections: [
+        { id: "no-entry", label: "no entry sign", confidence: 0.98, box: [0.462, 0.165, 0.128, 0.25] },
+        { id: "menu-board", label: "menu board", confidence: 0.95, box: [0.496, 0.414, 0.122, 0.409] },
+      ],
+      cue: { id: "sign-1", text: "No entry for vehicles", level: "info", direction: "ahead" },
+      reason: "The sign stops cars, not people. You can keep walking, and the menu board opens as you get close.",
     },
   },
   {
@@ -1885,7 +1809,6 @@ export const useCases: UseCase[] = [
     image: "/demo/warehouse-robot.webp",
     imageAlt: "Forward camera of AMR-07 scanning left/right warehouse racks, verifying staff member Tran Quoc Huy ahead, and plotting a 2D SLAM detour around a pallet",
     video: r2Video("warehouse-robot"),
-    frames: WAREHOUSE_ROBOT_FRAMES,
     aspect: "video",
     problem: "A plain robot feed only shows an aisle. Operators need live rack carton counts by SKU, a 2D SLAM warehouse map, verification of whether the person ahead is authorized staff (name, shift, role), and 1-tap obstacle approval.",
     withoutAi: "Operator sees a stopped robot in a warehouse aisle without knowing rack stock counts, map location, or who is walking ahead.",
@@ -1931,7 +1854,6 @@ export const useCases: UseCase[] = [
     image: "/demo/drone-solar.webp",
     imageAlt: "Top-down drone view of solar panel rows with one cracked panel",
     video: r2Video("drone-solar"),
-    frames: DRONE_SOLAR_FRAMES,
     aspect: "video",
     problem: "Inspecting thousands of panels on foot takes days. The team needs the few panels that actually need work.",
     withoutAi: "Thousands of panel photos to review one by one.",
@@ -1971,7 +1893,8 @@ export const useCases: UseCase[] = [
     industry: "Automotive & Glasses",
     device: "Wide forward dashcam + side blind-spot cameras",
     image: "/demo/car-cutin-predict.webp",
-    imageAlt: "Forward dashcam view showing a parked sedan door cracking open and a scooter angling toward the lane",
+    imageAlt: "Dashcam view of parked cars on the right, one opening its door into the lane",
+    video: r2Video("car-cutin-predict"),
     aspect: "video",
     problem: "Legacy collision alerts wait until an obstacle already enters your path, leaving less than half a second on busy city streets.",
     withoutAi: "Standard beeps only scream when a bumper or swinging car door is already centimeters from impact.",
@@ -1992,10 +1915,12 @@ export const useCases: UseCase[] = [
     scene: {
       type: "glance",
       detections: [
-        { id: "cutin", label: "door hazard · left lane", confidence: 0.94, box: [0.18, 0.34, 0.22, 0.26] },
+        { id: "parked-car", label: "parked car", confidence: 0.97, box: [0.65, 0.05, 0.35, 0.68] },
+        { id: "front-wheel", label: "front wheel", confidence: 0.91, box: [0.654, 0.37, 0.052, 0.205] },
+        { id: "open-door", label: "door opening", confidence: 0.93, box: [0.542, 0.035, 0.112, 0.342] },
       ],
-      cue: { id: "door-left", text: "Door hazard left", level: "urgent", direction: "left" },
-      reason: "Parked sedan driver brake light clicked off and wheel angled outward 1.4 s before door swing.",
+      cue: { id: "door-right", text: "Door opening right", level: "urgent", direction: "right" },
+      reason: "A dark car on the right is parked with its door swinging out and an arm pushing it. Keep slightly left.",
     },
   },
   {
@@ -2007,7 +1932,8 @@ export const useCases: UseCase[] = [
     industry: "Traffic & Parking",
     device: "Forward ADAS camera + in-dash clock sync",
     image: "/demo/car-complex-signs.webp",
-    imageAlt: "City intersection dashcam view with a no-left-turn time-restricted sign, temporary work cone sign, and worn asphalt arrows",
+    imageAlt: "Dashcam view of a junction with a no left turn 06:00 to 09:00 sign and a row of orange cones on the right",
+    video: r2Video("car-complex-signs"),
     aspect: "video",
     problem: "Outdated map databases miss temporary work-zone detours, alternating even/odd street dates, and rush-hour turn bans.",
     withoutAi: "Drivers squinting at dense multi-line text sub-plates mid-turn, only discovering expensive automated fines weeks later.",
@@ -2028,12 +1954,13 @@ export const useCases: UseCase[] = [
     scene: {
       type: "overlay",
       detections: [
-        { id: "sign-time", label: "No left turn · active now", confidence: 0.96, box: [0.64, 0.14, 0.18, 0.24] },
-        { id: "temp-cone", label: "Work zone · right merge", confidence: 0.91, box: [0.22, 0.44, 0.24, 0.22] },
+        { id: "turn-sign", label: "no left turn · 06:00-09:00", confidence: 0.97, box: [0.883, 0, 0.094, 0.233] },
+        { id: "cone-1", label: "work cone", confidence: 0.96, box: [0.637, 0.336, 0.028, 0.15] },
+        { id: "left-arrow-near", label: "left arrow · restricted now", confidence: 0.92, box: [0.17, 0.435, 0.12, 0.055] },
       ],
       insights: [
-        { level: "critical", title: "Left turn prohibited until 09:00", detail: "Current local time falls inside restricted morning rush window — keep straight." },
-        { level: "warning", title: "Temporary lane shift 60 m ahead", detail: "Orange diversion cones narrow outer curb lane after crosswalk." },
+        { level: "critical", title: "No left turn until 09:00", detail: "The sign applies 06:00 to 09:00 and it is 08:12, so keep going straight." },
+        { level: "warning", title: "Work cones on your right", detail: "A row of cones narrows the right side before the crossing." },
       ],
     },
   },
@@ -2046,7 +1973,8 @@ export const useCases: UseCase[] = [
     industry: "Field Repair & Inspection",
     device: "Stereo forward bumper camera + shared V2X map",
     image: "/demo/car-pothole-flood.webp",
-    imageAlt: "Stormy urban street seen through windshield showing a deep flooded patch beside a concrete median and sharp pavement crater",
+    imageAlt: "View over a car bonnet of a wet lane with a pothole and an SUV standing in flood water on the right",
+    video: r2Video("car-pothole-flood"),
     aspect: "video",
     problem: "Flash floods hide flooded potholes and stalled tailpipes; hitting deep water bricks engines without any live depth warning.",
     withoutAi: "Guessing storm puddle depth from headlights in torrential rain while cars stack up blindly behind.",
@@ -2067,12 +1995,14 @@ export const useCases: UseCase[] = [
     scene: {
       type: "overlay",
       detections: [
-        { id: "flood", label: "water depth ~28 cm", confidence: 0.9, box: [0.24, 0.56, 0.52, 0.24] },
-        { id: "crater", label: "pothole · left tire track", confidence: 0.88, box: [0.26, 0.48, 0.16, 0.1] },
+        { id: "pothole", label: "pothole", confidence: 0.95, box: [0.39, 0.233, 0.158, 0.13] },
+        { id: "lead-suv", label: "suv in water", confidence: 0.96, box: [0.54, 0, 0.23, 0.164] },
+        { id: "flood-lane", label: "flooded lane", confidence: 0.89, box: [0.62, 0.17, 0.38, 0.55] },
       ],
       insights: [
-        { level: "critical", title: "Flood depth ~28 cm exceeds sedan safe margin", detail: "Left track sits near bumper intake height — straddle crown or reroute left." },
-        { level: "info", title: "Crowd map pin queued", detail: "Uploading coordinate hazard tag for approaching vehicles." },
+        { level: "critical", title: "Water about 28 cm on the right", detail: "The SUV ahead is standing in it. Too deep for a low car, so stay in the left lane." },
+        { level: "warning", title: "Pothole hidden in the puddle", detail: "It lines up with your right wheels. Pass it on the left." },
+        { level: "info", title: "Map pin ready to share", detail: "Only the location goes out, never the video." },
       ],
     },
   },
@@ -2085,7 +2015,8 @@ export const useCases: UseCase[] = [
     industry: "Traffic & Parking",
     device: "360 surround cameras + wheel-angle sensor + voice",
     image: "/demo/car-narrow-alley.webp",
-    imageAlt: "Car surround camera view edging slowly through a narrow old-quarter alley flanked by concrete walls and parked motorbikes",
+    imageAlt: "Front camera view edging through a narrow alley with a concrete pillar on the right and scooters ahead",
+    video: r2Video("car-narrow-alley"),
     aspect: "video",
     problem: "Ultra-sonic parking sensors panic into solid continuous beeps anywhere under 30 cm — right when squeezing past alley utility poles or parallel tight spots.",
     withoutAi: "Solid buzzer panic forcing drivers to open doors repeatedly or fold mirrors nervously mid-turn.",
@@ -2106,10 +2037,12 @@ export const useCases: UseCase[] = [
     scene: {
       type: "glance",
       detections: [
-        { id: "mirror-gap", label: "wall clearance · 10 cm", confidence: 0.96, box: [0.68, 0.4, 0.2, 0.34] },
+        { id: "pillar", label: "concrete pillar", confidence: 0.96, box: [0.61, 0, 0.17, 0.575] },
+        { id: "scooters", label: "parked scooters", confidence: 0.93, box: [0.367, 0.18, 0.11, 0.275] },
+        { id: "wall", label: "alley wall", confidence: 0.9, box: [0.01, 0.019, 0.273, 0.651] },
       ],
-      cue: { id: "steer-left-10", text: "Turn left · 10cm gap", level: "caution", direction: "left" },
-      reason: "Right mirror has 10 cm margin to concrete pillar; full left steering lock clears swing arc cleanly.",
+      cue: { id: "steer-left-10", text: "Pillar right · 10 cm", level: "caution", direction: "right" },
+      reason: "The right mirror clears the pillar by about 10 cm. Hold the wheel steady, then ease right as the wall closes in on the left.",
     },
   },
   {
@@ -2121,7 +2054,8 @@ export const useCases: UseCase[] = [
     industry: "Automotive & Glasses",
     device: "Low-light NIR / HDR windshield cam + center screen",
     image: "/demo/car-night-fog.webp",
-    imageAlt: "Dark misty highway night view highlighting a person in dark coat and an unlit bicycle along the shoulder",
+    imageAlt: "Dark misty road at night with oncoming headlights and a cyclist without a front light on the right shoulder",
+    video: r2Video("car-night-fog"),
     aspect: "video",
     problem: "High beams blind oncoming trucks while low beams fail to reveal cyclists wearing dark raincoats in dense mist until 20 meters away.",
     withoutAi: "Human eyes strain through headlight glare and rain smears, spotting unlit shadows far too late at 80 km/h.",
@@ -2142,12 +2076,13 @@ export const useCases: UseCase[] = [
     scene: {
       type: "overlay",
       detections: [
-        { id: "bike-dark", label: "unlit bicycle · 54m", confidence: 0.92, box: [0.62, 0.44, 0.14, 0.24] },
-        { id: "ped-dark", label: "pedestrian · dark jacket", confidence: 0.89, box: [0.22, 0.46, 0.1, 0.24] },
+        { id: "oncoming", label: "oncoming headlights", confidence: 0.96, box: [0.13, 0.205, 0.1, 0.165] },
+        { id: "cyclist", label: "cyclist · no front light", confidence: 0.93, box: [0.8, 0.13, 0.2, 0.79] },
+        { id: "road-edge", label: "right lane line", confidence: 0.94, box: [0.3, 0.3, 0.296, 0.5] },
       ],
       insights: [
-        { level: "critical", title: "Unlit cyclist on right shoulder (54 m)", detail: "Low visibility in mist — shift gently toward center line and ease throttle." },
-        { level: "warning", title: "Dark-clothed pedestrian on left verge", detail: "Slowing vehicle reaction buffer highlighted ahead of high-beam reach." },
+        { level: "critical", title: "Cyclist on the right, no front light", detail: "Hard to see past the oncoming glare. Ease off and leave room." },
+        { level: "info", title: "Oncoming glare dimmed", detail: "The right lane line is redrawn so you can hold your lane." },
       ],
     },
   },
@@ -2160,7 +2095,8 @@ export const useCases: UseCase[] = [
     industry: "Food, Plants & Healthcare",
     device: "Infrared steering-column DMS camera + emergency relay",
     image: "/demo/cabin-driver-drowsy.webp",
-    imageAlt: "Driver-facing infrared cabin view showing steering wheel angle and drowsy head slump detection zones",
+    imageAlt: "Infrared cabin view of a driver behind the wheel whose eyes are closing",
+    video: r2Video("cabin-driver-drowsy"),
     aspect: "video",
     problem: "Simple steering-torque sensors only catch drowsiness after a car already drifts over rumble strips; cardiac or stroke events receive zero automatic escalation.",
     withoutAi: "Steering wobble alerts fire seconds after crossing lanes and ignore quiet medical incapacitation.",
@@ -2181,10 +2117,12 @@ export const useCases: UseCase[] = [
     scene: {
       type: "glance",
       detections: [
-        { id: "dms-alert", label: "microsleep > 1.8s", confidence: 0.95, box: [0.38, 0.24, 0.24, 0.28] },
+        { id: "face", label: "driver face · nodding", confidence: 0.99, box: [0.427, 0.113, 0.263, 0.592] },
+        { id: "eyes", label: "eyes closed", confidence: 0.97, box: [0.496, 0.35, 0.142, 0.08] },
+        { id: "wheel", label: "steering wheel", confidence: 0.95, box: [0.33, 0.767, 0.44, 0.233] },
       ],
-      cue: { id: "wake-hazard", text: "Microsleep · Pull over", level: "urgent", direction: "ahead" },
-      reason: "Eyelids closed 1.8 s while head dropped 14° forward — hazard lights armed if unresponsive in 4 s.",
+      cue: { id: "wake-hazard", text: "Eyes closed · Wake up", level: "urgent", direction: "ahead" },
+      reason: "Eyes stayed shut far longer than a blink while the head dropped. The seat buzzes first; hazard lights and a call follow if there is no response.",
     },
   },
   {
@@ -2196,7 +2134,8 @@ export const useCases: UseCase[] = [
     industry: "Security & Perimeter",
     device: "Overhead cabin wide-angle camera + remote telematics",
     image: "/demo/cabin-rear-seat.webp",
-    imageAlt: "Wide overhead cabin view over rear leather car seats showing an infant car seat and small dog on the back row",
+    imageAlt: "Wide cabin view of the back seat with a baby strapped into a child seat and a small dog",
+    video: r2Video("cabin-rear-seat"),
     aspect: "video",
     problem: "Cabin temperatures soar fatally within minutes once parked in summer; exhausted parents tragically forget sleeping toddlers in rear-facing seats.",
     withoutAi: "Standard alarm doors stay silently locked while cabin heat rises unnoticed outside the supermarket.",
@@ -2216,9 +2155,13 @@ export const useCases: UseCase[] = [
     backend: "Low-power parked MCU + cellular emergency push",
     scene: {
       type: "events",
-      detections: [{ id: "child", label: "child / pet in row 2", confidence: 0.97, box: [0.34, 0.36, 0.28, 0.34] }],
-      cameraNames: { "cabin-overhead": "Overhead Cabin · Post-Lock" },
-      typeLabels: { occupancy_locked: "Rear occupant after lock" },
+      detections: [
+        { id: "baby", label: "baby · belted", confidence: 0.98, box: [0.313, 0.394, 0.114, 0.296] },
+        { id: "child-seat", label: "child seat", confidence: 0.97, box: [0.29, 0.21, 0.16, 0.61] },
+        { id: "dog", label: "dog on seat", confidence: 0.95, box: [0.606, 0.46, 0.211, 0.29] },
+      ],
+      cameraNames: { "cabin-overhead": "Rear seat camera" },
+      typeLabels: { occupancy_locked: "Baby and dog still on board" },
       events: [
         {
           id: "cpd-1",
@@ -2227,7 +2170,10 @@ export const useCases: UseCase[] = [
           severity: "critical",
           status: "escalated",
           startedAt: new Date(Date.now() - 45_000).toISOString(),
-          detections: [{ id: "child", label: "child / pet in row 2", confidence: 0.97, box: [0.34, 0.36, 0.28, 0.34] }],
+          detections: [
+            { id: "baby", label: "baby · belted", confidence: 0.98, box: [0.313, 0.394, 0.114, 0.296] },
+            { id: "dog", label: "dog on seat", confidence: 0.95, box: [0.606, 0.46, 0.211, 0.29] },
+          ],
         },
       ],
     },
@@ -2241,7 +2187,8 @@ export const useCases: UseCase[] = [
     industry: "Automotive & Glasses",
     device: "Cabin dome camera + zoned HVAC & audio bus",
     image: "/demo/cabin-comfort-sleep.webp",
-    imageAlt: "Car cabin interior view showing front driver cockpit and a passenger resting quietly asleep in the right rear seat",
+    imageAlt: "Cabin view of a driver at the wheel with a passenger asleep in the back seat",
+    video: r2Video("cabin-comfort-sleep"),
     aspect: "video",
     problem: "Families sharing one EV fumble endlessly adjusting seat tracks and mirrors every switch, or blast cold AC drafts and podcast speakers straight onto a sleeping child behind.",
     withoutAi: "Digging through three touchscreen sub-menus while driving just to fade speakers forward and warm rear climate.",
@@ -2262,11 +2209,13 @@ export const useCases: UseCase[] = [
     scene: {
       type: "overlay",
       detections: [
-        { id: "rear-sleep", label: "passenger asleep · row 2R", confidence: 0.93, box: [0.56, 0.34, 0.24, 0.38] },
+        { id: "sleeper", label: "passenger asleep", confidence: 0.95, box: [0.61, 0.385, 0.093, 0.16] },
+        { id: "driver", label: "driver", confidence: 0.98, box: [0.211, 0.25, 0.232, 0.49] },
+        { id: "rear-row", label: "rear quiet zone", confidence: 0.9, box: [0.6, 0.24, 0.35, 0.43] },
       ],
       insights: [
-        { level: "ok", title: "Driver comfort profile B loaded", detail: "Seat memory + side mirrors restored locally via encrypted edge preset." },
-        { level: "info", title: "Rear-right sleep mode active", detail: "Audio faded -6 dB toward front cabin; row-2R blower lowered to level 1." },
+        { level: "ok", title: "Driver settings restored", detail: "Seat and mirrors return to your saved position, stored only in the car." },
+        { level: "info", title: "Quiet zone on for the rear seat", detail: "Rear speaker down 6 dB and fan at level 1 while your passenger sleeps." },
       ],
     },
   },
@@ -2279,7 +2228,8 @@ export const useCases: UseCase[] = [
     industry: "Automotive & Glasses",
     device: "Center console IR hand & gaze sensor + infotainment HUD",
     image: "/demo/cabin-gesture-wave.webp",
-    imageAlt: "Driver hand making a calm open-palm gesture above a dark car center console toward a minimalist touchscreen pill",
+    imageAlt: "Driver raising two fingers in front of a dark center screen",
+    video: r2Video("cabin-gesture-wave"),
     aspect: "video",
     problem: "Modern cars buried AC temperature and call buttons inside flat glass touchscreens, forcing drivers to look down for dangerous two-second intervals.",
     withoutAi: "Stabbing bumpy glass icons at highway speed while taking eyes cleanly off braking traffic ahead.",
@@ -2300,10 +2250,13 @@ export const useCases: UseCase[] = [
     scene: {
       type: "glance",
       detections: [
-        { id: "hand-ctrl", label: "dismiss gesture · 96%", confidence: 0.96, box: [0.42, 0.44, 0.22, 0.26] },
+        { id: "hand", label: "two-finger gesture", confidence: 0.97, box: [0.574, 0.376, 0.087, 0.276] },
+        { id: "screen", label: "center screen", confidence: 0.98, box: [0.573, 0.325, 0.227, 0.28] },
+        { id: "gaze", label: "driver glance", confidence: 0.9, box: [0.587, 0.027, 0.186, 0.137] },
+        { id: "left-hand", label: "left hand · steering", confidence: 0.94, box: [0.247, 0.401, 0.076, 0.173] },
       ],
-      cue: { id: "call-dismiss", text: "Call declined", level: "info", direction: "ahead" },
-      reason: "Intentional palm swipe in control box gated cleanly while passenger hands remained ignored.",
+      cue: { id: "volume", text: "Volume 38%", level: "info", direction: "ahead" },
+      reason: "Two raised fingers plus a quick glance at the screen. Both have to match, so normal hand movement does nothing.",
     },
   },
   {
@@ -2315,7 +2268,8 @@ export const useCases: UseCase[] = [
     industry: "Automotive & Glasses",
     device: "Dual-facing dashcam + post-trip mobile app",
     image: "/demo/cabin-novice-coach.webp",
-    imageAlt: "Car cabin perspective showing a new driver's hands at 9-and-3 on the steering wheel looking toward the right side mirror before merging",
+    imageAlt: "Side view of a new driver at the wheel turning to check the mirror and window",
+    video: r2Video("cabin-novice-coach"),
     aspect: "video",
     problem: "Brand-new licensed drivers repeat hidden blind-spot skips or hard late braking because nobody watches after driving school exams end.",
     withoutAi: "Parents nagging nervously from the passenger seat while raw dashcams dump 45 minutes of unsearchable video.",
@@ -2335,11 +2289,16 @@ export const useCases: UseCase[] = [
     backend: "Dual-cam edge indexer · Headway + blinkers + gaze timeline",
     scene: {
       type: "answer",
-      detections: [],
-      question: "What one habit should I tighten up from today's 35-minute drive?",
-      answer: "Headway distance held a steady 2.4 s on highways, and corner speed dropped cleanly. Only tighten right-mirror checks before merging — twice at 14:22 and 27:08 signal started before checking the right wing mirror.",
+      detections: [
+        { id: "head", label: "driver head · mirror check", confidence: 0.98, box: [0.167, 0.049, 0.22, 0.465] },
+        { id: "left-hand", label: "left hand · steering", confidence: 0.96, box: [0.593, 0.591, 0.081, 0.128] },
+        { id: "right-hand", label: "right hand · steering", confidence: 0.96, box: [0.729, 0.622, 0.121, 0.286] },
+        { id: "mirror", label: "side mirror", confidence: 0.94, box: [0.584, 0.341, 0.103, 0.151] },
+      ],
+      question: "What is the one habit I should work on from today's drive?",
+      answer: "Your mirror check before moving over was good. Work on your right hand: it left the wheel for about a second just before the check. Keep both hands on until you have looked.",
       certainty: "sure",
-      evidence: [{ time: 862, cameraId: "trip-dual-cam" }],
+      evidence: [{ time: 2.6, cameraId: "trip-dual-cam" }],
     },
   },
   {
@@ -2351,7 +2310,8 @@ export const useCases: UseCase[] = [
     industry: "Security & Perimeter",
     device: "360 surround cameras · Low-power parked mode",
     image: "/demo/car-sentry-parked.webp",
-    imageAlt: "Low parked side-quarter vehicle camera seeing a person lingering right beside the driver door handle at night",
+    imageAlt: "Side camera of a car in a garage with a hooded person leaning against the driver window",
+    video: r2Video("car-sentry-parked"),
     aspect: "video",
     problem: "Naive motion-triggered sentry cams fill SD cards with 150 false clips of pedestrians walking peacefully along crowded parking aisles.",
     withoutAi: "Dead batteries and 90 useless 30-second videos whenever parking near an apartment elevator.",
@@ -2372,29 +2332,32 @@ export const useCases: UseCase[] = [
     scene: {
       type: "events",
       detections: [
-        { id: "h1", label: "loitering · handle contact", confidence: 0.94, box: [0.36, 0.3, 0.24, 0.5] },
-        { id: "d1", label: "adjacent door swing", confidence: 0.89, box: [0.58, 0.38, 0.22, 0.36] },
+        { id: "visitor", label: "person touching handle", confidence: 0.96, box: [0, 0.034, 0.441, 0.966] },
+        { id: "door-handle", label: "door handle", confidence: 0.93, box: [0.399, 0.655, 0.03, 0.066] },
       ],
-      cameraNames: { "side-left": "Left Wing Repeater", "side-right": "Right Wing Repeater" },
-      typeLabels: { handle_pull: "Door handle pulled", door_ding: "Adjacent door contact", passerby: "Harmless passerby (filtered)" },
+      cameraNames: { "side-left": "Left side camera" },
+      typeLabels: { handle_touch: "Hand on the door handle", passerby: "Walked past, ignored" },
       events: [
         {
           id: "sentry-1",
           cameraId: "side-left",
-          type: "handle_pull",
+          type: "handle_touch",
           severity: "critical",
           status: "new",
           startedAt: new Date(Date.now() - 120_000).toISOString(),
-          detections: [{ id: "h1", label: "loitering · handle contact", confidence: 0.94, box: [0.36, 0.3, 0.24, 0.5] }],
+          detections: [
+            { id: "visitor", label: "person touching handle", confidence: 0.96, box: [0, 0.034, 0.441, 0.966] },
+            { id: "door-handle", label: "door handle", confidence: 0.93, box: [0.399, 0.655, 0.03, 0.066] },
+          ],
         },
         {
           id: "sentry-2",
-          cameraId: "side-right",
-          type: "door_ding",
-          severity: "warning",
-          status: "confirmed",
+          cameraId: "side-left",
+          type: "passerby",
+          severity: "info",
+          status: "rejected",
           startedAt: new Date(Date.now() - 900_000).toISOString(),
-          detections: [{ id: "d1", label: "adjacent door swing", confidence: 0.89, box: [0.58, 0.38, 0.22, 0.36] }],
+          detections: [],
         },
       ],
     },
@@ -2408,7 +2371,8 @@ export const useCases: UseCase[] = [
     industry: "Security & Perimeter",
     device: "Dual dashcam + 6-axis IMU ring buffer",
     image: "/demo/car-crash-dossier.webp",
-    imageAlt: "Dashcam evidence frame at a multi-lane intersection showing stabilized lane markers and approaching white sedan trajectory",
+    imageAlt: "Dashcam view of a wide junction with a white sedan crossing from right to left",
+    video: r2Video("car-crash-dossier"),
     aspect: "video",
     problem: "After an intersection collision, raw dashcam files overwrite quickly or yield blurry plates without objective pre-crash braking speed proof.",
     withoutAi: "Arguing blame roadside while insurance adjusters pause shaky video frame by frame for weeks.",
@@ -2429,12 +2393,12 @@ export const useCases: UseCase[] = [
     scene: {
       type: "answer",
       detections: [
-        { id: "v2", label: "cross-lane vehicle · 52 km/h", confidence: 0.95, box: [0.46, 0.36, 0.22, 0.2] },
+        { id: "crossing-car", label: "crossing white sedan", confidence: 0.98, box: [0.58, 0.22, 0.42, 0.307] },
       ],
-      question: "Summarize speed, impact zone, and clearest involved frame for claim export.",
-      answer: "Ego braking started -1.6 s at 44 km/h -> 18 km/h inside center straight lane. Crossing sedan entered against amber/red cross-lane at ~52 km/h. Sharpest unblurred involved-plate frame locked at -0.4 s.",
+      question: "What happened, and which frame shows the other car best?",
+      answer: "A white sedan crossed the junction from right to left, through your lane, while you were going straight. The clearest frame is locked at 3.0 s, just before the closest moment.",
       certainty: "sure",
-      evidence: [{ time: 29, cameraId: "front-vault" }],
+      evidence: [{ time: 3, cameraId: "front-vault" }],
     },
   },
   {
@@ -2446,7 +2410,8 @@ export const useCases: UseCase[] = [
     industry: "Security & Perimeter",
     device: "Dual cabin/road dashcam + geofence mode",
     image: "/demo/car-valet-guard.webp",
-    imageAlt: "Car service garage drop-off lane viewed from front dashcam with cabin luggage monitoring toggle active",
+    imageAlt: "Cabin view of a garage attendant leaning in through the passenger door to open the glovebox",
+    video: r2Video("car-valet-guard"),
     aspect: "video",
     problem: "Leaving a vehicle with hotel valet or repair bays invites unapproved joyrides, speed spikes, or quiet tampering inside center consoles.",
     withoutAi: "Noticing extra mileage or missing items only days after picking up the keys.",
@@ -2466,18 +2431,24 @@ export const useCases: UseCase[] = [
     backend: "Vehicle geofence telemetry + compartment tamper detector",
     scene: {
       type: "events",
-      detections: [{ id: "glove", label: "center console rummaging", confidence: 0.91, box: [0.44, 0.5, 0.24, 0.24] }],
-      cameraNames: { "front-road": "Road Cam", "cabin-cam": "Cabin Console Cam" },
-      typeLabels: { speed_exceeded: "Valet speed > 35 km/h", zone_exit: "Exited 300 m lot fence", console_tamper: "Glovebox / console opened" },
+      detections: [
+        { id: "attendant", label: "valet attendant · reaching in", confidence: 0.97, box: [0.489, 0.155, 0.509, 0.844] },
+        { id: "glovebox", label: "glovebox open", confidence: 0.94, box: [0.37, 0.65, 0.21, 0.21] },
+        { id: "door", label: "passenger door open", confidence: 0.95, box: [0.588, 0.038, 0.351, 0.843] },
+      ],
+      cameraNames: { "front-road": "Road camera", "cabin-cam": "Cabin camera" },
+      typeLabels: { speed_exceeded: "Valet speed > 35 km/h", glovebox_open: "Glovebox opened" },
       events: [
         {
           id: "valet-1",
           cameraId: "cabin-cam",
-          type: "console_tamper",
+          type: "glovebox_open",
           severity: "critical",
           status: "new",
           startedAt: new Date(Date.now() - 180_000).toISOString(),
-          detections: [{ id: "glove", label: "center console rummaging", confidence: 0.91, box: [0.44, 0.5, 0.24, 0.24] }],
+          detections: [
+            { id: "glovebox", label: "glovebox open", confidence: 0.94, box: [0.37, 0.65, 0.21, 0.21] },
+          ],
         },
         {
           id: "valet-2",
@@ -2500,11 +2471,12 @@ export const useCases: UseCase[] = [
     industry: "Traffic & Parking",
     device: "Surround dashcam + auto phone sync on ignition off",
     image: "/demo/car-garage-pillar.webp",
-    imageAlt: "Underground mall car park column marked B2 Yellow Section Pillar E14 viewed from parked car front camera",
+    imageAlt: "Underground car park with a yellow pillar marked B2 E14 and a green exit sign",
+    video: r2Video("car-garage-pillar"),
     aspect: "video",
     problem: "GPS drops completely inside multi-level airport or megamall basements, leaving shoppers wandering floors pressing the keyfob panic button.",
     withoutAi: "Taking blurry pillar selfies half the time — and forgetting completely on busy weekends.",
-    withAi: "At ignition-off, surround cameras scan the sharpest pillar tag ('Floor B2 · Zone Orange · D18'), save a stitched snapshot, and guide you straight back.",
+    withAi: "At ignition-off, surround cameras scan the sharpest pillar tag ('Floor B2 · Yellow zone · E14'), save a stitched snapshot, and guide you straight back.",
     workflow: [
       { title: "Scan surround on ignition off", detail: "Checks front, rear, and wing cameras once transmission shifts into Park." },
       { title: "Extract pillar OCR + color", detail: "Reads aisle column numbers, painted color bands, and overhead ramp floor markers." },
@@ -2521,12 +2493,14 @@ export const useCases: UseCase[] = [
     scene: {
       type: "answer",
       detections: [
-        { id: "pillar", label: "B2 · Zone Yellow · E14", confidence: 0.97, box: [0.32, 0.22, 0.2, 0.44] },
+        { id: "pillar", label: "yellow pillar", confidence: 0.98, box: [0.4, 0.07, 0.22, 0.48] },
+        { id: "pillar-code", label: "pillar code · B2 E14", confidence: 0.97, box: [0.54, 0.18, 0.07, 0.238] },
+        { id: "exit-sign", label: "exit sign", confidence: 0.95, box: [0.687, 0.26, 0.093, 0.127] },
       ],
-      question: "Where is the car parked and closest to which lift lobby?",
-      answer: "Parked on Basement B2 · Yellow Zone · Pillar E14, 18 m west of Lobby Lift C (snapshot saved at 14:05 engine-off).",
+      question: "Where did I park?",
+      answer: "Basement B2, yellow zone, pillar E14. The green exit sign is on the wall just right of the pillar. A photo is saved on your phone.",
       certainty: "sure",
-      evidence: [{ time: 1, cameraId: "park-pin" }],
+      evidence: [{ time: 3.5, cameraId: "park-pin" }],
     },
   },
   {
@@ -2538,7 +2512,8 @@ export const useCases: UseCase[] = [
     industry: "Security & Perimeter",
     device: "Cabin dome camera + encrypted cellular dispatch bridge",
     image: "/demo/car-rideshare-cabin.webp",
-    imageAlt: "Night rideshare car cabin perspective showing front driver seat and rear passenger area under subtle dome lighting",
+    imageAlt: "Infrared cabin view of a driver with a rear passenger leaning between the front seats",
+    video: r2Video("car-rideshare-cabin"),
     aspect: "video",
     problem: "Reaching visibly for an SOS button during a hostile late-night confrontation can escalate danger before police or fleet support hear anything.",
     withoutAi: "Drivers endure shouting or physical grabs with no subtle panic mechanism and lost footage if a phone gets snatched.",
@@ -2558,18 +2533,23 @@ export const useCases: UseCase[] = [
     backend: "Edge distress classifier · E2EE LTE cloud vault",
     scene: {
       type: "events",
-      detections: [{ id: "lunge", label: "sudden lunge toward seat", confidence: 0.9, box: [0.32, 0.28, 0.34, 0.44] }],
-      cameraNames: { "rideshare-cabin": "Cab #412 · Cabin Vault" },
-      typeLabels: { cabin_altercation: "Aggressive reach / altercation" },
+      detections: [
+        { id: "driver", label: "driver", confidence: 0.98, box: [0.795, 0.21, 0.145, 0.41] },
+        { id: "passenger", label: "rear passenger leaning in", confidence: 0.95, box: [0.53, 0.288, 0.264, 0.402] },
+      ],
+      cameraNames: { "rideshare-cabin": "Car 412 · Cabin" },
+      typeLabels: { cabin_lean_in: "Rear passenger leaning into the front" },
       events: [
         {
           id: "sos-1",
           cameraId: "rideshare-cabin",
-          type: "cabin_altercation",
+          type: "cabin_lean_in",
           severity: "critical",
           status: "escalated",
           startedAt: new Date(Date.now() - 25_000).toISOString(),
-          detections: [{ id: "lunge", label: "sudden lunge toward seat", confidence: 0.9, box: [0.32, 0.28, 0.34, 0.44] }],
+          detections: [
+            { id: "passenger", label: "rear passenger leaning in", confidence: 0.95, box: [0.53, 0.288, 0.264, 0.402] },
+          ],
         },
       ],
     },
@@ -2583,7 +2563,8 @@ export const useCases: UseCase[] = [
     industry: "Automotive & Glasses",
     device: "Overhead rear-seat dome cam + driver cluster chime",
     image: "/demo/car-lost-item.webp",
-    imageAlt: "Rear passenger seat of a clean taxi showing a dark smartphone and leather wallet resting near the seat cushion corner",
+    imageAlt: "Black leather back seat with an orange wallet on the left and a phone on the right, rear door open",
+    video: r2Video("car-lost-item"),
     aspect: "video",
     problem: "Passengers realize twenty minutes later their phone slid onto a black floor mat, forcing unpaid two-hour return detours and lost platform ratings.",
     withoutAi: "Drivers speeding straight into traffic after dropoff while phones sit silently behind the passenger seat.",
@@ -2604,12 +2585,13 @@ export const useCases: UseCase[] = [
     scene: {
       type: "overlay",
       detections: [
-        { id: "phone-lost", label: "phone left on row 2L", confidence: 0.94, box: [0.28, 0.52, 0.14, 0.16] },
-        { id: "wallet-lost", label: "leather wallet · cushion seam", confidence: 0.89, box: [0.58, 0.56, 0.16, 0.14] },
+        { id: "wallet", label: "left-behind wallet", confidence: 0.97, box: [0.279, 0.699, 0.101, 0.096] },
+        { id: "phone", label: "left-behind phone", confidence: 0.93, box: [0.47, 0.74, 0.112, 0.078] },
+        { id: "door", label: "rear door open", confidence: 0.95, box: [0.67, 0.003, 0.33, 0.666] },
       ],
       insights: [
-        { level: "warning", title: "2 items detected after rear-door shut", detail: "Phone and wallet remain on left rear cushion — alert rider before pulling into traffic." },
-        { level: "ok", title: "Footwell clear on right side", detail: "No dropped bags or umbrellas in right floor area." },
+        { level: "warning", title: "2 things left on the back seat", detail: "A wallet on the left and a phone on the right. Call the rider before you pull away." },
+        { level: "ok", title: "Nothing else on the seat", detail: "The rest of the back seat is clear." },
       ],
     },
   },
@@ -2622,7 +2604,8 @@ export const useCases: UseCase[] = [
     industry: "Field Repair & Inspection",
     device: "360 car surround cams + rental return gate portal",
     image: "/demo/car-rental-diff.webp",
-    imageAlt: "Bright car rental return bay showing the left front fender and alloy rim of a white SUV under inspection markers",
+    imageAlt: "Close pass over the front corner of a white SUV showing its wheel, fog lamp and a scuff on the bumper",
+    video: r2Video("car-rental-diff"),
     aspect: "video",
     problem: "Paper check-out sheets miss fine bumper scrapes in dim parking decks, fueling nasty billing disputes when renters drop keys late.",
     withoutAi: "Renters arguing over muddy clipboard sketches ('Wait, that scratch was already there last Friday').",
@@ -2643,12 +2626,14 @@ export const useCases: UseCase[] = [
     scene: {
       type: "answer",
       detections: [
-        { id: "new-scrape", label: "new scuff · front left lip", confidence: 0.93, box: [0.34, 0.58, 0.22, 0.16] },
+        { id: "scuff", label: "new scuff · front bumper", confidence: 0.94, box: [0.417, 0.736, 0.075, 0.041] },
+        { id: "wheel", label: "front wheel · ok", confidence: 0.98, box: [0.048, 0.17, 0.317, 0.83] },
+        { id: "fog-lamp", label: "fog lamp · ok", confidence: 0.93, box: [0.53, 0.09, 0.41, 0.458] },
       ],
-      question: "Did any new exterior body or tire damage appear compared to Monday pickup?",
-      answer: "Existing rear-right bumper nick matches Monday checkout baseline (no charge). One net-new 11 cm scrape detected on front-left lower lip; all four tire sidewalls intact.",
+      question: "Is there any new damage since Monday's pickup?",
+      answer: "One new scuff, about 11 cm, on the lower front bumper beside the wheel. The rim, the tyre and the fog lamp look the same as at pickup.",
       certainty: "sure",
-      evidence: [{ time: 18, cameraId: "return-gate" }],
+      evidence: [{ time: 2, cameraId: "return-gate" }],
     },
   },
   {
@@ -2660,7 +2645,8 @@ export const useCases: UseCase[] = [
     industry: "Traffic & Parking",
     device: "Dashcam fleets / taxis + city parking map cloud",
     image: "/demo/car-curb-map.webp",
-    imageAlt: "City commercial street seen from passing car side-front camera marking an empty legal curbside parallel spot between two sedans",
+    imageAlt: "Dashcam view of a tree-lined street with parked cars and a free parking bay on the right",
+    video: r2Video("car-curb-map"),
     aspect: "video",
     problem: "Cruising city blocks for empty curbside parking wastes ~20% of urban commute fuel and adds severe gridlock downtown.",
     withoutAi: "Driving endless circles past yellow 'No Parking' hydrants or driveways that only look open from half a block back.",
@@ -2681,12 +2667,12 @@ export const useCases: UseCase[] = [
     scene: {
       type: "overlay",
       detections: [
-        { id: "open-slot", label: "legal slot · 5.8 m", confidence: 0.94, box: [0.52, 0.44, 0.3, 0.24] },
-        { id: "hydrant-skip", label: "no-park zone · skipped", confidence: 0.91, box: [0.16, 0.48, 0.18, 0.22] },
+        { id: "parking-sign", label: "parking sign", confidence: 0.92, box: [0.585, 0.009, 0.049, 0.08] },
+        { id: "free-bay", label: "free parking bay", confidence: 0.94, box: [0.421, 0.469, 0.386, 0.371] },
       ],
       insights: [
-        { level: "ok", title: "Verified 5.8 m curb opening published", detail: "Blue P-zone active, clear of driveway aprons — TTL 120 s on live map." },
-        { level: "info", title: "Upstream red-curb gap ignored", detail: "Filtered automatically to avoid leading drivers into tow zones." },
+        { level: "ok", title: "Free bay ahead on the right", detail: "About 5.8 m long and marked for parking. The pin stays on the map for 2 minutes." },
+        { level: "info", title: "Two bays already taken", detail: "Skipped automatically. Only the pin is shared, never plates or faces." },
       ],
     },
   },
@@ -2699,7 +2685,8 @@ export const useCases: UseCase[] = [
     industry: "Automotive & Glasses",
     device: "Scenic roof/windshield cam + cabin mic energy sync",
     image: "/demo/car-roadtrip-vlog.webp",
-    imageAlt: "Coastal mountain pass road viewed through car windshield at golden hour sunset overlooking ocean cliffs",
+    imageAlt: "Coastal road winding along cliffs at sunset with the sea opening up on the right",
+    video: r2Video("car-roadtrip-vlog"),
     aspect: "video",
     problem: "Four days of epic mountain-pass driving produce 600 GB of boring highway footage that stays buried on dashcam SD cards forever.",
     withoutAi: "Scrubbing 18 hours of straight asphalt videos just to hunt down three sunset hairpin bends and cabin singalong clips.",
@@ -2720,12 +2707,14 @@ export const useCases: UseCase[] = [
     scene: {
       type: "answer",
       detections: [
-        { id: "vista", label: "coastal pass · golden hour", confidence: 0.96, box: [0.18, 0.18, 0.64, 0.42] },
+        { id: "sea-view", label: "sea view · golden hour", confidence: 0.95, box: [0.52, 0.02, 0.48, 0.55] },
+        { id: "cliff", label: "coastal cliff", confidence: 0.91, box: [0.17, 0.02, 0.49, 0.446] },
+        { id: "bend", label: "coastal bend", confidence: 0.93, box: [0.067, 0.19, 0.241, 0.28] },
       ],
-      question: "Assemble the 60s highlight reel from today's 4-hour coastal drive.",
-      answer: "Selected 7 standout clips (58 s total): 07:12 misty pine ridge (10 s), 11:44 coastal hairpin overlook (14 s), 16:50 cabin chorus moment (12 s), and 17:38 cliffside sunset (22 s).",
+      question: "Make a 60 second film from today's coast drive.",
+      answer: "Done: 58 seconds from 7 moments. It opens on the hillside road, builds through the bends and ends on this stretch, where the sea opens up in golden light.",
       certainty: "sure",
-      evidence: [{ time: 22, cameraId: "scenic-cam" }],
+      evidence: [{ time: 4, cameraId: "scenic-cam" }],
     },
   },
   {
@@ -2737,7 +2726,8 @@ export const useCases: UseCase[] = [
     industry: "Automotive & Glasses",
     device: "Dual-cam vehicle unit + monthly insurer telematics",
     image: "/demo/car-ubi-score.webp",
-    imageAlt: "Multi-lane highway view from dashcam showing generous headway buffer behind lead sedan and smooth lane centering",
+    imageAlt: "Motorway dashcam view of a blue hatchback cutting in from the left ahead of the car",
+    video: r2Video("car-ubi-score"),
     aspect: "video",
     problem: "OBD-II insurance dongles only measure G-forces — unfairly penalizing careful drivers who slam brakes solely because someone else cut across them illegally.",
     withoutAi: "Blind accelerometer penalties punishing safe defensive drivers whenever erratic traffic cuts them off.",
@@ -2758,12 +2748,13 @@ export const useCases: UseCase[] = [
     scene: {
       type: "answer",
       detections: [
-        { id: "buffer", label: "safe gap · 2.6s", confidence: 0.96, box: [0.38, 0.42, 0.22, 0.16] },
+        { id: "lead-suv", label: "lead suv", confidence: 0.98, box: [0.43, 0.027, 0.2, 0.35] },
+        { id: "cut-in-car", label: "car cutting in", confidence: 0.98, box: [0, 0.14, 0.59, 0.64] },
       ],
-      question: "Why did this month qualify for the 34% UBI safe-driver rebate?",
-      answer: "Safety Score: 93/100 across 1,420 km. Maintained >= 2.3 s headway 97% of highway miles, zero mobile distraction alerts, and Tuesday's -0.6g brake event at 08:14 was automatically excused as defensive avoidance after an adjacent truck swerved.",
+      question: "Why did I keep my 34% discount this month?",
+      answer: "You scored 93 out of 100. When a blue hatchback cut in from the left, you braked and made room again, so that braking was not counted against you.",
       certainty: "sure",
-      evidence: [{ time: 14, cameraId: "ubi-ledger" }],
+      evidence: [{ time: 2, cameraId: "ubi-ledger" }],
     },
   },
 ]

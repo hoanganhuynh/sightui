@@ -31,7 +31,7 @@ import {
 } from "lucide-react"
 
 const ANOMALY_TEXT_RE =
-  /(missing|missed|unscanned|low stock|bỏ sót|chưa quét|chưa bỏ|thiếu|uncapped|no cap|defect|lỗi|fault|crack|nứt|dent|móp|scratch|xước|leak|rò|sparks|tia lửa|hot-work|fire|cháy|alert|bare hand|damp|ẩm|ố|peanut|allergen|18g sugar|680mg|cook in 24h|use today|forgotten|OUT )/i
+  /(missing|missed|unscanned|low stock|bỏ sót|chưa quét|chưa bỏ|thiếu|uncapped|no cap|defect|lỗi|fault|crack|nứt|dent|móp|scratch|scuff|pothole|eyes closed|nodding|cutting in|leaning in|touching handle|left-behind|smudged|restricted now|xước|leak|rò|sparks|tia lửa|hot-work|fire|cháy|alert|bare hand|damp|ẩm|ố|peanut|allergen|18g sugar|680mg|cook in 24h|use today|forgotten|OUT )/i
 
 export function isDetectedAnomaly(text: string): boolean {
   return ANOMALY_TEXT_RE.test(text)
@@ -68,7 +68,7 @@ export type DetectedItemKind =
 
 export function resolveDetectedItemKind(text: string): DetectedItemKind {
   const s = text.toLowerCase()
-  if (/(t-shirt|shirt|áo|coat|overshirt|quần|trouser|sneaker|giày|shoe|outfit|trang phục|găng|glove)/.test(s)) {
+  if (/(t-shirt|shirt|áo|coat|overshirt|quần|trouser|sneaker|giày|shoe|outfit|trang phục|găng|glove(?!box))/.test(s)) {
     return "shirt"
   }
   if (/(phone case|clear case|iphone|phone|ốp lưng|điện thoại|charger|sạc|tablet|pos\b|màn hình|screen|cable)/.test(s)) {
@@ -104,7 +104,7 @@ export function resolveDetectedItemKind(text: string): DetectedItemKind {
   if (/(truck|xe tải|trailer|delivery van|cargo van|forklift)/.test(s)) {
     return "truck"
   }
-  if (/(\bcar\b|ô tô|xe hơi|sedan|pickup|bumper|cản sau|vehicle|\bev\b|wheel|tire|lốp|plate|biển số)/.test(s)) {
+  if (/(\bcar\b|ô tô|xe hơi|sedan|suv|headlights|pickup|bumper|cản sau|vehicle|\bev\b|wheel|tire|lốp|plate|biển số)/.test(s)) {
     return "car"
   }
   if (/(robot|amr)/.test(s)) {
@@ -143,7 +143,7 @@ export function resolveDetectedItemKind(text: string): DetectedItemKind {
   if (/(ppe|mũ|hardhat|helmet|slab|sàn|bim|wall|tường|door|cửa|room|phòng|bed|giường|gate|cổng)/.test(s)) {
     return "hardhat"
   }
-  if (/(person|người|face|khuôn mặt|resident|cư dân|worker|công nhân|shopper|khách|cashier|barista|lifter|player|student|học viên|hand|tay|posture|tư thế)/.test(s)) {
+  if (/(person|passenger|passer-by|driver|attendant|baby|eyes|người|face|khuôn mặt|resident|cư dân|worker|công nhân|shopper|khách|cashier|barista|lifter|player|student|học viên|hand|tay|posture|tư thế)/.test(s)) {
     return "user"
   }
   return "scan"

@@ -55,7 +55,7 @@ test.describe("home and docs", () => {
     await expect(page.getByText("Move closer")).toBeVisible()
 
     await page.getByRole("tab", { name: "Supervise · Robot" }).click()
-    await expect(page.getByText("Picker-04")).toBeVisible()
+    await expect(page.getByText("AMR-07 · Zone B")).toBeVisible()
 
     await page.getByRole("tab", { name: "Glance · Car" }).click()
     await expect(page.getByText("Cyclist right")).toBeVisible()

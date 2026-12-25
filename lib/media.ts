@@ -4,10 +4,11 @@ export const MEDIA_BASE_URL = (
 ).replace(/\/+$/, "")
 
 /** Returns Cloudflare R2 MP4 and WebM URLs for an offloaded demo clip slug. */
-export function r2Video(slug: string): { mp4: string; webm: string } {
+export function r2Video(slug: string, version?: number): { mp4: string; webm: string } {
   const clean = slug.replace(/^\/+/, "")
+  const qs = version ? `?v=${version}` : ""
   return {
-    mp4: `${MEDIA_BASE_URL}/demo/${clean}.mp4`,
-    webm: `${MEDIA_BASE_URL}/demo/${clean}.webm`,
+    mp4: `${MEDIA_BASE_URL}/demo/${clean}.mp4${qs}`,
+    webm: `${MEDIA_BASE_URL}/demo/${clean}.webm${qs}`,
   }
 }

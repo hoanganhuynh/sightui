@@ -1,41 +1,52 @@
 import type { DetectionFrame } from "@/registry/sightui/lib/sightui"
 
-// Tracked utility truck, PPE workers & site barrier for public/demo/construction-traffic.{mp4,webm} (12 fps, 10.0s).
+// Tracked BIM Zone B slab, flammable fuel drums, tower crane hook & hot-work welder for R2 demo/construction-traffic.{mp4,webm} (12 fps, 5.0s).
 export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
   {
     "time": 0.0,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.585,
-          0.155,
-          0.253,
-          0.315
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.484,
+          0.192,
+          0.054,
+          0.158
+        ]
+      },
+      {
+        "id": "worker-slab",
+        "label": "worker \u00b7 PPE ok",
         "confidence": 0.94,
         "box": [
-          0.18,
-          0.335,
-          0.055,
-          0.265
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.498,
+          0.572,
+          0.056,
+          0.238
         ]
       }
     ]
@@ -44,36 +55,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 0.083,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.583,
-          0.156,
-          0.254,
-          0.315
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.4842,
+          0.192,
+          0.054,
+          0.158
+        ]
+      },
+      {
+        "id": "worker-slab",
+        "label": "worker \u00b7 PPE ok",
         "confidence": 0.94,
         "box": [
-          0.182,
-          0.334,
-          0.055,
-          0.265
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.4934,
+          0.5726,
+          0.056,
+          0.238
         ]
       }
     ]
@@ -82,36 +104,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 0.167,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.582,
-          0.157,
-          0.254,
-          0.316
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.4844,
+          0.192,
+          0.054,
+          0.158
+        ]
+      },
+      {
+        "id": "worker-slab",
+        "label": "worker \u00b7 PPE ok",
         "confidence": 0.94,
         "box": [
-          0.184,
-          0.334,
-          0.055,
-          0.265
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.4888,
+          0.5732,
+          0.056,
+          0.238
         ]
       }
     ]
@@ -120,36 +153,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 0.25,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.58,
-          0.158,
-          0.255,
-          0.316
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.4845,
+          0.192,
+          0.054,
+          0.158
+        ]
+      },
+      {
+        "id": "worker-slab",
+        "label": "worker \u00b7 PPE ok",
         "confidence": 0.94,
         "box": [
-          0.186,
-          0.333,
-          0.055,
-          0.264
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.4842,
+          0.5738,
+          0.056,
+          0.238
         ]
       }
     ]
@@ -158,36 +202,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 0.333,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.579,
-          0.159,
-          0.256,
-          0.316
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.4847,
+          0.192,
+          0.054,
+          0.158
+        ]
+      },
+      {
+        "id": "worker-slab",
+        "label": "worker \u00b7 PPE ok",
         "confidence": 0.94,
         "box": [
-          0.189,
-          0.332,
-          0.055,
-          0.264
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.4796,
+          0.5744,
+          0.056,
+          0.238
         ]
       }
     ]
@@ -196,36 +251,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 0.417,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.577,
-          0.16,
-          0.256,
-          0.316
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.191,
-          0.332,
-          0.055,
-          0.264
+          0.4849,
+          0.192,
+          0.054,
+          0.158
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "worker-road",
+        "label": "worker \u00b7 PPE ok",
+        "confidence": 0.92,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.6144,
+          0.275,
+          0.048,
+          0.1604
         ]
       }
     ]
@@ -234,36 +300,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 0.5,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.575,
-          0.161,
-          0.257,
-          0.317
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.193,
-          0.331,
-          0.055,
-          0.264
+          0.4851,
+          0.192,
+          0.054,
+          0.158
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "worker-road",
+        "label": "worker \u00b7 PPE ok",
+        "confidence": 0.92,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.6077,
+          0.2771,
+          0.048,
+          0.1598
         ]
       }
     ]
@@ -272,36 +349,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 0.583,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.574,
-          0.161,
-          0.257,
-          0.317
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.195,
-          0.331,
-          0.055,
-          0.264
+          0.4853,
+          0.192,
+          0.054,
+          0.158
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "worker-road",
+        "label": "worker \u00b7 PPE ok",
+        "confidence": 0.92,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.6006,
+          0.2788,
+          0.048,
+          0.1594
         ]
       }
     ]
@@ -310,36 +398,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 0.667,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.572,
-          0.162,
-          0.258,
-          0.317
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.197,
-          0.33,
-          0.055,
-          0.264
+          0.4855,
+          0.192,
+          0.054,
+          0.158
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "worker-road",
+        "label": "worker \u00b7 PPE ok",
+        "confidence": 0.92,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.5934,
+          0.2806,
+          0.048,
+          0.1591
         ]
       }
     ]
@@ -348,36 +447,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 0.75,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.571,
-          0.163,
-          0.259,
-          0.317
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.199,
-          0.329,
-          0.055,
-          0.263
+          0.4856,
+          0.192,
+          0.054,
+          0.158
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "worker-road",
+        "label": "worker \u00b7 PPE ok",
+        "confidence": 0.92,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.5863,
+          0.2824,
+          0.048,
+          0.1587
         ]
       }
     ]
@@ -386,36 +496,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 0.833,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.569,
-          0.164,
-          0.259,
-          0.318
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.201,
-          0.329,
-          0.055,
-          0.263
+          0.4858,
+          0.192,
+          0.054,
+          0.158
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "worker-road",
+        "label": "worker \u00b7 PPE ok",
+        "confidence": 0.92,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.5792,
+          0.2842,
+          0.048,
+          0.1584
         ]
       }
     ]
@@ -424,36 +545,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 0.917,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.567,
-          0.165,
-          0.26,
-          0.318
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.204,
-          0.328,
-          0.055,
-          0.263
+          0.486,
+          0.192,
+          0.054,
+          0.158
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "worker-road",
+        "label": "worker \u00b7 PPE ok",
+        "confidence": 0.92,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.572,
+          0.286,
+          0.048,
+          0.158
         ]
       }
     ]
@@ -462,36 +594,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 1.0,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.566,
-          0.166,
-          0.261,
-          0.318
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.206,
-          0.327,
-          0.055,
-          0.263
+          0.4896,
+          0.1896,
+          0.0544,
+          0.158
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "worker-road",
+        "label": "worker \u00b7 PPE ok",
+        "confidence": 0.92,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.5635,
+          0.2875,
+          0.048,
+          0.1573
         ]
       }
     ]
@@ -500,36 +643,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 1.083,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.564,
-          0.167,
-          0.261,
-          0.318
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.208,
-          0.327,
-          0.055,
-          0.263
+          0.4932,
+          0.1871,
+          0.0547,
+          0.158
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "worker-road",
+        "label": "worker \u00b7 PPE ok",
+        "confidence": 0.92,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.5551,
+          0.289,
+          0.048,
+          0.1565
         ]
       }
     ]
@@ -538,36 +692,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 1.167,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.563,
-          0.168,
-          0.262,
-          0.319
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.21,
-          0.326,
-          0.056,
-          0.262
+          0.4969,
+          0.1846,
+          0.0551,
+          0.158
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "worker-road",
+        "label": "worker \u00b7 PPE ok",
+        "confidence": 0.92,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.5465,
+          0.2905,
+          0.048,
+          0.1557
         ]
       }
     ]
@@ -576,36 +741,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 1.25,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.561,
-          0.169,
-          0.262,
-          0.319
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
         "box": [
           0.212,
-          0.326,
-          0.056,
-          0.262
+          0.595,
+          0.742,
+          0.345
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "drums-1",
+        "label": "fuel drums",
+        "confidence": 0.95,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.362,
+          0.452,
+          0.136,
+          0.134
+        ]
+      },
+      {
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.5005,
+          0.1822,
+          0.0555,
+          0.158
+        ]
+      },
+      {
+        "id": "worker-road",
+        "label": "worker \u00b7 PPE ok",
+        "confidence": 0.92,
+        "box": [
+          0.538,
+          0.292,
+          0.048,
+          0.155
         ]
       }
     ]
@@ -614,35 +790,46 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 1.333,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.56,
-          0.17,
-          0.263,
-          0.319
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.214,
-          0.325,
-          0.056,
-          0.262
+          0.5042,
+          0.1797,
+          0.0558,
+          0.158
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "workers-left",
+        "label": "workers \u00b7 PPE ok",
+        "confidence": 0.93,
         "box": [
-          0.7,
-          0.495,
-          0.052,
+          0.075,
+          0.515,
+          0.095,
           0.195
         ]
       }
@@ -652,36 +839,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 1.417,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.558,
-          0.171,
-          0.264,
-          0.319
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.217,
-          0.324,
-          0.056,
-          0.262
+          0.5078,
+          0.1773,
+          0.0562,
+          0.158
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "workers-left",
+        "label": "workers \u00b7 PPE ok",
+        "confidence": 0.93,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.0678,
+          0.5595,
+          0.0938,
+          0.1955
         ]
       }
     ]
@@ -690,36 +888,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 1.5,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.556,
-          0.172,
-          0.264,
-          0.32
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.219,
-          0.324,
-          0.056,
-          0.262
+          0.5115,
+          0.1748,
+          0.0565,
+          0.158
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "workers-left",
+        "label": "workers \u00b7 PPE ok",
+        "confidence": 0.93,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.0606,
+          0.6035,
+          0.0927,
+          0.196
         ]
       }
     ]
@@ -728,36 +937,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 1.583,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.555,
-          0.173,
-          0.265,
-          0.32
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.221,
-          0.323,
-          0.056,
-          0.261
+          0.5151,
+          0.1724,
+          0.0569,
+          0.158
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "workers-left",
+        "label": "workers \u00b7 PPE ok",
+        "confidence": 0.93,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.0535,
+          0.6475,
+          0.0915,
+          0.1965
         ]
       }
     ]
@@ -766,36 +986,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 1.667,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.553,
-          0.174,
-          0.266,
-          0.32
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.223,
-          0.322,
-          0.056,
-          0.261
+          0.5188,
+          0.1699,
+          0.0573,
+          0.158
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "workers-left",
+        "label": "workers \u00b7 PPE ok",
+        "confidence": 0.93,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.0463,
+          0.692,
+          0.0903,
+          0.197
         ]
       }
     ]
@@ -804,36 +1035,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 1.75,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.552,
-          0.174,
-          0.266,
-          0.32
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.225,
-          0.322,
-          0.056,
-          0.261
+          0.5224,
+          0.1674,
+          0.0576,
+          0.158
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "workers-left",
+        "label": "workers \u00b7 PPE ok",
+        "confidence": 0.93,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.0391,
+          0.736,
+          0.0892,
+          0.1975
         ]
       }
     ]
@@ -842,36 +1084,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 1.833,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.55,
-          0.175,
-          0.267,
-          0.321
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.526,
+          0.165,
+          0.058,
+          0.158
+        ]
+      },
+      {
+        "id": "welder-1",
+        "label": "welder \u00b7 crane zone",
         "confidence": 0.94,
         "box": [
-          0.227,
-          0.321,
-          0.056,
-          0.261
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.504,
+          0.472,
+          0.054,
+          0.235
         ]
       }
     ]
@@ -880,36 +1133,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 1.917,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.548,
-          0.176,
-          0.267,
-          0.321
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.5295,
+          0.16,
+          0.058,
+          0.1572
+        ]
+      },
+      {
+        "id": "welder-1",
+        "label": "welder \u00b7 crane zone",
         "confidence": 0.94,
         "box": [
-          0.229,
-          0.321,
-          0.056,
-          0.261
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.5111,
+          0.4747,
+          0.0577,
+          0.2278
         ]
       }
     ]
@@ -918,36 +1182,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 2.0,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.547,
-          0.177,
-          0.268,
-          0.321
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.533,
+          0.155,
+          0.058,
+          0.1565
+        ]
+      },
+      {
+        "id": "welder-1",
+        "label": "welder \u00b7 crane zone",
         "confidence": 0.94,
         "box": [
-          0.232,
-          0.32,
-          0.056,
-          0.261
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.518,
+          0.4773,
+          0.0613,
+          0.2206
         ]
       }
     ]
@@ -956,36 +1231,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 2.083,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.545,
-          0.178,
-          0.269,
-          0.321
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.5365,
+          0.15,
+          0.058,
+          0.1558
+        ]
+      },
+      {
+        "id": "welder-1",
+        "label": "welder \u00b7 crane zone",
         "confidence": 0.94,
         "box": [
-          0.234,
-          0.319,
-          0.056,
-          0.26
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.525,
+          0.48,
+          0.065,
+          0.2135
         ]
       }
     ]
@@ -994,36 +1280,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 2.167,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.544,
-          0.179,
-          0.269,
-          0.322
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.54,
+          0.145,
+          0.058,
+          0.155
+        ]
+      },
+      {
+        "id": "welder-1",
+        "label": "welder \u00b7 crane zone",
         "confidence": 0.94,
         "box": [
-          0.236,
-          0.319,
-          0.056,
-          0.26
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.5321,
+          0.4827,
+          0.0687,
+          0.2063
         ]
       }
     ]
@@ -1032,36 +1329,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 2.25,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.542,
-          0.18,
-          0.27,
-          0.322
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.5435,
+          0.14,
+          0.058,
+          0.1542
+        ]
+      },
+      {
+        "id": "welder-1",
+        "label": "welder \u00b7 crane zone",
         "confidence": 0.94,
         "box": [
-          0.238,
-          0.318,
-          0.056,
-          0.26
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.539,
+          0.4853,
+          0.0723,
+          0.1991
         ]
       }
     ]
@@ -1070,36 +1378,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 2.333,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.538,
-          0.181,
-          0.272,
-          0.323
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.547,
+          0.135,
+          0.058,
+          0.1535
+        ]
+      },
+      {
+        "id": "welder-1",
+        "label": "welder \u00b7 crane zone",
         "confidence": 0.94,
         "box": [
-          0.242,
-          0.316,
-          0.056,
-          0.259
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.546,
+          0.488,
+          0.076,
+          0.192
         ]
       }
     ]
@@ -1108,36 +1427,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 2.417,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.534,
-          0.182,
-          0.274,
-          0.324
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.5505,
+          0.13,
+          0.058,
+          0.1527
+        ]
+      },
+      {
+        "id": "welder-1",
+        "label": "welder \u00b7 crane zone",
         "confidence": 0.94,
         "box": [
-          0.247,
-          0.313,
-          0.056,
-          0.258
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.5464,
+          0.4892,
+          0.0772,
+          0.1908
         ]
       }
     ]
@@ -1146,36 +1476,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 2.5,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.53,
-          0.183,
-          0.276,
-          0.325
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.554,
+          0.125,
+          0.058,
+          0.152
+        ]
+      },
+      {
+        "id": "welder-1",
+        "label": "welder \u00b7 crane zone",
         "confidence": 0.94,
         "box": [
-          0.251,
-          0.311,
-          0.055,
-          0.258
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.5468,
+          0.4904,
+          0.0784,
+          0.1896
         ]
       }
     ]
@@ -1184,36 +1525,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 2.583,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.526,
-          0.185,
-          0.278,
-          0.325
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.5541,
+          0.1249,
+          0.058,
+          0.152
+        ]
+      },
+      {
+        "id": "welder-1",
+        "label": "welder \u00b7 crane zone",
         "confidence": 0.94,
         "box": [
-          0.256,
-          0.308,
-          0.055,
-          0.257
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.5472,
+          0.4916,
+          0.0796,
+          0.1884
         ]
       }
     ]
@@ -1222,36 +1574,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 2.667,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.522,
-          0.186,
-          0.28,
-          0.326
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.5543,
+          0.1248,
+          0.058,
+          0.152
+        ]
+      },
+      {
+        "id": "welder-1",
+        "label": "welder \u00b7 crane zone",
         "confidence": 0.94,
         "box": [
-          0.26,
-          0.306,
-          0.055,
-          0.256
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.5476,
+          0.4928,
+          0.0808,
+          0.1872
         ]
       }
     ]
@@ -1260,36 +1623,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 2.75,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.519,
-          0.187,
-          0.281,
-          0.327
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.5544,
+          0.1247,
+          0.058,
+          0.152
+        ]
+      },
+      {
+        "id": "welder-1",
+        "label": "welder \u00b7 crane zone",
         "confidence": 0.94,
         "box": [
-          0.265,
-          0.303,
-          0.055,
-          0.255
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.548,
+          0.494,
+          0.082,
+          0.186
         ]
       }
     ]
@@ -1298,36 +1672,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 2.833,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.515,
-          0.188,
-          0.283,
-          0.328
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.5546,
+          0.1246,
+          0.058,
+          0.152
+        ]
+      },
+      {
+        "id": "welder-1",
+        "label": "welder \u00b7 crane zone",
         "confidence": 0.94,
         "box": [
-          0.269,
-          0.301,
-          0.055,
-          0.254
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.5482,
+          0.4946,
+          0.0832,
+          0.1865
         ]
       }
     ]
@@ -1336,36 +1721,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 2.917,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.511,
-          0.189,
-          0.285,
-          0.329
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.5547,
+          0.1245,
+          0.058,
+          0.152
+        ]
+      },
+      {
+        "id": "welder-1",
+        "label": "welder \u00b7 crane zone",
         "confidence": 0.94,
         "box": [
-          0.274,
-          0.299,
-          0.054,
-          0.253
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.5483,
+          0.4952,
+          0.0845,
+          0.1869
         ]
       }
     ]
@@ -1374,36 +1770,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 3.0,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.507,
-          0.191,
-          0.287,
-          0.33
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.5548,
+          0.1244,
+          0.058,
+          0.152
+        ]
+      },
+      {
+        "id": "welder-1",
+        "label": "welder \u00b7 crane zone",
         "confidence": 0.94,
         "box": [
-          0.278,
-          0.296,
-          0.054,
-          0.253
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.5485,
+          0.4958,
+          0.0857,
+          0.1874
         ]
       }
     ]
@@ -1412,36 +1819,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 3.083,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.503,
-          0.192,
-          0.289,
-          0.33
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.555,
+          0.1243,
+          0.058,
+          0.152
+        ]
+      },
+      {
+        "id": "welder-1",
+        "label": "welder \u00b7 crane zone",
         "confidence": 0.94,
         "box": [
-          0.283,
-          0.294,
-          0.054,
-          0.252
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.5486,
+          0.4965,
+          0.0869,
+          0.1878
         ]
       }
     ]
@@ -1450,36 +1868,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 3.167,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.499,
-          0.193,
-          0.291,
-          0.331
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.5551,
+          0.1242,
+          0.058,
+          0.152
+        ]
+      },
+      {
+        "id": "welder-1",
+        "label": "welder \u00b7 crane zone",
         "confidence": 0.94,
         "box": [
-          0.287,
-          0.291,
-          0.054,
-          0.251
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.5488,
+          0.4971,
+          0.0882,
+          0.1883
         ]
       }
     ]
@@ -1488,36 +1917,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 3.25,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.495,
-          0.194,
-          0.293,
-          0.332
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.5552,
+          0.1241,
+          0.058,
+          0.152
+        ]
+      },
+      {
+        "id": "welder-1",
+        "label": "welder \u00b7 crane zone",
         "confidence": 0.94,
         "box": [
-          0.292,
-          0.289,
-          0.054,
-          0.25
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.5489,
+          0.4977,
+          0.0894,
+          0.1888
         ]
       }
     ]
@@ -1526,36 +1966,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 3.333,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.491,
-          0.195,
-          0.295,
-          0.333
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.5554,
+          0.124,
+          0.058,
+          0.152
+        ]
+      },
+      {
+        "id": "welder-1",
+        "label": "welder \u00b7 crane zone",
         "confidence": 0.94,
         "box": [
-          0.296,
-          0.286,
-          0.053,
-          0.249
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.5491,
+          0.4983,
+          0.0906,
+          0.1892
         ]
       }
     ]
@@ -1564,36 +2015,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 3.417,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.487,
-          0.196,
-          0.297,
-          0.334
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.5555,
+          0.1239,
+          0.058,
+          0.152
+        ]
+      },
+      {
+        "id": "welder-1",
+        "label": "welder \u00b7 crane zone",
         "confidence": 0.94,
         "box": [
-          0.301,
-          0.284,
-          0.053,
-          0.248
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.5492,
+          0.4989,
+          0.0919,
+          0.1897
         ]
       }
     ]
@@ -1602,36 +2064,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 3.5,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.484,
-          0.198,
-          0.298,
-          0.335
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.5557,
+          0.1238,
+          0.058,
+          0.152
+        ]
+      },
+      {
+        "id": "welder-1",
+        "label": "welder \u00b7 crane zone",
         "confidence": 0.94,
         "box": [
-          0.305,
-          0.281,
-          0.053,
-          0.247
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.5494,
+          0.4995,
+          0.0931,
+          0.1902
         ]
       }
     ]
@@ -1640,36 +2113,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 3.583,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.48,
-          0.199,
-          0.3,
-          0.335
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.5558,
+          0.1237,
+          0.058,
+          0.152
+        ]
+      },
+      {
+        "id": "welder-1",
+        "label": "welder \u00b7 crane zone",
         "confidence": 0.94,
         "box": [
-          0.309,
-          0.279,
-          0.053,
-          0.247
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.5495,
+          0.5002,
+          0.0943,
+          0.1906
         ]
       }
     ]
@@ -1678,36 +2162,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 3.667,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.476,
-          0.2,
-          0.302,
-          0.336
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
+        "box": [
+          0.5559,
+          0.1236,
+          0.058,
+          0.152
+        ]
+      },
+      {
+        "id": "welder-1",
+        "label": "welder \u00b7 crane zone",
         "confidence": 0.94,
         "box": [
-          0.314,
-          0.277,
-          0.053,
-          0.246
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.5497,
+          0.5008,
+          0.0955,
+          0.1911
         ]
       }
     ]
@@ -1716,36 +2211,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 3.75,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.472,
-          0.201,
-          0.304,
-          0.337
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.318,
-          0.274,
-          0.052,
-          0.245
+          0.5561,
+          0.1234,
+          0.058,
+          0.152
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "welder-1",
+        "label": "hot-work \u00b7 sparks",
+        "confidence": 0.97,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.5498,
+          0.5014,
+          0.0968,
+          0.1915
         ]
       }
     ]
@@ -1754,36 +2260,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 3.833,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.468,
-          0.202,
-          0.306,
-          0.338
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.323,
-          0.272,
-          0.052,
-          0.244
+          0.5562,
+          0.1233,
+          0.058,
+          0.152
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "welder-1",
+        "label": "hot-work \u00b7 sparks",
+        "confidence": 0.97,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.55,
+          0.502,
+          0.098,
+          0.192
         ]
       }
     ]
@@ -1792,36 +2309,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 3.917,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.464,
-          0.203,
-          0.308,
-          0.339
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.327,
-          0.269,
-          0.052,
-          0.243
+          0.5563,
+          0.1232,
+          0.058,
+          0.152
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "welder-1",
+        "label": "hot-work \u00b7 sparks",
+        "confidence": 0.97,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.55,
+          0.502,
+          0.0991,
+          0.1923
         ]
       }
     ]
@@ -1830,36 +2358,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 4.0,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.46,
-          0.204,
-          0.31,
-          0.339
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.332,
-          0.267,
-          0.052,
-          0.242
+          0.5565,
+          0.1231,
+          0.058,
+          0.152
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "welder-1",
+        "label": "hot-work \u00b7 sparks",
+        "confidence": 0.97,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.55,
+          0.502,
+          0.1002,
+          0.1926
         ]
       }
     ]
@@ -1868,36 +2407,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 4.083,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.456,
-          0.206,
-          0.312,
-          0.34
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.336,
-          0.264,
-          0.052,
-          0.242
+          0.5566,
+          0.123,
+          0.058,
+          0.152
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "welder-1",
+        "label": "hot-work \u00b7 sparks",
+        "confidence": 0.97,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.55,
+          0.502,
+          0.1012,
+          0.1929
         ]
       }
     ]
@@ -1906,36 +2456,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 4.167,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
+          0.362,
           0.452,
-          0.207,
-          0.314,
-          0.341
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.341,
-          0.262,
-          0.051,
-          0.241
+          0.5568,
+          0.1229,
+          0.058,
+          0.152
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "welder-1",
+        "label": "hot-work \u00b7 sparks",
+        "confidence": 0.97,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.55,
+          0.502,
+          0.1023,
+          0.1932
         ]
       }
     ]
@@ -1944,36 +2505,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 4.25,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.448,
-          0.208,
-          0.316,
-          0.342
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.345,
-          0.26,
-          0.051,
-          0.24
+          0.5569,
+          0.1228,
+          0.058,
+          0.152
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "welder-1",
+        "label": "hot-work \u00b7 sparks",
+        "confidence": 0.97,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.55,
+          0.502,
+          0.1034,
+          0.1935
         ]
       }
     ]
@@ -1982,36 +2554,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 4.333,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.445,
-          0.209,
-          0.317,
-          0.343
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.35,
-          0.257,
-          0.051,
-          0.239
+          0.557,
+          0.1227,
+          0.058,
+          0.152
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "welder-1",
+        "label": "hot-work \u00b7 sparks",
+        "confidence": 0.97,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.55,
+          0.502,
+          0.1045,
+          0.1938
         ]
       }
     ]
@@ -2020,36 +2603,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 4.417,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.441,
-          0.21,
-          0.319,
-          0.344
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.354,
-          0.255,
-          0.051,
-          0.238
+          0.5572,
+          0.1226,
+          0.058,
+          0.152
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "welder-1",
+        "label": "hot-work \u00b7 sparks",
+        "confidence": 0.97,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.55,
+          0.502,
+          0.1055,
+          0.1942
         ]
       }
     ]
@@ -2058,36 +2652,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 4.5,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.437,
-          0.211,
-          0.321,
-          0.344
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.359,
-          0.252,
-          0.051,
-          0.237
+          0.5573,
+          0.1225,
+          0.058,
+          0.152
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "welder-1",
+        "label": "hot-work \u00b7 sparks",
+        "confidence": 0.97,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.55,
+          0.502,
+          0.1066,
+          0.1945
         ]
       }
     ]
@@ -2096,36 +2701,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 4.583,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
         "box": [
-          0.433,
-          0.213,
-          0.323,
+          0.212,
+          0.595,
+          0.742,
           0.345
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "drums-1",
+        "label": "fuel drums",
+        "confidence": 0.95,
         "box": [
-          0.363,
-          0.25,
-          0.05,
-          0.237
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.5574,
+          0.1224,
+          0.058,
+          0.152
+        ]
+      },
+      {
+        "id": "welder-1",
+        "label": "hot-work \u00b7 sparks",
+        "confidence": 0.97,
+        "box": [
+          0.55,
+          0.502,
+          0.1077,
+          0.1948
         ]
       }
     ]
@@ -2134,36 +2750,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 4.667,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.429,
-          0.214,
-          0.325,
-          0.346
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.368,
-          0.247,
-          0.05,
-          0.236
+          0.5576,
+          0.1223,
+          0.058,
+          0.152
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "welder-1",
+        "label": "hot-work \u00b7 sparks",
+        "confidence": 0.97,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.55,
+          0.502,
+          0.1088,
+          0.1951
         ]
       }
     ]
@@ -2172,36 +2799,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 4.75,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.425,
-          0.215,
-          0.327,
-          0.347
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.372,
-          0.245,
-          0.05,
-          0.235
+          0.5577,
+          0.1222,
+          0.058,
+          0.152
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "welder-1",
+        "label": "hot-work \u00b7 sparks",
+        "confidence": 0.97,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.55,
+          0.502,
+          0.1098,
+          0.1954
         ]
       }
     ]
@@ -2210,36 +2848,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 4.833,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
+        "box": [
+          0.212,
+          0.595,
+          0.742,
+          0.345
+        ]
+      },
+      {
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.419,
-          0.217,
-          0.329,
-          0.349
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.377,
-          0.244,
-          0.05,
-          0.232
+          0.5579,
+          0.1221,
+          0.058,
+          0.152
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
+        "id": "welder-1",
+        "label": "hot-work \u00b7 sparks",
+        "confidence": 0.97,
         "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
+          0.55,
+          0.502,
+          0.1109,
+          0.1957
         ]
       }
     ]
@@ -2248,2783 +2897,47 @@ export const CONSTRUCTION_FRAMES: DetectionFrame[] = [
     "time": 4.917,
     "detections": [
       {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
+        "id": "slab-b",
+        "label": "Zone B slab \u00b7 L5 BIM",
+        "confidence": 0.96,
         "box": [
-          0.413,
-          0.219,
-          0.331,
-          0.352
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.382,
-          0.242,
-          0.049,
-          0.229
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      }
-    ]
-  },
-  {
-    "time": 5.0,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.407,
-          0.221,
-          0.333,
-          0.354
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.386,
-          0.241,
-          0.049,
-          0.226
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      }
-    ]
-  },
-  {
-    "time": 5.083,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.401,
-          0.223,
-          0.335,
-          0.357
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.391,
-          0.24,
-          0.049,
-          0.223
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      }
-    ]
-  },
-  {
-    "time": 5.167,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.394,
-          0.225,
-          0.337,
-          0.359
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.396,
-          0.238,
-          0.049,
-          0.22
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      }
-    ]
-  },
-  {
-    "time": 5.25,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.388,
-          0.227,
-          0.339,
-          0.362
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.401,
-          0.237,
-          0.048,
-          0.217
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      }
-    ]
-  },
-  {
-    "time": 5.333,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.382,
-          0.229,
-          0.341,
-          0.364
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.405,
-          0.236,
-          0.048,
-          0.214
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      }
-    ]
-  },
-  {
-    "time": 5.417,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.376,
-          0.231,
-          0.343,
-          0.366
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.41,
-          0.234,
-          0.048,
-          0.211
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      }
-    ]
-  },
-  {
-    "time": 5.5,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.37,
-          0.233,
-          0.345,
-          0.369
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.415,
-          0.233,
-          0.048,
-          0.208
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      }
-    ]
-  },
-  {
-    "time": 5.583,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.364,
-          0.235,
-          0.347,
-          0.371
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.42,
-          0.232,
-          0.047,
-          0.205
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      }
-    ]
-  },
-  {
-    "time": 5.667,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.358,
-          0.237,
-          0.349,
-          0.374
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.424,
-          0.23,
-          0.047,
-          0.202
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      }
-    ]
-  },
-  {
-    "time": 5.75,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.352,
-          0.239,
-          0.351,
-          0.376
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.429,
-          0.229,
-          0.047,
-          0.199
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      }
-    ]
-  },
-  {
-    "time": 5.833,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.346,
-          0.241,
-          0.353,
-          0.379
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.434,
-          0.228,
-          0.047,
-          0.196
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      }
-    ]
-  },
-  {
-    "time": 5.917,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.34,
-          0.243,
-          0.355,
-          0.381
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.439,
-          0.226,
-          0.046,
-          0.193
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      }
-    ]
-  },
-  {
-    "time": 6.0,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.334,
-          0.245,
-          0.358,
-          0.383
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.444,
-          0.225,
-          0.046,
-          0.19
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      }
-    ]
-  },
-  {
-    "time": 6.083,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.327,
-          0.247,
-          0.36,
-          0.386
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.448,
-          0.224,
-          0.046,
-          0.187
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      }
-    ]
-  },
-  {
-    "time": 6.167,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.321,
-          0.249,
-          0.362,
-          0.388
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.453,
-          0.222,
-          0.045,
-          0.184
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      }
-    ]
-  },
-  {
-    "time": 6.25,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.315,
-          0.251,
-          0.364,
-          0.391
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.458,
-          0.221,
-          0.045,
-          0.181
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      }
-    ]
-  },
-  {
-    "time": 6.333,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.309,
-          0.253,
-          0.366,
-          0.393
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.463,
-          0.22,
-          0.045,
-          0.178
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      }
-    ]
-  },
-  {
-    "time": 6.417,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.303,
-          0.255,
-          0.368,
-          0.396
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.467,
-          0.218,
-          0.045,
-          0.175
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      }
-    ]
-  },
-  {
-    "time": 6.5,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.297,
-          0.257,
-          0.37,
-          0.398
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.472,
-          0.217,
-          0.044,
-          0.172
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      }
-    ]
-  },
-  {
-    "time": 6.583,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.291,
-          0.259,
-          0.372,
-          0.401
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.477,
-          0.216,
-          0.044,
-          0.169
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      }
-    ]
-  },
-  {
-    "time": 6.667,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.285,
-          0.261,
-          0.374,
-          0.403
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.482,
-          0.214,
-          0.044,
-          0.166
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      }
-    ]
-  },
-  {
-    "time": 6.75,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.279,
-          0.263,
-          0.376,
-          0.405
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.486,
-          0.213,
-          0.044,
-          0.163
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      }
-    ]
-  },
-  {
-    "time": 6.833,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.273,
-          0.265,
-          0.378,
-          0.408
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.491,
           0.212,
-          0.043,
-          0.16
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
+          0.595,
           0.742,
-          0.255,
-          0.06,
-          0.215
+          0.345
         ]
-      }
-    ]
-  },
-  {
-    "time": 6.917,
-    "detections": [
+      },
       {
-        "id": "truck-1",
-        "label": "utility truck",
+        "id": "drums-1",
+        "label": "fuel drums",
         "confidence": 0.95,
         "box": [
-          0.266,
-          0.267,
-          0.38,
-          0.41
+          0.362,
+          0.452,
+          0.136,
+          0.134
         ]
       },
       {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
+        "id": "crane-1",
+        "label": "crane hook",
+        "confidence": 0.93,
         "box": [
-          0.496,
-          0.21,
-          0.043,
-          0.157
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.746,
-          0.254,
-          0.06,
-          0.215
-        ]
-      }
-    ]
-  },
-  {
-    "time": 7.0,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.26,
-          0.269,
-          0.382,
-          0.413
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.501,
-          0.209,
-          0.043,
-          0.154
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.751,
-          0.254,
-          0.06,
-          0.214
-        ]
-      }
-    ]
-  },
-  {
-    "time": 7.083,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.254,
-          0.271,
-          0.384,
-          0.415
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.505,
-          0.208,
-          0.043,
-          0.151
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.756,
-          0.254,
-          0.06,
-          0.214
-        ]
-      }
-    ]
-  },
-  {
-    "time": 7.167,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.248,
-          0.273,
-          0.386,
-          0.418
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.51,
-          0.206,
-          0.042,
-          0.148
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.76,
-          0.253,
-          0.061,
-          0.214
-        ]
-      }
-    ]
-  },
-  {
-    "time": 7.25,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.242,
-          0.275,
-          0.388,
-          0.42
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.515,
-          0.205,
-          0.042,
-          0.145
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.765,
-          0.253,
-          0.061,
-          0.213
-        ]
-      }
-    ]
-  },
-  {
-    "time": 7.333,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.241,
-          0.275,
-          0.388,
-          0.419
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.521,
-          0.204,
-          0.042,
-          0.147
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.769,
-          0.253,
-          0.061,
-          0.213
-        ]
-      }
-    ]
-  },
-  {
-    "time": 7.417,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.24,
-          0.275,
-          0.388,
-          0.419
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.527,
-          0.203,
-          0.042,
-          0.148
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.774,
-          0.252,
-          0.061,
-          0.213
-        ]
-      }
-    ]
-  },
-  {
-    "time": 7.5,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.239,
-          0.276,
-          0.388,
-          0.418
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.534,
-          0.202,
-          0.042,
-          0.15
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.778,
-          0.252,
-          0.061,
-          0.213
-        ]
-      }
-    ]
-  },
-  {
-    "time": 7.583,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.238,
-          0.276,
-          0.388,
-          0.417
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.54,
-          0.202,
-          0.042,
+          0.558,
+          0.122,
+          0.058,
           0.152
         ]
       },
       {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.783,
-          0.252,
-          0.061,
-          0.212
-        ]
-      }
-    ]
-  },
-  {
-    "time": 7.667,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.237,
-          0.276,
-          0.388,
-          0.416
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.546,
-          0.201,
-          0.042,
-          0.153
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.788,
-          0.251,
-          0.061,
-          0.212
-        ]
-      }
-    ]
-  },
-  {
-    "time": 7.75,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.236,
-          0.276,
-          0.388,
-          0.416
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.552,
-          0.2,
-          0.042,
-          0.155
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.792,
-          0.251,
-          0.062,
-          0.212
-        ]
-      }
-    ]
-  },
-  {
-    "time": 7.833,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.235,
-          0.277,
-          0.388,
-          0.415
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.559,
-          0.199,
-          0.042,
-          0.157
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.797,
-          0.25,
-          0.062,
-          0.211
-        ]
-      }
-    ]
-  },
-  {
-    "time": 7.917,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.234,
-          0.277,
-          0.387,
-          0.414
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.565,
-          0.198,
-          0.041,
-          0.158
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.801,
-          0.25,
-          0.062,
-          0.211
-        ]
-      }
-    ]
-  },
-  {
-    "time": 8.0,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.233,
-          0.277,
-          0.387,
-          0.413
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.571,
-          0.197,
-          0.041,
-          0.16
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.806,
-          0.25,
-          0.062,
-          0.211
-        ]
-      }
-    ]
-  },
-  {
-    "time": 8.083,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.232,
-          0.277,
-          0.387,
-          0.413
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.577,
-          0.197,
-          0.041,
-          0.162
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.81,
-          0.249,
-          0.062,
-          0.211
-        ]
-      }
-    ]
-  },
-  {
-    "time": 8.167,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.231,
-          0.278,
-          0.387,
-          0.412
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.584,
-          0.196,
-          0.041,
-          0.163
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.815,
-          0.249,
-          0.062,
-          0.21
-        ]
-      }
-    ]
-  },
-  {
-    "time": 8.25,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.23,
-          0.278,
-          0.387,
-          0.411
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.59,
-          0.195,
-          0.041,
-          0.165
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.82,
-          0.249,
-          0.062,
-          0.21
-        ]
-      }
-    ]
-  },
-  {
-    "time": 8.333,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.229,
-          0.278,
-          0.387,
-          0.41
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.596,
-          0.194,
-          0.041,
-          0.167
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.824,
-          0.248,
-          0.063,
-          0.21
-        ]
-      }
-    ]
-  },
-  {
-    "time": 8.417,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.228,
-          0.278,
-          0.387,
-          0.41
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.602,
-          0.193,
-          0.041,
-          0.168
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.829,
-          0.248,
-          0.063,
-          0.21
-        ]
-      }
-    ]
-  },
-  {
-    "time": 8.5,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.227,
-          0.278,
-          0.387,
-          0.409
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.609,
-          0.193,
-          0.041,
-          0.17
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.833,
-          0.248,
-          0.063,
-          0.209
-        ]
-      }
-    ]
-  },
-  {
-    "time": 8.583,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.226,
-          0.279,
-          0.387,
-          0.408
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.615,
-          0.192,
-          0.041,
-          0.172
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.838,
-          0.247,
-          0.063,
-          0.209
-        ]
-      }
-    ]
-  },
-  {
-    "time": 8.667,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.225,
-          0.279,
-          0.387,
-          0.408
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.621,
-          0.191,
-          0.041,
-          0.173
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.843,
-          0.247,
-          0.063,
-          0.209
-        ]
-      }
-    ]
-  },
-  {
-    "time": 8.75,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.224,
-          0.279,
-          0.387,
-          0.407
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.627,
-          0.19,
-          0.041,
-          0.175
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.847,
-          0.246,
-          0.063,
-          0.208
-        ]
-      }
-    ]
-  },
-  {
-    "time": 8.833,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.223,
-          0.279,
-          0.387,
-          0.406
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.633,
-          0.189,
-          0.041,
-          0.177
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.852,
-          0.246,
-          0.063,
-          0.208
-        ]
-      }
-    ]
-  },
-  {
-    "time": 8.917,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.222,
-          0.28,
-          0.387,
-          0.405
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.64,
-          0.188,
-          0.041,
-          0.178
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.856,
-          0.246,
-          0.064,
-          0.208
-        ]
-      }
-    ]
-  },
-  {
-    "time": 9.0,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.221,
-          0.28,
-          0.387,
-          0.405
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.646,
-          0.188,
-          0.041,
-          0.18
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.861,
-          0.245,
-          0.064,
-          0.208
-        ]
-      }
-    ]
-  },
-  {
-    "time": 9.083,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.22,
-          0.28,
-          0.387,
-          0.404
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.652,
-          0.187,
-          0.041,
-          0.182
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.865,
-          0.245,
-          0.064,
-          0.207
-        ]
-      }
-    ]
-  },
-  {
-    "time": 9.167,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.219,
-          0.28,
-          0.386,
-          0.403
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.658,
-          0.186,
-          0.04,
-          0.183
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.87,
-          0.245,
-          0.064,
-          0.207
-        ]
-      }
-    ]
-  },
-  {
-    "time": 9.25,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.218,
-          0.281,
-          0.386,
-          0.402
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.665,
-          0.185,
-          0.04,
-          0.185
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.875,
-          0.244,
-          0.064,
-          0.207
-        ]
-      }
-    ]
-  },
-  {
-    "time": 9.333,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.217,
-          0.281,
-          0.386,
-          0.402
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.671,
-          0.184,
-          0.04,
-          0.187
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.879,
-          0.244,
-          0.064,
-          0.206
-        ]
-      }
-    ]
-  },
-  {
-    "time": 9.417,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.216,
-          0.281,
-          0.386,
-          0.401
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.677,
-          0.183,
-          0.04,
-          0.188
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.884,
-          0.243,
-          0.064,
-          0.206
-        ]
-      }
-    ]
-  },
-  {
-    "time": 9.5,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.215,
-          0.281,
-          0.386,
-          0.4
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.683,
-          0.182,
-          0.04,
-          0.19
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.888,
-          0.243,
-          0.065,
-          0.206
-        ]
-      }
-    ]
-  },
-  {
-    "time": 9.583,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.214,
-          0.282,
-          0.386,
-          0.399
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.69,
-          0.182,
-          0.04,
-          0.192
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.893,
-          0.243,
-          0.065,
-          0.206
-        ]
-      }
-    ]
-  },
-  {
-    "time": 9.667,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.213,
-          0.282,
-          0.386,
-          0.399
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.696,
-          0.181,
-          0.04,
-          0.193
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.897,
-          0.242,
-          0.065,
-          0.205
-        ]
-      }
-    ]
-  },
-  {
-    "time": 9.75,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.212,
-          0.282,
-          0.386,
-          0.398
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.702,
-          0.18,
-          0.04,
-          0.195
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.902,
-          0.242,
-          0.065,
-          0.205
-        ]
-      }
-    ]
-  },
-  {
-    "time": 9.833,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.212,
-          0.282,
-          0.386,
-          0.398
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.706,
-          0.18,
-          0.04,
-          0.195
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.906,
-          0.242,
-          0.065,
-          0.205
-        ]
-      }
-    ]
-  },
-  {
-    "time": 9.917,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.212,
-          0.282,
-          0.386,
-          0.398
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.711,
-          0.18,
-          0.04,
-          0.195
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.911,
-          0.242,
-          0.065,
-          0.205
-        ]
-      }
-    ]
-  },
-  {
-    "time": 10.0,
-    "detections": [
-      {
-        "id": "truck-1",
-        "label": "utility truck",
-        "confidence": 0.95,
-        "box": [
-          0.212,
-          0.282,
-          0.386,
-          0.398
-        ]
-      },
-      {
-        "id": "worker-1",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.94,
-        "box": [
-          0.715,
-          0.18,
-          0.04,
-          0.195
-        ]
-      },
-      {
-        "id": "gate-1",
-        "label": "site gate",
-        "confidence": 0.91,
-        "box": [
-          0.7,
-          0.495,
-          0.052,
-          0.195
-        ]
-      },
-      {
-        "id": "worker-2",
-        "label": "worker \u00b7 PPE",
-        "confidence": 0.92,
-        "box": [
-          0.915,
-          0.242,
-          0.065,
-          0.205
+        "id": "welder-1",
+        "label": "hot-work \u00b7 sparks",
+        "confidence": 0.97,
+        "box": [
+          0.55,
+          0.502,
+          0.112,
+          0.196
         ]
       }
     ]

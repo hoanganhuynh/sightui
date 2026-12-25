@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
 
 test.describe("planned use case blueprint directory", () => {
-  test("displays all 54 planned blueprints alongside 10 live cards and filters cleanly", async ({
+  test("displays all 32 planned blueprints alongside 32 live cards and filters cleanly", async ({
     page,
   }) => {
     const errors: string[] = []
@@ -11,22 +11,22 @@ test.describe("planned use case blueprint directory", () => {
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.goto("/use-cases")
 
-    await expect(page.locator("[data-use-case]")).toHaveCount(10)
-    await expect(page.locator("[data-planned-use-case]")).toHaveCount(54)
+    await expect(page.locator("[data-use-case]")).toHaveCount(32)
+    await expect(page.locator("[data-planned-use-case]")).toHaveCount(32)
 
     await page.getByRole("button", { name: /Fleet & Wearables/ }).click()
-    await expect(page.locator("[data-planned-use-case]")).toHaveCount(22)
+    await expect(page.locator("[data-planned-use-case]")).toHaveCount(20)
     await expect(page.locator('[data-planned-use-case="predictive-cutin-blindspot"]')).toBeVisible()
     await expect(page.locator('[data-planned-use-case="ubi-driving-behavior-score"]')).toBeVisible()
 
     await page.getByRole("button", { name: /Handheld & AR/ }).click()
-    await expect(page.locator("[data-planned-use-case]")).toHaveCount(25)
-    await expect(page.locator('[data-planned-use-case="fridge-recipe-waste"]')).toBeVisible()
+    await expect(page.locator("[data-planned-use-case]")).toHaveCount(12)
+    await expect(page.locator('[data-planned-use-case="meal-3d-calorie-scan"]')).toBeVisible()
     await expect(page.locator('[data-planned-use-case="lego-boardgame-ar"]')).toBeVisible()
 
     // Planned cards link directly to interactive SightUI component docs
     const link = page
-      .locator('[data-planned-use-case="fridge-recipe-waste"]')
+      .locator('[data-planned-use-case="meal-3d-calorie-scan"]')
       .getByRole("link", { name: "Detection Overlay" })
     await expect(link).toHaveAttribute("href", "/components/detection-overlay")
 
@@ -42,15 +42,15 @@ test.describe("planned use case blueprint directory", () => {
 
     // Verify full bilingual planned catalog in Vietnamese
     await page.goto("/use-cases?lang=vi")
-    await expect(page.locator("[data-use-case]")).toHaveCount(10)
-    await expect(page.locator("[data-planned-use-case]")).toHaveCount(54)
+    await expect(page.locator("[data-use-case]")).toHaveCount(32)
+    await expect(page.locator("[data-planned-use-case]")).toHaveCount(32)
 
     await page.getByRole("button", { name: /Xe cộ & Thiết bị đeo/ }).click()
-    await expect(page.locator("[data-planned-use-case]")).toHaveCount(22)
+    await expect(page.locator("[data-planned-use-case]")).toHaveCount(20)
     await expect(page.locator('[data-planned-use-case="sentry-smart-guard"]')).toBeVisible()
 
     await page.getByRole("button", { name: /Cầm tay & AR/ }).click()
-    await expect(page.locator("[data-planned-use-case]")).toHaveCount(25)
+    await expect(page.locator("[data-planned-use-case]")).toHaveCount(12)
     await expect(page.locator('[data-planned-use-case="meal-3d-calorie-scan"]')).toBeVisible()
 
     await page
@@ -104,16 +104,56 @@ test.describe("planned use case blueprint directory", () => {
     expect(overflow).toBe(false)
   })
 
-  test("streams cam-gate, cam-nursing, construction, and fnb real-time videos with 12 FPS tracking", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 1280, height: 800 })
+  test("streams fixed CCTV R2 case videos with 12 FPS tracking", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
 
     for (const [slug, minBoxes] of [
       ["natural-language-security", 2],
       ["senior-care-virtual-nurse", 1],
       ["construction-safety-progress", 3],
+      ["retail-store-operations", 5],
       ["fnb-loss-control", 4],
+      ["factory-quality-control", 2],
+      ["ev-parking-fire-watch", 3],
+      ["ecommerce-packing-check", 3],
+      ["kitchen-hygiene-waste", 4],
+      ["pet-health-watch", 3],
+      ["vocational-training-coach", 2],
+      ["sports-ai-referee", 4],
+    ] as const) {
+      await page.goto(`/use-cases/${slug}`)
+      await expect(page.locator("video")).toBeVisible()
+      await expect.poll(() => page.locator("g[data-detection]").count()).toBeGreaterThanOrEqual(
+        minBoxes
+      )
+      await expect(page.getByText(/tracked$/i)).toBeVisible()
+      await expect(page.getByRole("button", { name: "Pause" })).toBeVisible()
+    }
+  })
+
+  test("streams phone, robotics, and vehicle R2 case videos with 12 FPS tracking", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+
+    for (const [slug, minBoxes] of [
+      ["appliance-repair-coach", 3],
+      ["physio-rehab-coach", 3],
+      ["orchard-crop-doctor", 1],
+      ["insurance-60s-claim", 2],
+      ["clinic-treatment-tracking", 3],
+      ["hotel-room-inspection", 1],
+      ["fridge-recipe-waste", 1],
+      ["grocery-health-ar", 1],
+      ["resale-pricing-listing", 2],
+      ["luxury-auth-check", 2],
+      ["declutter-space-planner", 1],
+      ["home-gym-coach", 3],
+      ["skin-nail-health-tracker", 3],
+      ["presentation-speech-coach", 4],
+      ["fleet-driver-safety", 1],
+      ["warehouse-robot-supervision", 3],
+      ["drone-solar-inspection", 3],
     ] as const) {
       await page.goto(`/use-cases/${slug}`)
       await expect(page.locator("video")).toBeVisible()

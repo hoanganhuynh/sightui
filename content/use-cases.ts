@@ -8,6 +8,31 @@ import { CAM_GATE_FRAMES } from "@/content/cam-gate-tracks"
 import { CAM_NURSING_FRAMES } from "@/content/cam-nursing-tracks"
 import { CONSTRUCTION_FRAMES } from "@/content/construction-tracks"
 import { FNB_BAR_FRAMES } from "@/content/fnb-tracks"
+import { CAM_RETAIL_FRAMES } from "@/content/cam-retail-tracks"
+import { CAR_DASHCAM_FRAMES } from "@/content/car-dashcam-tracks"
+import { SKIN_NAIL_FRAMES } from "@/content/skin-nail-tracks"
+import { PRESENTATION_COACH_FRAMES } from "@/content/presentation-coach-tracks"
+import { REPAIR_APPLIANCE_FRAMES } from "@/content/repair-appliance-tracks"
+import { PARKING_EV_FRAMES } from "@/content/parking-ev-tracks"
+import { FACTORY_QC_FRAMES } from "@/content/factory-qc-tracks"
+import { PACKING_STATION_FRAMES } from "@/content/packing-station-tracks"
+import { KITCHEN_PREP_FRAMES } from "@/content/kitchen-prep-tracks"
+import { PET_CAT_FRAMES } from "@/content/pet-cat-tracks"
+import { TRAINING_BENCH_FRAMES } from "@/content/training-bench-tracks"
+import { SPORTS_COURT_FRAMES } from "@/content/sports-court-tracks"
+import { PHYSIO_KNEE_FRAMES } from "@/content/physio-knee-tracks"
+import { PLANT_LEAF_FRAMES } from "@/content/plant-leaf-tracks"
+import { INSURANCE_DAMAGE_FRAMES } from "@/content/insurance-damage-tracks"
+import { CLINIC_SKIN_FRAMES } from "@/content/clinic-skin-tracks"
+import { HOTEL_ROOM_FRAMES } from "@/content/hotel-room-tracks"
+import { WAREHOUSE_ROBOT_FRAMES } from "@/content/warehouse-robot-tracks"
+import { DRONE_SOLAR_FRAMES } from "@/content/drone-solar-tracks"
+import { FRIDGE_RECIPE_FRAMES } from "@/content/fridge-recipe-tracks"
+import { GROCERY_HEALTH_FRAMES } from "@/content/grocery-health-tracks"
+import { RESALE_LISTING_FRAMES } from "@/content/resale-listing-tracks"
+import { LUXURY_AUTH_FRAMES } from "@/content/luxury-auth-tracks"
+import { DECLUTTER_SPACE_FRAMES } from "@/content/declutter-space-tracks"
+import { HOME_GYM_FRAMES } from "@/content/home-gym-tracks"
 import { SCENE_DETECTIONS } from "@/content/scene-detections"
 import { r2Video } from "@/lib/media"
 
@@ -289,6 +314,8 @@ export const useCases: UseCase[] = [
     device: "Ceiling cameras over checkout and aisles",
     image: "/demo/cam-retail.webp",
     imageAlt: "Overhead supermarket camera showing shoppers queuing at a checkout lane",
+    video: r2Video("cam-retail"),
+    frames: CAM_RETAIL_FRAMES,
     aspect: "video",
     problem:
       "Managers learn about queues and empty shelves from complaints. They need live counts, dwell areas, and a prompt to act.",
@@ -369,6 +396,8 @@ export const useCases: UseCase[] = [
     device: "Overhead line camera + industrial PC",
     image: "/demo/factory-qc.webp",
     imageAlt: "Overhead conveyor of white bottles with blue caps, one bottle missing its cap",
+    video: r2Video("factory-qc"),
+    frames: FACTORY_QC_FRAMES,
     aspect: "video",
     problem: "Operators can't inspect every unit at line speed. They need the defect highlighted early enough to reject it.",
     withoutAi: "Operator watches identical bottles fly past.",
@@ -407,6 +436,8 @@ export const useCases: UseCase[] = [
     device: "Standard + low-cost thermal cameras in garages and charging bays",
     image: "/demo/parking-ev.webp",
     imageAlt: "Apartment basement parking with electric scooters and a car at charging points",
+    video: r2Video("parking-ev"),
+    frames: PARKING_EV_FRAMES,
     aspect: "video",
     problem:
       "By the time smoke reaches a ceiling detector, a battery fire is already large. Garages need an earlier signal and a pinpoint location.",
@@ -452,6 +483,8 @@ export const useCases: UseCase[] = [
     device: "Camera above each packing station",
     image: "/demo/packing-station.webp",
     imageAlt: "Top-down camera over a packing table with an open box and products",
+    video: r2Video("packing-station"),
+    frames: PACKING_STATION_FRAMES,
     aspect: "video",
     problem:
       "Wrong sizes and missing gifts cause returns and disputes, and scanning every item slows packers on sale days.",
@@ -493,6 +526,8 @@ export const useCases: UseCase[] = [
     device: "Cameras over prep tables and the tray-return area",
     image: "/demo/kitchen-prep.webp",
     imageAlt: "Overhead camera above a commercial kitchen prep table with cutting boards",
+    video: r2Video("kitchen-prep"),
+    frames: KITCHEN_PREP_FRAMES,
     aspect: "video",
     problem: "Hygiene slips happen in seconds, and kitchens guess portion sizes without knowing what gets thrown away.",
     withoutAi: "Chef finds out about a hygiene slip during an inspection.",
@@ -531,6 +566,8 @@ export const useCases: UseCase[] = [
     device: "Home camera or one camera per pet-hotel room",
     image: "/demo/pet-cat.webp",
     imageAlt: "Home camera view of a cat near a litter box and food bowl",
+    video: r2Video("pet-cat"),
+    frames: PET_CAT_FRAMES,
     aspect: "video",
     problem: "Cats and dogs hide illness. Owners and pet hotels need early signs, not just cute clips.",
     withoutAi: "Owner checks the app at lunch and sees a cat sleeping.",
@@ -570,6 +607,8 @@ export const useCases: UseCase[] = [
     device: "High-angle camera over each practice bench (or a phone on a stand)",
     image: "/demo/training-bench.webp",
     imageAlt: "Top-down camera over a training bench where a student assembles an electronics kit",
+    video: r2Video("training-bench"),
+    frames: TRAINING_BENCH_FRAMES,
     aspect: "video",
     problem: "One instructor can't watch 20–30 students. Mistakes in order or grip go unnoticed until the end.",
     withoutAi: "Instructor walks between benches and catches some mistakes.",
@@ -610,6 +649,8 @@ export const useCases: UseCase[] = [
     device: "2–4 wide cameras on the court + player app",
     image: "/demo/sports-court.webp",
     imageAlt: "Wide camera view of a pickleball court with players mid-rally",
+    video: r2Video("sports-court"),
+    frames: SPORTS_COURT_FRAMES,
     aspect: "video",
     problem: "Community courts argue over line calls, and players spend hours cutting their own videos.",
     withoutAi: "Players argue about the line and record matches on a phone.",
@@ -682,6 +723,8 @@ export const useCases: UseCase[] = [
     device: "Any phone camera + live visual AI",
     image: "/demo/repair-appliance.webp",
     imageAlt: "Phone view inside an opened espresso machine showing a brass solenoid valve",
+    video: r2Video("repair-appliance"),
+    frames: REPAIR_APPLIANCE_FRAMES,
     aspect: "photo",
     problem:
       "Home visits for simple fixes are expensive, and users don't know which part is which. The phone should frame the part, name it, and show the next action.",
@@ -723,6 +766,8 @@ export const useCases: UseCase[] = [
     device: "Phone on a table + pose estimation",
     image: "/demo/physio-knee.webp",
     imageAlt: "Phone camera view of a person doing a seated knee extension exercise at home",
+    video: r2Video("physio-knee"),
+    frames: PHYSIO_KNEE_FRAMES,
     aspect: "video",
     problem: "Patients do exercises wrong at home, and doctors only see progress at the next appointment.",
     withoutAi: "Patient follows a paper sheet and hopes the form is right.",
@@ -763,6 +808,8 @@ export const useCases: UseCase[] = [
     device: "Solar-powered field cameras + the farmer's phone",
     image: "/demo/plant-leaf.webp",
     imageAlt: "Phone close-up of a tomato leaf with brown ring-shaped spots",
+    video: r2Video("plant-leaf"),
+    frames: PLANT_LEAF_FRAMES,
     aspect: "photo",
     problem:
       "Disease spreads before it's visible, whole fields get sprayed, and yield is guessed when negotiating with traders.",
@@ -801,6 +848,8 @@ export const useCases: UseCase[] = [
     device: "Driver's phone + dashcam footage",
     image: "/demo/insurance-damage.webp",
     imageAlt: "Phone photo of a dented and scratched rear bumper on a silver hatchback",
+    video: r2Video("insurance-damage"),
+    frames: INSURANCE_DAMAGE_FRAMES,
     aspect: "video",
     problem: "Drivers wait hours for an assessor after a minor scrape, and insurers fight photo fraud.",
     withoutAi: "Driver waits at the roadside for an assessor.",
@@ -841,6 +890,8 @@ export const useCases: UseCase[] = [
     device: "Clinic tablet camera + standard light",
     image: "/demo/clinic-skin.webp",
     imageAlt: "Tablet camera close-up of a cheek under standard clinic lighting",
+    video: r2Video("clinic-skin"),
+    frames: CLINIC_SKIN_FRAMES,
     aspect: "photo",
     problem: "Consultations rely on gut feeling, and before/after photos are taken at different angles and light.",
     withoutAi: "Before/after photos taken in different light, so progress is a matter of opinion.",
@@ -882,6 +933,8 @@ export const useCases: UseCase[] = [
     device: "Housekeeping or guest phone at check-out",
     image: "/demo/hotel-room.webp",
     imageAlt: "Phone view of a hotel room with a bed, side table, and minibar",
+    video: r2Video("hotel-room"),
+    frames: HOTEL_ROOM_FRAMES,
     aspect: "video",
     problem: "Hosts manage many rooms remotely and can't verify cleaning, minibar use, or damage quickly.",
     withoutAi: "Host drives over to inspect, or trusts the cleaner's word.",
@@ -919,6 +972,8 @@ export const useCases: UseCase[] = [
     device: "Smartphone camera · AR overlay",
     image: "/demo/fridge-recipe.webp",
     imageAlt: "Phone pointing into an open home refrigerator highlighting greens, chicken pack, and eggs",
+    video: r2Video("fridge-recipe"),
+    frames: FRIDGE_RECIPE_FRAMES,
     aspect: "photo",
     problem: "Families throw away produce every week because older items sit behind newer groceries and nobody knows what combines into dinner.",
     withoutAi: "You stare at half-empty shelves, guess what is still safe to cook, and order takeout anyway.",
@@ -959,6 +1014,8 @@ export const useCases: UseCase[] = [
     device: "Smartphone camera · Live AR tags",
     image: "/demo/grocery-health.webp",
     imageAlt: "Phone view of cereal and sauce packages on a grocery shelf with green and red dietary badges",
+    video: r2Video("grocery-health"),
+    frames: GROCERY_HEALTH_FRAMES,
     aspect: "photo",
     problem: "Reading tiny ingredient lists for diabetes, gout, celiac, or peanut allergies across dozens of brands turns quick shopping into a chore.",
     withoutAi: "Picking up every box, zooming into 6pt nutrition tables, and accidentally missing sneaky syrups or trace nuts.",
@@ -999,6 +1056,8 @@ export const useCases: UseCase[] = [
     device: "Smartphone camera · Guided orbit",
     image: "/demo/resale-listing.webp",
     imageAlt: "Phone camera framing a used mirrorless camera and lens on a wooden desk for resale grading",
+    video: r2Video("resale-listing"),
+    frames: RESALE_LISTING_FRAMES,
     aspect: "photo",
     problem: "Selling pre-owned gear stalls because photographing flaws clearly, naming exact sub-models, and pricing fairly takes twenty minutes per item.",
     withoutAi: "Blurry listings with vague descriptions draw endless haggling messages or sit unsold for months.",
@@ -1039,6 +1098,8 @@ export const useCases: UseCase[] = [
     device: "Smartphone macro lens · Guided reticle",
     image: "/demo/luxury-auth.webp",
     imageAlt: "Macro phone shot inspecting the stitching, gold hardware engraving, and logo stamp of a designer leather bag",
+    video: r2Video("luxury-auth"),
+    frames: LUXURY_AUTH_FRAMES,
     aspect: "photo",
     problem: "Modern superfake handbags, sneakers, and watches fool naked-eye buyers; consignment shops risk costly chargebacks on one missed tell.",
     withoutAi: "Buyers guess from noisy listing pics and wait days for an email verdict from distant authenticators.",
@@ -1078,6 +1139,8 @@ export const useCases: UseCase[] = [
     device: "Smartphone LiDAR / depth · Room pan",
     image: "/demo/declutter-space.webp",
     imageAlt: "Open cluttered wardrobe shelves viewed through phone camera with measured compartment zones",
+    video: r2Video("declutter-space"),
+    frames: DECLUTTER_SPACE_FRAMES,
     aspect: "photo",
     problem: "People buy plastic organizers that turn out 2 cm too deep or give up halfway through sorting an overflowing wardrobe.",
     withoutAi: "Digging out piles with a metal tape measure and returning half your container order when cabinet doors won't shut.",
@@ -1117,6 +1180,8 @@ export const useCases: UseCase[] = [
     device: "Smartphone camera · Pose skeleton",
     image: "/demo/home-gym.webp",
     imageAlt: "Phone propped against a gym bottle framing a person performing a goblet squat in a bright living room",
+    video: r2Video("home-gym"),
+    frames: HOME_GYM_FRAMES,
     aspect: "photo",
     problem: "Solo lifters and yogis repeat subtle hip shifts or rounded backs for months without knowing until lower-back pain flares up.",
     withoutAi: "Recording every set manually and watching it later when the fatigue habit already settled in.",
@@ -1231,7 +1296,9 @@ export const useCases: UseCase[] = [
     industry: "Food, Plants & Healthcare",
     device: "Smartphone camera · Standardized ghost reticle",
     image: "/demo/skin-nail-health.webp",
-    imageAlt: "Phone screen with circular macro alignment reticle inspecting a forearm mole next to a paper reference scale",
+    imageAlt: "Vertical macro phone view framing a forearm skin baseline next to a millimeter reference scale card",
+    video: r2Video("skin-nail-health"),
+    frames: SKIN_NAIL_FRAMES,
     aspect: "photo",
     problem: "Patients and clinicians struggle to notice subtle mole border shifts or nail discoloration over months when every phone photo uses different zoom and light.",
     withoutAi: "Buried camera-roll selfies taken at mismatched distances that make side-by-side comparison useless.",
@@ -1271,7 +1338,9 @@ export const useCases: UseCase[] = [
     industry: "Field Repair & Inspection",
     device: "Smartphone front camera · Audio-visual timing",
     image: "/demo/presentation-coach.webp",
-    imageAlt: "Laptop stand and smartphone recording a speaker rehearsing a slide pitch in a home study",
+    imageAlt: "Tripod smartphone and printed notes filming a speaker gesturing naturally during a rehearsal pitch",
+    video: r2Video("presentation-coach"),
+    frames: PRESENTATION_COACH_FRAMES,
     aspect: "photo",
     problem: "Founders and language learners rarely notice rapid blinking, pacing drifts, or closed lip posture while focusing on memorizing slides.",
     withoutAi: "Rehearsing into a silent mirror or scrubbing 10-minute recordings without pinpoint timestamps.",
@@ -1695,6 +1764,8 @@ export const useCases: UseCase[] = [
     device: "Two-way dashcam (road + cabin) + driver's phone",
     image: "/demo/car-dashcam.webp",
     imageAlt: "Dashcam view of a city street with a cyclist in the right bike lane",
+    video: r2Video("car-dashcam"),
+    frames: CAR_DASHCAM_FRAMES,
     aspect: "video",
     problem:
       "Drivers can't read dashboards while turning, and fleet managers only hear about risky driving after an accident.",
@@ -1766,6 +1837,8 @@ export const useCases: UseCase[] = [
     device: "Robot forward camera + remote operator console",
     image: "/demo/warehouse-robot.webp",
     imageAlt: "Forward camera of a warehouse robot facing an aisle partly blocked by a pallet",
+    video: r2Video("warehouse-robot"),
+    frames: WAREHOUSE_ROBOT_FRAMES,
     aspect: "video",
     problem: "Robots stop when something unusual blocks the aisle. Operators need to see why and decide in one tap.",
     withoutAi: "Operator sees a stopped robot and a camera feed, with no idea why.",
@@ -1806,6 +1879,8 @@ export const useCases: UseCase[] = [
     device: "Inspection drone + ground station",
     image: "/demo/drone-solar.webp",
     imageAlt: "Top-down drone view of solar panel rows with one cracked panel",
+    video: r2Video("drone-solar"),
+    frames: DRONE_SOLAR_FRAMES,
     aspect: "video",
     problem: "Inspecting thousands of panels on foot takes days. The team needs the few panels that actually need work.",
     withoutAi: "Thousands of panel photos to review one by one.",

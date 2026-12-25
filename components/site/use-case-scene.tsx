@@ -119,7 +119,7 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
     } else {
       v.pause()
     }
-  }, [hasVideo, inView, reducedMotion, userPaused])
+  }, [hasVideo, inView, reducedMotion, userPaused, aiOn])
 
   const liveFrames = useVideoDetections(videoRef, {
     mode: "recorded",
@@ -136,53 +136,55 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
       ? "relative h-full w-full overflow-hidden bg-black"
       : `relative w-full overflow-hidden rounded-xl border border-white/10 bg-black ${aspect}`
 
-    if (scene.type === "capture") {
-      return (
-        <div ref={stageBoxRef} className={stageSizeClass}>
-          {aiOn ? (
-            <CaptureGuide
-              state={scene.state}
-              hint={scene.hint}
-              shape={scene.shape ?? "rect"}
-              progress={scene.progress}
-              labels={lang === "vi" ? WIDGET_LABELS_VI.captureGuide : undefined}
-              className="h-full"
-            >
-              <ViewTransition name={`uc-media-${useCase.slug}`} share="morph" default="none">
-                <img src={useCase.image} alt={useCase.imageAlt} className="h-full w-full object-cover" />
-              </ViewTransition>
-            </CaptureGuide>
-          ) : (
-            <ViewTransition name={`uc-media-${useCase.slug}`} share="morph" default="none">
-              <img src={useCase.image} alt={useCase.imageAlt} className="h-full w-full object-cover" />
-            </ViewTransition>
-          )}
-        </div>
-      )
-    }
+    const mediaNode = (
+      <ViewTransition name={`uc-media-${useCase.slug}`} share="morph" default="none">
+        {hasVideo && uc.video ? (
+          <video
+            ref={videoRef}
+            poster={useCase.image}
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-label={useCase.imageAlt}
+            className="h-full w-full object-contain"
+          >
+            {uc.video.webm && <source src={uc.video.webm} type="video/webm" />}
+            <source src={uc.video.mp4} type="video/mp4" />
+          </video>
+        ) : (
+          <img
+            ref={imgRef}
+            src={useCase.image}
+            alt={useCase.imageAlt}
+            className={
+              scene.type === "capture"
+                ? "h-full w-full object-cover"
+                : "h-full w-full object-contain"
+            }
+          />
+        )}
+      </ViewTransition>
+    )
+
+    const isCapture = scene.type === "capture"
+    const isGlance = scene.type === "glance"
 
     return (
       <div ref={stageBoxRef} className={stageSizeClass}>
-        {hasVideo && uc.video ? (
-          <ViewTransition name={`uc-media-${useCase.slug}`} share="morph" default="none">
-            <video
-              ref={videoRef}
-              poster={useCase.image}
-              muted
-              loop
-              playsInline
-              preload="auto"
-              aria-label={useCase.imageAlt}
-              className="h-full w-full object-contain"
-            >
-              {uc.video.webm && <source src={uc.video.webm} type="video/webm" />}
-              <source src={uc.video.mp4} type="video/mp4" />
-            </video>
-          </ViewTransition>
+        {isCapture && aiOn ? (
+          <CaptureGuide
+            state={scene.state}
+            hint={scene.hint}
+            shape={scene.shape ?? "rect"}
+            progress={scene.progress}
+            labels={lang === "vi" ? WIDGET_LABELS_VI.captureGuide : undefined}
+            className="h-full"
+          >
+            {mediaNode}
+          </CaptureGuide>
         ) : (
-          <ViewTransition name={`uc-media-${useCase.slug}`} share="morph" default="none">
-            <img ref={imgRef} src={useCase.image} alt={useCase.imageAlt} className="h-full w-full object-contain" />
-          </ViewTransition>
+          mediaNode
         )}
         {aiOn && scene.type === "privacy" && (
           <PrivacyMask
@@ -197,22 +199,29 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
             media={hasVideo ? videoRef : imgRef}
             detections={decorative}
             fit="contain"
+            className="z-10"
           />
         )}
-        {aiOn && scene.type === "glance" && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center">
+        {aiOn && isGlance && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-4 z-10 flex justify-center">
             <GlanceCue cues={[scene.cue]} />
           </div>
         )}
-        <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[#09090b]/85 px-2.5 py-1 font-mono text-[11px] text-zinc-100">
-          <span className={`size-1.5 rounded-full ${aiOn ? "sight-live-pulse bg-[#4ADE80]" : "bg-zinc-400"}`} />
-          {aiOn ? (vi ? vi.aiOn : "AI layer on") : vi ? vi.rawFeed : "Raw feed"}
-          {hasVideo && aiOn && detections.length > 0 && (
-            <span className="ml-1 border-l border-white/15 pl-1.5 text-zinc-300 tabular-nums">
-              <NumberReel value={detections.length} /> {vi ? vi.trackedCount : "tracked"}
-            </span>
-          )}
-        </span>
+        {(!isCapture || hasVideo) && (
+          <span
+            className={`pointer-events-none absolute left-3 z-20 inline-flex items-center gap-1.5 rounded-full bg-[#09090b]/85 px-2.5 py-1 font-mono text-[11px] text-zinc-100 ${
+              isCapture ? "top-8" : "top-3"
+            }`}
+          >
+            <span className={`size-1.5 rounded-full ${aiOn ? "sight-live-pulse bg-[#4ADE80]" : "bg-zinc-400"}`} />
+            {aiOn ? (vi ? vi.aiOn : "AI layer on") : vi ? vi.rawFeed : "Raw feed"}
+            {hasVideo && aiOn && detections.length > 0 && (
+              <span className="ml-1 border-l border-white/15 pl-1.5 text-zinc-300 tabular-nums">
+                <NumberReel value={detections.length} /> {vi ? vi.trackedCount : "tracked"}
+              </span>
+            )}
+          </span>
+        )}
         {hasVideo && (
           <button
             type="button"
@@ -220,7 +229,9 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
               playSound("toggle")
               setUserPaused((p) => !p)
             }}
-            className="absolute bottom-3 right-3 z-10 inline-flex h-8 items-center rounded-full border border-white/20 bg-[#09090b]/90 px-3.5 text-xs font-medium text-[#FAFAFA] backdrop-blur-sm transition-transform hover:bg-[#18181c] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
+            className={`absolute right-3 z-20 inline-flex h-8 items-center rounded-full border border-white/20 bg-[#09090b]/90 px-3.5 text-xs font-medium text-[#FAFAFA] backdrop-blur-sm transition-transform hover:bg-[#18181c] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA] ${
+              isGlance ? "top-3" : "bottom-3"
+            }`}
           >
             {isPlaying ? (vi ? vi.pauseVideo : "Pause") : vi ? vi.playVideo : "Play"}
           </button>

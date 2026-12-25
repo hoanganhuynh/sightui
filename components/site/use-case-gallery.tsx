@@ -124,7 +124,7 @@ export function UseCaseGallery({
               >
                 {f.icon && <CameraKindIcon kind={f.icon} className="size-3.5" />}
                 <span>{lang === "vi" ? f.labelVi : f.label}</span>
-                <span className="font-mono text-[10px] tabular-nums opacity-80">{count}</span>
+                <span className="font-mono text-[10px] tabular-nums">{count}</span>
               </button>
             )
           })}

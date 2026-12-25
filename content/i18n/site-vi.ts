@@ -308,6 +308,17 @@ export const SITE_VI = {
       "Che trên giao diện không đổi dữ liệu video gốc. Hệ thống thật cần che ngay từ máy chủ trước khi lưu/phát.",
     resetScenario: "Đặt lại tình huống",
     jumpedPrefix: "Đã nhảy tới bằng chứng",
+    liveHeading: "Tình huống đang mở tương tác",
+    plannedBadge: "Chờ ảnh/video",
+    plannedHeading: "Kho thiết kế chờ ảnh & video minh hoạ",
+    plannedIntro:
+      "Tất cả tình huống dưới đây đã chốt xong luồng AI ra quyết định và bộ component SightUI — chỉ cần bổ sung ảnh hoặc video vào public/demo/ là tự động lên sóng tương tác.",
+    plannedFilterAria: "Lọc các bản thiết kế chờ tư liệu theo nhóm camera",
+    plannedFilterAll: "Tất cả bản vẽ",
+    plannedFilterFixed: "CCTV cố định",
+    plannedFilterPhone: "Cầm tay & AR",
+    plannedFilterMobility: "Xe cộ & Thiết bị đeo",
+    plannedComponentsLabel: "Component cấu thành:",
   },
   componentsPage: {
     badge: "MIT · 11 Thành phần",

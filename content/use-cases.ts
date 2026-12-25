@@ -9,6 +9,7 @@ import { CAM_NURSING_FRAMES } from "@/content/cam-nursing-tracks"
 import { CONSTRUCTION_FRAMES } from "@/content/construction-tracks"
 import { FNB_BAR_FRAMES } from "@/content/fnb-tracks"
 import { SCENE_DETECTIONS } from "@/content/scene-detections"
+import { r2Video } from "@/lib/media"
 
 export type CameraKind = "cctv" | "phone" | "robot" | "drone" | "vehicle" | "glasses"
 export type Sector = "fixed" | "phone" | "mobility"
@@ -160,7 +161,7 @@ export const useCases: UseCase[] = [
     device: "Gate and perimeter cameras + vision-language search service",
     image: "/demo/cam-gate.webp",
     imageAlt: "Logistics yard exit gate with a white box truck passing a raised barrier",
-    video: { mp4: "/demo/cam-gate.mp4", webm: "/demo/cam-gate.webm" },
+    video: r2Video("cam-gate"),
     frames: CAM_GATE_FRAMES,
     aspect: "video",
     problem:
@@ -200,7 +201,7 @@ export const useCases: UseCase[] = [
     device: "Edge AI cameras that keep only skeletons and states, never raw video",
     image: "/demo/cam-nursing.webp",
     imageAlt: "Senior living corridor camera with resident room doors",
-    video: { mp4: "/demo/cam-nursing.mp4", webm: "/demo/cam-nursing.webm" },
+    video: r2Video("cam-nursing"),
     frames: CAM_NURSING_FRAMES,
     aspect: "video",
     problem:
@@ -247,7 +248,7 @@ export const useCases: UseCase[] = [
     device: "Wide-angle site cameras + BIM 3D model",
     image: "/demo/construction-traffic-video.webp",
     imageAlt: "Construction site gate with a yellow utility truck reversing near PPE workers and safety cones",
-    video: { mp4: "/demo/construction-traffic.mp4", webm: "/demo/construction-traffic.webm" },
+    video: r2Video("construction-traffic"),
     frames: CONSTRUCTION_FRAMES,
     aspect: "video",
     problem:
@@ -327,7 +328,7 @@ export const useCases: UseCase[] = [
     device: "Existing CCTV + one on-site AI box",
     image: "/demo/fnb-bar.webp",
     imageAlt: "Overhead camera above a café bar counter with drinks being prepared",
-    video: { mp4: "/demo/fnb-bar.mp4", webm: "/demo/fnb-bar.webm" },
+    video: r2Video("fnb-bar"),
     frames: FNB_BAR_FRAMES,
     aspect: "video",
     problem:

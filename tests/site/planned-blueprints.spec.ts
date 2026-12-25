@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
 
 test.describe("planned use case blueprint directory", () => {
-  test("displays all 34 planned blueprints alongside 10 live cards and filters cleanly", async ({
+  test("displays all 54 planned blueprints alongside 10 live cards and filters cleanly", async ({
     page,
   }) => {
     const errors: string[] = []
@@ -12,7 +12,12 @@ test.describe("planned use case blueprint directory", () => {
     await page.goto("/use-cases")
 
     await expect(page.locator("[data-use-case]")).toHaveCount(10)
-    await expect(page.locator("[data-planned-use-case]")).toHaveCount(34)
+    await expect(page.locator("[data-planned-use-case]")).toHaveCount(54)
+
+    await page.getByRole("button", { name: /Fleet & Wearables/ }).click()
+    await expect(page.locator("[data-planned-use-case]")).toHaveCount(22)
+    await expect(page.locator('[data-planned-use-case="predictive-cutin-blindspot"]')).toBeVisible()
+    await expect(page.locator('[data-planned-use-case="ubi-driving-behavior-score"]')).toBeVisible()
 
     await page.getByRole("button", { name: /Handheld & AR/ }).click()
     await expect(page.locator("[data-planned-use-case]")).toHaveCount(25)
@@ -38,7 +43,11 @@ test.describe("planned use case blueprint directory", () => {
     // Verify full bilingual planned catalog in Vietnamese
     await page.goto("/use-cases?lang=vi")
     await expect(page.locator("[data-use-case]")).toHaveCount(10)
-    await expect(page.locator("[data-planned-use-case]")).toHaveCount(34)
+    await expect(page.locator("[data-planned-use-case]")).toHaveCount(54)
+
+    await page.getByRole("button", { name: /Xe cộ & Thiết bị đeo/ }).click()
+    await expect(page.locator("[data-planned-use-case]")).toHaveCount(22)
+    await expect(page.locator('[data-planned-use-case="sentry-smart-guard"]')).toBeVisible()
 
     await page.getByRole("button", { name: /Cầm tay & AR/ }).click()
     await expect(page.locator("[data-planned-use-case]")).toHaveCount(25)

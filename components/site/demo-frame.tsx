@@ -7,6 +7,7 @@ import { getDefaultValues, type DemoValues } from "@/demos/types"
 import { SITE_VI } from "@/content/i18n/site-vi"
 import { CopyButton } from "@/components/site/copy-button"
 import { SegIndicator } from "@/components/site/motion"
+import { ViewfinderCorners } from "@/components/site/viewfinder-mark"
 import { useLang } from "@/lib/i18n"
 import { playSound } from "@/lib/sound"
 
@@ -284,10 +285,21 @@ export function DemoFrame({
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_272px]">
         <div
           data-demo-stage=""
-          className="sight-surface min-w-0 rounded-2xl border border-border bg-card p-3 sm:p-3.5"
+          className="sight-surface relative min-w-0 rounded-2xl border border-border bg-card p-3 sm:p-3.5"
         >
+          <ViewfinderCorners size={12} className="text-[var(--optical-reticle)]" />
           {tab === "live" ? (
-            <div className="min-w-0 rounded-xl border border-border/70 bg-background p-3.5 sm:p-4">
+            <div className="sight-sensor-grid min-w-0 rounded-xl border border-border/70 bg-background p-3.5 sm:p-4">
+              <div
+                aria-hidden="true"
+                className="mb-3 flex select-none items-center justify-between border-b border-border/60 pb-2 font-mono text-[10px] tracking-wider text-muted-foreground"
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="sight-live-pulse size-1.5 rounded-full bg-[var(--sight-ok)]" />
+                  <span>BENCH // {slug.toUpperCase()}</span>
+                </span>
+                <span>NORM [0..1] · 60Hz</span>
+              </div>
               <DemoComponent key={replayKey} values={values} />
             </div>
           ) : (

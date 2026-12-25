@@ -12,16 +12,17 @@ export function SiteFooter() {
   const copy = lang === "vi" ? SITE_VI.footer : null
 
   return (
-    <footer className="border-t border-border/80 bg-background">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-12 text-[13px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <footer className="w-full border-t border-border/80 bg-background">
+      <div className="flex w-full flex-col gap-6 px-4 py-10 text-[13px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
         <div className="flex flex-col gap-1.5">
           <div className="inline-flex items-center gap-2 font-medium text-foreground">
             <span className="relative inline-flex size-4 items-center justify-center">
               <ViewfinderCorners size={5} />
+              <span className="size-1 rounded-full bg-[var(--sight-ok)]" />
             </span>
             <span>{siteConfig.name}</span>
             <span className="rounded-full border border-border bg-card px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
-              MIT
+              MIT · [0..1]
             </span>
           </div>
           <p>

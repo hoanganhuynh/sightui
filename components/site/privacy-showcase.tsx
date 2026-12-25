@@ -5,6 +5,7 @@ import { useVideoDetections } from "@/registry/sightui/hooks/use-video-detection
 import { PrivacyMask } from "@/registry/sightui/ui/privacy-mask"
 import { PRIVACY_FRAMES } from "@/content/privacy-tracks"
 import { SITE_VI } from "@/content/i18n/site-vi"
+import { FeedSafeFrame } from "@/components/site/camera-chrome"
 import { useLang } from "@/lib/i18n"
 import { playSound } from "@/lib/sound"
 
@@ -54,7 +55,7 @@ export function PrivacyShowcase() {
   })
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <section className="w-full px-4 py-14 sm:px-8 lg:px-12">
       <div className="sight-surface grid gap-8 rounded-2xl border border-border bg-card p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:items-center">
         <div className="flex flex-col gap-4">
           <div className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1 font-mono text-[11px] text-muted-foreground">
@@ -125,6 +126,14 @@ export function PrivacyShowcase() {
               mode={mode}
             />
           )}
+          <FeedSafeFrame />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[#09090b]/85 px-2.5 py-1 font-mono text-[10.5px] text-zinc-100 ring-1 ring-white/15 backdrop-blur-sm"
+          >
+            <span className="sight-live-pulse size-1.5 rounded-full bg-[#fbbf24]" />
+            <span>CAM-04 · REDACT {masked ? mode.toUpperCase() : "BYPASS"}</span>
+          </div>
         </div>
       </div>
     </section>

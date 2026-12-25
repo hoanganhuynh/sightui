@@ -11,10 +11,24 @@ test.describe("use case blueprints", () => {
   test("index lists every published blueprint and filters by camera sector", async ({ page }) => {
     await page.goto("/use-cases")
     await expect(page.locator("[data-use-case]")).toHaveCount(published.length)
+    await expect(page.locator("[data-topic-group]")).toHaveCount(6)
+
+    // Topic filtering works cleanly
+    await page.getByRole("button", { name: /^Factory & Field/ }).click()
+    await expect(page.locator('[data-use-case="factory-quality-control"]')).toBeVisible()
+    await page.getByRole("button", { name: /^All topics/ }).click()
+    await expect(page.locator("[data-use-case]")).toHaveCount(published.length)
 
     const phoneCount = published.filter((u) => u.sector === "phone").length
     await page.getByRole("button", { name: /Phone cameras/ }).click()
     await expect(page.locator("[data-use-case]")).toHaveCount(phoneCount)
+  })
+
+  test("scenario-adaptive vision overlay renders tailored mode and switches live", async ({ page }) => {
+    await page.goto("/use-cases/factory-quality-control")
+    await expect(page.locator('[data-adaptive-vision="laser-contour"]')).toBeVisible()
+    await page.getByRole("button", { name: "3D Grid Mesh" }).click()
+    await expect(page.locator('[data-adaptive-vision="mesh-3d"]')).toBeVisible()
   })
 
   test("detail page compares plain camera with AI and links components", async ({ page, context }) => {

@@ -19,24 +19,24 @@ export function SiteHeader() {
       : siteConfig.nav.map((n) => ({ ...n, mobileTitle: n.title }))
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border/80 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-1.5 px-2.5 sm:gap-4 sm:px-6">
-        <div className="flex min-w-0 items-center gap-1 sm:gap-5">
+    <header className="sticky top-0 z-30 w-full border-b border-border/80 bg-background/85 backdrop-blur-md">
+      <div className="relative flex h-14 w-full items-center justify-between gap-1.5 px-2.5 sm:h-16 sm:gap-4 sm:px-8 lg:px-12">
+        <div className="flex min-w-0 items-center gap-1 sm:gap-4">
           <Link
             href="/"
             aria-label={lang === "vi" ? SITE_VI.header.homeAria : `${siteConfig.name} home`}
-            className="sight-brand inline-flex shrink-0 items-center gap-2.5 text-[15px] font-medium tracking-[-0.02em] text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            className="sight-brand inline-flex shrink-0 items-center gap-2.5 text-[16px] font-semibold tracking-[-0.03em] text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
           >
             <span className="relative inline-flex size-5 items-center justify-center text-foreground">
               <ViewfinderCorners size={6} />
-              <span className="size-1 rounded-full bg-[var(--sight-ok)]" />
+              <span className="sight-live-pulse size-1.5 rounded-full bg-[var(--sight-rec,#ef4444)]" />
             </span>
             <span className="hidden sm:inline">{siteConfig.name}</span>
           </Link>
 
           <nav
             aria-label={lang === "vi" ? SITE_VI.header.navAria : "Primary"}
-            className="flex items-center gap-0 sm:gap-1"
+            className="flex items-center gap-0 sm:gap-1 md:absolute md:left-1/2 md:-translate-x-1/2 md:rounded-full md:border md:border-border/80 md:bg-secondary/75 md:p-1"
           >
             {navItems.map((item) => {
               const active =
@@ -46,10 +46,10 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`inline-flex h-8 min-h-[44px] sm:min-h-8 items-center whitespace-nowrap rounded-full px-1.5 text-[11px] font-medium tracking-[-0.01em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:px-3 sm:text-[13px] sm:tracking-normal ${
+                  className={`inline-flex h-8 min-h-[44px] items-center whitespace-nowrap rounded-full px-1.5 text-[11px] font-medium tracking-[-0.01em] transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:min-h-8 sm:px-3.5 sm:text-[12.5px] sm:tracking-normal ${
                     active
-                      ? "bg-secondary text-foreground"
-                      : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
+                      ? "bg-secondary text-foreground md:bg-background md:shadow-xs"
+                      : "text-muted-foreground hover:bg-muted/70 hover:text-foreground md:hover:bg-transparent"
                   }`}
                 >
                   <span className="sm:hidden">{item.mobileTitle}</span>
@@ -59,7 +59,7 @@ export function SiteHeader() {
             })}
             <a
               href="/llms.txt"
-              className="hidden md:inline-flex h-8 items-center gap-1.5 rounded-full px-3 font-mono text-[12px] text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="hidden h-8 items-center rounded-full px-3 font-mono text-[11.5px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:inline-flex"
             >
               llms.txt
             </a>
@@ -71,8 +71,8 @@ export function SiteHeader() {
           <SoundToggle className="hidden sm:inline-flex" />
           <ThemeToggle />
           <Link
-            href="/components"
-            className="hidden md:inline-flex h-8 items-center justify-center rounded-full bg-primary px-3.5 text-[13px] font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            href="/use-cases"
+            className="hidden lg:inline-flex h-9 items-center justify-center rounded-full bg-primary px-4 text-[13px] font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             {lang === "vi" ? SITE_VI.header.browse : "Browse"}
           </Link>

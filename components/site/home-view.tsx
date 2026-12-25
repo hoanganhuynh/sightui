@@ -6,6 +6,7 @@ import { siteConfig } from "@/content/site"
 import type { UseCase } from "@/content/use-cases"
 import { DOMAIN_VI, SITE_VI } from "@/content/i18n/site-vi"
 import { HeroSection } from "@/components/site/hero"
+import { AdaptiveVisionShowcase } from "@/components/site/adaptive-vision-showcase"
 import { FourModesSection } from "@/components/site/four-modes"
 import { PrivacyShowcase } from "@/components/site/privacy-showcase"
 import { ComponentCard } from "@/components/site/component-card"
@@ -19,14 +20,19 @@ export function HomeView({ published }: { published: UseCase[] }) {
   const vi = lang === "vi" ? SITE_VI.home : null
 
   return (
-    <div>
+    <div className="w-full">
       <HeroSection />
 
-      <section className="mx-auto max-w-6xl px-4 pb-4 pt-16 sm:px-6">
+      <AdaptiveVisionShowcase />
+
+      <section className="w-full px-4 pb-6 pt-12 sm:px-8 lg:px-12">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-2xl">
-            <h2 className="text-balance text-2xl font-medium tracking-[-0.02em] text-foreground sm:text-3xl">
+          <div className="max-w-3xl">
+            <h2 className="text-balance text-2xl font-medium tracking-[-0.03em] text-foreground sm:text-[32px]">
               {vi ? vi.useCasesTitle : "Not just a camera. Decisions."}
+              <sup className="ml-1.5 font-mono text-[14px] font-medium text-muted-foreground">
+                {published.length}
+              </sup>
             </h2>
             <p className="mt-1.5 text-pretty text-[15px] text-muted-foreground">
               {vi
@@ -44,15 +50,18 @@ export function HomeView({ published }: { published: UseCase[] }) {
           </Link>
         </div>
         <div className="mt-7">
-          <UseCaseGallery useCases={published} limit={6} />
+          <UseCaseGallery useCases={published} limit={8} />
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-12 pt-16 sm:px-6">
+      <section className="w-full px-4 pb-12 pt-16 sm:px-8 lg:px-12">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="text-2xl font-medium tracking-[-0.02em] text-foreground sm:text-3xl">
+            <h2 className="text-2xl font-medium tracking-[-0.03em] text-foreground sm:text-[32px]">
               {vi ? vi.blocksTitle : "11 free MIT building blocks"}
+              <sup className="ml-1.5 font-mono text-[14px] font-medium text-muted-foreground">
+                11
+              </sup>
             </h2>
             <p className="mt-1.5 text-[15px] text-muted-foreground">
               {vi
@@ -68,13 +77,13 @@ export function HomeView({ published }: { published: UseCase[] }) {
           </Link>
         </div>
 
-        <div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {components.map((item, idx) => (
             <ComponentCard
               key={item.slug}
               item={item}
               featured={idx === 0}
-              className={idx === 0 ? "md:col-span-2 lg:col-span-2" : ""}
+              className={idx === 0 ? "md:col-span-2" : ""}
             />
           ))}
         </div>
@@ -82,8 +91,8 @@ export function HomeView({ published }: { published: UseCase[] }) {
 
       <FourModesSection />
 
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="sight-surface grid gap-8 rounded-2xl border border-border bg-card p-6 sm:p-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center">
+      <section className="w-full px-4 py-12 sm:px-8 lg:px-12">
+        <div className="sight-surface grid gap-8 rounded-2xl border border-border bg-card p-6 sm:p-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center">
           <div className="flex flex-col gap-3">
             <span className="w-fit rounded-full border border-border bg-secondary px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
               {vi ? vi.boundaryBadge : "Clear Architecture Boundary"}
@@ -98,7 +107,7 @@ export function HomeView({ published }: { published: UseCase[] }) {
               {siteConfig.domains.map((domain) => (
                 <Link
                   key={domain}
-                  href={`/components?domain=${encodeURIComponent(domain)}`}
+                  href="/use-cases"
                   className="inline-flex h-7 items-center gap-1.5 rounded-full border border-border bg-background px-3 text-xs text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
                 >
                   <IndustryIcon domain={domain} className="size-3 text-foreground/80" />

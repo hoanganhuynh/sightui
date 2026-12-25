@@ -51,7 +51,7 @@ export function DocsView() {
   const vi = lang === "vi" ? SITE_VI.docs : null
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <div className="w-full px-4 py-10 sm:px-8 lg:px-12">
       <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 font-mono text-[11px] text-muted-foreground">
         <span>{vi ? vi.badge : "Web · ReactJS · Mobile · Golang · Rust · Python"}</span>
       </div>
@@ -241,9 +241,9 @@ export function HowToUseView() {
   const pageOrder = vi ? vi.orderItems : PAGE_ORDER_EN
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <div className="grid grid-cols-1 gap-10 md:grid-cols-[220px_minmax(0,1fr)]">
-        <aside className="hidden min-w-0 md:block">
+    <div className="w-full px-4 py-8 sm:px-8 lg:px-12">
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-[240px_minmax(0,1fr)]">
+        <aside className="hidden min-w-0 md:block md:border-r md:border-border/70 md:pr-5">
           <DocsSidebar current="/docs/how-to-use" />
         </aside>
 

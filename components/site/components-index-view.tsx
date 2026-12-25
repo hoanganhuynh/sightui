@@ -37,22 +37,25 @@ export function ComponentsIndexView() {
     filter === "all" ? MODE_GROUPS : MODE_GROUPS.filter((g) => g.mode === filter)
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <div className="grid grid-cols-1 gap-10 md:grid-cols-[220px_minmax(0,1fr)]">
-        <aside className="hidden min-w-0 md:block">
+    <div className="w-full px-4 py-8 sm:px-8 lg:px-12">
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-[240px_minmax(0,1fr)]">
+        <aside className="hidden min-w-0 md:block md:border-r md:border-border/70 md:pr-5">
           <DocsSidebar current="/components" />
         </aside>
 
         <div className="flex min-w-0 flex-col gap-10">
           <DocsMobileNav title={vi ? vi.title : "Components"} />
 
-          <header className="flex flex-col gap-4 border-b border-border/70 pb-8">
+          <header className="flex flex-col gap-4 border-b border-border/70 pb-7">
             <div className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card px-3 py-1 font-mono text-[11px] font-medium text-muted-foreground">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-[var(--sight-ok,#4ADE80)]" />
               {vi ? vi.badge : "MIT · 11 Components"}
             </div>
-            <h1 className="text-[34px] font-medium leading-[1.08] tracking-[-0.03em] text-foreground sm:text-[44px]">
+            <h1 className="text-[34px] font-medium leading-[1.08] tracking-[-0.035em] text-foreground sm:text-[46px]">
               {vi ? vi.title : "Components"}
+              <sup className="ml-2 font-mono text-[15px] font-medium text-muted-foreground">
+                {components.length}
+              </sup>
             </h1>
             <p className="max-w-2xl text-pretty text-[16px] leading-relaxed text-muted-foreground">
               {vi
@@ -130,7 +133,7 @@ export function ComponentsIndexView() {
                       {items.length} {unitLabel}
                     </span>
                   </div>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
                     {items.map((doc) => (
                       <ComponentCard key={doc.slug} item={doc} />
                     ))}

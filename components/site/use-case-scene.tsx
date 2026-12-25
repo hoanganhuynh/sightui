@@ -4,11 +4,18 @@
 import { useEffect, useRef, useState, ViewTransition } from "react"
 import { AlertTriangle, CheckCircle2, Circle, Info, Siren, Smartphone, Sparkles } from "lucide-react"
 import { NumberReel, SegIndicator } from "@/components/site/motion"
+import { AdaptiveVisionOverlay } from "@/components/site/adaptive-vision-overlay"
+import { FeedSafeFrame } from "@/components/site/camera-chrome"
 import { PhoneFrame } from "@/components/site/phone-frame"
 import { SITE_VI, WIDGET_LABELS_VI } from "@/content/i18n/site-vi"
 import { localizeUseCase } from "@/content/i18n/use-cases-vi"
 import { useLang } from "@/lib/i18n"
 import { playSound } from "@/lib/sound"
+import {
+  VISION_MODES,
+  getUseCaseVisionMode,
+  type VisionModeId,
+} from "@/lib/use-case-taxonomy"
 import { useVideoDetections } from "@/registry/sightui/hooks/use-video-detections"
 import { DetectionOverlay } from "@/registry/sightui/ui/detection-overlay"
 import { PrivacyMask } from "@/registry/sightui/ui/privacy-mask"
@@ -84,6 +91,8 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
   const [userPaused, setUserPaused] = useState(false)
   const [inView, setInView] = useState(true)
   const [reducedMotion, setReducedMotion] = useState(false)
+  const defaultVision = getUseCaseVisionMode(useCase)
+  const [visionMode, setVisionMode] = useState<VisionModeId>(defaultVision)
   const imgRef = useRef<HTMLImageElement | null>(null)
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const stageBoxRef = useRef<HTMLDivElement | null>(null)
@@ -194,6 +203,15 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
             mode={maskMode}
           />
         )}
+        {aiOn && (
+          <AdaptiveVisionOverlay
+            media={hasVideo ? videoRef : imgRef}
+            mode={visionMode}
+            detections={detections}
+            fit="contain"
+            className="z-[8]"
+          />
+        )}
         {aiOn && scene.type !== "privacy" && decorative.length > 0 && (
           <DetectionOverlay
             media={hasVideo ? videoRef : imgRef}
@@ -202,6 +220,7 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
             className="z-10"
           />
         )}
+        <FeedSafeFrame className="z-[9]" />
         {aiOn && isGlance && (
           <div className="pointer-events-none absolute inset-x-0 bottom-4 z-10 flex justify-center">
             <GlanceCue cues={[scene.cue]} />
@@ -454,9 +473,45 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
         ]
 
     return (
-      <div className="sight-surface flex flex-col gap-4 rounded-2xl border border-border bg-card p-3 sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <AiToggle on={aiOn} onChange={setAiOn} />
+      <div className="sight-surface flex flex-col gap-4 rounded-2xl border border-border bg-card p-3.5 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <AiToggle on={aiOn} onChange={setAiOn} />
+            {aiOn && (
+              <div
+                role="group"
+                aria-label={lang === "vi" ? "Chế độ lớp thị giác AI" : "Adaptive AI vision layer"}
+                className="flex flex-wrap items-center gap-1"
+              >
+                {VISION_MODES.map((m) => {
+                  const active = visionMode === m.id
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => {
+                        playSound("tick")
+                        setVisionMode(m.id)
+                      }}
+                      className={`inline-flex h-7 items-center gap-1.5 rounded-full border px-2.5 font-mono text-[10.5px] transition-colors ${
+                        active
+                          ? "border-foreground bg-foreground text-background font-medium"
+                          : "border-border bg-background text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="size-1.5 rounded-full"
+                        style={{ backgroundColor: m.accent }}
+                      />
+                      <span>{lang === "vi" ? m.shortVi : m.shortEn}</span>
+                    </button>
+                  )
+                })}
+              </div>
+            )}
+          </div>
           <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-muted-foreground">
             <span className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-0.5 text-foreground">
               <Smartphone aria-hidden="true" className="size-3" />
@@ -511,14 +566,50 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
   }
 
   return (
-    <div className="sight-surface flex flex-col gap-3 rounded-2xl border border-border bg-card p-3 sm:p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <AiToggle on={aiOn} onChange={setAiOn} />
+    <div className="sight-surface flex flex-col gap-3.5 rounded-2xl border border-border bg-card p-3.5 sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <AiToggle on={aiOn} onChange={setAiOn} />
+          {aiOn && (
+            <div
+              role="group"
+              aria-label={lang === "vi" ? "Chế độ lớp thị giác AI" : "Adaptive AI vision layer"}
+              className="flex flex-wrap items-center gap-1"
+            >
+              {VISION_MODES.map((m) => {
+                const active = visionMode === m.id
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => {
+                      playSound("tick")
+                      setVisionMode(m.id)
+                    }}
+                    className={`inline-flex h-7 items-center gap-1.5 rounded-full border px-2.5 font-mono text-[10.5px] transition-colors ${
+                      active
+                        ? "border-foreground bg-foreground text-background font-medium"
+                        : "border-border bg-background text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="size-1.5 rounded-full"
+                      style={{ backgroundColor: m.accent }}
+                    />
+                    <span>{lang === "vi" ? m.shortVi : m.shortEn}</span>
+                  </button>
+                )
+              })}
+            </div>
+          )}
+        </div>
         <span className="font-mono text-[11px] text-muted-foreground">
           {vi ? vi.stagedNote : "Staged reference footage"}
         </span>
       </div>
-      <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_400px] lg:items-start">
         {stage}
         <div className="min-w-0">{panel}</div>
       </div>

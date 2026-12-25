@@ -74,6 +74,10 @@
   --sight-ok: #15803d;
   --sight-active: #2563eb;
   --grid-dot: rgba(9, 9, 11, 0.12);
+  --optical-line: rgba(9, 9, 11, 0.07);
+  --optical-tick: rgba(9, 9, 11, 0.18);
+  --optical-reticle: rgba(9, 9, 11, 0.28);
+  --sight-rec: #dc2626;
   --surface-sheen: inset 0 1px 0 0 rgba(255, 255, 255, 0.8), 0 1px 2px 0 rgba(9, 9, 11, 0.04);
   --slider-track: rgba(9, 9, 11, 0.14);
 }
@@ -103,6 +107,10 @@
   --sight-ok: #4ade80;
   --sight-active: #60a5fa;
   --grid-dot: rgba(255, 255, 255, 0.11);
+  --optical-line: rgba(255, 255, 255, 0.07);
+  --optical-tick: rgba(255, 255, 255, 0.2);
+  --optical-reticle: rgba(255, 255, 255, 0.32);
+  --sight-rec: #f87171;
   --surface-sheen: inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 8px 30px -12px rgba(0, 0, 0, 0.55);
   --slider-track: rgba(255, 255, 255, 0.16);
 }
@@ -138,7 +146,83 @@ dialog.sight-dialog::backdrop {
   background-image:
     radial-gradient(circle at 1px 1px, var(--grid-dot) 1px, transparent 0);
   background-size: 24px 24px;
-  mask-image: radial-gradient(ellipse 80% 65% at 50% 0%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 0%, #000 35%, transparent 100%);
+}
+
+/* Fine optical calibration grid for live component test benches */
+.sight-sensor-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--optical-line) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+
+/* Scenario-adaptive AI Vision SVG motion primitives */
+@media (prefers-reduced-motion: no-preference) {
+  .sight-vision-laser {
+    animation: sight-laser-sweep 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+  }
+  .sight-vision-dash {
+    animation: sight-dash-flow 1.8s linear infinite;
+  }
+  .sight-vision-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sight-radar-pulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  .sight-vision-chevron {
+    animation: sight-chevron-flow 1.5s ease-in-out infinite;
+  }
+  .sight-vision-mesh {
+    animation: sight-mesh-breathe 3.6s ease-in-out infinite;
+  }
+}
+
+@keyframes sight-laser-sweep {
+  0% {
+    transform: translateY(0px);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(340px);
+    opacity: 1;
+  }
+}
+
+@keyframes sight-dash-flow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes sight-radar-pulse {
+  0%, 100% {
+    transform: scale(0.94);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.55;
+  }
+}
+
+@keyframes sight-chevron-flow {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translateY(8px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes sight-mesh-breathe {
+  0%, 100% {
+    opacity: 0.82;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 /* Sleek native range slider with progress fill */

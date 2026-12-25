@@ -17,8 +17,12 @@ import { CaptureGuide, type CaptureHint, type CaptureState } from "@/registry/si
 import { MachineStatus, type MachineMode } from "@/registry/sightui/ui/machine-status"
 import { GlanceCue, type Cue } from "@/registry/sightui/ui/glance-cue"
 import { CopyButton } from "@/components/site/copy-button"
+import { AdaptiveVisionOverlay } from "@/components/site/adaptive-vision-overlay"
+import { FeedSafeFrame, SignalHistogram } from "@/components/site/camera-chrome"
 import { ContextIcon, PlatformIcon } from "@/components/site/sight-icons"
 import { NumberReel, SegIndicator } from "@/components/site/motion"
+import { ViewfinderCorners } from "@/components/site/viewfinder-mark"
+import { VISION_MODES, type VisionModeId } from "@/lib/use-case-taxonomy"
 import { siteConfig } from "@/content/site"
 import { HERO_FRAMES } from "@/content/hero-tracks"
 import { SITE_VI } from "@/content/i18n/site-vi"
@@ -27,12 +31,12 @@ import { playSound } from "@/lib/sound"
 
 type ContextKey = "watch-cctv" | "aim-phone" | "supervise-robot" | "glance-car" | "glance-glasses"
 
-const CONTEXTS: { key: ContextKey; label: string; domain: string }[] = [
-  { key: "watch-cctv", label: "Watch · CCTV", domain: "Traffic & Perimeter" },
-  { key: "aim-phone", label: "Aim · Phone", domain: "Repair & Inspection" },
-  { key: "supervise-robot", label: "Supervise · Robot", domain: "Warehouse & Logistics" },
-  { key: "glance-car", label: "Glance · Car", domain: "Driver Assistance" },
-  { key: "glance-glasses", label: "Glance · Glasses", domain: "Hands-free AR" },
+const CONTEXTS: { key: ContextKey; label: string; domain: string; lens: string }[] = [
+  { key: "watch-cctv", label: "Watch · CCTV", domain: "Traffic & Perimeter", lens: "24mm f/1.8" },
+  { key: "aim-phone", label: "Aim · Phone", domain: "Repair & Inspection", lens: "26mm · 375×812" },
+  { key: "supervise-robot", label: "Supervise · Robot", domain: "Warehouse & Logistics", lens: "18mm · RGB-D" },
+  { key: "glance-car", label: "Glance · Car", domain: "Driver Assistance", lens: "16mm · ADAS" },
+  { key: "glance-glasses", label: "Glance · Glasses", domain: "Hands-free AR", lens: "35mm · HUD" },
 ]
 
 const CAR_PRESETS: Record<"cyclist" | "brake" | "exit", { cue: Cue; reason: string }> = {
@@ -72,6 +76,7 @@ export function HeroSection() {
   const [aimHint, setAimHint] = useState<CaptureHint>("move-closer")
   const [robotMode, setRobotMode] = useState<MachineMode>("awaiting")
   const [carPreset, setCarPreset] = useState<keyof typeof CAR_PRESETS>("cyclist")
+  const [heroVision, setHeroVision] = useState<VisionModeId>("zone-thermal")
 
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const stageRef = useRef<HTMLDivElement | null>(null)
@@ -177,16 +182,16 @@ export function HeroSection() {
   const isPlaying = inView && !reducedMotion && !userPaused
 
   return (
-    <section className="relative overflow-hidden border-b border-border/60">
+    <section className="relative w-full overflow-hidden border-b border-border/60">
       <div
         aria-hidden="true"
-        className="sight-hero-grid pointer-events-none absolute inset-x-0 top-0 h-[440px]"
+        className="sight-hero-grid pointer-events-none absolute inset-x-0 top-0 h-[380px]"
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 pb-14 pt-10 sm:px-6 md:pt-12">
+      <div className="relative w-full px-4 pb-12 pt-8 sm:px-8 md:pt-10 lg:px-12">
         <div className="mx-auto max-w-4xl text-center">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card/90 px-3.5 py-1 text-xs font-medium text-muted-foreground shadow-sm">
-            <span className="sight-live-pulse size-1.5 rounded-full bg-[var(--sight-ok)]" />
+          <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-border bg-card/90 px-3.5 py-1 text-xs font-medium text-muted-foreground">
+            <span className="sight-live-pulse size-1.5 rounded-full bg-[var(--sight-rec)]" />
             <span>
               {vi ? vi.badge : "MIT Open Source · Web, Mobile, Go, Rust & Python · Agent-ready"}
             </span>
@@ -239,7 +244,8 @@ export function HeroSection() {
           </div>
         </div>
 
-        <div className="sight-surface mt-10 rounded-2xl border border-border bg-card p-3 sm:p-4">
+        <div className="sight-surface relative mt-8 rounded-2xl border border-border bg-card p-3 sm:p-4">
+          <ViewfinderCorners size={14} className="text-[var(--optical-reticle)]" />
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5">
             <div
               ref={tabsRef}
@@ -271,13 +277,20 @@ export function HeroSection() {
               ))}
             </div>
 
-            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background/80 px-3 py-1 font-mono text-[11px] text-muted-foreground">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-border bg-background/80 px-3 py-1 font-mono text-[11px] text-muted-foreground">
               <span className="sight-live-pulse size-1.5 rounded-full bg-[var(--sight-ok)]" />
+              <span className="hidden text-foreground sm:inline">
+                {CONTEXTS.find((c) => c.key === context)?.lens}
+              </span>
+              <span aria-hidden="true" className="hidden text-border sm:inline">
+                ·
+              </span>
               <span>
                 {vi
                   ? vi.contexts[context].domain
                   : CONTEXTS.find((c) => c.key === context)?.domain}
               </span>
+              <SignalHistogram className="hidden text-[var(--sight-ok)] md:inline-flex" />
             </div>
           </div>
 
@@ -285,7 +298,7 @@ export function HeroSection() {
             <div
               key="watch-cctv"
               ref={stageRef}
-              className="sight-panel-enter grid grid-cols-1 gap-3.5 lg:grid-cols-[minmax(0,1fr)_316px]"
+              className="sight-panel-enter grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_340px]"
             >
               <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-black">
                 <video
@@ -301,6 +314,14 @@ export function HeroSection() {
                   <source src="/demo/hero-traffic.mp4" type="video/mp4" />
                 </video>
 
+                <AdaptiveVisionOverlay
+                  media={videoRef}
+                  mode={heroVision}
+                  detections={visibleDetections}
+                  fit="contain"
+                  className="z-[5]"
+                />
+
                 <DetectionOverlay
                   media={videoRef}
                   detections={visibleDetections}
@@ -308,6 +329,8 @@ export function HeroSection() {
                   selectedId={selectedId}
                   onSelect={(d) => setSelectedId(d.id ?? null)}
                 />
+
+                <FeedSafeFrame />
 
                 <div aria-hidden="true" data-done={traceDone} className="sight-trace">
                   <div className="sight-trace-grid absolute inset-0" />
@@ -323,9 +346,39 @@ export function HeroSection() {
                   </span>
                 </div>
 
-                <div className="pointer-events-none absolute left-3 top-3 z-10 inline-flex items-center gap-2 rounded-full bg-[#09090b]/85 px-3 py-1 font-mono text-[11px] text-zinc-100 backdrop-blur-sm">
-                  <span className="sight-live-pulse size-1.5 rounded-full bg-[#4ADE80]" />
-                  <span>CAM-01 · 24 FPS</span>
+                <div className="pointer-events-none absolute left-3 top-3 z-10 inline-flex items-center gap-2 rounded-full bg-[#09090b]/85 px-3 py-1 font-mono text-[11px] text-zinc-100 ring-1 ring-white/15 backdrop-blur-sm">
+                  <span className="sight-live-pulse size-1.5 rounded-full bg-[#ef4444]" />
+                  <span>REC · CAM-01 · 24 FPS</span>
+                </div>
+
+                <div className="absolute bottom-3 left-3 z-10 hidden flex-wrap items-center gap-1 sm:flex">
+                  {(["zone-thermal", "laser-contour", "mesh-3d", "lidar-corridor"] as VisionModeId[]).map((mId) => {
+                    const meta = VISION_MODES.find((v) => v.id === mId)!
+                    const active = heroVision === mId
+                    return (
+                      <button
+                        key={mId}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => {
+                          playSound("tick")
+                          setHeroVision(mId)
+                        }}
+                        className={`inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 font-mono text-[10.5px] transition-colors backdrop-blur-md ${
+                          active
+                            ? "bg-white text-[#09090b] font-semibold"
+                            : "bg-[#09090b]/80 text-zinc-200 ring-1 ring-white/15 hover:bg-[#18181c]"
+                        }`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="size-1.5 rounded-full"
+                          style={{ backgroundColor: meta.accent }}
+                        />
+                        {lang === "vi" ? meta.shortVi : meta.shortEn}
+                      </button>
+                    )
+                  })}
                 </div>
 
                 <div className="absolute bottom-3 right-3 z-10">

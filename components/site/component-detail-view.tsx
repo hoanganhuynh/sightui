@@ -90,9 +90,9 @@ export function ComponentDetailView({
         ]
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <div className="grid grid-cols-1 gap-10 md:grid-cols-[220px_minmax(0,1fr)]">
-        <aside className="hidden min-w-0 md:block">
+    <div className="w-full px-4 py-8 sm:px-8 lg:px-12">
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-[240px_minmax(0,1fr)]">
+        <aside className="hidden min-w-0 md:block md:border-r md:border-border/70 md:pr-5">
           <DocsSidebar current={`/components/${doc.slug}`} />
         </aside>
 
@@ -246,7 +246,7 @@ export function ComponentDetailView({
           </Section>
 
           <Section id="related" title={vi ? vi.related : "Related"}>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
               {related.map((c) => (
                 <ComponentCard key={c.slug} item={c} />
               ))}

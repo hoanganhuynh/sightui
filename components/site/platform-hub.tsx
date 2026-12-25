@@ -120,7 +120,7 @@ export function PlatformHub() {
   }
 
   return (
-    <section id="stack" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-20 pt-12 sm:px-6">
+    <section id="stack" className="w-full scroll-mt-20 px-4 pb-20 pt-14 sm:px-8 lg:px-12">
       <div className="sight-surface grid gap-8 rounded-2xl border border-border bg-card p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-center">
         <div className="flex flex-col gap-4">
           <div className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1 font-mono text-[11px] text-muted-foreground">

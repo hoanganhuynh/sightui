@@ -335,6 +335,8 @@ export const SITE_VI = {
       "Thành phần React miễn phí chuẩn MIT cho giao diện camera AI thời gian thực — từ Web, Mobile đến kính HUD.",
     unitOne: "thành phần",
     unitMany: "thành phần",
+    filterAria: "Lọc thành phần theo chế độ",
+    filterAll: "Tất cả",
     groups: {
       shared: "Lõi & Dùng chung",
       watch: "Giám sát — CCTV & Giao thông",
@@ -365,8 +367,14 @@ export const SITE_VI = {
     reset: "Đặt lại",
     propHeader: "Prop",
     typeHeader: "Kiểu",
+    typeDescHeader: "Kiểu & Mô tả",
     defaultHeader: "Mặc định",
     descHeader: "Mô tả",
+    prevComponent: "Thành phần trước",
+    nextComponent: "Thành phần tiếp theo",
+    replayDemo: "Chạy lại demo",
+    expandDemo: "Mở rộng khung xem",
+    closeDialog: "Đóng khung mở rộng",
   },
   sidebar: {
     getStarted: "Bắt đầu nhanh",

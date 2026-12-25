@@ -1,66 +1,145 @@
 "use client"
 
-import { components } from "@/content/components"
-import { siteConfig } from "@/content/site"
-import { SITE_VI } from "@/content/i18n/site-vi"
+import { useRef, useState } from "react"
+import { components, type Mode } from "@/content/components"
+import { MODE_LABELS_VI, SITE_VI } from "@/content/i18n/site-vi"
 import { ComponentCard } from "@/components/site/component-card"
+import { DocsMobileNav, DocsSidebar } from "@/components/site/docs-sidebar"
+import { SegIndicator } from "@/components/site/motion"
 import { useLang } from "@/lib/i18n"
+import { playSound } from "@/lib/sound"
 
-const MODE_GROUPS: { id: (typeof components)[number]["mode"]; title: string }[] = [
-  { id: "shared", title: "Core & Shared" },
-  { id: "watch", title: "Watch — CCTV & Traffic" },
-  { id: "aim", title: "Aim — Handheld Phone" },
-  { id: "supervise", title: "Supervise — Robots & Drones" },
-  { id: "glance", title: "Glance — Vehicles & Glasses" },
+const MODE_GROUPS: { mode: Mode; label: string }[] = [
+  { mode: "shared", label: "Shared primitives" },
+  { mode: "watch", label: "Watch — CCTV & monitoring" },
+  { mode: "aim", label: "Aim — Handheld phone" },
+  { mode: "supervise", label: "Supervise — Robotics & drones" },
+  { mode: "glance", label: "Glance — Vehicles & glasses" },
 ]
+
+const SHORT_LABELS_EN: Record<Mode, string> = {
+  shared: "Shared",
+  watch: "Watch",
+  aim: "Aim",
+  supervise: "Supervise",
+  glance: "Glance",
+}
+
+type FilterKey = "all" | Mode
 
 export function ComponentsIndexView() {
   const lang = useLang()
   const vi = lang === "vi" ? SITE_VI.componentsPage : null
+  const [filter, setFilter] = useState<FilterKey>("all")
+  const segRef = useRef<HTMLDivElement | null>(null)
+
+  const visibleGroups =
+    filter === "all" ? MODE_GROUPS : MODE_GROUPS.filter((g) => g.mode === filter)
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <div className="max-w-2xl">
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 font-mono text-[11px] text-muted-foreground">
-          <span>{vi ? vi.badge : "MIT · 11 Components"}</span>
-        </div>
-        <h1 className="text-[36px] font-medium leading-[1.1] tracking-[-0.03em] text-foreground md:text-[44px]">
-          {vi ? vi.title : "Components"}
-        </h1>
-        <p className="mt-3 text-[15px] text-muted-foreground">
-          {vi ? vi.description : siteConfig.description}
-        </p>
-      </div>
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <div className="grid grid-cols-1 gap-10 md:grid-cols-[220px_minmax(0,1fr)]">
+        <aside className="hidden min-w-0 md:block">
+          <DocsSidebar current="/components" />
+        </aside>
 
-      <div className="mt-12 flex flex-col gap-14">
-        {MODE_GROUPS.map((group) => {
-          const items = components.filter((c) => c.mode === group.id)
-          if (items.length === 0) return null
-          return (
-            <section key={group.id} className="flex flex-col gap-4">
-              <div className="flex items-center justify-between border-b border-border/70 pb-2.5">
-                <h2 className="text-lg font-medium tracking-[-0.01em] text-foreground">
-                  {vi ? vi.groups[group.id] : group.title}
-                </h2>
-                <span className="font-mono text-xs tabular-nums text-muted-foreground">
-                  {items.length}{" "}
-                  {vi
-                    ? items.length === 1
-                      ? vi.unitOne
-                      : vi.unitMany
-                    : items.length === 1
-                      ? "component"
-                      : "components"}
-                </span>
-              </div>
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {items.map((item) => (
-                  <ComponentCard key={item.slug} item={item} />
-                ))}
-              </div>
-            </section>
-          )
-        })}
+        <div className="flex min-w-0 flex-col gap-10">
+          <DocsMobileNav title={vi ? vi.title : "Components"} />
+
+          <header className="flex flex-col gap-4 border-b border-border/70 pb-8">
+            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card px-3 py-1 font-mono text-[11px] font-medium text-muted-foreground">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-[var(--sight-ok,#4ADE80)]" />
+              {vi ? vi.badge : "MIT · 11 Components"}
+            </div>
+            <h1 className="text-[34px] font-medium leading-[1.08] tracking-[-0.03em] text-foreground sm:text-[44px]">
+              {vi ? vi.title : "Components"}
+            </h1>
+            <p className="max-w-2xl text-pretty text-[16px] leading-relaxed text-muted-foreground">
+              {vi
+                ? vi.description
+                : "Free, MIT-licensed React components for interfaces that look through cameras — from multi-stream control rooms to glanceable smart glasses."}
+            </p>
+
+            <div
+              ref={segRef}
+              role="group"
+              aria-label={vi ? vi.filterAria : "Filter components by mode"}
+              className="sight-seg inline-flex w-fit max-w-full flex-wrap gap-1 rounded-2xl border border-border bg-card p-1 sm:rounded-full"
+            >
+              <SegIndicator containerRef={segRef} activeKey={filter} />
+              <button
+                type="button"
+                data-seg-item=""
+                aria-pressed={filter === "all"}
+                onClick={() => {
+                  playSound("tick")
+                  setFilter("all")
+                }}
+                className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[12px] font-medium transition-colors duration-[250ms] ${
+                  filter === "all"
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <span>{vi ? vi.filterAll : "All"}</span>
+                <span className="font-mono text-[11px] tabular-nums">{components.length}</span>
+              </button>
+              {MODE_GROUPS.map((g) => {
+                const count = components.filter((c) => c.mode === g.mode).length
+                const active = filter === g.mode
+                return (
+                  <button
+                    key={g.mode}
+                    type="button"
+                    data-seg-item=""
+                    aria-pressed={active}
+                    onClick={() => {
+                      playSound("tick")
+                      setFilter(g.mode)
+                    }}
+                    className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[12px] font-medium transition-colors duration-[250ms] ${
+                      active
+                        ? "bg-primary text-primary-foreground"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    <span>{lang === "vi" ? MODE_LABELS_VI[g.mode] : SHORT_LABELS_EN[g.mode]}</span>
+                    <span className="font-mono text-[11px] tabular-nums">{count}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </header>
+
+          <div data-components-groups="" className="flex flex-col gap-12">
+            {visibleGroups.map((group) => {
+              const items = components.filter((c) => c.mode === group.mode)
+              const groupLabel = vi ? vi.groups[group.mode] : group.label
+              const unitLabel = vi
+                ? vi.unitMany
+                : items.length === 1
+                  ? "component"
+                  : "components"
+              return (
+                <section key={group.mode} className="flex flex-col gap-4">
+                  <div className="flex items-baseline justify-between border-b border-border/70 pb-2.5">
+                    <h2 className="text-[19px] font-medium tracking-[-0.02em] text-foreground">
+                      {groupLabel}
+                    </h2>
+                    <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                      {items.length} {unitLabel}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    {items.map((doc) => (
+                      <ComponentCard key={doc.slug} item={doc} />
+                    ))}
+                  </div>
+                </section>
+              )
+            })}
+          </div>
+        </div>
       </div>
     </div>
   )

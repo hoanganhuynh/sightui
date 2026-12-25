@@ -63,4 +63,35 @@ test.describe("component pages", () => {
       page.locator("[data-machine-status]").getByText("Expired", { exact: true })
     ).toBeVisible()
   })
+
+  test("components index filters cleanly and detail supports Replay, Expand dialog, and Prev/Next nav", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await page.goto("/components")
+    await expect(page.locator('a[href="/components/detection-overlay"]').first()).toBeVisible()
+
+    // Filter to Watch group
+    await page.getByRole("button", { name: /^Watch\s*3$/ }).click()
+    await expect(page.locator('[data-components-groups] a[href="/components/camera-tile"]')).toBeVisible()
+    await expect(page.locator('[data-components-groups] a[href="/components/detection-overlay"]')).toHaveCount(0)
+
+    // Back to All
+    await page.getByRole("button", { name: /^All\s*11$/ }).click()
+    await expect(page.locator('[data-components-groups] a[href="/components/detection-overlay"]')).toBeVisible()
+
+    // Navigate to detection-overlay detail and test Expand dialog + Escape close + Prev/Next
+    await page.goto("/components/detection-overlay")
+    await page.getByRole("button", { name: "Replay demo" }).click()
+    await page.getByRole("button", { name: "Expand preview" }).click()
+    const dialog = page.locator("dialog[open]")
+    await expect(dialog).toBeVisible()
+    await expect(dialog.getByRole("heading", { name: "Detection Overlay" })).toBeVisible()
+    await page.keyboard.press("Escape")
+    await expect(dialog).toHaveCount(0)
+
+    // Header Next component link works
+    await page.getByRole("link", { name: /^Next component:/ }).click()
+    await expect(page).toHaveURL(/\/components\/privacy-mask/)
+  })
 })

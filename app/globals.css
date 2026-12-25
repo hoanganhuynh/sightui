@@ -123,6 +123,17 @@
   box-shadow: var(--surface-sheen);
 }
 
+/* Native top-layer modal dialog (scroll containment per modern web standards) */
+dialog.sight-dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog.sight-dialog::backdrop {
+  background-color: rgba(9, 9, 11, 0.72);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
 .sight-hero-grid {
   background-image:
     radial-gradient(circle at 1px 1px, var(--grid-dot) 1px, transparent 0);

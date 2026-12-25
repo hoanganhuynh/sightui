@@ -52,7 +52,7 @@ test.describe("use case blueprints", () => {
 
     // 1. Class Filter card slider fill never protrudes past card bounds mid-animation
     await page.goto("/components")
-    const filterCard = page.locator('a[href="/components/class-filter"]')
+    const filterCard = page.locator('[data-components-groups] a[href="/components/class-filter"]')
     await filterCard.hover()
     await page.waitForTimeout(120)
     const sliderBounds = await filterCard.evaluate((card) => {

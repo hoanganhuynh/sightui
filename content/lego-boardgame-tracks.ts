@@ -303,9 +303,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.802,
-          0.08,
+          0.15,
           0.188,
-          0.84
+          0.77
         ]
       }
     ]
@@ -341,9 +341,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.78,
-          0.08,
+          0.15,
           0.21,
-          0.84
+          0.77
         ]
       }
     ]
@@ -379,9 +379,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.76,
-          0.08,
+          0.15,
           0.23,
-          0.84
+          0.77
         ]
       }
     ]
@@ -417,9 +417,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.739,
-          0.08,
+          0.15,
           0.251,
-          0.84
+          0.77
         ]
       }
     ]
@@ -455,9 +455,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.717,
-          0.08,
+          0.15,
           0.273,
-          0.84
+          0.77
         ]
       }
     ]
@@ -493,9 +493,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.696,
-          0.08,
+          0.15,
           0.294,
-          0.84
+          0.77
         ]
       }
     ]
@@ -531,9 +531,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.675,
-          0.08,
+          0.15,
           0.315,
-          0.84
+          0.77
         ]
       }
     ]
@@ -569,9 +569,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.654,
-          0.08,
+          0.15,
           0.336,
-          0.84
+          0.77
         ]
       }
     ]
@@ -607,9 +607,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.633,
-          0.08,
+          0.15,
           0.357,
-          0.84
+          0.77
         ]
       }
     ]
@@ -645,9 +645,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.612,
-          0.08,
+          0.15,
           0.378,
-          0.84
+          0.77
         ]
       }
     ]
@@ -683,9 +683,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.591,
-          0.08,
+          0.15,
           0.399,
-          0.84
+          0.77
         ]
       }
     ]
@@ -721,9 +721,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.57,
-          0.08,
+          0.15,
           0.42,
-          0.84
+          0.77
         ]
       }
     ]
@@ -759,9 +759,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.549,
-          0.08,
+          0.15,
           0.441,
-          0.84
+          0.77
         ]
       }
     ]
@@ -797,9 +797,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.521,
-          0.078,
+          0.15,
           0.469,
-          0.844
+          0.772
         ]
       }
     ]
@@ -835,9 +835,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.493,
-          0.076,
+          0.15,
           0.497,
-          0.847
+          0.773
         ]
       }
     ]
@@ -873,9 +873,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.465,
-          0.074,
+          0.15,
           0.525,
-          0.851
+          0.775
         ]
       }
     ]
@@ -911,9 +911,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.436,
-          0.073,
+          0.15,
           0.554,
-          0.855
+          0.778
         ]
       }
     ]
@@ -938,9 +938,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.408,
-          0.071,
+          0.15,
           0.582,
-          0.858
+          0.779
         ]
       }
     ]
@@ -954,9 +954,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.381,
-          0.069,
+          0.15,
           0.609,
-          0.862
+          0.781
         ]
       }
     ]
@@ -970,9 +970,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.352,
-          0.067,
+          0.15,
           0.638,
-          0.866
+          0.783
         ]
       }
     ]
@@ -986,9 +986,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.324,
-          0.065,
+          0.15,
           0.666,
-          0.869
+          0.784
         ]
       },
       {
@@ -1013,9 +1013,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.296,
-          0.064,
+          0.15,
           0.694,
-          0.873
+          0.787
         ]
       },
       {
@@ -1040,9 +1040,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.268,
-          0.062,
+          0.15,
           0.722,
-          0.876
+          0.788
         ]
       },
       {
@@ -1067,9 +1067,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.24,
-          0.06,
+          0.15,
           0.75,
-          0.88
+          0.79
         ]
       },
       {
@@ -1094,9 +1094,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.231,
-          0.06,
+          0.15,
           0.759,
-          0.88
+          0.79
         ]
       },
       {
@@ -1121,9 +1121,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.221,
-          0.06,
+          0.15,
           0.769,
-          0.88
+          0.79
         ]
       },
       {
@@ -1148,9 +1148,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.212,
-          0.06,
+          0.15,
           0.778,
-          0.88
+          0.79
         ]
       },
       {
@@ -1175,9 +1175,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.202,
-          0.06,
+          0.15,
           0.788,
-          0.88
+          0.79
         ]
       },
       {
@@ -1202,9 +1202,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.193,
-          0.06,
+          0.15,
           0.797,
-          0.88
+          0.79
         ]
       },
       {
@@ -1229,9 +1229,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.184,
-          0.06,
+          0.15,
           0.806,
-          0.88
+          0.79
         ]
       },
       {
@@ -1256,9 +1256,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.174,
-          0.06,
+          0.15,
           0.816,
-          0.88
+          0.79
         ]
       },
       {
@@ -1283,9 +1283,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.165,
-          0.06,
+          0.15,
           0.825,
-          0.88
+          0.79
         ]
       },
       {
@@ -1310,9 +1310,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.155,
-          0.06,
+          0.15,
           0.835,
-          0.88
+          0.79
         ]
       },
       {
@@ -1337,9 +1337,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.146,
-          0.06,
+          0.15,
           0.844,
-          0.88
+          0.79
         ]
       },
       {
@@ -1364,9 +1364,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.137,
-          0.06,
+          0.15,
           0.853,
-          0.88
+          0.79
         ]
       },
       {
@@ -1391,9 +1391,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.127,
-          0.06,
+          0.15,
           0.863,
-          0.88
+          0.79
         ]
       },
       {
@@ -1418,9 +1418,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.118,
-          0.06,
+          0.15,
           0.872,
-          0.88
+          0.79
         ]
       },
       {
@@ -1445,9 +1445,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.108,
-          0.06,
+          0.15,
           0.882,
-          0.88
+          0.79
         ]
       },
       {
@@ -1472,9 +1472,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.099,
-          0.06,
+          0.15,
           0.891,
-          0.88
+          0.79
         ]
       },
       {
@@ -1499,9 +1499,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.09,
-          0.06,
+          0.15,
           0.9,
-          0.88
+          0.79
         ]
       },
       {
@@ -1526,9 +1526,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.08,
-          0.06,
+          0.15,
           0.91,
-          0.88
+          0.79
         ]
       },
       {
@@ -1553,9 +1553,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.071,
-          0.06,
+          0.15,
           0.919,
-          0.88
+          0.79
         ]
       },
       {
@@ -1580,9 +1580,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.062,
-          0.06,
+          0.15,
           0.928,
-          0.88
+          0.79
         ]
       },
       {
@@ -1607,9 +1607,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.052,
-          0.06,
+          0.15,
           0.938,
-          0.88
+          0.79
         ]
       },
       {
@@ -1634,9 +1634,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.043,
-          0.06,
+          0.15,
           0.947,
-          0.88
+          0.79
         ]
       },
       {
@@ -1661,9 +1661,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.033,
-          0.06,
+          0.15,
           0.957,
-          0.88
+          0.79
         ]
       },
       {
@@ -1688,9 +1688,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.024,
-          0.06,
+          0.15,
           0.966,
-          0.88
+          0.79
         ]
       },
       {
@@ -1715,9 +1715,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.015,
-          0.06,
+          0.15,
           0.975,
-          0.88
+          0.79
         ]
       },
       {
@@ -1742,9 +1742,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.01,
-          0.06,
+          0.15,
           0.98,
-          0.88
+          0.79
         ]
       },
       {
@@ -1769,9 +1769,9 @@ export const LEGO_BOARDGAME_FRAMES: DetectionFrame[] = [
         "confidence": 0.96,
         "box": [
           0.01,
-          0.06,
+          0.15,
           0.98,
-          0.88
+          0.79
         ]
       },
       {

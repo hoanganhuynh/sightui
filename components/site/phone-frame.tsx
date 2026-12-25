@@ -77,7 +77,12 @@ export function PhoneFrame({
 
       {/* Thumb-reach bottom sheet */}
       {bottomSheet && (
-        <div className="max-h-[48%] shrink-0 overflow-y-auto rounded-t-[24px] border-t border-white/15 bg-[#111114] px-4 pb-3 pt-2.5">
+        <div
+          role="region"
+          aria-label={`${title} details`}
+          tabIndex={0}
+          className="max-h-[48%] shrink-0 overflow-y-auto rounded-t-[24px] border-t border-white/15 bg-[#111114] px-4 pb-3 pt-2.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#60A5FA]"
+        >
           <div
             aria-hidden="true"
             className="mx-auto mb-2.5 h-1 w-9 rounded-full bg-zinc-700"

@@ -18,6 +18,7 @@ export type DetectionOverlayProps = {
   frameStyle?: "box" | "corners"
   strokeWidth?: number
   showLabel?: boolean
+  showIcon?: boolean
   showConfidence?: boolean
   lowConfidence?: number
   selectedId?: string | null
@@ -29,6 +30,245 @@ export type DetectionOverlayProps = {
 type MeasuredSizes = {
   view: Size
   media: Size
+}
+
+const ANOMALY_RE =
+  /\b(missing|uncapped|no cap|defect|fault|crack|cracked|dent|scratch|leak|sparks|hot-work|fire|alert|bare hand|damp|stain|overdue)\b/i
+
+type GlyphKind =
+  | "shirt"
+  | "phone"
+  | "bag"
+  | "box"
+  | "drink"
+  | "food"
+  | "car"
+  | "truck"
+  | "bike"
+  | "person"
+  | "hazard"
+  | "tool"
+  | "structure"
+  | "camera"
+  | "nature"
+  | "music"
+  | "sport"
+  | "game"
+  | "medical"
+  | "reticle"
+
+function inferGlyphKind(rawLabel: string): GlyphKind {
+  const s = rawLabel.toLowerCase()
+  if (/(t-shirt|shirt|coat|overshirt|trouser|pant|sneaker|shoe|outfit|collar|glove|garment|cloth)/.test(s)) {
+    return "shirt"
+  }
+  if (/(phone case|clear case|iphone|phone|charger|tablet|pos\b|screen|cable|laptop|monitor)/.test(s)) {
+    return "phone"
+  }
+  if (/(tote|gift|bag|purse|handbag|suitcase|leather|stitch|buckle|wallet|backpack)/.test(s)) {
+    return "bag"
+  }
+  if (/(chess|pawn|knight|king|queen|boardgame|fen\b|brick|lego)/.test(s)) {
+    return "game"
+  }
+  if (/(parcel|box|carton|pallet|bin\b|crate|tray|shelf|rack|drawer|package|closet)/.test(s)) {
+    return "box"
+  }
+  if (/(cup|drink|coffee|latte|pitcher|bottle|\bcap\b|jar\b|sauce|water|minibar|milk|tea|glass\b)/.test(s)) {
+    return "drink"
+  }
+  if (/(bowl|noodle|brisket|broth|meat|veg|scallion|tofu|egg|berry|food|dish|cutting board|chopping|knife|fridge|meal|rice)/.test(s)) {
+    return "food"
+  }
+  if (/(cyclist|bike|bicycle|scooter)/.test(s)) {
+    return "bike"
+  }
+  if (/(truck|trailer|van\b|forklift|lorry)/.test(s)) {
+    return "truck"
+  }
+  if (/(\bcar\b|sedan|pickup|bumper|vehicle|\bev\b|dent|wheel|tire|hatchback)/.test(s)) {
+    return "car"
+  }
+  if (/(spark|hot-work|weld|fire|thermal|heat|drum|fuel|breaker|fault|leak)/.test(s)) {
+    return "hazard"
+  }
+  if (/(crane|hook|valve|coil|pipe|hose|nut\b|wrench|solder|pcb|outlet|panel|wire)/.test(s)) {
+    return "tool"
+  }
+  if (/(camera|mirrorless|lens|mount|drone|solar|cell\b|robot|amr)/.test(s)) {
+    return "camera"
+  }
+  if (/(leaf|plant|tomato|canopy|blight|ladybug|insect|cat\b|dog\b|pet\b|litter)/.test(s)) {
+    return "nature"
+  }
+  if (/(guitar|fret|chord|piano|music|violin)/.test(s)) {
+    return "music"
+  }
+  if (/(racket|ball|swing|court|net\b|golf|barbell|dumbbell)/.test(s)) {
+    return "sport"
+  }
+  if (/(skin|pore|pigment|mole|nail|medicine|pill|clinic)/.test(s)) {
+    return "medical"
+  }
+  if (/(person|worker|welder|shopper|cashier|barista|pedestrian|lifter|player|presenter|student|hand|posture|knee|hip|ankle|wrist|mouth|eye|face|armrest)/.test(s)) {
+    return "person"
+  }
+  if (/(ppe|hardhat|helmet|slab|bim|wall|door|room|bed|floor|ceiling|pillar|gate|barrier|cone|cabin|relief|facade|arch|sign|plate)/.test(s)) {
+    return "structure"
+  }
+  return "reticle"
+}
+
+function renderGlyphSvg(kind: GlyphKind, color: string) {
+  const common = {
+    fill: "none",
+    stroke: color,
+    strokeWidth: 2.1,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+  }
+  switch (kind) {
+    case "shirt":
+      return (
+        <path
+          {...common}
+          d="M8.5 4h7l4.5 3.5-2.4 3.4-2.6-1.4V20h-6V9.5L6.4 10.9 4 7.5 8.5 4Z"
+        />
+      )
+    case "phone":
+      return (
+        <>
+          <rect {...common} x="6.5" y="2.5" width="11" height="19" rx="2.5" />
+          <line {...common} x1="10.5" y1="18" x2="13.5" y2="18" />
+        </>
+      )
+    case "bag":
+      return (
+        <>
+          <path {...common} d="M5.5 8.5h13l-1 11.5h-11L5.5 8.5Z" />
+          <path {...common} d="M9 8.5V6a3 3 0 0 1 6 0v2.5" />
+        </>
+      )
+    case "box":
+      return (
+        <>
+          <path {...common} d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7L12 2.5Z" />
+          <path {...common} d="M3.5 7 12 11.5 20.5 7M12 11.5v10" />
+        </>
+      )
+    case "drink":
+      return (
+        <>
+          <path {...common} d="M7.5 7h9l-1 13.5h-7L7.5 7Z" />
+          <path {...common} d="M6 7h12M10 3.5h4V7" />
+        </>
+      )
+    case "food":
+      return (
+        <>
+          <path {...common} d="M3.5 12.5h17a8.5 8.5 0 0 1-17 0Z" />
+          <path {...common} d="M8.5 5.5c0 1.5 1.5 1.5 1.5 3M14 5.5c0 1.5 1.5 1.5 1.5 3" />
+        </>
+      )
+    case "car":
+      return (
+        <>
+          <path {...common} d="M4.5 14 6.5 8.5h11L19.5 14v4h-15v-4Z" />
+          <circle {...common} cx="7.5" cy="18" r="1.8" />
+          <circle {...common} cx="16.5" cy="18" r="1.8" />
+        </>
+      )
+    case "truck":
+      return (
+        <>
+          <rect {...common} x="2.5" y="6" width="12" height="10" rx="1" />
+          <path {...common} d="M14.5 9.5h4l3 3.5V16h-7V9.5Z" />
+          <circle {...common} cx="7" cy="18" r="1.8" />
+          <circle {...common} cx="18" cy="18" r="1.8" />
+        </>
+      )
+    case "bike":
+      return (
+        <>
+          <circle {...common} cx="6.5" cy="16.5" r="3.2" />
+          <circle {...common} cx="17.5" cy="16.5" r="3.2" />
+          <path {...common} d="M6.5 16.5 10.5 9h5l2 7.5M10.5 9l2.5 7.5" />
+        </>
+      )
+    case "person":
+      return (
+        <>
+          <circle {...common} cx="12" cy="6.5" r="3" />
+          <path {...common} d="M6 20c0-3.5 2.7-6 6-6s6 2.5 6 6" />
+        </>
+      )
+    case "hazard":
+      return (
+        <>
+          <path {...common} d="M12 3.5 21 19.5H3L12 3.5Z" />
+          <line {...common} x1="12" y1="10" x2="12" y2="14" />
+          <circle cx="12" cy="17" r="1.1" fill={color} />
+        </>
+      )
+    case "tool":
+      return (
+        <path
+          {...common}
+          d="M14.7 6.3a4.5 4.5 0 0 0-5.8 5.8L4 17l3 3 4.9-4.9a4.5 4.5 0 0 0 5.8-5.8l-2.6 2.6-2-2 2.6-2.6Z"
+        />
+      )
+    case "camera":
+      return (
+        <>
+          <path {...common} d="M3.5 8.5h3l1.8-2.5h7.4l1.8 2.5h3v10.5h-17V8.5Z" />
+          <circle {...common} cx="12" cy="13.5" r="3.2" />
+        </>
+      )
+    case "nature":
+      return (
+        <path
+          {...common}
+          d="M5 19c7 0 14-4.5 14-14-9.5 0-14 7-14 14Zm0 0 7-7"
+        />
+      )
+    case "music":
+      return (
+        <>
+          <path {...common} d="M9 18V6l10-2v12" />
+          <circle {...common} cx="6.5" cy="18" r="2.5" />
+          <circle {...common} cx="16.5" cy="16" r="2.5" />
+        </>
+      )
+    case "sport":
+      return (
+        <>
+          <circle {...common} cx="12" cy="12" r="8.5" />
+          <path {...common} d="M6.5 5.5c3.5 3.5 3.5 9.5 0 13M17.5 5.5c-3.5 3.5-3.5 9.5 0 13" />
+        </>
+      )
+    case "game":
+      return (
+        <rect {...common} x="4.5" y="4.5" width="15" height="15" rx="2.5" />
+      )
+    case "medical":
+      return (
+        <path {...common} d="M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5V4Z" />
+      )
+    case "structure":
+      return (
+        <>
+          <rect {...common} x="4" y="5" width="16" height="15" rx="1.5" />
+          <path {...common} d="M9 5v15M15 5v15M4 12h16" />
+        </>
+      )
+    default:
+      return (
+        <>
+          <circle {...common} cx="12" cy="12" r="6.5" />
+          <path {...common} d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3" />
+        </>
+      )
+  }
 }
 
 function readMediaIntrinsicSize(
@@ -66,6 +306,7 @@ export function DetectionOverlay({
   frameStyle = "box",
   strokeWidth = 1.5,
   showLabel = true,
+  showIcon = true,
   showConfidence = true,
   lowConfidence = 0.5,
   selectedId = null,
@@ -161,25 +402,35 @@ export function DetectionOverlay({
           }
 
           const isLow = d.confidence < lowConfidence
+          const isAnomaly = ANOMALY_RE.test(d.label)
           const isSelected = Boolean(d.id && selectedId && d.id === selectedId)
           const useCorners = isSelected || frameStyle === "corners"
           const isSelectable = Boolean(d.id && onSelect)
 
           const strokeColor = isSelected
             ? "var(--sight-active, #60A5FA)"
-            : isLow
+            : isLow || isAnomaly
               ? "var(--sight-warning, #FBBF24)"
               : "var(--sight-ok, #4ADE80)"
+
+          const iconColor = isSelected
+            ? "#60A5FA"
+            : isLow || isAnomaly
+              ? "#FBBF24"
+              : "#4ADE80"
 
           const displayLabel = labels?.[d.label] ?? d.label
           const labelParts: string[] = []
           if (showLabel) labelParts.push(displayLabel)
           if (showConfidence) labelParts.push(d.confidence.toFixed(2))
           const badgeText = labelParts.join(" ")
-          const badgeWidth = Math.max(24, badgeText.length * 6.8 + 12)
-          const badgeHeight = 18
+          const hasIcon = showIcon && badgeText.length > 0
+          const iconLead = hasIcon ? 15 : 0
+          const badgeWidth = Math.max(24, badgeText.length * 6.8 + 12 + iconLead)
+          const badgeHeight = 20
           const badgeX = Math.max(0, Math.min(r.x, Math.max(0, sizes.view.width - badgeWidth)))
           const badgeY = r.y >= badgeHeight + 2 ? r.y - badgeHeight - 2 : r.y + 2
+          const glyphKind = hasIcon ? inferGlyphKind(d.label) : "reticle"
 
           return (
             <g
@@ -241,7 +492,7 @@ export function DetectionOverlay({
                 fill="transparent"
                 stroke={useCorners ? "none" : strokeColor}
                 strokeWidth={strokeWidth}
-                strokeDasharray={isLow && !useCorners ? "5 4" : undefined}
+                strokeDasharray={(isLow || isAnomaly) && !useCorners ? "5 4" : undefined}
               />
               {useCorners && (
                 <path
@@ -249,7 +500,7 @@ export function DetectionOverlay({
                   fill="none"
                   stroke={strokeColor}
                   strokeWidth={Math.max(strokeWidth, isSelected ? 2 : strokeWidth)}
-                  strokeDasharray={isLow ? "5 4" : undefined}
+                  strokeDasharray={isLow || isAnomaly ? "5 4" : undefined}
                   strokeLinecap="square"
                 />
               )}
@@ -260,16 +511,30 @@ export function DetectionOverlay({
                     y={badgeY}
                     width={badgeWidth}
                     height={badgeHeight}
-                    rx={4}
+                    rx={4.5}
                     fill="#121212"
-                    fillOpacity={0.92}
-                    stroke={isSelected ? strokeColor : "rgba(255,255,255,0.12)"}
-                    strokeWidth={0.75}
+                    fillOpacity={0.93}
+                    stroke={
+                      isSelected
+                        ? strokeColor
+                        : isAnomaly
+                          ? "rgba(251,191,36,0.45)"
+                          : "rgba(255,255,255,0.14)"
+                    }
+                    strokeWidth={0.85}
                   />
+                  {hasIcon && (
+                    <g
+                      data-badge-icon={glyphKind}
+                      transform={`translate(${(badgeX + 5).toFixed(1)} ${(badgeY + 4.25).toFixed(1)}) scale(0.48)`}
+                    >
+                      {renderGlyphSvg(glyphKind, iconColor)}
+                    </g>
+                  )}
                   <text
-                    x={badgeX + 6}
-                    y={badgeY + 12.5}
-                    fill={isLow ? "#FBBF24" : isSelected ? "#60A5FA" : "#EDEDED"}
+                    x={badgeX + 6 + iconLead}
+                    y={badgeY + 13.5}
+                    fill={isLow || isAnomaly ? "#FBBF24" : isSelected ? "#60A5FA" : "#EDEDED"}
                     fontSize={11}
                     fontWeight={500}
                     fontFamily="Inter, ui-sans-serif, system-ui, sans-serif"

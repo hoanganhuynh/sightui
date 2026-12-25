@@ -6,6 +6,7 @@ import { AlertTriangle, CheckCircle2, Circle, Info, Siren, Smartphone, Sparkles 
 import { NumberReel, SegIndicator } from "@/components/site/motion"
 import { AdaptiveVisionOverlay } from "@/components/site/adaptive-vision-overlay"
 import { FeedSafeFrame } from "@/components/site/camera-chrome"
+import { DetectedObjectIcon, isDetectedAnomaly } from "@/components/site/object-icon"
 import { PhoneFrame } from "@/components/site/phone-frame"
 import { SITE_VI, WIDGET_LABELS_VI } from "@/content/i18n/site-vi"
 import { localizeUseCase } from "@/content/i18n/use-cases-vi"
@@ -298,22 +299,48 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
         )
       case "capture":
         return (
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2" data-capture-checklist="">
             <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
               {vi ? vi.guidedChecklist : "Guided checklist"}
             </span>
-            {scene.checklist.map((item, i) => (
-              <div key={item.label} className="sight-panel-enter flex items-start gap-2.5 rounded-xl border border-border bg-background p-3">
-                {item.done ? (
-                  <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[var(--sight-ok)]" />
-                ) : (
-                  <Circle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-                )}
-                <span className={`text-[13px] ${item.done ? "text-foreground" : "text-muted-foreground"}`}>
-                  {i + 1}. {item.label}
-                </span>
-              </div>
-            ))}
+            {scene.checklist.map((item, i) => {
+              const missingOrAnomaly = !item.done && isDetectedAnomaly(item.label)
+              return (
+                <div
+                  key={item.label}
+                  data-checklist-item=""
+                  className={`sight-panel-enter flex items-center gap-3 rounded-xl border bg-background p-3 ${
+                    missingOrAnomaly ? "border-[var(--sight-warning)]/45" : "border-border"
+                  }`}
+                >
+                  <span
+                    className={`inline-flex size-8 shrink-0 items-center justify-center rounded-lg border ${
+                      item.done
+                        ? "border-border bg-secondary text-foreground"
+                        : missingOrAnomaly
+                          ? "border-[var(--sight-warning)]/45 bg-secondary text-foreground"
+                          : "border-border bg-secondary text-muted-foreground"
+                    }`}
+                  >
+                    <DetectedObjectIcon text={item.label} className="size-4" />
+                  </span>
+                  <span
+                    className={`min-w-0 flex-1 text-[13px] leading-snug ${
+                      item.done ? "font-medium text-foreground" : "text-muted-foreground"
+                    }`}
+                  >
+                    {i + 1}. {item.label}
+                  </span>
+                  {item.done ? (
+                    <CheckCircle2 aria-hidden="true" className="size-4 shrink-0 text-[var(--sight-ok)]" />
+                  ) : missingOrAnomaly ? (
+                    <AlertTriangle aria-hidden="true" className="size-4 shrink-0 text-[var(--sight-warning)]" />
+                  ) : (
+                    <Circle aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+                  )}
+                </div>
+              )
+            })}
           </div>
         )
       case "answer":
@@ -463,6 +490,41 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
     }
   })()
 
+  const detectedStrip =
+    aiOn && scene.type !== "privacy" && detections.length > 0 ? (
+      <div
+        data-detected-items=""
+        className="flex flex-wrap items-center gap-1.5"
+      >
+        <span className="mr-1 font-mono text-[10.5px] uppercase tracking-wider text-muted-foreground">
+          {lang === "vi" ? "Vật thể nhận diện" : "Detected items"}
+        </span>
+        {detections.map((d, idx) => {
+          const anomaly = isDetectedAnomaly(d.label)
+          return (
+            <span
+              key={`${d.label}-${idx}`}
+              data-detected-chip=""
+              className={`inline-flex items-center gap-1.5 rounded-lg border bg-background px-2.5 py-1 text-xs ${
+                anomaly ? "border-[var(--sight-warning)]/45" : "border-border"
+              }`}
+            >
+              <DetectedObjectIcon
+                text={d.label}
+                className={`size-3.5 shrink-0 ${
+                  anomaly ? "text-[var(--sight-warning)]" : "text-[var(--sight-ok)]"
+                }`}
+              />
+              <span className="font-medium text-foreground">{d.label}</span>
+              <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
+                {Math.round(d.confidence * 100)}%
+              </span>
+            </span>
+          )
+        })}
+      </div>
+    ) : null
+
   if (isPhone) {
     const phoneBullets = vi
       ? vi.phoneSpecBullets
@@ -527,7 +589,12 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
             statusLabel={aiOn ? (vi ? vi.aiOn : "AI layer on") : vi ? vi.rawFeed : "Raw feed"}
             aiOn={aiOn}
             cameraArea={stage}
-            bottomSheet={panel}
+            bottomSheet={
+              <div className="flex flex-col gap-3">
+                {detectedStrip}
+                {panel}
+              </div>
+            }
           />
 
           <div className="flex min-w-0 flex-col gap-3 rounded-2xl border border-border bg-background p-4 sm:p-5">
@@ -610,7 +677,10 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
         </span>
       </div>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_400px] lg:items-start">
-        {stage}
+        <div className="flex min-w-0 flex-col gap-2.5">
+          {stage}
+          {detectedStrip}
+        </div>
         <div className="min-w-0">{panel}</div>
       </div>
     </div>

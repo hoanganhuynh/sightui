@@ -492,6 +492,7 @@ export const SITE_VI = {
     fit: "Chế độ khung ảnh",
     frameStyle: "Kiểu viền khung",
     showLabel: "Hiện tên nhãn",
+    showIcon: "Hiện icon vật thể",
     showConfidence: "Hiện độ tin cậy",
     lowConfidence: "Ngưỡng tin cậy thấp",
     strokeWidth: "Độ dày nét vẽ",

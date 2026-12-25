@@ -22,6 +22,7 @@ npx shadcn@latest add @sightui/detection-overlay
 | `frameStyle` | `"box" \| "corners"` | `"box"` | Draw full bounding rectangles or corner brackets. |
 | `strokeWidth` | `number` | `1.5` | Stroke width in CSS pixels for box outlines. |
 | `showLabel` | `boolean` | `true` | Display the class name in the label pill. |
+| `showIcon` | `boolean` | `true` | Display a semantic vector object glyph inside the label pill. |
 | `showConfidence` | `boolean` | `true` | Display the confidence score alongside the label. |
 | `lowConfidence` | `number` | `0.5` | Detections below this threshold switch to a dashed warning stroke. |
 | `selectedId` | `string \| null` | `null` | ID of the currently selected tracked object. |

@@ -33,6 +33,7 @@ export const COMPONENTS_VI: Record<string, ComponentTranslation> = {
       frameStyle: "Vẽ khung chữ nhật đầy đủ hoặc 4 góc ngắm (corners).",
       strokeWidth: "Độ dày nét viền khung tính bằng pixel CSS.",
       showLabel: "Hiển thị tên lớp đối tượng trong nhãn.",
+      showIcon: "Hiển thị icon vector nhận diện loại vật thể ngay trong nhãn.",
       showConfidence: "Hiển thị điểm tin cậy cạnh tên nhãn.",
       lowConfidence: "Các nhận diện thấp hơn ngưỡng này tự chuyển sang nét đứt cảnh báo.",
       selectedId: "ID của đối tượng đang được chọn.",

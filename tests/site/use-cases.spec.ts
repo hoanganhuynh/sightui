@@ -31,6 +31,18 @@ test.describe("use case blueprints", () => {
     await expect(page.locator('[data-adaptive-vision="mesh-3d"]')).toBeVisible()
   })
 
+  test("ecommerce packing check renders semantic item icons in video badges, live strip, and checklist", async ({
+    page,
+  }) => {
+    await page.goto("/use-cases/ecommerce-packing-check")
+    await expect(page.locator('g[data-badge-icon="box"]')).toBeVisible()
+    await expect(page.locator('g[data-badge-icon="shirt"]')).toBeVisible()
+    await expect(page.locator('g[data-badge-icon="phone"]')).toBeVisible()
+    await expect(page.locator('g[data-badge-icon="bag"]')).toBeVisible()
+    await expect(page.locator("[data-detected-items] [data-detected-chip]")).toHaveCount(4)
+    await expect(page.locator("[data-capture-checklist] [data-checklist-item] svg").first()).toBeVisible()
+  })
+
   test("detail page compares plain camera with AI and links components", async ({ page, context }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"])
     const uc = published[0]

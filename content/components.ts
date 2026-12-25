@@ -80,6 +80,12 @@ export const components: ComponentDoc[] = [
         description: "Display the class name in the label pill.",
       },
       {
+        name: "showIcon",
+        type: "boolean",
+        default: "true",
+        description: "Display a semantic vector object glyph inside the label pill.",
+      },
+      {
         name: "showConfidence",
         type: "boolean",
         default: "true",

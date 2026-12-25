@@ -415,4 +415,49 @@ describe("DetectionOverlay & useVideoDetections", () => {
     expect(onSelect).toHaveBeenCalledTimes(1)
     expect(onSelect).toHaveBeenCalledWith(detections[1])
   })
+
+  test("renders semantic item icons inside badge pills and hides them when showIcon is false", async () => {
+    const detections: Detection[] = [
+      { id: "box-1", label: "parcel box", confidence: 0.95, box: [0.1, 0.2, 0.2, 0.2] },
+      { id: "shirt-1", label: "T-shirt · M", confidence: 0.93, box: [0.4, 0.3, 0.2, 0.2] },
+      { id: "phone-1", label: "phone case", confidence: 0.94, box: [0.65, 0.3, 0.15, 0.15] },
+      { id: "gift-1", label: "tote gift · missing", confidence: 0.91, box: [0.7, 0.6, 0.2, 0.2] },
+    ]
+    const svgSrc = `data:image/svg+xml;utf8,${encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800"><rect width="800" height="800" fill="#202020"/></svg>'
+    )}`
+
+    function IconHarness() {
+      const imgRef = useRef<HTMLImageElement | null>(null)
+      const [showIcon, setShowIcon] = useState(true)
+      return (
+        <div>
+          <button type="button" onClick={() => setShowIcon(false)}>
+            hide-icons
+          </button>
+          <div style={{ position: "relative", width: 800, height: 800 }}>
+            <img
+              ref={imgRef}
+              src={svgSrc}
+              alt="packing"
+              style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }}
+            />
+            <DetectionOverlay media={imgRef} detections={detections} showIcon={showIcon} />
+          </div>
+        </div>
+      )
+    }
+
+    const screen = await render(<IconHarness />)
+    await expect
+      .poll(() =>
+        Array.from(screen.container.querySelectorAll("g[data-badge-icon]")).map((el) =>
+          el.getAttribute("data-badge-icon")
+        )
+      )
+      .toEqual(["box", "shirt", "phone", "bag"])
+
+    await userEvent.click(screen.getByRole("button", { name: "hide-icons" }))
+    await expect.poll(() => screen.container.querySelectorAll("g[data-badge-icon]").length).toBe(0)
+  })
 })

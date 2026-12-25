@@ -36,4 +36,11 @@ export const SCENE_DETECTIONS = {
     { id: "face-1", label: "face", confidence: 0.94, box: [0.2532, 0.2128, 0.0472, 0.1075] },
     { id: "plate-1", label: "plate", confidence: 0.91, box: [0.7961, 0.6639, 0.0922, 0.0847] },
   ],
+  fnb: [
+    { id: "barista-1", label: "barista", confidence: 0.95, box: [0.258, 0.278, 0.195, 0.495] },
+    { id: "cup-1", label: "iced drink", confidence: 0.92, box: [0.348, 0.798, 0.056, 0.138] },
+    { id: "cup-2", label: "matcha", confidence: 0.91, box: [0.491, 0.672, 0.056, 0.125] },
+    { id: "cups-3", label: "cups ×5", confidence: 0.89, box: [0.57, 0.492, 0.175, 0.22] },
+    { id: "pos-1", label: "POS terminal", confidence: 0.94, box: [0.768, 0.195, 0.18, 0.25] },
+  ],
 } satisfies Record<string, Detection[]>

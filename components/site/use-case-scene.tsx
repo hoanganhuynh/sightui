@@ -1,13 +1,14 @@
 /* eslint-disable @next/next/no-img-element */
 "use client"
 
-import { useRef, useState, ViewTransition } from "react"
+import { useEffect, useRef, useState, ViewTransition } from "react"
 import { AlertTriangle, CheckCircle2, Circle, Info, Siren, Sparkles } from "lucide-react"
-import { SegIndicator } from "@/components/site/motion"
+import { NumberReel, SegIndicator } from "@/components/site/motion"
 import { SITE_VI, WIDGET_LABELS_VI } from "@/content/i18n/site-vi"
 import { localizeUseCase } from "@/content/i18n/use-cases-vi"
 import { useLang } from "@/lib/i18n"
 import { playSound } from "@/lib/sound"
+import { useVideoDetections } from "@/registry/sightui/hooks/use-video-detections"
 import { DetectionOverlay } from "@/registry/sightui/ui/detection-overlay"
 import { PrivacyMask } from "@/registry/sightui/ui/privacy-mask"
 import { CaptureGuide } from "@/registry/sightui/ui/capture-guide"
@@ -79,17 +80,59 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
     uc.scene.type === "machine" ? uc.scene.mode : "auto"
   )
   const [jumped, setJumped] = useState<string | null>(null)
+  const [userPaused, setUserPaused] = useState(false)
+  const [inView, setInView] = useState(true)
+  const [reducedMotion, setReducedMotion] = useState(false)
   const imgRef = useRef<HTMLImageElement | null>(null)
+  const videoRef = useRef<HTMLVideoElement | null>(null)
+  const stageBoxRef = useRef<HTMLDivElement | null>(null)
   const scene = uc.scene
   const aspect = uc.aspect === "photo" ? "aspect-[4/3]" : "aspect-video"
+  const hasVideo = Boolean(uc.video)
 
-  const detections = "detections" in scene ? scene.detections : []
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const sync = () => setReducedMotion(mq.matches)
+    sync()
+    mq.addEventListener("change", sync)
+    return () => mq.removeEventListener("change", sync)
+  }, [])
+
+  useEffect(() => {
+    const node = stageBoxRef.current
+    if (!node || !hasVideo || typeof IntersectionObserver === "undefined") return
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(Boolean(entry?.isIntersecting)),
+      { threshold: 0.25 }
+    )
+    io.observe(node)
+    return () => io.disconnect()
+  }, [hasVideo])
+
+  useEffect(() => {
+    const v = videoRef.current
+    if (!v || !hasVideo) return
+    if (inView && !reducedMotion && !userPaused) {
+      v.play().catch(() => {})
+    } else {
+      v.pause()
+    }
+  }, [hasVideo, inView, reducedMotion, userPaused])
+
+  const liveFrames = useVideoDetections(videoRef, {
+    mode: "recorded",
+    frames: uc.frames ?? [],
+  })
+
+  const staticDetections = "detections" in scene ? scene.detections : []
+  const detections = hasVideo && uc.frames ? liveFrames : staticDetections
   const decorative = detections.map((d) => ({ ...d, id: undefined }))
+  const isPlaying = inView && !reducedMotion && !userPaused
 
   const stage = (() => {
     if (scene.type === "capture") {
       return (
-        <div className={`relative w-full overflow-hidden rounded-xl border border-white/10 bg-black ${aspect}`}>
+        <div ref={stageBoxRef} className={`relative w-full overflow-hidden rounded-xl border border-white/10 bg-black ${aspect}`}>
           {aiOn ? (
             <CaptureGuide
               state={scene.state}
@@ -112,15 +155,42 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
     }
 
     return (
-      <div className={`relative w-full overflow-hidden rounded-xl border border-white/10 bg-black ${aspect}`}>
-        <ViewTransition name={`uc-media-${useCase.slug}`} share="morph" default="none">
-          <img ref={imgRef} src={useCase.image} alt={useCase.imageAlt} className="h-full w-full object-contain" />
-        </ViewTransition>
+      <div ref={stageBoxRef} className={`relative w-full overflow-hidden rounded-xl border border-white/10 bg-black ${aspect}`}>
+        {hasVideo && uc.video ? (
+          <ViewTransition name={`uc-media-${useCase.slug}`} share="morph" default="none">
+            <video
+              ref={videoRef}
+              poster={useCase.image}
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-label={useCase.imageAlt}
+              className="h-full w-full object-contain"
+            >
+              {uc.video.webm && <source src={uc.video.webm} type="video/webm" />}
+              <source src={uc.video.mp4} type="video/mp4" />
+            </video>
+          </ViewTransition>
+        ) : (
+          <ViewTransition name={`uc-media-${useCase.slug}`} share="morph" default="none">
+            <img ref={imgRef} src={useCase.image} alt={useCase.imageAlt} className="h-full w-full object-contain" />
+          </ViewTransition>
+        )}
         {aiOn && scene.type === "privacy" && (
-          <PrivacyMask media={imgRef} detections={detections} fit="contain" mode={maskMode} />
+          <PrivacyMask
+            media={hasVideo ? videoRef : imgRef}
+            detections={detections}
+            fit="contain"
+            mode={maskMode}
+          />
         )}
         {aiOn && scene.type !== "privacy" && decorative.length > 0 && (
-          <DetectionOverlay media={imgRef} detections={decorative} fit="contain" />
+          <DetectionOverlay
+            media={hasVideo ? videoRef : imgRef}
+            detections={decorative}
+            fit="contain"
+          />
         )}
         {aiOn && scene.type === "glance" && (
           <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center">
@@ -130,7 +200,24 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
         <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[#09090b]/85 px-2.5 py-1 font-mono text-[11px] text-zinc-100">
           <span className={`size-1.5 rounded-full ${aiOn ? "sight-live-pulse bg-[#4ADE80]" : "bg-zinc-400"}`} />
           {aiOn ? (vi ? vi.aiOn : "AI layer on") : vi ? vi.rawFeed : "Raw feed"}
+          {hasVideo && aiOn && detections.length > 0 && (
+            <span className="ml-1 border-l border-white/15 pl-1.5 text-zinc-300 tabular-nums">
+              <NumberReel value={detections.length} /> {vi ? vi.trackedCount : "tracked"}
+            </span>
+          )}
         </span>
+        {hasVideo && (
+          <button
+            type="button"
+            onClick={() => {
+              playSound("toggle")
+              setUserPaused((p) => !p)
+            }}
+            className="absolute bottom-3 right-3 z-10 inline-flex h-8 items-center rounded-full border border-white/20 bg-[#09090b]/90 px-3.5 text-xs font-medium text-[#FAFAFA] backdrop-blur-sm transition-transform hover:bg-[#18181c] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
+          >
+            {isPlaying ? (vi ? vi.pauseVideo : "Pause") : vi ? vi.playVideo : "Play"}
+          </button>
+        )}
       </div>
     )
   })()

@@ -2,7 +2,7 @@
 "use client"
 
 import { useMemo, useRef, useState, ViewTransition } from "react"
-import { ArrowRight, Sparkles } from "lucide-react"
+import { ArrowRight, Play, Sparkles } from "lucide-react"
 import { CAMERA_LABELS, SECTOR_LABELS, type Sector, type UseCase } from "@/content/use-cases"
 import { CAMERA_LABELS_VI, SECTOR_LABELS_VI, SITE_VI } from "@/content/i18n/site-vi"
 import { localizeUseCase } from "@/content/i18n/use-cases-vi"
@@ -41,6 +41,12 @@ export function UseCaseCard({ useCase }: { useCase: UseCase }) {
           <CameraKindIcon kind={uc.camera} className="size-3" />
           {cameraLabel}
         </span>
+        {uc.video && (
+          <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-[#09090b]/85 px-2 py-1 font-mono text-[10px] font-medium text-[#4ADE80] ring-1 ring-white/10">
+            <Play aria-hidden="true" className="size-2.5 fill-current" />
+            {lang === "vi" ? "Video live" : "Live video"}
+          </span>
+        )}
         <div className="absolute inset-x-2.5 bottom-2.5 flex items-start gap-1.5 rounded-lg bg-[#09090b]/90 px-2.5 py-1.5 text-[11px] leading-snug text-zinc-100 ring-1 ring-white/10">
           <Sparkles aria-hidden="true" className="mt-0.5 size-3 shrink-0 text-[#60A5FA]" />
           <span className="line-clamp-2">{uc.withAi}</span>

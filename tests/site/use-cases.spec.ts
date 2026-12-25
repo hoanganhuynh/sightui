@@ -80,7 +80,7 @@ test.describe("use case blueprints", () => {
     // 3. Detection label pills do not collide on smart-traffic-signals & detection-overlay demo
     for (const route of ["/use-cases/smart-traffic-signals", "/components/detection-overlay"]) {
       await page.goto(route)
-      await page.waitForTimeout(250)
+      await expect(page.locator("main svg text").first()).toBeVisible()
       const { total, overlaps } = await page.evaluate(() => {
         const rects = Array.from(document.querySelectorAll("main svg text"))
           .map((t) => t.getBoundingClientRect())

@@ -1,8 +1,9 @@
-import type { CameraEvent, Detection } from "@/registry/sightui/lib/sightui"
+import type { CameraEvent, Detection, DetectionFrame } from "@/registry/sightui/lib/sightui"
 import type { CaptureHint, CaptureState } from "@/registry/sightui/ui/capture-guide"
 import type { MachineMode } from "@/registry/sightui/ui/machine-status"
 import type { Cue } from "@/registry/sightui/ui/glance-cue"
 import { HERO_FRAMES } from "@/content/hero-tracks"
+import { PRIVACY_FRAMES } from "@/content/privacy-tracks"
 import { SCENE_DETECTIONS } from "@/content/scene-detections"
 
 export type CameraKind = "cctv" | "phone" | "robot" | "drone" | "vehicle" | "glasses"
@@ -72,6 +73,8 @@ export type UseCase = {
   device: string
   image: string
   imageAlt: string
+  video?: { mp4: string; webm?: string }
+  frames?: DetectionFrame[]
   aspect: "video" | "photo"
   problem: string
   withoutAi: string
@@ -85,6 +88,10 @@ export type UseCase = {
 }
 
 const heroFrame = (HERO_FRAMES[24]?.detections ?? []).filter((d) => d.confidence >= 0.5)
+const heroVideoFrames: DetectionFrame[] = HERO_FRAMES.map((frame) => ({
+  time: frame.time,
+  detections: frame.detections.filter((d) => d.confidence >= 0.5),
+}))
 
 const ev = (
   id: string,
@@ -108,6 +115,8 @@ export const useCases: UseCase[] = [
     device: "Existing junction cameras + edge AI box at the signal cabinet",
     image: "/demo/hero-intersection.webp",
     imageAlt: "Overhead CCTV view of a city intersection with a car, a box truck, and two pedestrians",
+    video: { mp4: "/demo/hero-traffic.mp4", webm: "/demo/hero-traffic.webm" },
+    frames: heroVideoFrames,
     aspect: "video",
     problem:
       "Fixed light cycles waste green time on empty roads while queues build elsewhere, and operators only learn about near-misses from complaints.",
@@ -329,7 +338,7 @@ export const useCases: UseCase[] = [
     backend: "Golang · AI box joining detections with POS webhooks",
     scene: {
       type: "overlay",
-      detections: [],
+      detections: SCENE_DETECTIONS.fnb,
       insights: [
         { level: "critical", title: "10 drinks made, 8 receipts (14:00–14:15)", detail: "Clip flagged to manager" },
         { level: "warning", title: "Table 6 uncleared for 4 min", detail: "Nudge sent to floor staff watch" },
@@ -626,6 +635,8 @@ export const useCases: UseCase[] = [
     device: "Street cameras + server-side redaction for storage",
     image: "/demo/privacy-street.webp",
     imageAlt: "Street camera with a pedestrian on the sidewalk and a parked sedan",
+    video: { mp4: "/demo/privacy-street.mp4", webm: "/demo/privacy-street.webm" },
+    frames: PRIVACY_FRAMES,
     aspect: "video",
     problem: "City teams need footage for safety reviews but must not expose identities to every operator.",
     withoutAi: "Every operator sees every face and plate.",

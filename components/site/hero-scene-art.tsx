@@ -2,14 +2,14 @@
 "use client"
 
 import type { SiteIcon } from "@/components/site/sight-icons"
-import type { ReactNode } from "react"
+import { useId, type ReactNode } from "react"
 import { DoorOpen, SolarPanel, Soup, Volleyball } from "lucide-react"
 import { PedestrianIcon, PlantIcon as Leaf } from "@/registry/sightui/icons"
 import { AR_GLASS, AR_TONE } from "@/registry/sightui/ui/ar-layer"
 import { useLang } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-const { info: SKY, ok: MINT, warn: AMBER, critical: ROSE } = AR_TONE
+const { info: SKY, warn: AMBER, critical: ROSE } = AR_TONE
 
 /** A ring that marks one spot: soft disc, bright line and a small gap, so it reads as a lens and not a box. */
 function SpotRing({ cx, cy, r, color }: { cx: number; cy: number; r: number; color: string }) {
@@ -56,6 +56,34 @@ type SceneArtSpec = {
   marks: ReactNode
 }
 
+function DoorWarning() {
+  const id = useId()
+  return (
+    <>
+      <defs>
+        <linearGradient id={id} x2="0" y2="1">
+          <stop stopColor={SKY} stopOpacity="0" />
+          <stop offset=".55" stopColor={SKY} stopOpacity=".28" />
+          <stop offset="1" stopColor={SKY} stopOpacity=".05" />
+        </linearGradient>
+      </defs>
+      <path d="M6 347 108 48H137L284 347Z" fill={`url(#${id})`} />
+      <path d="M6 347 108 48M284 347 137 48" fill="none" stroke={SKY} strokeWidth="1.6" opacity=".8" />
+      {[0, 1, 2].map((step) => (
+        <path key={step} d="M-26 9 0 0 26 9V14L0 6 -26 14Z"
+          transform={`translate(${131 + step * 3} ${166 + step * 30}) scale(${0.65 + step * 0.2})`}
+          fill="#d8f6ff" opacity={0.45 + step * 0.23} />
+      ))}
+      <path d="M216 98 214 48Q215 12 230 12L274 13 262 43 251 99Z"
+        fill={AMBER} fillOpacity=".22" stroke={AMBER} strokeWidth="2" strokeLinejoin="round" />
+      <path d="M253 100 215 100 185 123 241 132Z" fill={AMBER} fillOpacity=".27" />
+      <path d="M215 100 185 123 241 132" fill="none" stroke={AMBER} strokeWidth="2" />
+      <circle cx="215" cy="100" r="13" fill={AMBER} fillOpacity=".24" />
+      <circle cx="215" cy="100" r="5" fill="white" stroke={AMBER} strokeWidth="2.5" />
+    </>
+  )
+}
+
 const SCENE_ART: Record<SceneArtKey, SceneArtSpec> = {
   door: {
     slug: "predictive-cutin-blindspot",
@@ -64,16 +92,7 @@ const SCENE_ART: Record<SceneArtKey, SceneArtSpec> = {
     Icon: DoorOpen,
     tone: AMBER,
     label: { en: "Door opening", vi: "Cửa đang mở" },
-    marks: (
-      <>
-        <path d="M72 347Q113 206 121 0M253 347Q166 182 134 0" fill="none" stroke={MINT} strokeWidth={3} strokeDasharray="14 8" />
-        <path d="M149 347Q151 185 127 8" fill="none" stroke={MINT} strokeOpacity={0.24} strokeWidth={32} />
-        <path d="M216 103V17L254 10L258 99Z" stroke={AMBER} strokeWidth={4} strokeLinejoin="round" fill={AMBER} fillOpacity={0.25} />
-        <path d="M258 100L175 100A83 83 0 0 0 258 183Z" fill={AMBER} fillOpacity={0.28} />
-        <path d="M175 100A83 83 0 0 0 258 183" fill="none" stroke={AMBER} strokeWidth={4} strokeDasharray="6 6" />
-        <circle cx={258} cy={100} r={6} fill="white" stroke={AMBER} strokeWidth={3} />
-      </>
-    ),
+    marks: <DoorWarning />,
   },
   leaf: {
     slug: "orchard-crop-doctor",
@@ -199,6 +218,7 @@ export function SceneArt({
         className={cn(
           AR_GLASS,
           "absolute bottom-2.5 inline-flex items-center gap-1.5 rounded-full py-1 pl-1 pr-3 text-[12px] font-medium",
+          scene === "door" && "bg-black/80 text-white",
           chipSide === "left" ? "left-2.5" : "right-2.5"
         )}
       >

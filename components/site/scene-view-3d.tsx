@@ -51,34 +51,34 @@ function BodyView({ view, phase, say, hint, isVi, shape, children }: ViewProps<"
   const names = isVi ? MUSCLE_NAMES_VI : MUSCLE_NAMES
   const joints = useItems(view.joints, phase, say, spokenText)
   return (
-    <>
+    <div className="overflow-hidden rounded-[24px] bg-[#0c0e10] text-white ring-1 ring-inset ring-white/10">
       <LazyBodyMap3D
         pose={view.poses[phase - 1]} facing={view.facing} focus={view.focus} loads={loads} joints={joints}
-        names={isVi ? MUSCLE_NAMES_VI : undefined} label={say(view.title)} hint={hint} className={shape}
+        names={isVi ? MUSCLE_NAMES_VI : undefined} label={say(view.title)} hint={hint} className={cn(shape, "rounded-none")}
       >
         {children}
       </LazyBodyMap3D>
       {groups.length > 0 && (
-        <div className="flex flex-col gap-2 px-1 py-2" data-muscle-picker="">
-          <div role="group" aria-label={isVi ? "Nhóm cơ" : "Muscle groups"} className="flex flex-wrap gap-1.5">
+        <div className="flex flex-col items-center gap-2 px-3 pb-4 pt-2" data-muscle-picker="">
+          <div role="group" aria-label={isVi ? "Nhóm cơ" : "Muscle groups"} className="flex flex-wrap justify-center gap-1.5">
             {[null, ...groups.map(({ muscle }) => muscle)].map((id) => (
               <button
                 key={id ?? "all"}
                 type="button"
                 aria-pressed={selected === id}
                 onClick={() => setSelected(id)}
-                className="rounded-full border border-border px-3 py-1.5 text-xs font-medium hover:bg-muted aria-pressed:border-transparent aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+                className="rounded-full border border-white/20 bg-white/5 px-3 py-1.5 text-xs font-medium hover:bg-white/15 aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-black"
               >
                 {id ? names[id] : isVi ? "Tất cả" : "All"}
               </button>
             ))}
           </div>
-          <p className="text-xs leading-relaxed text-muted-foreground">
+          <p className="text-center text-xs leading-relaxed text-white/65">
             {isVi ? "Mức hoạt động cơ là dữ liệu mô phỏng." : "Muscle activity values are simulated."}
           </p>
         </div>
       )}
-    </>
+    </div>
   )
 }
 

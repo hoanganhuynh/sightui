@@ -2,9 +2,8 @@
 "use client"
 
 import Link from "next/link"
-import { useId, useMemo, useRef, useState, ViewTransition } from "react"
-import { motion } from "motion/react"
-import { PanelRightOpen } from "lucide-react"
+import { useMemo, useRef, useState, ViewTransition } from "react"
+import { ChevronDown, PanelRightOpen, SlidersHorizontal } from "lucide-react"
 import { PlayIcon as Play, VisionAiIcon as Sparkles } from "@/registry/sightui/icons"
 import { CAMERA_LABELS, SECTOR_LABELS, type Sector, type UseCase } from "@/content/use-cases"
 import { CAMERA_LABELS_VI, SECTOR_LABELS_VI, SITE_VI } from "@/content/i18n/site-vi"
@@ -135,56 +134,53 @@ export function UseCaseGallery({
 }) {
   const lang = useLang()
   const vi = lang === "vi"
-  const galleryUid = useId()
   const [filter, setFilter] = useState<"all" | Sector>("all")
   const [topic, setTopic] = useState<"all" | TopicId>("all")
   const [selectedUc, setSelectedUc] = useState<UseCase | null>(null)
   const filterRef = useRef<HTMLDivElement | null>(null)
+  const matching = useMemo(
+    () => topic === "all" ? useCases : useCases.filter((u) => getUseCaseTopic(u) === topic),
+    [topic, useCases]
+  )
+  const filtered = filter === "all" ? matching : matching.filter((u) => u.sector === filter)
+  const shown = limit ? filtered.slice(0, limit) : filtered
   const available = FILTERS.filter(
     (f) => f.id === "all" || useCases.some((u) => u.sector === f.id)
-  )
-  const availableTopics = TOPICS.filter((t) =>
-    useCases.some((u) => getUseCaseTopic(u) === t.id)
-  )
-
-  const shown = useMemo(() => {
-    let list = filter === "all" ? useCases : useCases.filter((u) => u.sector === filter)
-    if (topic !== "all") {
-      list = list.filter((u) => getUseCaseTopic(u) === topic)
-    }
-    return limit ? list.slice(0, limit) : list
-  }, [filter, topic, useCases, limit])
+  ).map((f) => ({
+    ...f,
+    count: f.id === "all" ? matching.length : matching.filter((u) => u.sector === f.id).length,
+  }))
+  const cameraLabel = vi ? SITE_VI.useCases.filterAria : "Filter use cases by camera type"
+  const selectStyle = "h-10 w-full min-w-0 cursor-pointer appearance-none truncate rounded-full border border-border bg-background pl-4 pr-9 text-[13px] font-medium text-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
 
   return (
     <div className="flex flex-col gap-6">
       {showFilters && (
-        <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="grid grid-cols-2 gap-2 lg:flex lg:items-center lg:justify-between lg:gap-4">
           <div
             ref={filterRef}
             role="group"
-            aria-label={vi ? SITE_VI.useCases.filterAria : "Filter use cases by camera type"}
-            className="sight-seg flex flex-wrap gap-1.5"
+            aria-label={cameraLabel}
+            className="sight-seg hidden items-center gap-1 rounded-full border border-border bg-muted/50 p-1 lg:flex"
           >
             <SegIndicator containerRef={filterRef} activeKey={filter} />
             {available.map((f) => {
-              const count =
-                f.id === "all"
-                  ? useCases.length
-                  : useCases.filter((u) => u.sector === f.id).length
+              const { count } = f
               const selected = filter === f.id
               return (
                 <button
                   key={f.id}
                   type="button"
                   data-seg-item=""
+                  disabled={!count}
                   aria-pressed={selected}
                   onClick={() => {
                     setFilter(f.id)
                   }}
-                  className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors duration-[200ms] active:scale-[0.97] ${
+                  className={`inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-medium transition-colors disabled:opacity-40 xl:px-3.5 xl:text-[13px] ${
                     selected
-                      ? "border-transparent bg-primary text-primary-foreground"
-                      : "border-border bg-card text-muted-foreground hover:text-foreground"
+                      ? "bg-primary text-primary-foreground"
+                      : "text-muted-foreground enabled:hover:text-foreground"
                   }`}
                 >
                   {f.icon && <CameraKindIcon kind={f.icon} className="size-3.5" />}
@@ -197,62 +193,40 @@ export function UseCaseGallery({
             })}
           </div>
 
-          <div
-            role="group"
-            aria-label={vi ? "Lọc theo chủ đề" : "Filter by topic"}
-            className="flex flex-wrap gap-1.5"
-          >
-            <button
-              type="button"
-              aria-pressed={topic === "all"}
-              onClick={() => {
-                setTopic("all")
-              }}
-              className={`relative inline-flex h-8 items-center rounded-full border px-3 text-xs font-medium transition-colors ${
-                topic === "all"
-                  ? "border-transparent text-background"
-                  : "border-border bg-card text-muted-foreground hover:text-foreground"
-              }`}
+          <label className="relative min-w-0 lg:hidden">
+            <select
+              aria-label={cameraLabel}
+              value={filter}
+              onChange={(e) => setFilter(e.target.value as typeof filter)}
+              className={selectStyle}
             >
-              {topic === "all" && (
-                <motion.span
-                  layoutId={`${galleryUid}-topic-pill`}
-                  aria-hidden="true"
-                  transition={{ type: "spring", stiffness: 440, damping: 32 }}
-                  className="absolute inset-0 rounded-full bg-foreground"
-                />
-              )}
-              <span className="relative z-10">{vi ? "Mọi chủ đề" : "All topics"}</span>
-            </button>
-            {availableTopics.map((t) => {
-              const active = topic === t.id
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => {
-                    setTopic(t.id)
-                  }}
-                  className={`relative inline-flex h-8 items-center rounded-full border px-3 text-xs font-medium transition-colors ${
-                    active
-                      ? "border-transparent text-background"
-                      : "border-border bg-card text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId={`${galleryUid}-topic-pill`}
-                      aria-hidden="true"
-                      transition={{ type: "spring", stiffness: 440, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-foreground"
-                    />
-                  )}
-                  <span className="relative z-10">{vi ? t.shortVi : t.shortEn}</span>
-                </button>
-              )
-            })}
-          </div>
+              {available.map((f) => (
+                <option key={f.id} value={f.id} disabled={!f.count}>
+                  {f.id === "all" ? (vi ? "Mọi camera" : "All cameras") : vi ? f.labelVi : f.label}
+                </option>
+              ))}
+            </select>
+            <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3 top-3 size-4" />
+          </label>
+          <label className="relative min-w-0 lg:w-48">
+            <SlidersHorizontal aria-hidden="true" className="pointer-events-none absolute left-4 top-3 hidden size-4 lg:block" />
+            <select
+              aria-label={vi ? "Lọc theo chủ đề" : "Filter by topic"}
+              value={topic}
+              onChange={(e) => setTopic(e.target.value as typeof topic)}
+              className={selectStyle + " lg:pl-10"}
+            >
+              <option value="all">{vi ? "Mọi chủ đề" : "All topics"}</option>
+              {TOPICS.map((t) => (
+                <option key={t.id} value={t.id} disabled={!useCases.some((u) =>
+                  (filter === "all" || u.sector === filter) && getUseCaseTopic(u) === t.id
+                )}>
+                  {vi ? t.shortVi : t.shortEn}
+                </option>
+              ))}
+            </select>
+            <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3 top-3 size-4" />
+          </label>
         </div>
       )}
 

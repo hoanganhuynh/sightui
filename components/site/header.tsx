@@ -8,7 +8,7 @@ import { SITE_VI } from "@/content/i18n/site-vi"
 import { useLang } from "@/lib/i18n"
 import { LangToggle } from "@/components/site/lang-toggle"
 import { ThemeToggle } from "@/components/site/theme-toggle"
-import { ViewfinderCorners } from "@/components/site/viewfinder-mark"
+import { Iris } from "@/components/site/iris"
 
 function GitHubLink() {
   const [stars, setStars] = useState(0)
@@ -57,12 +57,9 @@ export function SiteHeader() {
           <Link
             href="/"
             aria-label={lang === "vi" ? SITE_VI.header.homeAria : `${siteConfig.name} home`}
-            className="sight-brand inline-flex shrink-0 items-center gap-2.5 text-[16px] font-semibold tracking-[-0.03em] text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            className="sight-brand inline-flex shrink-0 items-center gap-1 text-[21px] font-semibold tracking-[-0.048em] text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
           >
-            <span className="relative inline-flex size-5 items-center justify-center text-foreground">
-              <ViewfinderCorners size={6} />
-              <span className="sight-live-pulse size-1.5 rounded-full bg-[var(--sight-rec,#ef4444)]" />
-            </span>
+            <Iris />
             <span className="hidden sm:inline">{siteConfig.name}</span>
           </Link>
 

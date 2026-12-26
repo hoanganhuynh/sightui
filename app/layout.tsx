@@ -41,11 +41,13 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: `${siteConfig.name} — ${siteConfig.tagline}`,
     description: siteConfig.description,
+    images: [{ url: "/sightui-iris.png", width: 1200, height: 630, alt: "SightUI — UI components for apps that see" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: `${siteConfig.name} — ${siteConfig.tagline}`,
     description: siteConfig.description,
+    images: [{ url: "/sightui-iris.png", width: 1200, height: 630, alt: "SightUI — UI components for apps that see" }],
   },
 }
 

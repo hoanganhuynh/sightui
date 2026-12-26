@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react"
 import { siteConfig } from "@/content/site"
 import { SITE_VI } from "@/content/i18n/site-vi"
 import { useLang } from "@/lib/i18n"
-import { ViewfinderCorners } from "@/components/site/viewfinder-mark"
+import { Iris } from "@/components/site/iris"
 
 export function SiteFooter() {
   const vi = useLang() === "vi" ? SITE_VI.footer : null
@@ -45,11 +45,8 @@ export function SiteFooter() {
     <footer className="border-t border-border/80 bg-background">
       <div className="sight-container-wide grid gap-8 py-10 text-[14px] text-muted-foreground md:grid-cols-[2fr_3fr] md:gap-y-12 md:py-14">
         <div>
-          <Link href="/" className="sight-brand inline-flex items-center gap-2.5 text-[16px] font-semibold tracking-[-0.03em] text-foreground">
-            <span className="relative inline-flex size-5 items-center justify-center">
-              <ViewfinderCorners size={6} />
-              <span className="size-1.5 rounded-full bg-[var(--sight-rec,#ef4444)]" />
-            </span>
+          <Link href="/" className="sight-brand inline-flex items-center gap-1 text-[21px] font-semibold tracking-[-0.048em] text-foreground">
+            <Iris />
             {siteConfig.name}
           </Link>
           <p className="mt-3 max-w-[31ch] leading-relaxed">

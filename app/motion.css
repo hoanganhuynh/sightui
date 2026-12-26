@@ -263,15 +263,13 @@
   }
 }
 
-/* 9. Brand mark: viewfinder corners open on hover */
-.sight-brand-corner {
-  transition: translate var(--duration-slow) var(--ease-smooth-out);
-}
+/* 9. Iris focus */
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .sight-brand:hover .sight-brand-corner[data-c="tl"] { translate: -2px -2px; }
-  .sight-brand:hover .sight-brand-corner[data-c="tr"] { translate: 2px -2px; }
-  .sight-brand:hover .sight-brand-corner[data-c="bl"] { translate: -2px 2px; }
-  .sight-brand:hover .sight-brand-corner[data-c="br"] { translate: 2px 2px; }
+  .sight-brand circle {
+    transform-origin: center;
+    transition: transform var(--duration-slow) var(--ease-smooth-out);
+  }
+  .sight-brand:hover circle { transform: scale(1.3); }
 }
 
 /* 10. Page-to-page shared element morph (React <ViewTransition>) */

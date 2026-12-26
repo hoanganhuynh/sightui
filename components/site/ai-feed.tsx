@@ -2,7 +2,7 @@
 "use client"
 
 import { useMemo, useRef } from "react"
-import { Sparkles } from "lucide-react"
+import { VisionAiIcon as Sparkles } from "@/registry/sightui/icons"
 import type { Detection } from "@/registry/sightui/lib/sightui"
 import { DetectionOverlay } from "@/registry/sightui/ui/detection-overlay"
 
@@ -69,7 +69,7 @@ export function AiFeed({
       {showAi && !dimmed && insight && (
         <div
           className={`sight-panel-enter pointer-events-none absolute inset-x-2 flex items-center gap-1.5 rounded-lg bg-[#09090b]/90 font-medium text-zinc-100 ring-1 ring-white/10 backdrop-blur-sm ${
-            compact ? "bottom-1.5 px-2 py-1 text-[10px]" : "bottom-2.5 px-2.5 py-1.5 text-[12px]"
+            compact ? "bottom-1.5 px-2 py-1 text-[11px]" : "bottom-2.5 px-2.5 py-1.5 text-[12px]"
           }`}
         >
           <Sparkles aria-hidden="true" className={compact ? "size-3 shrink-0 text-[#60A5FA]" : "size-3.5 shrink-0 text-[#60A5FA]"} />

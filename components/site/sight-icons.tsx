@@ -1,164 +1,155 @@
+import type { ComponentType, SVGProps } from "react"
 import {
-  BellRing,
-  Bot,
-  Car,
-  Cctv,
-  Code2,
-  Cpu,
-  Crosshair,
-  Drone,
-  Factory,
-  Glasses,
-  Grid2x2,
-  HardHat,
-  HeartPulse,
-  Layers,
-  MessageSquare,
-  Navigation,
-  Package,
-  Scan,
-  ScanEye,
-  ShieldCheck,
-  SlidersHorizontal,
-  Smartphone,
-  Sparkles,
-  Store,
-  Terminal,
-  Video,
-  type LucideProps,
-} from "lucide-react"
+  AcknowledgeIcon,
+  BoundingCuboidIcon,
+  BuildingIcon,
+  BulletCameraIcon,
+  CameraIcon,
+  CameraWallIcon,
+  CarIcon,
+  CartIcon,
+  ClassLabelIcon,
+  CodeIcon,
+  ConfidenceIcon,
+  DetectionFrameIcon,
+  DroneIcon,
+  EdgeDeviceIcon,
+  EventIcon,
+  FaceBlurIcon,
+  FactoryIcon,
+  FieldOfViewIcon,
+  FilterIcon,
+  FocusIcon,
+  HeatMapIcon,
+  HelmetIcon,
+  LaneIcon,
+  LayersIcon,
+  MapPinIcon,
+  MeasureIcon,
+  MuscleIcon,
+  PhoneCameraIcon,
+  PillIcon,
+  PitchIcon,
+  PoseSkeletonIcon,
+  PrivacyShieldIcon,
+  ReticleIcon,
+  RobotArmIcon,
+  RobotIcon,
+  Rotate3dIcon,
+  SearchIcon,
+  SmartGlassesIcon,
+  StreamIcon,
+  TimelineIcon,
+  VisionAiIcon,
+  VisualQuestionIcon,
+  WorkerIcon,
+} from "@/registry/sightui/icons"
 
-export function ComponentDomainIcon({
-  slug,
-  className = "size-4 shrink-0",
-}: {
-  slug: string
-  className?: string
-}) {
-  const props: LucideProps = { "aria-hidden": true, className, strokeWidth: 1.75 }
-  switch (slug) {
-    case "detection-overlay":
-      return <Scan {...props} />
-    case "privacy-mask":
-      return <ShieldCheck {...props} />
-    case "class-filter":
-      return <SlidersHorizontal {...props} />
-    case "adapters":
-      return <Code2 {...props} />
-    case "vision-answer":
-      return <MessageSquare {...props} />
-    case "camera-tile":
-      return <Video {...props} />
-    case "camera-grid":
-      return <Grid2x2 {...props} />
-    case "event-list":
-      return <BellRing {...props} />
-    case "capture-guide":
-      return <Crosshair {...props} />
-    case "machine-status":
-      return <Bot {...props} />
-    case "glance-cue":
-      return <Navigation {...props} />
-    default:
-      return <ScanEye {...props} />
-  }
+/** Any SVG icon component: SightUI's own set, or lucide where the set has no match. */
+export type SiteIcon = ComponentType<SVGProps<SVGSVGElement>>
+
+const COMPONENT_ICON: Record<string, SiteIcon> = {
+  "detection-overlay": DetectionFrameIcon,
+  "privacy-mask": FaceBlurIcon,
+  "class-filter": FilterIcon,
+  adapters: CodeIcon,
+  "vision-answer": VisualQuestionIcon,
+  "camera-tile": CameraIcon,
+  "camera-grid": CameraWallIcon,
+  "event-list": EventIcon,
+  "capture-guide": FocusIcon,
+  "machine-status": RobotIcon,
+  "glance-cue": SmartGlassesIcon,
+  "scene-3d": Rotate3dIcon,
+  "body-map-3d": MuscleIcon,
+  "heat-field-3d": PitchIcon,
+  "site-map-3d": BuildingIcon,
+  "drive-view-3d": CarIcon,
+  "ar-layer": LayersIcon,
+  "ar-callout": ClassLabelIcon,
+  "ar-marker": ReticleIcon,
+  "ar-path": LaneIcon,
+  "ar-measure": MeasureIcon,
+  "ar-cuboid": BoundingCuboidIcon,
+  "ar-loupe": SearchIcon,
+  "ar-pose": PoseSkeletonIcon,
+  "ar-heat": HeatMapIcon,
+  "phase-steps": TimelineIcon,
+  "stat-strip": ConfidenceIcon,
+  "insight-card": VisionAiIcon,
+  "step-checklist": AcknowledgeIcon,
+  "mini-map": MapPinIcon,
+  "person-card": WorkerIcon,
+  "direction-dial": FieldOfViewIcon,
 }
 
-export function ContextIcon({
-  contextKey,
-  className = "size-3.5 shrink-0",
-}: {
-  contextKey: string
-  className?: string
-}) {
-  const props: LucideProps = { "aria-hidden": true, className, strokeWidth: 1.75 }
-  switch (contextKey) {
-    case "watch-cctv":
-    case "watch":
-      return <Cctv {...props} />
-    case "aim-phone":
-    case "aim":
-      return <Smartphone {...props} />
-    case "supervise-robot":
-    case "supervise":
-      return <Bot {...props} />
-    case "glance-car":
-    case "glance":
-      return <Car {...props} />
-    case "glance-glasses":
-      return <Glasses {...props} />
-    default:
-      return <ScanEye {...props} />
-  }
+const CONTEXT_ICON: Record<string, SiteIcon> = {
+  "watch-cctv": BulletCameraIcon,
+  watch: BulletCameraIcon,
+  "aim-phone": PhoneCameraIcon,
+  aim: PhoneCameraIcon,
+  "supervise-robot": RobotIcon,
+  supervise: RobotIcon,
+  "glance-car": CarIcon,
+  glance: CarIcon,
+  "glance-glasses": SmartGlassesIcon,
 }
 
-export function IndustryIcon({
-  domain,
-  className = "size-3.5 shrink-0",
-}: {
-  domain: string
-  className?: string
-}) {
-  const props: LucideProps = { "aria-hidden": true, className, strokeWidth: 1.75 }
-  if (domain.includes("Security")) return <ShieldCheck {...props} />
-  if (domain.includes("Traffic")) return <Car {...props} />
-  if (domain.includes("Construction")) return <HardHat {...props} />
-  if (domain.includes("Retail")) return <Store {...props} />
-  if (domain.includes("Manufacturing")) return <Factory {...props} />
-  if (domain.includes("Repair")) return <Crosshair {...props} />
-  if (domain.includes("Healthcare") || domain.includes("Food")) return <HeartPulse {...props} />
-  if (domain.includes("Robotics")) return <Bot {...props} />
-  if (domain.includes("Automotive") || domain.includes("Glasses")) return <Glasses {...props} />
-  return <Layers {...props} />
+/** Matched in order against the English name of the industry. */
+const INDUSTRY_ICON: readonly (readonly [word: string, icon: SiteIcon])[] = [
+  ["Security", PrivacyShieldIcon],
+  ["Traffic", CarIcon],
+  ["Construction", HelmetIcon],
+  ["Retail", CartIcon],
+  ["Manufacturing", FactoryIcon],
+  ["Repair", RobotArmIcon],
+  ["Healthcare", PillIcon],
+  ["Food", PillIcon],
+  ["Robotics", RobotIcon],
+  ["Automotive", SmartGlassesIcon],
+  ["Glasses", SmartGlassesIcon],
+]
+
+const PLATFORM_ICON: Record<string, SiteIcon> = {
+  react: LayersIcon,
+  mobile: PhoneCameraIcon,
+  go: StreamIcon,
+  rust: EdgeDeviceIcon,
+  python: CodeIcon,
 }
 
-export function PlatformIcon({
-  platform,
-  className = "size-3.5 shrink-0",
-}: {
-  platform: string
-  className?: string
-}) {
-  const props: LucideProps = { "aria-hidden": true, className, strokeWidth: 1.75 }
-  switch (platform) {
-    case "react":
-      return <Layers {...props} />
-    case "mobile":
-      return <Smartphone {...props} />
-    case "go":
-      return <Terminal {...props} />
-    case "rust":
-      return <Cpu {...props} />
-    case "python":
-    default:
-      return <Sparkles {...props} />
-  }
+const CAMERA_ICON: Record<string, SiteIcon> = {
+  cctv: BulletCameraIcon,
+  phone: PhoneCameraIcon,
+  robot: RobotIcon,
+  drone: DroneIcon,
+  vehicle: CarIcon,
+  glasses: SmartGlassesIcon,
 }
 
-export function CameraKindIcon({
-  kind,
-  className = "size-3.5 shrink-0",
-}: {
-  kind: string
-  className?: string
-}) {
-  const props: LucideProps = { "aria-hidden": true, className, strokeWidth: 1.75 }
-  switch (kind) {
-    case "cctv":
-      return <Cctv {...props} />
-    case "phone":
-      return <Smartphone {...props} />
-    case "robot":
-      return <Bot {...props} />
-    case "drone":
-      return <Drone {...props} />
-    case "vehicle":
-      return <Car {...props} />
-    case "glasses":
-      return <Glasses {...props} />
-    default:
-      return <ScanEye {...props} />
-  }
+const SMALL = "size-3.5 shrink-0"
+
+export function ComponentDomainIcon({ slug, className = "size-4 shrink-0" }: { slug: string; className?: string }) {
+  const Icon = COMPONENT_ICON[slug] ?? VisionAiIcon
+  return <Icon aria-hidden="true" className={className} />
 }
 
-export { Package, ScanEye }
+export function ContextIcon({ contextKey, className = SMALL }: { contextKey: string; className?: string }) {
+  const Icon = CONTEXT_ICON[contextKey] ?? VisionAiIcon
+  return <Icon aria-hidden="true" className={className} />
+}
+
+export function IndustryIcon({ domain, className = SMALL }: { domain: string; className?: string }) {
+  const Icon = INDUSTRY_ICON.find(([word]) => domain.includes(word))?.[1] ?? LayersIcon
+  return <Icon aria-hidden="true" className={className} />
+}
+
+export function PlatformIcon({ platform, className = SMALL }: { platform: string; className?: string }) {
+  const Icon = PLATFORM_ICON[platform] ?? CodeIcon
+  return <Icon aria-hidden="true" className={className} />
+}
+
+export function CameraKindIcon({ kind, className = SMALL }: { kind: string; className?: string }) {
+  const Icon = CAMERA_ICON[kind] ?? VisionAiIcon
+  return <Icon aria-hidden="true" className={className} />
+}

@@ -7,7 +7,6 @@ import { PRIVACY_FRAMES } from "@/content/privacy-tracks"
 import { SITE_VI } from "@/content/i18n/site-vi"
 import { FeedSafeFrame } from "@/components/site/camera-chrome"
 import { useLang } from "@/lib/i18n"
-import { playSound } from "@/lib/sound"
 
 export function PrivacyShowcase() {
   const lang = useLang()
@@ -105,7 +104,6 @@ export function PrivacyShowcase() {
                 <button
                   type="button"
                   onClick={() => {
-                    playSound("toggle")
                     setMasked((m) => !m)
                   }}
                   className="inline-flex h-9 min-h-[44px] items-center rounded-full bg-primary px-4 text-[13px] font-medium text-primary-foreground transition-opacity hover:opacity-90 sm:min-h-9"
@@ -115,7 +113,6 @@ export function PrivacyShowcase() {
                 <button
                   type="button"
                   onClick={() => {
-                    playSound("toggle")
                     setMode((m) => (m === "solid" ? "blur" : "solid"))
                   }}
                   className="inline-flex h-9 min-h-[44px] items-center rounded-full border border-border bg-secondary px-4 text-[13px] font-medium text-foreground transition-colors hover:bg-muted sm:min-h-9"

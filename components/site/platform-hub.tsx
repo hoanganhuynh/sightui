@@ -8,7 +8,6 @@ import { CopyButton } from "@/components/site/copy-button"
 import { PlatformIcon } from "@/components/site/sight-icons"
 import { SegIndicator } from "@/components/site/motion"
 import { useLang } from "@/lib/i18n"
-import { playSound } from "@/lib/sound"
 
 type PlatformId = "react" | "mobile" | "go" | "rust" | "python"
 
@@ -114,7 +113,6 @@ export function PlatformHub() {
 
   const move = (idx: number) => {
     const next = TABS[idx]
-    playSound("tick")
     setActive(next.id)
     tabRefs.current[idx]?.focus()
   }
@@ -196,7 +194,6 @@ export function PlatformHub() {
                     aria-selected={selected}
                     tabIndex={selected ? 0 : -1}
                     onClick={() => {
-                      playSound("tick")
                       setActive(t.id)
                     }}
                     onKeyDown={(e) => {

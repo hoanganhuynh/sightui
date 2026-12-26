@@ -122,6 +122,10 @@
   html {
     @apply font-sans antialiased;
   }
+  /* Borrowed icons take the line weight of SightUI's own set. */
+  .lucide {
+    stroke-width: 1.5;
+  }
   body {
     @apply bg-background text-foreground text-[15px] leading-relaxed selection:bg-foreground selection:text-background;
   }
@@ -173,7 +177,7 @@ dialog.sight-dialog::backdrop {
   background-size: 18px 18px;
 }
 
-/* 50%-width right slide-over inspector drawer (native top-layer <dialog>) */
+/* Two-thirds-width right slide-over inspector drawer (native top-layer <dialog>) */
 dialog.sight-right-drawer {
   position: fixed;
   inset: 0 0 0 auto;
@@ -191,8 +195,8 @@ dialog.sight-right-drawer {
 
 @media (min-width: 1024px) {
   dialog.sight-right-drawer {
-    width: 50vw;
-    max-width: 50vw;
+    width: 66.667vw;
+    max-width: 66.667vw;
   }
 }
 
@@ -502,4 +506,3 @@ input[type="checkbox"].sight-checkbox:focus-visible {
     transform: translateY(0);
   }
 }
-

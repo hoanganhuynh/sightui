@@ -4,20 +4,18 @@
 import { useEffect, useId, useMemo, useRef, useState, ViewTransition } from "react"
 import dynamic from "next/dynamic"
 import { motion } from "motion/react"
+import { CheckCircle2, Terminal } from "lucide-react"
 import {
-  AlertTriangle,
-  Bot,
-  Check,
-  CheckCircle2,
-  Circle,
-  Code2,
-  Info,
-  Siren,
-  Smartphone,
-  Sparkles,
-  Terminal,
-  User,
-} from "lucide-react"
+  WarningIcon as AlertTriangle,
+  RobotIcon as Bot,
+  CheckIcon as Check,
+  CodeIcon as Code2,
+  InfoIcon as Info,
+  AlertIcon as Siren,
+  PhoneCameraIcon as Smartphone,
+  VisionAiIcon as Sparkles,
+  PersonIcon as User,
+} from "@/registry/sightui/icons"
 import { CopyButton } from "@/components/site/copy-button"
 import { NumberReel, SegIndicator } from "@/components/site/motion"
 import { FeedSafeFrame } from "@/components/site/camera-chrome"
@@ -26,9 +24,9 @@ import { PhoneFrame } from "@/components/site/phone-frame"
 import {
   EvThermalPipOverlay,
   ScenarioDomainWidgets,
-  WarehouseSlamMiniMapOverlay,
   hasScenarioDomainWidget,
 } from "@/components/site/scenario-domain-widgets"
+import { WarehouseMiniMap } from "@/components/site/warehouse-mini-map"
 import {
   CameraPhaseViewportEffects,
   ScenarioPhaseBar,
@@ -40,7 +38,10 @@ import {
   ScenarioSurfaceOverlay,
   getScenarioSurfaceMode,
 } from "@/components/site/scenario-surface-overlay"
+import { CarScreenFrame, IMacFrame } from "@/components/site/device-frames"
+import { CaptureChecklist, GlanceReason, MachinePanel } from "@/components/site/scene-panels"
 import { ScenarioBottomStatsBar } from "@/components/site/scenario-stats-bar"
+import { SceneView3DPanel } from "@/components/site/scene-view-3d"
 import { SightCompareCards } from "@/components/site/sight-compare-cards"
 import { SITE_VI, WIDGET_LABELS_VI } from "@/content/i18n/site-vi"
 import { localizeUseCase } from "@/content/i18n/use-cases-vi"
@@ -49,16 +50,19 @@ import {
   buildFriendlyLabelMap,
   humanizeDetectionLabel,
 } from "@/lib/humanize-detection"
+import { getDeviceMockup } from "@/lib/device-mockup"
 import { useLang } from "@/lib/i18n"
-import { playSound } from "@/lib/sound"
+import { SoundToggle } from "@/components/site/sound-toggle"
+import { hasCameraSound, useCameraSound } from "@/lib/sound"
 import { useOlaDetections } from "@/lib/use-ola-detections"
 import { useTracks } from "@/lib/use-tracks"
 import { useVideoDetections } from "@/registry/sightui/hooks/use-video-detections"
+import type { SiteIcon } from "@/components/site/sight-icons"
 import { DetectionOverlay } from "@/registry/sightui/ui/detection-overlay"
 import { PrivacyMask } from "@/registry/sightui/ui/privacy-mask"
 import { CaptureGuide } from "@/registry/sightui/ui/capture-guide"
 import { VisionAnswer } from "@/registry/sightui/ui/vision-answer"
-import { MachineStatus, type MachineMode } from "@/registry/sightui/ui/machine-status"
+import type { MachineMode } from "@/registry/sightui/ui/machine-status"
 import { GlanceCue } from "@/registry/sightui/ui/glance-cue"
 import { EventList } from "@/registry/sightui/ui/event-list"
 import type { Insight, UseCase } from "@/content/use-cases"
@@ -101,7 +105,7 @@ const AR_SCENES: Record<string, (1 | 2 | 3)[] | null> = {
 const INSIGHT_STYLE: Record<
   Insight["level"],
   {
-    icon: typeof Info
+    icon: SiteIcon
     tone: string
     border: string
     rail: string
@@ -165,7 +169,6 @@ function AiToggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => voi
         data-seg-item=""
         aria-pressed={!on}
         onClick={() => {
-          playSound("toggle")
           onChange(false)
         }}
         className={`inline-flex h-7 items-center rounded-full px-3 font-medium transition-colors duration-[200ms] ${
@@ -179,7 +182,6 @@ function AiToggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => voi
         data-seg-item=""
         aria-pressed={on}
         onClick={() => {
-          playSound("toggle")
           onChange(true)
         }}
         className={`inline-flex h-7 items-center gap-1.5 rounded-full px-3 font-medium transition-colors duration-[200ms] ${
@@ -215,6 +217,9 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
   const isPhone = uc.sector === "phone"
   const aspect = uc.aspect === "photo" ? "aspect-[4/3]" : "aspect-video"
   const hasVideo = Boolean(uc.video)
+  const device = getDeviceMockup(useCase)
+  // The agent tab shows the bare feed; only the end-user view is seen on a device.
+  const isInDevice = viewTab === "ui" && (device === "imac" || device === "car")
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -254,6 +259,7 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
   const rawDetections = hasVideo ? liveFrames : staticDetections
   const isPlaying = inView && !reducedMotion && !userPaused
   const detections = useOlaDetections(rawDetections, isPlaying && hasVideo && aiOn)
+  const soundScene = hasCameraSound(useCase.slug) && aiOn && viewTab === "ui"
   const decorative = detections
   const phases = useMemo(
     () => resolveScenarioPhases(useCase, uc, lang),
@@ -265,6 +271,7 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
     isPlaying: isPlaying && aiOn,
     reducedMotion,
   })
+  useCameraSound(useCase.slug, liveFrames, isPlaying && soundScene, videoRef, activePhase)
   const hasCriticalFireNow = useMemo(
     () => detections.some((d) => /smoke|runaway|78/i.test(d.label)),
     [detections]
@@ -276,11 +283,12 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
   const agentBundle = useMemo(
     () =>
       buildAgentActionAndCode({
+        lang,
         slug: useCase.slug,
         components: useCase.components,
         detections: detections.length > 0 ? detections : tracks[0]?.detections ?? staticDetections,
       }),
-    [useCase.slug, useCase.components, detections, tracks, staticDetections]
+    [lang, useCase.slug, useCase.components, detections, tracks, staticDetections]
   )
 
   const samplePayload = useMemo(() => {
@@ -323,9 +331,9 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
   }, [detections, tracks, staticDetections, useCase.slug, useCase.backend, useCase.components, scene, robotMode])
 
   const stage = (() => {
-    const stageSizeClass = isPhone
-      ? "relative h-full w-full overflow-hidden bg-black"
-      : `relative w-full overflow-hidden rounded-[14px] border border-white/12 bg-black shadow-inner ${aspect}`
+    const stageSizeClass = isPhone || isInDevice
+      ? "@container relative h-full w-full overflow-hidden bg-black"
+      : `@container relative w-full overflow-hidden rounded-[14px] border border-white/12 bg-black shadow-inner ${aspect}`
     const mediaFit: "contain" | "cover" = isPhone ? "cover" : "contain"
     const surfaceMode = getScenarioSurfaceMode(useCase.slug)
 
@@ -443,10 +451,10 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
           />
         )}
         {aiOn && useCase.slug === "warehouse-robot-supervision" && (
-          <WarehouseSlamMiniMapOverlay videoRef={videoRef} detections={detections} />
+          <WarehouseMiniMap videoRef={videoRef} detections={detections} />
         )}
         {aiOn && useCase.slug === "ev-parking-fire-watch" && (
-          <EvThermalPipOverlay videoRef={videoRef} detections={detections} />
+          <EvThermalPipOverlay detections={detections} />
         )}
         {aiOn && isGlance && showCue && (
           <div className="pointer-events-none absolute inset-x-0 bottom-3.5 z-10 flex justify-center px-3">
@@ -458,7 +466,8 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
         )}
         {!isPhone && (!isCapture || hasVideo) && (
           <span
-            className={`pointer-events-none absolute left-3 z-20 hidden items-center gap-1.5 rounded-full bg-[#09090b]/88 px-2.5 py-1 font-mono text-[11px] text-zinc-100 ring-1 ring-white/15 backdrop-blur-md @lg:inline-flex ${
+            data-keep-out=""
+            className={`pointer-events-none absolute left-3 z-20 hidden items-center gap-1.5 rounded-full bg-[#09090b]/88 px-2.5 py-1 font-mono text-[11px] text-zinc-100 ring-1 ring-white/15 backdrop-blur-md @xl:inline-flex ${
               isCapture ? "top-8" : "top-3"
             }`}
           >
@@ -474,8 +483,8 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
         {hasVideo && (
           <button
             type="button"
+            data-keep-out=""
             onClick={() => {
-              playSound("toggle")
               setUserPaused((p) => !p)
             }}
             className={`absolute right-3 z-20 inline-flex h-8 items-center rounded-full border border-white/20 bg-[#09090b]/90 px-3.5 text-xs font-medium text-[#FAFAFA] backdrop-blur-sm transition-transform hover:bg-[#18181c] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA] ${
@@ -542,7 +551,6 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
                         <button
                           type="button"
                           onClick={() => {
-                            playSound("confirm")
                             setAcked((prev) => ({ ...prev, [ins.title]: !prev[ins.title] }))
                           }}
                           className={`inline-flex h-7 shrink-0 items-center gap-1 rounded-full border px-2.5 text-xs font-medium transition-colors ${
@@ -576,55 +584,7 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
             </div>
           )
         case "capture":
-          return (
-            <div className="flex flex-col gap-2" data-capture-checklist="">
-              <div className="flex items-center justify-between">
-                <span className="text-[12.5px] font-semibold text-foreground">
-                  {vi ? vi.guidedChecklist : "Guided checklist"}
-                </span>
-                <span className="font-mono text-[12px] tabular-nums text-muted-foreground">
-                  {scene.checklist.filter((c) => c.done).length}/{scene.checklist.length}
-                </span>
-              </div>
-              <div className={basePanelSurface}>
-                {scene.checklist.map((item, i) => {
-                  const missingOrAnomaly = !item.done && isDetectedAnomaly(item.label)
-                  return (
-                    <div
-                      key={item.label}
-                      data-checklist-item=""
-                      className="flex items-center gap-2.5 py-2.5"
-                    >
-                      <DetectedObjectIcon
-                        text={item.label}
-                        className={`size-4 shrink-0 ${
-                          item.done
-                            ? "text-[var(--sight-ok)]"
-                            : missingOrAnomaly
-                              ? "text-[var(--sight-warning)]"
-                              : "text-muted-foreground"
-                        }`}
-                      />
-                      <span
-                        className={`min-w-0 flex-1 text-[13px] leading-snug ${
-                          item.done ? "font-medium text-foreground" : "text-muted-foreground"
-                        }`}
-                      >
-                        {i + 1}. {item.label}
-                      </span>
-                      {item.done ? (
-                        <CheckCircle2 aria-hidden="true" className="size-4 shrink-0 text-[var(--sight-ok)]" />
-                      ) : missingOrAnomaly ? (
-                        <AlertTriangle aria-hidden="true" className="size-4 shrink-0 text-[var(--sight-warning)]" />
-                      ) : (
-                        <Circle aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
-                      )}
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-          )
+          return <CaptureChecklist items={scene.checklist} className={basePanelSurface} />
         case "answer":
           return (
             <div className="flex flex-col gap-2">
@@ -649,78 +609,9 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
             </div>
           )
         case "machine":
-          return (
-            <div className="flex flex-col gap-2">
-              <MachineStatus
-                name={scene.name}
-                mode={robotMode}
-                doing={
-                  lang === "vi"
-                    ? robotMode === "stopped"
-                      ? SITE_VI.hero.robotDoing.stopped
-                      : robotMode === "auto"
-                        ? "Đang đi theo đường vòng đã duyệt"
-                        : scene.doing
-                    : robotMode === "stopped"
-                      ? "Halted by operator"
-                      : robotMode === "auto"
-                        ? "Following approved detour"
-                        : scene.doing
-                }
-                next={scene.next}
-                battery={scene.battery}
-                latencyMs={scene.latencyMs}
-                request={robotMode === "awaiting" ? scene.request : undefined}
-                labels={lang === "vi" ? WIDGET_LABELS_VI.machineStatus : undefined}
-                onApprove={() => {
-                  playSound("confirm")
-                  setRobotMode("auto")
-                }}
-                onDeny={() => {
-                  playSound("toggle")
-                  setRobotMode("manual")
-                }}
-                onStop={() => {
-                  playSound("alert")
-                  setRobotMode("stopped")
-                }}
-              />
-              {robotMode !== scene.mode && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    playSound("tick")
-                    setRobotMode(scene.mode)
-                  }}
-                  className="w-fit rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-foreground hover:bg-muted"
-                >
-                  {vi ? vi.resetScenario : "Reset scenario"}
-                </button>
-              )}
-            </div>
-          )
+          return <MachinePanel scene={scene} mode={robotMode} onModeChange={setRobotMode} />
         case "glance":
-          return (
-            <div className={isPhone ? "flex flex-col gap-2" : "flex flex-col gap-2 rounded-xl border border-border bg-card p-4"}>
-              <span className="text-[12.5px] font-semibold text-foreground">
-                {vi ? vi.whyThisCue : "Why this cue"}
-              </span>
-              <p className="text-[13.5px] leading-relaxed text-foreground">
-                {scene.reason}
-              </p>
-              <ul className="flex flex-col gap-1 border-t border-border/70 pt-2 text-[12.5px] text-muted-foreground">
-                {vi ? (
-                  vi.glanceBullets.map((line) => <li key={line}>{line}</li>)
-                ) : (
-                  <>
-                    <li>• One cue at a time, five words or fewer</li>
-                    <li>• Direction shown by arrow and text</li>
-                    <li>• Clears automatically when the risk is gone</li>
-                  </>
-                )}
-              </ul>
-            </div>
-          )
+          return <GlanceReason reason={scene.reason} flat={isPhone} />
         case "privacy":
           return (
             <div className="flex flex-col gap-2.5 rounded-xl border border-border bg-card p-4">
@@ -734,7 +625,6 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
                     type="button"
                     aria-pressed={maskMode === m}
                     onClick={() => {
-                      playSound("toggle")
                       setMaskMode(m)
                     }}
                     className={`inline-flex h-8 items-center rounded-full border px-3 text-xs font-medium transition-colors ${
@@ -823,6 +713,7 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
       <AiToggle on={aiOn} onChange={setAiOn} />
 
       <div className="flex flex-wrap items-center gap-2">
+        {soundScene && <SoundToggle />}
         {isPhone && (
           <span className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-1 font-mono text-[11px] text-foreground">
             <Smartphone aria-hidden="true" className="size-3" />
@@ -843,7 +734,6 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
             type="button"
             aria-pressed={viewTab === "ui"}
             onClick={() => {
-              playSound("tick")
               setViewTab("ui")
             }}
             className={`relative inline-flex h-7 items-center gap-1.5 rounded-full px-3 font-medium transition-colors ${
@@ -869,7 +759,6 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
             type="button"
             aria-pressed={viewTab === "json"}
             onClick={() => {
-              playSound("tick")
               setViewTab("json")
             }}
             className={`relative inline-flex h-7 items-center gap-1.5 rounded-full px-3 font-mono text-[11px] transition-colors ${
@@ -998,6 +887,7 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
             />
 
             <div className="flex min-w-0 flex-col gap-3.5">
+              {aiOn && <SceneView3DPanel slug={useCase.slug} phase={activePhase} lang={lang} />}
               {aiOn && (
                 <ScenarioPhaseBar
                   phases={phases}
@@ -1035,9 +925,15 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
           <div className="min-w-0">{agentConsole}</div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-5 @3xl:grid-cols-[minmax(0,1fr)_360px] @5xl:grid-cols-[minmax(0,1fr)_400px] @3xl:items-start">
-          <div className="flex min-w-0 flex-col gap-3">
-            <div className="rounded-2xl bg-[#09090b] p-1 ring-1 ring-white/10">{stage}</div>
+        <div className="grid grid-cols-1 gap-5 @5xl:grid-cols-[minmax(0,1fr)_400px] @5xl:items-start">
+          <div className="flex min-w-0 flex-col gap-4">
+            {device === "imac" ? (
+              <IMacFrame>{stage}</IMacFrame>
+            ) : device === "car" ? (
+              <CarScreenFrame>{stage}</CarScreenFrame>
+            ) : (
+              <div className="rounded-2xl bg-[#09090b] p-1 ring-1 ring-white/10">{stage}</div>
+            )}
             {aiOn && (
               <ScenarioPhaseBar
                 phases={phases}
@@ -1049,7 +945,10 @@ export function UseCaseSceneView({ useCase }: { useCase: UseCase }) {
             {aiOn && <ScenarioBottomStatsBar slug={useCase.slug} detections={detections} />}
             {detectedStrip}
           </div>
-          <div className="min-w-0">{panel}</div>
+          <div className="flex min-w-0 flex-col gap-4">
+            {aiOn && <SceneView3DPanel slug={useCase.slug} phase={activePhase} lang={lang} />}
+            {panel}
+          </div>
         </div>
       )}
     </div>

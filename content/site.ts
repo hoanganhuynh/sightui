@@ -1,8 +1,9 @@
 export const siteConfig = {
   name: "SightUI",
+  repository: "https://github.com/hoanganhuynh/sightui",
   tagline: "UI components for apps that see",
   description:
-    "Real-time camera AI interfaces for Web, ReactJS & Mobile — fed by one normalized JSON/WebSocket schema from Golang, Rust, Python, or edge models. Bring your own charts for analytics.",
+    "Open-source React components for live video, detection overlays, camera alerts and 3D scenes.",
   url: "https://sightui.dev",
   registryAddCommand:
     "npx shadcn@latest registry add @sightui=https://sightui.dev/r/{name}.json",
@@ -10,8 +11,9 @@ export const siteConfig = {
   nav: [
     { title: "Components", href: "/components" },
     { title: "Use cases", href: "/use-cases" },
+    { title: "Icons", href: "/icons", isWideOnly: true },
     { title: "How to use", href: "/docs/how-to-use" },
-  ],
+  ] as { title: string; href: string; isWideOnly?: boolean }[],
   platforms: [
     { id: "react", label: "Web & ReactJS" },
     { id: "mobile", label: "Mobile Apps" },
@@ -61,8 +63,8 @@ export const siteConfig = {
     "Automotive & Glasses",
   ],
   boundary: {
-    title: "Camera AI UI only — every stack welcome",
+    title: "Connect your existing vision stack",
     description:
-      "SightUI owns everything from opening the lens to real-time AI insights, vision Q&A, privacy masking, and human approvals. Your inference backend can run in Golang, Rust, Python, or edge ONNX, while BI dashboards stay in Recharts or Tremor.",
+      "Your backend sends detections and events. SightUI displays them on the feed and lets operators respond.",
   },
 }

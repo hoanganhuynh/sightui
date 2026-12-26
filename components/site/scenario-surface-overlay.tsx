@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useId, useRef, useState } from "react"
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react"
 import { motion } from "motion/react"
 import {
   humanizeDetectionLabel,
@@ -8,6 +8,7 @@ import {
 } from "@/lib/humanize-detection"
 import { useLang, type Lang } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
+import { arrangeLabels, textWidth } from "@/registry/sightui/lib/label-layout"
 import {
   boxToView,
   fitRect,
@@ -410,6 +411,12 @@ function angleArcPath(
  * Obsidian pill callout WITH semantic vector icon inside every tag.
  * In `audience="agent"` mode, automatically exposes normalized bbox telemetry.
  */
+/** Below this width there is room for a label's name only. */
+const NARROW_VIEW = 480
+
+/** Alerts keep their label when there is no room for every one. */
+const tonePriority = (accent: string) => (accent === "#F87171" ? 3 : accent === "#FBBF24" ? 2 : 0)
+
 function CalloutTag({
   x,
   y,
@@ -435,67 +442,68 @@ function CalloutTag({
   const resolvedSub =
     audience === "agent" && normBox
       ? `X${normBox[0].toFixed(2)} Y${normBox[1].toFixed(2)} W${normBox[2].toFixed(2)} H${normBox[3].toFixed(2)}${subtext ? ` · ${subtext}` : ""}`
-      : subtext
-  const pillW = Math.max(
-    64,
-    Math.max(text.length * 7.1 + 32, (resolvedSub?.length ?? 0) * 6.45 + 30)
-  )
+      : viewWidth < NARROW_VIEW
+        ? undefined
+        : subtext
+  const pillW = Math.max(64, textWidth(text, 12, 600) + 34, resolvedSub ? textWidth(resolvedSub, 11) + 34 : 0)
   const pillH = resolvedSub ? 38 : 24
   const px = Math.max(6, Math.min(x, Math.max(6, viewWidth - pillW - 6)))
   const py = Math.max(6, y)
   return (
-    <motion.g
-      initial={{ y: 3 }}
-      animate={{ y: 0 }}
-      transition={TAG_SPRING}
-      className="pointer-events-none"
-    >
-      <rect
-        x={px}
-        y={py}
-        width={pillW}
-        height={pillH}
-        rx={resolvedSub ? 8 : 12}
-        fill="#09090B"
-        fillOpacity={0.93}
-        stroke={accent}
-        strokeOpacity={0.82}
-        strokeWidth={1.05}
-      />
-      <g transform={`translate(${(px + 7).toFixed(1)} ${(py + 6).toFixed(1)}) scale(0.52)`}>
-        {renderHudGlyph(glyph, accent)}
-      </g>
-      <text
-        x={px + 22.5}
-        y={py + 16}
-        fill="#F4F4F5"
-        fontSize={12}
-        fontWeight={600}
-        fontFamily="var(--font-sans), Inter, ui-sans-serif, system-ui, sans-serif"
-        style={{ fontVariantNumeric: "tabular-nums" }}
+    <g data-badge="" data-priority={tonePriority(accent)}>
+      <motion.g
+        initial={{ y: 3 }}
+        animate={{ y: 0 }}
+        transition={TAG_SPRING}
+        className="pointer-events-none"
       >
-        {text}
-      </text>
-      {resolvedSub && (
+        <rect
+          x={px}
+          y={py}
+          width={pillW}
+          height={pillH}
+          rx={resolvedSub ? 8 : 12}
+          fill="#09090B"
+          fillOpacity={0.93}
+          stroke={accent}
+          strokeOpacity={0.82}
+          strokeWidth={1.05}
+        />
+        <g transform={`translate(${(px + 7).toFixed(1)} ${(py + 6).toFixed(1)}) scale(0.52)`}>
+          {renderHudGlyph(glyph, accent)}
+        </g>
         <text
           x={px + 22.5}
-          y={py + 30.5}
-          fill={accent}
-          fontSize={11}
-          fontWeight={500}
-          fontFamily={
-            audience === "agent"
-              ? "var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace"
-              : "var(--font-sans), Inter, ui-sans-serif, system-ui, sans-serif"
-          }
-          style={{
-            fontVariantNumeric: "tabular-nums",
-          }}
+          y={py + 16}
+          fill="#F4F4F5"
+          fontSize={12}
+          fontWeight={600}
+          fontFamily="var(--font-sans), Inter, ui-sans-serif, system-ui, sans-serif"
+          style={{ fontVariantNumeric: "tabular-nums" }}
         >
-          {resolvedSub}
+          {text}
         </text>
-      )}
-    </motion.g>
+        {resolvedSub && (
+          <text
+            x={px + 22.5}
+            y={py + 30.5}
+            fill={accent}
+            fontSize={11}
+            fontWeight={500}
+            fontFamily={
+              audience === "agent"
+                ? "var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace"
+                : "var(--font-sans), Inter, ui-sans-serif, system-ui, sans-serif"
+            }
+            style={{
+              fontVariantNumeric: "tabular-nums",
+            }}
+          >
+            {resolvedSub}
+          </text>
+        )}
+      </motion.g>
+    </g>
   )
 }
 
@@ -539,11 +547,8 @@ function SurgicalHudCallout({
 
   if (audience === "user") {
     const friendlyTitle = userTitle ?? humanizeDetectionLabel(label, lang)
-    const friendlySub = userNote ?? humanizeDetectionNote(label, lang)
-    const pillW = Math.max(
-      82,
-      Math.max(friendlyTitle.length * 7.1 + 32, (friendlySub?.length ?? 0) * 6.45 + 30)
-    )
+    const friendlySub = viewWidth < NARROW_VIEW ? undefined : (userNote ?? humanizeDetectionNote(label, lang))
+    const pillW = Math.max(82, textWidth(friendlyTitle, 12, 600) + 34, friendlySub ? textWidth(friendlySub, 11) + 34 : 0)
     const pillH = friendlySub ? 38 : 24
     const flipLeft = anchorX + 18 + pillW > viewWidth - 8
     const flipDown = anchorY < 48
@@ -563,57 +568,61 @@ function SurgicalHudCallout({
 
     return (
       <g className="pointer-events-none">
-        <path d={leaderD} fill="none" stroke="rgba(7,7,7,0.88)" strokeWidth={2.6} strokeLinejoin="round" />
-        <motion.path
-          d={leaderD}
-          fill="none"
-          stroke={accent}
-          strokeWidth={1.3}
-          strokeLinejoin="round"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 0.28, ease: TRACE_EASE }}
-        />
-        <motion.g initial={{ y: 2 }} animate={{ y: 0 }} transition={TAG_SPRING}>
-          <rect
-            x={boxX}
-            y={boxY}
-            width={pillW}
-            height={pillH}
-            rx={friendlySub ? 8 : 12}
-            fill="#09090B"
-            fillOpacity={0.93}
+        <g data-lead="">
+          <path d={leaderD} fill="none" stroke="rgba(7,7,7,0.88)" strokeWidth={2.6} strokeLinejoin="round" />
+          <motion.path
+            d={leaderD}
+            fill="none"
             stroke={accent}
-            strokeOpacity={0.82}
-            strokeWidth={1.1}
+            strokeWidth={1.3}
+            strokeLinejoin="round"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 0.28, ease: TRACE_EASE }}
           />
-          <g transform={`translate(${(boxX + 7).toFixed(1)} ${(boxY + 6).toFixed(1)}) scale(0.52)`}>
-            {renderHudGlyph(glyph, accent)}
-          </g>
-          <text
-            x={boxX + 22.5}
-            y={boxY + 16}
-            fill="#F4F4F5"
-            fontSize={12}
-            fontWeight={600}
-            fontFamily="var(--font-sans), Inter, ui-sans-serif, system-ui, sans-serif"
-            style={{ fontVariantNumeric: "tabular-nums" }}
-          >
-            {friendlyTitle}
-          </text>
-          {friendlySub && (
+        </g>
+        <g data-badge="" data-priority={tonePriority(accent)}>
+          <motion.g initial={{ y: 2 }} animate={{ y: 0 }} transition={TAG_SPRING}>
+            <rect
+              x={boxX}
+              y={boxY}
+              width={pillW}
+              height={pillH}
+              rx={friendlySub ? 8 : 12}
+              fill="#09090B"
+              fillOpacity={0.93}
+              stroke={accent}
+              strokeOpacity={0.82}
+              strokeWidth={1.1}
+            />
+            <g transform={`translate(${(boxX + 7).toFixed(1)} ${(boxY + 6).toFixed(1)}) scale(0.52)`}>
+              {renderHudGlyph(glyph, accent)}
+            </g>
             <text
               x={boxX + 22.5}
-              y={boxY + 30.5}
-              fill={accent}
-              fontSize={11}
-              fontWeight={500}
+              y={boxY + 16}
+              fill="#F4F4F5"
+              fontSize={12}
+              fontWeight={600}
               fontFamily="var(--font-sans), Inter, ui-sans-serif, system-ui, sans-serif"
+              style={{ fontVariantNumeric: "tabular-nums" }}
             >
-              {friendlySub}
+              {friendlyTitle}
             </text>
-          )}
-        </motion.g>
+            {friendlySub && (
+              <text
+                x={boxX + 22.5}
+                y={boxY + 30.5}
+                fill={accent}
+                fontSize={11}
+                fontWeight={500}
+                fontFamily="var(--font-sans), Inter, ui-sans-serif, system-ui, sans-serif"
+              >
+                {friendlySub}
+              </text>
+            )}
+          </motion.g>
+        </g>
       </g>
     )
   }
@@ -642,74 +651,79 @@ function SurgicalHudCallout({
 
   return (
     <g className="pointer-events-none">
-      <path d={leaderD} fill="none" stroke="rgba(7,7,7,0.9)" strokeWidth={2.6} strokeLinejoin="round" />
-      <motion.path
-        d={leaderD}
-        fill="none"
-        stroke="#F2F2F2"
-        strokeWidth={1.1}
-        strokeLinejoin="round"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 0.28, ease: TRACE_EASE }}
-      />
+      <g data-lead="">
+        <path d={leaderD} fill="none" stroke="rgba(7,7,7,0.9)" strokeWidth={2.6} strokeLinejoin="round" />
+        <motion.path
+          d={leaderD}
+          fill="none"
+          stroke="#F2F2F2"
+          strokeWidth={1.1}
+          strokeLinejoin="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.28, ease: TRACE_EASE }}
+        />
+      </g>
 
-      <motion.g initial={{ y: 2 }} animate={{ y: 0 }} transition={TAG_SPRING}>
-        <rect
-          x={boxX}
-          y={boxY}
-          width={headW}
-          height={18}
-          rx={2}
-          fill="#F4F4F5"
-          stroke="#09090B"
-          strokeWidth={0.8}
-        />
-        <rect
-          x={boxX + 4.5}
-          y={boxY + 6}
-          width={6}
-          height={6}
-          fill={filledMark ? accent : "none"}
-          stroke="#09090B"
-          strokeWidth={1}
-        />
-        <g transform={`translate(${(boxX + 12.5).toFixed(1)} ${(boxY + 3).toFixed(1)}) scale(0.5)`}>
-          {renderHudGlyph(glyph, "#09090B")}
-        </g>
-        <text
-          x={boxX + 26.5}
-          y={boxY + 13}
-          fill="#09090B"
-          fontSize={11}
-          fontWeight={700}
-          fontFamily="var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace"
-          style={{ fontVariantNumeric: "tabular-nums" }}
-        >
-          {headerText}
-        </text>
+      <g data-badge="" data-priority={tonePriority(accent)}>
+        <motion.g initial={{ y: 2 }} animate={{ y: 0 }} transition={TAG_SPRING}>
+          <rect data-badge-box="" x={boxX} y={boxY} width={subW} height={35} fill="none" />
+          <rect
+            x={boxX}
+            y={boxY}
+            width={headW}
+            height={18}
+            rx={2}
+            fill="#F4F4F5"
+            stroke="#09090B"
+            strokeWidth={0.8}
+          />
+          <rect
+            x={boxX + 4.5}
+            y={boxY + 6}
+            width={6}
+            height={6}
+            fill={filledMark ? accent : "none"}
+            stroke="#09090B"
+            strokeWidth={1}
+          />
+          <g transform={`translate(${(boxX + 12.5).toFixed(1)} ${(boxY + 3).toFixed(1)}) scale(0.5)`}>
+            {renderHudGlyph(glyph, "#09090B")}
+          </g>
+          <text
+            x={boxX + 26.5}
+            y={boxY + 13}
+            fill="#09090B"
+            fontSize={11}
+            fontWeight={700}
+            fontFamily="var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace"
+            style={{ fontVariantNumeric: "tabular-nums" }}
+          >
+            {headerText}
+          </text>
 
-        <rect
-          x={boxX}
-          y={boxY + 19}
-          width={subW}
-          height={16}
-          rx={2}
-          fill="#09090B"
-          fillOpacity={0.9}
-        />
-        <text
-          x={boxX + 5.5}
-          y={boxY + 30.5}
-          fill="#E4E4E7"
-          fontSize={11}
-          fontWeight={500}
-          fontFamily="var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace"
-          style={{ fontVariantNumeric: "tabular-nums" }}
-        >
-          {subText}
-        </text>
-      </motion.g>
+          <rect
+            x={boxX}
+            y={boxY + 19}
+            width={subW}
+            height={16}
+            rx={2}
+            fill="#09090B"
+            fillOpacity={0.9}
+          />
+          <text
+            x={boxX + 5.5}
+            y={boxY + 30.5}
+            fill="#E4E4E7"
+            fontSize={11}
+            fontWeight={500}
+            fontFamily="var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace"
+            style={{ fontVariantNumeric: "tabular-nums" }}
+          >
+            {subText}
+          </text>
+        </motion.g>
+      </g>
     </g>
   )
 }
@@ -880,6 +894,8 @@ export function ScenarioSurfaceOverlay({
       }
     }
   }, [media])
+
+  useLayoutEffect(() => arrangeLabels(svgRef.current, sizes.view))
 
   const frame = fitRect(sizes.media, sizes.view, fit)
 
@@ -1063,22 +1079,24 @@ export function ScenarioSurfaceOverlay({
           if (slug === "home-gym-coach") {
             const lifter = detections[0]
             const kneeBox = detections[1] ?? detections[0]
-            // Squat depth progress s: 0 (standing tall x=0.36) -> 1 (88° deep squat x=0.189)
-            const s = Math.max(0, Math.min(1, (0.36 - kneeBox.box[0]) / (0.36 - 0.189)))
+            // The knee moves forward before the torso descends. The standing
+            // shoulders are above the frame, so let the viewport clip those bones.
+            const s = Math.max(0, Math.min(1, (0.36 - kneeBox.box[0]) / (0.36 - 0.16)))
+            const depth = s * s
             const mix = (a: [number, number], b: [number, number]): [number, number] =>
-              normToPx(a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s)
+              normToPx(a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * depth)
 
-            const head = mix([0.65, 0.17], [0.54, 0.18])
-            const neck = mix([0.67, 0.21], [0.59, 0.23])
-            const rShoulder = mix([0.75, 0.22], [0.69, 0.25])
-            const rElbow = mix([0.71, 0.30], [0.66, 0.42])
-            const handsDb = mix([0.44, 0.20], [0.38, 0.27])
-            const lElbow = mix([0.50, 0.28], [0.35, 0.37])
-            const dbCenter = mix([0.43, 0.24], [0.37, 0.33])
+            const head = mix([0.59, -0.24], [0.54, 0.055])
+            const neck = mix([0.62, -0.15], [0.59, 0.16])
+            const rShoulder = mix([0.73, -0.12], [0.71, 0.2])
+            const rElbow = mix([0.78, 0.01], [0.65, 0.38])
+            const handsDb = mix([0.44, -0.13], [0.38, 0.21])
+            const lElbow = mix([0.51, -0.02], [0.4, 0.34])
+            const dbCenter = mix([0.43, 0.09], [0.37, 0.40])
 
-            const hip = mix([0.74, 0.31], [0.84, 0.47])
-            const rKnee = mix([0.69, 0.48], [0.58, 0.52])
-            const lKnee = mix([0.48, 0.47], [0.25, 0.49])
+            const hip = mix([0.68, 0.21], [0.84, 0.48])
+            const rKnee = mix([0.73, 0.49], [0.61, 0.52])
+            const lKnee = mix([0.53, 0.47], [0.29, 0.49])
             const rAnkle = normToPx(0.75, 0.74)
             const rToe = normToPx(0.62, 0.80)
             const lAnkle = normToPx(0.48, 0.69)
@@ -1151,8 +1169,8 @@ export function ScenarioSurfaceOverlay({
                     ))}
 
                     <SurgicalHudCallout
-                      anchorX={handsDb[0]}
-                      anchorY={handsDb[1] - 8}
+                      anchorX={dbCenter[0]}
+                      anchorY={dbCenter[1] + 16}
                       normBox={lifter.box}
                       viewWidth={sizes.view.width}
                       viewHeight={sizes.view.height}
@@ -2816,6 +2834,10 @@ export function ScenarioSurfaceOverlay({
             const isScooter = slug === "ev-parking-fire-watch" && /scooter/i.test(lower)
             const isCharger = slug === "ev-parking-fire-watch" && /charger/i.test(lower)
 
+            // On narrow feeds reserve the one readable callout for the battery.
+            if (slug === "ev-parking-fire-watch" && sizes.view.width < 500 && !isScooter) return null
+            const heatSpike = detections.some((item) => /heat spike/i.test(item.label))
+
             // 7A. Normal parked EV Car in Bay A -> Cool 34°C green/cyan check (NEVER a fire hotspot!)
             if (isNormalEvCar) {
               return (
@@ -2883,6 +2905,16 @@ export function ScenarioSurfaceOverlay({
 
             // 7C. E-Scooter #12 Deck Battery -> Early Pre-Fire Thermal Anomaly BEFORE visible smoke!
             if (isScooter) {
+              if (!hasSmokeNow && !heatSpike) {
+                return (
+                  <g key={itemKey} data-detection="" data-label={d.label}>
+                    <path d={reticleCornersPath(r, 9)} fill="none" stroke="#7CC7FF" strokeWidth={1.7} />
+                    <CalloutTag x={r.x} y={r.y - 30} viewWidth={sizes.view.width}
+                      text={vi ? "Khoang 12 · Quét nhiệt" : "Bay 12 · Thermal scan"}
+                      accent="#7CC7FF" audience={audience} normBox={d.box} />
+                  </g>
+                )
+              }
               const batCx = r.x + r.width * 0.54
               const batCy = r.y + r.height * 0.85
               const batRx = Math.max(24, r.width * 0.24)
@@ -2923,8 +2955,8 @@ export function ScenarioSurfaceOverlay({
                     userNote={
                       hasSmokeNow
                         ? vi
-                          ? "Đã ngắt điện trụ #12 · Báo bảo vệ bình CO₂"
-                          : "Charger #12 cut · Security CO₂ dispatched"
+                          ? "Đã ngắt điện trụ #12 · Đã báo bảo vệ"
+                          : "Charger #12 cut · Security notified"
                         : vi
                           ? "Tăng +4.8°C/phút trước khi bốc khói · Sắp cháy!"
                           : "Rising +4.8°C/min before visible smoke!"
@@ -3659,6 +3691,8 @@ export function PrivacyIdentificationOverlay({
       }
     }
   }, [media])
+
+  useLayoutEffect(() => arrangeLabels(svgRef.current, sizes.view))
 
   const frame = fitRect(sizes.media, sizes.view, fit)
 

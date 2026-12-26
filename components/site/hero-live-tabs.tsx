@@ -1,39 +1,47 @@
 "use client"
 
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
-import { Check, CheckCircle2, Pause, Play } from "lucide-react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { PauseIcon as Pause, PlayIcon as Play } from "@/registry/sightui/icons"
+import { FeedSafeFrame } from "@/components/site/camera-chrome"
+import { CarScreenFrame, IMacFrame } from "@/components/site/device-frames"
 import { PhoneFrame } from "@/components/site/phone-frame"
-import { ScenarioSurfaceOverlay } from "@/components/site/scenario-surface-overlay"
 import { ScenarioArOverlay } from "@/components/site/scenario-ar-overlay"
-import { WarehouseSlamMiniMapOverlay } from "@/components/site/scenario-domain-widgets"
-import { SITE_VI } from "@/content/i18n/site-vi"
+import { WarehouseMiniMap } from "@/components/site/warehouse-mini-map"
+import { CameraPhaseViewportEffects } from "@/components/site/scenario-phase-bar"
+import { ScenarioSurfaceOverlay } from "@/components/site/scenario-surface-overlay"
+import { GlanceReason, MachinePanel } from "@/components/site/scene-panels"
+import { SceneStoryBars, useSceneStory, type SceneStory } from "@/components/site/scene-story"
+import { SightCompareCards } from "@/components/site/sight-compare-cards"
+import type { UseCase } from "@/content/use-cases"
 import { buildFriendlyLabelMap } from "@/lib/humanize-detection"
 import { useLang } from "@/lib/i18n"
-import { r2Video } from "@/lib/media"
-import { playSound } from "@/lib/sound"
+import { useCameraSound } from "@/lib/sound"
+import { useOlaDetections } from "@/lib/use-ola-detections"
 import { useTracks } from "@/lib/use-tracks"
 import { useVideoDetections } from "@/registry/sightui/hooks/use-video-detections"
+import type { Detection } from "@/registry/sightui/lib/sightui"
 import { DetectionOverlay } from "@/registry/sightui/ui/detection-overlay"
-import { CaptureGuide, type CaptureHint, type CaptureState } from "@/registry/sightui/ui/capture-guide"
 import { GlanceCue, type Cue } from "@/registry/sightui/ui/glance-cue"
-import { MachineStatus, type MachineMode } from "@/registry/sightui/ui/machine-status"
+import type { MachineMode } from "@/registry/sightui/ui/machine-status"
 
 export type HeroLiveContext = "aim-phone" | "supervise-robot" | "glance-car" | "glance-glasses"
 
+type TabProps = { useCase: UseCase; canPlay: boolean; reducedMotion: boolean }
+
 /**
- * The four non-CCTV hero tabs, each playing the real footage of its use case
- * with that scene's own overlay. Loaded only when a tab is opened.
+ * The four non-CCTV hero tabs. Each plays the real footage of its use case and takes its overlay, copy,
+ * phases, numbers and comparison from the same components as the detail panel. Loaded when a tab is opened.
  */
-export function HeroLiveTab({ context, canPlay }: { context: HeroLiveContext; canPlay: boolean }) {
-  if (context === "aim-phone") return <PhoneTab canPlay={canPlay} />
-  if (context === "supervise-robot") return <RobotTab canPlay={canPlay} />
-  if (context === "glance-car") return <CarTab canPlay={canPlay} />
-  return <GlassesTab canPlay={canPlay} />
+export function HeroLiveTab({ context, ...props }: TabProps & { context: HeroLiveContext }) {
+  if (context === "aim-phone") return <PhoneTab {...props} />
+  if (context === "supervise-robot") return <RobotTab {...props} />
+  if (context === "glance-car") return <CarTab {...props} />
+  return <GlassesTab {...props} />
 }
 
 /* ---------- shared clip plumbing ---------- */
 
-function useClip(slug: string, clip: string, canPlay: boolean) {
+function useClip({ useCase, canPlay, reducedMotion }: TabProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const [paused, setPaused] = useState(false)
   const playing = canPlay && !paused
@@ -43,26 +51,18 @@ function useClip(slug: string, clip: string, canPlay: boolean) {
     if (playing) v.play().catch(() => {})
     else v.pause()
   }, [playing])
-  const frames = useTracks(slug)
-  const detections = useVideoDetections(videoRef, { mode: "recorded", frames })
-  const src = useMemo(() => r2Video(clip), [clip])
+  const frames = useTracks(useCase.slug)
+  const rawDetections = useVideoDetections(videoRef, { mode: "recorded", frames })
+  const detections = useOlaDetections(rawDetections, playing)
+  const story = useSceneStory({ useCase, videoRef, isPlaying: playing, reducedMotion })
+  useCameraSound(useCase.slug, rawDetections, playing, videoRef, story.activePhase)
   const toggle = useCallback(() => setPaused((p) => !p), [])
-  return { videoRef, playing, toggle, detections, src, poster: `/demo/${clip}.webp` }
+  return { videoRef, playing, toggle, detections, story }
 }
 
 type VideoRef = React.RefObject<HTMLVideoElement | null>
 
-function ClipVideo({
-  videoRef,
-  src,
-  poster,
-  cover = false,
-}: {
-  videoRef: VideoRef
-  src: { mp4: string; webm: string }
-  poster: string
-  cover?: boolean
-}) {
+function ClipVideo({ videoRef, useCase, cover = false }: { videoRef: VideoRef; useCase: UseCase; cover?: boolean }) {
   return (
     <video
       ref={videoRef}
@@ -70,11 +70,12 @@ function ClipVideo({
       loop
       playsInline
       preload="metadata"
-      poster={poster}
+      poster={useCase.image}
+      aria-label={useCase.imageAlt}
       className={`h-full w-full ${cover ? "object-cover" : "object-contain"}`}
     >
-      <source src={src.webm} type="video/webm" />
-      <source src={src.mp4} type="video/mp4" />
+      {useCase.video?.webm && <source src={useCase.video.webm} type="video/webm" />}
+      {useCase.video && <source src={useCase.video.mp4} type="video/mp4" />}
     </video>
   )
 }
@@ -85,8 +86,8 @@ function PauseButton({ playing, onToggle, className = "" }: { playing: boolean; 
   return (
     <button
       type="button"
+      data-keep-out=""
       onClick={() => {
-        playSound("toggle")
         onToggle()
       }}
       className={`pointer-events-auto absolute z-20 inline-flex h-8 items-center gap-1.5 rounded-full border border-white/20 bg-[#09090b]/88 px-3 text-xs font-medium text-zinc-50 backdrop-blur-sm transition-transform hover:bg-[#18181c] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA] ${className}`}
@@ -97,189 +98,121 @@ function PauseButton({ playing, onToggle, className = "" }: { playing: boolean; 
   )
 }
 
-function StagePill({ children, className = "" }: { children: ReactNode; className?: string }) {
+/** Phone-width stages: corner marks only, the cue or status card below carries the words. */
+function CompactMarks({ videoRef, detections }: { videoRef: VideoRef; detections: Detection[] }) {
   return (
-    <span
-      className={`pointer-events-none absolute z-20 inline-flex max-w-[70%] items-center gap-1.5 truncate rounded-full bg-[#09090b]/85 px-3 py-1 font-mono text-[11px] text-zinc-100 ring-1 ring-white/15 backdrop-blur-md ${className}`}
-    >
-      <span className="sight-live-pulse size-1.5 shrink-0 rounded-full bg-[#4ADE80]" />
-      <span className="truncate">{children}</span>
-    </span>
+    <div className="pointer-events-none absolute inset-0 z-10 sm:hidden">
+      <DetectionOverlay media={videoRef} detections={detections} fit="contain" frameStyle="corners" showLabel={false} showConfidence={false} />
+    </div>
   )
 }
 
-/** Phase of a looping clip from its own clock, so text matches the footage. */
-function useClipPhase(videoRef: VideoRef): 1 | 2 | 3 {
-  const [phase, setPhase] = useState<1 | 2 | 3>(1)
-  useEffect(() => {
-    const v = videoRef.current
-    if (!v) return
-    const sync = () => {
-      const u = v.duration > 0 ? v.currentTime / v.duration : 0
-      setPhase(u < 0.34 ? 1 : u < 0.68 ? 2 : 3)
-    }
-    v.addEventListener("timeupdate", sync)
-    v.addEventListener("seeked", sync)
-    return () => {
-      v.removeEventListener("timeupdate", sync)
-      v.removeEventListener("seeked", sync)
-    }
-  }, [videoRef])
-  return phase
+function StagePhase({ story, isGlance = false }: { story: SceneStory; isGlance?: boolean }) {
+  return (
+    <CameraPhaseViewportEffects
+      slug={story.uc.slug}
+      activePhase={story.activePhase}
+      phases={story.phases}
+      hasCriticalFireNow={false}
+      isPhone={false}
+      isGlance={isGlance}
+      lang={story.lang}
+    />
+  )
+}
+
+/** Landscape scenes: picture, phases and numbers on the left; the outcome panel and comparison on the right. */
+function WideScene({
+  story,
+  detections,
+  stage,
+  children,
+}: {
+  story: SceneStory
+  detections: Detection[]
+  stage: React.ReactNode
+  children: React.ReactNode
+}) {
+  return (
+    <div className="sight-panel-enter grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
+      <div className="flex min-w-0 flex-col gap-3">
+        {stage}
+        <SceneStoryBars story={story} detections={detections} />
+      </div>
+      <div className="flex min-w-0 flex-col gap-3">
+        {children}
+        <SightCompareCards
+          withoutAi={story.uc.withoutAi}
+          withAi={story.uc.withAi}
+          compact
+          className="lg:grid-cols-1"
+        />
+      </div>
+    </div>
+  )
 }
 
 /* ---------- Aim · Phone ---------- */
 
-function PhoneTab({ canPlay }: { canPlay: boolean }) {
-  const lang = useLang()
-  const vi = lang === "vi" ? SITE_VI.hero : null
-  const { videoRef, playing, toggle, detections, src, poster } = useClip("appliance-repair-coach", "repair-appliance", canPlay)
-  const [aimState, setAimState] = useState<CaptureState>("aligning")
-  const [aimHint, setAimHint] = useState<CaptureHint>("move-closer")
+function PhoneTab(props: TabProps) {
+  const { videoRef, playing, toggle, detections, story } = useClip(props)
+  const { uc, lang } = story
+  const vi = lang === "vi"
+  const [showPose, setShowPose] = useState(true)
 
   return (
-    <div className="sight-panel-enter grid grid-cols-1 gap-6 lg:grid-cols-[375px_minmax(0,1fr)] lg:items-center">
+    <div className="sight-panel-enter grid grid-cols-1 gap-6 py-2 lg:grid-cols-[minmax(460px,0.85fr)_minmax(0,1fr)] lg:items-center lg:gap-10 lg:py-6 lg:pr-10">
       <PhoneFrame
-        title={vi ? "Trợ lý sửa chữa · AR" : "Field Repair · Mobile"}
-        statusLabel={aimState === "ready" ? (vi ? "Sẵn sàng" : "Locked") : vi ? "Đang căn" : "Aiming"}
-        aiOn
+        title={vi ? "Tập tại nhà" : "Home workout"}
+        statusLabel={vi ? "Hiệp 3 · 8/12" : "Set 3 · 8/12"}
+        aiOn={showPose}
         cameraArea={
-          <CaptureGuide
-            state={aimState}
-            hint={aimHint}
-            shape="rect"
-            progress={aimState === "ready" ? 1 : 0.78}
-            labels={
-              vi
-                ? {
-                    ready: "Chuẩn rồi · Giữ yên",
-                    hints: {
-                      "move-closer": "Đưa máy lại gần hơn",
-                      "hold-still": "Giữ chắc tay",
-                      "move-back": "Lùi ra xa hơn",
-                      center: "Đưa vào giữa khung",
-                      "more-light": "Cần thêm ánh sáng",
-                    },
-                  }
-                : undefined
-            }
-            className="h-full"
-          >
-            <div className="relative h-full w-full">
-              <ClipVideo videoRef={videoRef} src={src} poster={poster} cover />
+          <>
+            <ClipVideo videoRef={videoRef} useCase={uc} cover />
+            {showPose && detections.length > 0 && (
               <ScenarioSurfaceOverlay
-                slug="appliance-repair-coach"
+                slug={uc.slug}
                 media={videoRef}
-                mode="ar-pin"
+                mode="pose-stick"
                 detections={detections}
                 fit="cover"
                 audience="user"
                 className="z-10"
               />
-              <PauseButton playing={playing} onToggle={toggle} className="right-3 top-5" />
-            </div>
-          </CaptureGuide>
+            )}
+            <PauseButton playing={playing} onToggle={toggle} className="right-3 top-3" />
+          </>
         }
         bottomSheet={
-          <div className="flex flex-col gap-3">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[13px] font-medium text-zinc-100">
-                {vi ? "Van điện từ 3 ngả" : "3-way solenoid valve"}
-              </span>
-              <span className="rounded-full bg-[#4ADE80]/15 px-2 py-0.5 font-mono text-[11px] text-[#4ADE80]">
-                {aimState === "ready" ? (vi ? "Đủ nét" : "Sharp") : vi ? "78% ổn" : "78% lock"}
-              </span>
+          <div className="flex items-center justify-between gap-2 py-2">
+            <div className="min-w-0">
+              <p className="text-xs text-zinc-400">Goblet squat · 16 kg</p>
+              {showPose && uc.scene.type === "glance" && (
+                <p className="mt-1 text-sm font-medium text-amber-300">{uc.scene.cue.text}</p>
+              )}
+              {!showPose && <p className="mt-1 text-sm">{vi ? "Camera thường" : "Plain camera"}</p>}
             </div>
-            <ul className="flex flex-col divide-y divide-white/10 text-[12.5px]">
-              {[0, 1, 2].map((i) => {
-                const Icon = i < 2 ? CheckCircle2 : Check
-                const tone = i === 0 ? "text-[var(--sight-ok)]" : i === 1 ? "text-[var(--sight-active)]" : "text-zinc-500"
-                const text = vi
-                  ? vi.aimSteps[i]
-                  : [
-                      "1. Confirm power disconnected before servicing",
-                      "2. Loosen left 14 mm brass flare nut by 1/4 turn",
-                      "3. Verify coil resistance between 1.8–2.4 kΩ",
-                    ][i]
-                return (
-                  <li key={i} className={`flex min-w-0 items-center gap-2 py-1.5 ${i === 2 ? "text-zinc-400" : "text-zinc-100"}`}>
-                    <Icon aria-hidden="true" className={`size-3.5 shrink-0 ${tone}`} />
-                    <span className="truncate">{text}</span>
-                  </li>
-                )
-              })}
-            </ul>
-            <div className="flex flex-wrap gap-1.5">
-              {(["move-closer", "hold-still"] as const).map((h) => (
-                <button
-                  key={h}
-                  type="button"
-                  onClick={() => {
-                    playSound("tick")
-                    setAimState("aligning")
-                    setAimHint(h)
-                  }}
-                  className={`inline-flex h-8 items-center rounded-full border px-2.5 text-[11px] font-medium transition-colors active:scale-[0.97] ${
-                    aimState === "aligning" && aimHint === h
-                      ? "border-white bg-white text-black"
-                      : "border-white/15 bg-white/5 text-zinc-300 hover:text-white"
-                  }`}
-                >
-                  {vi ? vi.aimButtons[h] : h === "move-closer" ? "Closer distance" : "Stabilize hands"}
-                </button>
-              ))}
-              <button
-                type="button"
-                onClick={() => {
-                  playSound("confirm")
-                  setAimState("ready")
-                }}
-                className={`inline-flex h-8 items-center rounded-full border px-2.5 text-[11px] font-medium transition-colors active:scale-[0.97] ${
-                  aimState === "ready" ? "border-white bg-white text-black" : "border-white/15 bg-white/5 text-zinc-300 hover:text-white"
-                }`}
-              >
-                {vi ? vi.aimButtons.ready : "Locked · Ready"}
-              </button>
-            </div>
+            <button
+              type="button"
+              aria-pressed={showPose}
+              onClick={() => {
+                setShowPose(!showPose)
+              }}
+              className="shrink-0 rounded-full border border-white/20 px-3 py-2 text-xs font-medium aria-pressed:bg-white aria-pressed:text-black"
+            >
+              {vi ? "Khung xương" : "Skeleton"}
+            </button>
           </div>
         }
       />
 
-      <div className="flex flex-col gap-4 lg:pr-4">
-        <span className="w-fit rounded-full border border-border bg-background px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
-          {vi ? vi.aimBadge : "Actionable Mobile Repair Coach"}
-        </span>
-        <h3 className="text-balance text-xl font-medium tracking-[-0.02em] text-foreground">
-          {vi ? "Chỉ đúng con ốc cần vặn, ngay trên hình" : "Points at the exact nut to turn, right on the picture"}
-        </h3>
-        <p className="text-pretty text-[14px] leading-relaxed text-muted-foreground">
-          {vi
-            ? "Camera dẫn bạn đưa máy đủ gần cho nét, rồi vẽ mũi tên xoay đúng chiều lên con ốc đồng. Danh sách bước nằm sẵn dưới ngón cái."
-            : "The camera coaches you close enough to be sharp, then draws a turning arrow on the brass nut. The step list sits under your thumb."}
-        </p>
-        <dl className="flex flex-col divide-y divide-border/70 border-y border-border/70 text-[13px]">
-          <div className="flex flex-col gap-0.5 py-2.5">
-            <dt className="text-[12px] text-muted-foreground">{vi ? "Camera thường" : "Plain camera"}</dt>
-            <dd className="text-muted-foreground">
-              {vi
-                ? "Ảnh mờ, lóa đèn; phải gọi tổng đài tả bằng lời."
-                : "Blurry, glary photos; support guesses which fitting leaked."}
-            </dd>
-          </div>
-          <div className="flex flex-col gap-0.5 py-2.5">
-            <dt className="text-[12px] text-foreground">{vi ? "Có SightUI" : "With SightUI"}</dt>
-            <dd className="text-foreground">
-              {vi
-                ? "Dẫn khoảng cách, giữ trống vùng soi, hiện từng bước vặn ốc."
-                : "Coaches distance, keeps the part clear, shows each wrench step."}
-            </dd>
-          </div>
-        </dl>
-        <p className="text-[12.5px] text-muted-foreground">
-          {vi
-            ? "Bấm các nút trong điện thoại để xem gợi ý căn khung đổi theo."
-            : "Tap the buttons inside the phone to watch the framing hints change."}
-        </p>
+      <div className="flex min-w-0 flex-col gap-3.5">
+        <div className="flex flex-col gap-2 pb-1">
+          <h3 className="text-balance text-2xl font-medium tracking-[-0.02em] text-foreground">{uc.title}</h3>
+          <p className="text-pretty text-[14.5px] leading-relaxed text-muted-foreground">{uc.tagline}</p>
+        </div>
+        <SceneStoryBars story={story} detections={detections} />
+        <SightCompareCards withoutAi={uc.withoutAi} withAi={uc.withAi} />
       </div>
     </div>
   )
@@ -287,204 +220,112 @@ function PhoneTab({ canPlay }: { canPlay: boolean }) {
 
 /* ---------- Supervise · Robot ---------- */
 
-function RobotTab({ canPlay }: { canPlay: boolean }) {
+function RobotTab(props: TabProps) {
   const lang = useLang()
-  const vi = lang === "vi"
-  const { videoRef, playing, toggle, detections, src, poster } = useClip("warehouse-robot-supervision", "warehouse-robot", canPlay)
+  const { videoRef, playing, toggle, detections, story } = useClip(props)
+  const { scene } = story.uc
   const [mode, setMode] = useState<MachineMode>("awaiting")
   const labels = useMemo(() => buildFriendlyLabelMap(detections, lang), [detections, lang])
 
   return (
-    <div className="sight-panel-enter grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
-      <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-black">
-        <ClipVideo videoRef={videoRef} src={src} poster={poster} />
-        <div className="absolute inset-0 z-10 hidden sm:block">
-          <DetectionOverlay media={videoRef} detections={detections} fit="contain" labels={labels} />
-        </div>
-        <WarehouseSlamMiniMapOverlay videoRef={videoRef} detections={detections} />
-        <PauseButton playing={playing} onToggle={toggle} className="bottom-3 right-3" />
-      </div>
-
-      <div className="flex flex-col gap-3">
-        <MachineStatus
-          name="AMR-07 · Zone B"
-          mode={mode}
-          doing={
-            mode === "stopped"
-              ? vi
-                ? "Đã dừng theo lệnh người trực"
-                : "Halted by operator"
-              : mode === "auto"
-                ? vi
-                  ? "Đang vòng phải qua pallet (+6 giây)"
-                  : "Detouring right around the pallet (+6s)"
-                : vi
-                  ? "Dừng cách pallet gỗ 1,8 m ở lối 12"
-                  : "Holding 1.8 m before a wood pallet in aisle 12"
-          }
-          next={vi ? "Kiểm kê xong 112 thùng · giao về khu đóng gói" : "112 cartons counted · deliver to packing"}
-          battery={82}
-          latencyMs={36}
-          labels={
-            vi
-              ? {
-                  auto: "Tự hành",
-                  awaiting: "Chờ duyệt",
-                  manual: "Thủ công",
-                  stopped: "Đã dừng",
-                  lost: "Mất kết nối",
-                  nextPrefix: "Tiếp theo:",
-                  approve: "Duyệt",
-                  deny: "Từ chối",
-                  expired: "Hết hạn",
-                  stop: "Dừng",
-                }
-              : undefined
-          }
-          request={
-            mode === "awaiting"
-              ? {
-                  id: "hero-amr",
-                  title: vi ? "Duyệt đường vòng bên phải" : "Approve the right-side detour",
-                  detail: vi
-                    ? "Pallet chắn 60% lối · NV Huy (#WH-204, ca A) đứng cách 4,2 m"
-                    : "Pallet blocks 60% of the aisle · Staff Huy (#WH-204, shift A) 4.2 m ahead",
-                }
-              : undefined
-          }
-          onApprove={() => {
-            playSound("confirm")
-            setMode("auto")
-          }}
-          onDeny={() => {
-            playSound("toggle")
-            setMode("manual")
-          }}
-          onStop={() => {
-            playSound("alert")
-            setMode("stopped")
-          }}
-        />
-        {mode !== "awaiting" && (
-          <button
-            type="button"
-            onClick={() => setMode("awaiting")}
-            className="w-fit rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-foreground hover:bg-muted"
-          >
-            {vi ? "Đặt lại tình huống" : "Reset approval gate"}
-          </button>
-        )}
-      </div>
-    </div>
+    <WideScene
+      story={story}
+      detections={detections}
+      stage={
+        <IMacFrame inset>
+          <div data-label-area="" className="@container relative h-full w-full overflow-hidden bg-black">
+            <ClipVideo videoRef={videoRef} useCase={story.uc} />
+            <div className="absolute inset-0 z-10 hidden sm:block">
+              <DetectionOverlay media={videoRef} detections={detections} fit="contain" labels={labels} />
+            </div>
+            <CompactMarks videoRef={videoRef} detections={detections} />
+            <FeedSafeFrame className="z-[9]" />
+            <StagePhase story={story} />
+            <WarehouseMiniMap videoRef={videoRef} detections={detections} />
+            <PauseButton playing={playing} onToggle={toggle} className="bottom-3 right-3" />
+          </div>
+        </IMacFrame>
+      }
+    >
+      {scene.type === "machine" && <MachinePanel scene={scene} mode={mode} onModeChange={setMode} />}
+    </WideScene>
   )
 }
 
 /* ---------- Glance · Car ---------- */
 
-const CAR_PRESETS: Record<"cyclist" | "brake" | "exit", { cue: Cue; reason: string }> = {
-  cyclist: {
-    cue: { id: "car-bs", text: "Cyclist right", level: "urgent", direction: "right" },
-    reason: "Right blind-spot radar + camera fuse: closing speed +14 km/h",
-  },
-  brake: {
-    cue: { id: "car-br", text: "Slow down ahead", level: "caution", direction: "ahead" },
-    reason: "Lead sedan brake lights detected · 22 m gap",
-  },
-  exit: {
-    cue: { id: "car-ex", text: "Exit 200 m", level: "info", direction: "right" },
-    reason: "Navigation lane guidance · clears automatically after 4s",
-  },
-}
-
-function CarTab({ canPlay }: { canPlay: boolean }) {
-  const lang = useLang()
-  const vi = lang === "vi" ? SITE_VI.hero : null
-  const { videoRef, playing, toggle, detections, src, poster } = useClip("fleet-driver-safety", "car-dashcam", canPlay)
-  const [preset, setPreset] = useState<keyof typeof CAR_PRESETS>("cyclist")
-  const cue = vi ? { ...CAR_PRESETS[preset].cue, text: vi.carPresets[preset].text } : CAR_PRESETS[preset].cue
+function CarTab(props: TabProps) {
+  const { videoRef, playing, toggle, detections, story } = useClip(props)
+  const { scene } = story.uc
 
   return (
-    <div className="sight-panel-enter flex flex-col gap-3">
-      <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-black">
-        <ClipVideo videoRef={videoRef} src={src} poster={poster} />
-        <ScenarioSurfaceOverlay
-          slug="fleet-driver-safety"
-          media={videoRef}
-          mode="spatial-3d-map"
-          detections={detections}
-          fit="contain"
-          audience="user"
-          className="z-10"
-        />
-        <StagePill className="left-3 top-3">{vi ? vi.carHeader : "Forward ADAS HUD"}</StagePill>
-        <div className="pointer-events-none absolute inset-x-0 bottom-3 z-20 flex justify-start px-3 sm:bottom-4 sm:justify-center">
-          <GlanceCue cues={[cue]} className="[--sight-cue-size:13px] px-3 py-1.5 sm:[--sight-cue-size:18px] sm:px-4 sm:py-2" />
-        </div>
-        <PauseButton playing={playing} onToggle={toggle} className="bottom-3 right-3" />
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-[12.5px] text-muted-foreground">
-          {vi ? vi.carPresets[preset].reason : CAR_PRESETS[preset].reason}
-        </span>
-        <div className="flex flex-wrap gap-1.5">
-          {(Object.keys(CAR_PRESETS) as Array<keyof typeof CAR_PRESETS>).map((key) => (
-            <button
-              key={key}
-              type="button"
-              aria-pressed={preset === key}
-              onClick={() => {
-                playSound("tick")
-                setPreset(key)
-              }}
-              className={`inline-flex h-8 items-center rounded-full border px-3 text-xs font-medium transition-colors active:scale-[0.97] ${
-                preset === key
-                  ? "border-transparent bg-primary text-primary-foreground"
-                  : "border-border bg-background text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {vi
-                ? vi.carPresets[key].label
-                : key === "cyclist"
-                  ? "Cyclist cue"
-                  : key === "brake"
-                    ? "Slow down cue"
-                    : "Exit 200 m"}
-            </button>
-          ))}
-        </div>
-      </div>
+    <WideScene
+      story={story}
+      detections={detections}
+      stage={
+        <CarScreenFrame className="px-1 py-2 sm:px-4 sm:py-4">
+          <div data-label-area="" className="@container relative h-full w-full overflow-hidden bg-black">
+            <ClipVideo videoRef={videoRef} useCase={story.uc} />
+            <ScenarioArOverlay
+              slug={story.uc.slug}
+              media={videoRef}
+              detections={detections}
+              phase={story.activePhase}
+              fit="contain"
+            />
+            <FeedSafeFrame className="z-[9]" />
+            <StagePhase story={story} isGlance />
+            <PauseButton playing={playing} onToggle={toggle} className="right-3 top-3 sm:bottom-4 sm:top-auto" />
+          </div>
+        </CarScreenFrame>
+      }
+    >
+      <h3 className="text-lg font-semibold leading-snug tracking-tight">{story.uc.title}</h3>
+      {scene.type === "glance" && (
+        <p className="text-sm leading-relaxed text-muted-foreground">{scene.reason}</p>
+      )}
+    </WideScene>
+  )
+}
+
+function StageCue({ cue }: { cue: Cue }) {
+  return (
+    <div className="pointer-events-none absolute inset-x-0 bottom-3 z-20 flex justify-center px-3 sm:bottom-4">
+      <GlanceCue cues={[cue]} className="px-3 py-1.5 [--sight-cue-size:13px] sm:px-4 sm:py-2 sm:[--sight-cue-size:18px]" />
     </div>
   )
 }
 
 /* ---------- Glance · Glasses ---------- */
 
-function GlassesTab({ canPlay }: { canPlay: boolean }) {
-  const vi = useLang() === "vi"
-  const { videoRef, playing, toggle, detections, src, poster } = useClip("glasses-sign-translation", "glasses-street", canPlay)
-  const phase = useClipPhase(videoRef)
+function GlassesTab(props: TabProps) {
+  const { videoRef, playing, toggle, detections, story } = useClip(props)
+  const { scene } = story.uc
 
   return (
-    <div className="sight-panel-enter flex flex-col gap-3">
-      <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-black">
-        <ClipVideo videoRef={videoRef} src={src} poster={poster} />
-        <ScenarioArOverlay slug="glasses-sign-translation" media={videoRef} detections={detections} phase={phase} fit="contain" />
-        <StagePill className="left-3 top-3">{vi ? "Kính AR · Dịch biển báo" : "AR glasses · Sign translation"}</StagePill>
-        {phase === 2 && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-3 z-20 flex justify-start px-3 sm:bottom-4 sm:justify-center">
-            <GlanceCue
-              cues={[{ id: "glass-tr", text: vi ? "Cấm xe đi vào" : "No entry for vehicles", level: "info", direction: "ahead" }]}
-              className="[--sight-cue-size:13px] px-3 py-1.5 sm:[--sight-cue-size:18px] sm:px-4 sm:py-2"
+    <WideScene
+      story={story}
+      detections={detections}
+      stage={
+        <div className="rounded-2xl bg-[#09090b] p-1 ring-1 ring-white/10">
+          <div className="@container relative aspect-video w-full overflow-hidden rounded-[14px] border border-white/12 bg-black">
+            <ClipVideo videoRef={videoRef} useCase={story.uc} />
+            <ScenarioArOverlay
+              slug={story.uc.slug}
+              media={videoRef}
+              detections={detections}
+              phase={story.activePhase}
+              fit="contain"
             />
+            <FeedSafeFrame className="z-[9]" />
+            <StagePhase story={story} isGlance />
+            {scene.type === "glance" && story.activePhase === 2 && <StageCue cue={scene.cue} />}
+            <PauseButton playing={playing} onToggle={toggle} className="right-3 top-3" />
           </div>
-        )}
-        <PauseButton playing={playing} onToggle={toggle} className="bottom-3 right-3" />
-      </div>
-      <p className="text-[12.5px] text-muted-foreground">
-        {vi
-          ? "Biển này cấm xe, không cấm người: kính chỉ nói điều bạn cần làm ngay, rồi tự tắt."
-          : "The sign stops cars, not people: the glasses say only what you must act on now, then fade."}
-      </p>
-    </div>
+        </div>
+      }
+    >
+      {scene.type === "glance" && <GlanceReason reason={scene.reason} />}
+    </WideScene>
   )
 }

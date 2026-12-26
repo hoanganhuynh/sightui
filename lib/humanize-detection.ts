@@ -81,8 +81,8 @@ const EXACT_FRIENDLY_LABELS: Record<string, FriendlyEntry> = {
     noteVi: "Đang lách chướng ngại an toàn",
   },
   "staff · huy #204 · shift a": {
-    en: "Staff: Tran Quoc Huy (#204)",
-    vi: "NV kho: Trần Quốc Huy (#204)",
+    en: "Staff: Anthony Huynh (#204)",
+    vi: "NV kho: Huỳnh Hoàng Ẩn (#204)",
     noteEn: "Morning shift · 4.2m ahead",
     noteVi: "Ca Sáng · Đứng cách 4.2m",
   },
@@ -279,8 +279,8 @@ const EXACT_FRIENDLY_LABELS: Record<string, FriendlyEntry> = {
     vi: "2 chai thiếu nắp liên tiếp",
   },
   "cashier #04 · 3h42m": {
-    en: "Cashier Minh (#04) · 3h 42m",
-    vi: "Thu ngân Minh (#04) · Trực 3g42p",
+    en: "Cashier Anthony (#04) · 3h 42m",
+    vi: "Thu ngân Ẩn (#04) · Trực 3g42p",
   },
   "cust a · item #5": {
     en: "Customer A · Scanning item #5",
@@ -335,12 +335,12 @@ const EXACT_FRIENDLY_LABELS: Record<string, FriendlyEntry> = {
     vi: "Móc cẩu tháp đang treo tải",
   },
   "l.v. hung #108 · 7h20m": {
-    en: "Welder L.V. Hung (#108) · 7h 20m",
-    vi: "Thợ hàn Lê Văn Hùng (#108) · 7g20p",
+    en: "Welder Anthony Huynh (#108) · 7h 20m",
+    vi: "Thợ hàn Huỳnh Hoàng Ẩn (#108) · 7g20p",
   },
   "l.v. hung #108 · crane alert": {
-    en: "Alert: Welder Hung under crane zone",
-    vi: "Cảnh báo: Thợ Hùng đứng dưới vùng cẩu",
+    en: "Alert: Welder Anthony under crane zone",
+    vi: "Cảnh báo: Thợ Ẩn đứng dưới vùng cẩu",
   },
   "workers · ppe ok": {
     en: "Crew wearing helmets & vests",
@@ -708,6 +708,7 @@ export function buildFriendlyLabelMap(detections: Detection[], lang: Lang): Reco
  * for Output 2 (AI Agent & Developer Code Console).
  */
 export function buildAgentActionAndCode(params: {
+  lang?: Lang
   slug: string
   components: string[]
   detections: Detection[]
@@ -749,7 +750,7 @@ export function buildAgentActionAndCode(params: {
         aisle: "B-12",
         scanned_inventory: { "L-12": 48, "R-12": 64, total_cartons: 112 },
         obstacle_avoidance: { type: "pallet", clearance_m: 0.6 },
-        authorized_staff_ahead: { id: "WH-204", name: "Tran Quoc Huy", distance_m: 4.2 },
+        authorized_staff_ahead: { id: "WH-204", name: params.lang === "vi" ? "Huỳnh Hoàng Ẩn" : "Anthony Huynh", distance_m: 4.2 },
       },
     },
     "hotel-room-inspection": {

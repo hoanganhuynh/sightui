@@ -1,7 +1,8 @@
 "use client"
 
 import { ArrowUpRight } from "lucide-react"
-import type { ComponentDoc, Mode } from "@/content/components"
+import { MODE_LABELS } from "@/content/component-groups"
+import type { ComponentDoc } from "@/content/components"
 import { localizeComponent } from "@/content/i18n/components-vi"
 import { MODE_LABELS_VI, SITE_VI } from "@/content/i18n/site-vi"
 import { ComponentPreview } from "@/components/site/component-preview"
@@ -9,14 +10,6 @@ import { MagneticLink } from "@/components/site/motion"
 import { ComponentDomainIcon } from "@/components/site/sight-icons"
 import { ViewfinderCorners } from "@/components/site/viewfinder-mark"
 import { useLang } from "@/lib/i18n"
-
-const MODE_LABELS: Record<Mode, string> = {
-  shared: "Shared",
-  watch: "Watch",
-  aim: "Aim",
-  supervise: "Supervise",
-  glance: "Glance",
-}
 
 export function ComponentCard({
   item,
@@ -37,7 +30,7 @@ export function ComponentCard({
       className={`sight-surface sight-reveal-scale group relative flex flex-col justify-between gap-3.5 rounded-2xl border border-border bg-card p-3 transition-colors hover:border-foreground/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${className}`}
     >
       <ViewfinderCorners
-        size={11}
+        rounded
         className="text-foreground opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100 motion-reduce:transition-none"
       />
 

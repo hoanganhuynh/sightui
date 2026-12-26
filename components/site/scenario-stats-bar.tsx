@@ -2,31 +2,34 @@
 
 import {
   Activity,
-  AlertTriangle,
   Award,
   BadgeCheck,
-  Boxes,
-  Car,
   ChefHat,
-  Clock3,
   Coffee,
   Coins,
   Dumbbell,
-  Flame,
   FlaskConical,
-  Gauge,
-  MapPin,
-  ScanEye,
   ShieldAlert,
   ShieldCheck,
-  ShoppingCart,
   Trophy,
   UserCheck,
   Zap,
 } from "lucide-react"
+import {
+  WarningIcon as AlertTriangle,
+  PackageIcon as Boxes,
+  CarIcon as Car,
+  ClockIcon as Clock3,
+  FireIcon as Flame,
+  ConfidenceIcon as Gauge,
+  MapPinIcon as MapPin,
+  VisionAiIcon as ScanEye,
+  CartIcon as ShoppingCart,
+} from "@/registry/sightui/icons"
 import { isDetectedAnomaly } from "@/components/site/object-icon"
 import { useLang } from "@/lib/i18n"
 import type { Detection } from "@/registry/sightui/lib/sightui"
+import { StatStrip } from "@/registry/sightui/ui/stat-strip"
 
 export type StatIconKind =
   | "scan"
@@ -122,7 +125,7 @@ const SCENARIO_KPI_PRESETS: Record<string, StatCell[]> = {
     { icon: "speed", labelEn: "LINE SPEED", labelVi: "TỐC ĐỘ CHUYỀN", value: "120", subEn: "units/min", subVi: "chai/phút" },
   ],
   "retail-store-operations": [
-    { icon: "user", labelEn: "ON DUTY", labelVi: "TRỰC QUẦY 2", value: "Minh #04", subEn: "3h 42m", subVi: "3g 42p", tone: "ok" },
+    { icon: "user", labelEn: "ON DUTY", labelVi: "TRỰC QUẦY 2", value: "Anthony #04", valueVi: "Ẩn #04", subEn: "3h 42m", subVi: "3g 42p", tone: "ok" },
     { icon: "cart", labelEn: "POS SCANNED", labelVi: "ĐÃ QUÉT POS", value: "9 / 10", subEn: "2 carts", subVi: "2 khách" },
     { icon: "alert", labelEn: "MISSED SCAN", labelVi: "SÓT DƯỚI GIỎ", value: "1", subEn: "Cart B", subVi: "Xe Khách B", tone: "warn" },
     { icon: "clock", labelEn: "QUEUE DENSITY", labelVi: "MẬT ĐỘ QUẦY", value: "85%", subEn: "4 waiting", subVi: "4 khách chờ", tone: "warn" },
@@ -136,7 +139,7 @@ const SCENARIO_KPI_PRESETS: Record<string, StatCell[]> = {
   "warehouse-robot-supervision": [
     { icon: "boxes", labelEn: "RACK SCANNED", labelVi: "ĐÃ QUÉT KỆ", value: "112", subEn: "cartons", subVi: "thùng", tone: "ok" },
     { icon: "scan", labelEn: "L-12 / R-12", labelVi: "KỆ L-12 / R-12", value: "48 / 64", subEn: "2 SKUs", subVi: "2 mã hàng" },
-    { icon: "user", labelEn: "STAFF AHEAD", labelVi: "NHÂN SỰ LỐI 12", value: "Huy #204", subEn: "Shift A", subVi: "Ca Sáng", tone: "ok" },
+    { icon: "user", labelEn: "STAFF AHEAD", labelVi: "NHÂN SỰ LỐI 12", value: "Anthony #204", valueVi: "Ẩn #204", subEn: "Shift A", subVi: "Ca Sáng", tone: "ok" },
     { icon: "map", labelEn: "SLAM MAP", labelVi: "BẢN ĐỒ SLAM", value: "4.2 m", subEn: "clear", subVi: "an toàn" },
   ],
   "ecommerce-packing-check": [
@@ -351,18 +354,23 @@ const SCENARIO_KPI_PRESETS: Record<string, StatCell[]> = {
   ],
 }
 
-const TONE_CLASS: Record<NonNullable<StatCell["tone"]>, string> = {
-  default: "text-foreground",
-  ok: "text-[var(--sight-ok)]",
-  warn: "text-[var(--sight-warning)]",
-  critical: "text-[var(--sight-critical)]",
+const ACRONYM = /^(AI|AR|BIM|EV|OCR|OK|POS|ROM|SLAM|TB|UI|3D)$/
+
+/** Labels were written in capitals; plain sentences are easier to read at this size. */
+function sentenceCase(text: string): string {
+  if (text !== text.toLocaleUpperCase("vi")) return text
+  const words = text.split(" ").map((w) => (ACRONYM.test(w) ? w : w.toLocaleLowerCase("vi")))
+  const line = words.join(" ")
+  return line.charAt(0).toLocaleUpperCase("vi") + line.slice(1)
 }
 
-const ICON_TILE_CLASS: Record<NonNullable<StatCell["tone"]>, string> = {
-  default: "border-border bg-card text-[var(--sight-active)]",
-  ok: "border-emerald-500/30 bg-emerald-500/10 text-[var(--sight-ok)]",
-  warn: "border-[var(--sight-warning)]/35 bg-amber-500/10 text-[var(--sight-warning)]",
-  critical: "border-[var(--sight-critical)]/35 bg-red-500/10 text-[var(--sight-critical)]",
+/** A share of a whole ("91%", "8/12") can be drawn on the measuring scale; anything else cannot. */
+function shareOf(value: string): number | undefined {
+  const percent = value.match(/^(\d+(?:\.\d+)?)%$/)
+  if (percent) return Math.min(1, Number(percent[1]) / 100)
+  const part = value.match(/^(\d+)\s*\/\s*(\d+)$/)
+  if (part && Number(part[2]) > 0) return Math.min(1, Number(part[1]) / Number(part[2]))
+  return undefined
 }
 
 /**
@@ -427,44 +435,19 @@ export function ScenarioBottomStatsBar({
     })()
 
   return (
-    <div
-      data-bottom-stats=""
-      className="grid grid-cols-2 divide-border/80 overflow-hidden rounded-xl border border-border bg-card text-xs sm:grid-cols-4 sm:divide-x"
-    >
-      {cells.map((c, idx) => {
-        const tone = c.tone ?? "default"
-        return (
-          <div
-            key={c.labelEn}
-            className={`flex items-center gap-2.5 px-3 py-2.5 ${
-              idx >= 2 ? "border-t border-border/80 sm:border-t-0" : ""
-            } ${idx % 2 === 1 ? "border-l border-border/80 sm:border-l-0" : ""}`}
-          >
-            <span
-              className={`inline-flex size-7 shrink-0 items-center justify-center rounded-lg border ${ICON_TILE_CLASS[tone]}`}
-            >
-              <StatCellIcon kind={c.icon} className="size-3.5" />
-            </span>
-            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className="truncate text-[11px] font-medium text-muted-foreground">
-                {vi ? c.labelVi : c.labelEn}
-              </span>
-              <div className="flex items-baseline gap-1.5">
-                <span
-                  className={`font-mono text-[14px] font-semibold tabular-nums ${TONE_CLASS[tone]}`}
-                >
-                  {(vi && c.valueVi) || c.value}
-                </span>
-                {(c.subVi || c.subEn) && (
-                  <span className="truncate text-[12px] text-muted-foreground">
-                    {vi ? c.subVi : c.subEn}
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
-        )
-      })}
+    <div data-bottom-stats="">
+      <StatStrip
+        label={vi ? "Số liệu của cảnh này" : "Numbers for this scene"}
+        items={cells.map((c) => ({
+          id: c.labelEn,
+          label: sentenceCase(vi ? c.labelVi : c.labelEn),
+          value: (vi && c.valueVi) || c.value,
+          detail: vi ? c.subVi : c.subEn,
+          tone: !c.tone || c.tone === "default" ? "neutral" : c.tone,
+          icon: <StatCellIcon kind={c.icon} className="size-3.5" />,
+          progress: shareOf(c.value),
+        }))}
+      />
     </div>
   )
 }

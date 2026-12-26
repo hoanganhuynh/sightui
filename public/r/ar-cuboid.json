@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ar-cuboid",
+  "title": "AR Cuboid",
+  "description": "Turns a flat box into a see-through block that leans towards the vanishing point.",
+  "registryDependencies": [
+    "@sightui/core",
+    "@sightui/ar-layer"
+  ],
+  "files": [
+    {
+      "path": "registry/sightui/ui/ar-cuboid.tsx",
+      "content": "\"use client\"\n\nimport type { Point } from \"@/registry/sightui/lib/sightui\"\nimport { AR_TONE, ArSheet, useArLayer, type ArAnchor, type ArTone } from \"@/registry/sightui/ui/ar-layer\"\n\nexport type ArCuboidProps = {\n  at: ArAnchor\n  vanish?: Point\n  depth?: number\n  tone?: ArTone\n}\n\nconst poly = (pts: Point[]) => pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(\" \")\n\n/** Gives a flat detection some volume by running its corners towards the vanishing point of the scene. */\nexport function ArCuboid({ at, vanish = [0.5, 0.4], depth = 0.22, tone = \"info\" }: ArCuboidProps) {\n  const { locate, toView } = useArLayer()\n  const box = locate(at)\n  if (!box || box.width === 0) return null\n\n  const [vx, vy] = toView(vanish)\n  const k = Math.min(0.9, Math.max(0, depth))\n  const back = ([x, y]: Point): Point => [x + (vx - x) * k, y + (vy - y) * k]\n  const [l, t, r, b] = [box.x, box.y, box.x + box.width, box.y + box.height]\n  const front: Point[] = [[l, t], [r, t], [r, b], [l, b]]\n  const rear = front.map(back)\n  const [btl, btr, bbr, bbl] = rear\n\n  // Only the walls that face the camera are drawn: those on the side of the vanishing point.\n  const walls: { id: string; pts: Point[] }[] = [\n    ...(vx > r ? [{ id: \"right\", pts: [front[1], btr, bbr, front[2]] }] : []),\n    ...(vx < l ? [{ id: \"left\", pts: [front[0], btl, bbl, front[3]] }] : []),\n    ...(vy < t ? [{ id: \"top\", pts: [front[0], btl, btr, front[1]] }] : []),\n    ...(vy > b ? [{ id: \"bottom\", pts: [front[3], bbl, bbr, front[2]] }] : []),\n  ]\n  const color = AR_TONE[tone]\n  const arm = Math.min(box.width, box.height) * 0.2\n\n  return (\n    <ArSheet>\n      <g data-ar-cuboid=\"\" strokeLinejoin=\"round\" strokeLinecap=\"round\">\n        <polygon data-face=\"back\" points={poly(rear)} fill=\"none\" stroke={color} strokeOpacity={0.4} strokeWidth={1} strokeDasharray=\"2 4\" />\n        {walls.map((wall) => (\n          <polygon key={wall.id} data-face={wall.id} points={poly(wall.pts)} fill={color} fillOpacity={0.16} stroke={color} strokeOpacity={0.6} strokeWidth={1.25} />\n        ))}\n        <polygon data-face=\"front\" points={poly(front)} fill={color} fillOpacity={0.05} stroke={color} strokeOpacity={0.4} strokeWidth={1.25} />\n        <path\n          d={`M${l} ${t + arm}V${t}H${l + arm}M${r - arm} ${t}H${r}V${t + arm}M${r} ${b - arm}V${b}H${r - arm}M${l + arm} ${b}H${l}V${b - arm}`}\n          fill=\"none\"\n          stroke=\"#fff\"\n          strokeWidth={2}\n        />\n      </g>\n    </ArSheet>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

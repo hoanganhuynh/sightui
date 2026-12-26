@@ -52,7 +52,7 @@ export function FeedSafeFrame({
       <span
         className={cn(
           "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-mono text-white/45 transition-opacity duration-200",
-          compact ? "text-[10px] opacity-0 group-hover:opacity-90" : "text-xs"
+          compact ? "text-[11px] opacity-0 group-hover:opacity-90" : "text-xs"
         )}
       >
         +

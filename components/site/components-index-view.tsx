@@ -1,29 +1,13 @@
 "use client"
 
 import { useRef, useState } from "react"
+import { COMPONENT_GROUPS } from "@/content/component-groups"
 import { components, type Mode } from "@/content/components"
 import { MODE_LABELS_VI, SITE_VI } from "@/content/i18n/site-vi"
 import { ComponentCard } from "@/components/site/component-card"
 import { DocsMobileNav, DocsSidebar } from "@/components/site/docs-sidebar"
 import { SegIndicator } from "@/components/site/motion"
 import { useLang } from "@/lib/i18n"
-import { playSound } from "@/lib/sound"
-
-const MODE_GROUPS: { mode: Mode; label: string }[] = [
-  { mode: "shared", label: "Shared primitives" },
-  { mode: "watch", label: "Watch — CCTV & monitoring" },
-  { mode: "aim", label: "Aim — Handheld phone" },
-  { mode: "supervise", label: "Supervise — Robotics & drones" },
-  { mode: "glance", label: "Glance — Vehicles & glasses" },
-]
-
-const SHORT_LABELS_EN: Record<Mode, string> = {
-  shared: "Shared",
-  watch: "Watch",
-  aim: "Aim",
-  supervise: "Supervise",
-  glance: "Glance",
-}
 
 type FilterKey = "all" | Mode
 
@@ -34,7 +18,7 @@ export function ComponentsIndexView() {
   const segRef = useRef<HTMLDivElement | null>(null)
 
   const visibleGroups =
-    filter === "all" ? MODE_GROUPS : MODE_GROUPS.filter((g) => g.mode === filter)
+    filter === "all" ? COMPONENT_GROUPS : COMPONENT_GROUPS.filter((g) => g.mode === filter)
 
   return (
     <div className="sight-container-wide py-8">
@@ -49,7 +33,7 @@ export function ComponentsIndexView() {
           <header className="flex flex-col gap-4 border-b border-border/70 pb-7">
             <div className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card px-3 py-1 font-mono text-[11px] font-medium text-muted-foreground">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-[var(--sight-ok,#4ADE80)]" />
-              {vi ? vi.badge : "MIT · 11 Components"}
+              {vi ? vi.badge : "Free · MIT"}
             </div>
             <h1 className="text-[34px] font-medium leading-[1.08] tracking-[-0.035em] text-foreground sm:text-[46px]">
               {vi ? vi.title : "Components"}
@@ -75,7 +59,6 @@ export function ComponentsIndexView() {
                 data-seg-item=""
                 aria-pressed={filter === "all"}
                 onClick={() => {
-                  playSound("tick")
                   setFilter("all")
                 }}
                 className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[12px] font-medium transition-colors duration-[250ms] ${
@@ -87,7 +70,7 @@ export function ComponentsIndexView() {
                 <span>{vi ? vi.filterAll : "All"}</span>
                 <span className="font-mono text-[11px] tabular-nums">{components.length}</span>
               </button>
-              {MODE_GROUPS.map((g) => {
+              {COMPONENT_GROUPS.map((g) => {
                 const count = components.filter((c) => c.mode === g.mode).length
                 const active = filter === g.mode
                 return (
@@ -97,7 +80,6 @@ export function ComponentsIndexView() {
                     data-seg-item=""
                     aria-pressed={active}
                     onClick={() => {
-                      playSound("tick")
                       setFilter(g.mode)
                     }}
                     className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[12px] font-medium transition-colors duration-[250ms] ${
@@ -106,7 +88,7 @@ export function ComponentsIndexView() {
                         : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
-                    <span>{lang === "vi" ? MODE_LABELS_VI[g.mode] : SHORT_LABELS_EN[g.mode]}</span>
+                    <span>{lang === "vi" ? MODE_LABELS_VI[g.mode] : g.short}</span>
                     <span className="font-mono text-[11px] tabular-nums">{count}</span>
                   </button>
                 )

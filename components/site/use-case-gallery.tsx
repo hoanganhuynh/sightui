@@ -4,7 +4,8 @@
 import Link from "next/link"
 import { useId, useMemo, useRef, useState, ViewTransition } from "react"
 import { motion } from "motion/react"
-import { PanelRightOpen, Play, Sparkles } from "lucide-react"
+import { PanelRightOpen } from "lucide-react"
+import { PlayIcon as Play, VisionAiIcon as Sparkles } from "@/registry/sightui/icons"
 import { CAMERA_LABELS, SECTOR_LABELS, type Sector, type UseCase } from "@/content/use-cases"
 import { CAMERA_LABELS_VI, SECTOR_LABELS_VI, SITE_VI } from "@/content/i18n/site-vi"
 import { localizeUseCase } from "@/content/i18n/use-cases-vi"
@@ -21,7 +22,6 @@ import {
   type TopicId,
 } from "@/lib/use-case-taxonomy"
 import { useLang } from "@/lib/i18n"
-import { playSound } from "@/lib/sound"
 
 const FILTERS: { id: "all" | Sector; label: string; labelVi: string; icon?: string }[] = [
   { id: "all", label: "All", labelVi: SITE_VI.useCases.filterAll },
@@ -32,7 +32,7 @@ const FILTERS: { id: "all" | Sector; label: string; labelVi: string; icon?: stri
 
 /**
  * Optical monitor gallery card: crisp double-framed camera bezel, honest post-algorithm
- * SightUI pattern pill, frosted bottom AI outcome bar, and click-to-open 50% right panel.
+ * SightUI pattern pill, frosted bottom AI outcome bar, and click-to-open right panel.
  */
 export function UseCaseCard({
   useCase,
@@ -58,7 +58,6 @@ export function UseCaseCard({
         if (!onOpen) return
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
         e.preventDefault()
-        playSound("tick")
         onOpen(useCase)
       }}
       className={`sight-reveal-scale group flex flex-col gap-2.5 rounded-[22px] border p-2 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
@@ -88,7 +87,7 @@ export function UseCaseCard({
         </span>
 
         {/* Top-right: SightUI Post-Algorithm UI Pattern + Live Video Dot */}
-        <span className="pointer-events-none absolute right-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#09090b]/85 px-2.5 py-1 font-mono text-[10px] font-medium text-zinc-100 ring-1 ring-white/15 backdrop-blur-md">
+        <span className="pointer-events-none absolute right-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#09090b]/85 px-2.5 py-1 font-mono text-[11px] font-medium text-zinc-100 ring-1 ring-white/15 backdrop-blur-md">
           <span
             aria-hidden="true"
             className="size-1.5 rounded-full"
@@ -180,7 +179,6 @@ export function UseCaseGallery({
                   data-seg-item=""
                   aria-pressed={selected}
                   onClick={() => {
-                    playSound("tick")
                     setFilter(f.id)
                   }}
                   className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors duration-[200ms] active:scale-[0.97] ${
@@ -191,7 +189,7 @@ export function UseCaseGallery({
                 >
                   {f.icon && <CameraKindIcon kind={f.icon} className="size-3.5" />}
                   <span>{vi ? f.labelVi : f.label}</span>
-                  <span className={`font-mono text-[10px] tabular-nums ${selected ? "text-primary-foreground" : "text-muted-foreground"}`}>
+                  <span className={`font-mono text-[11px] tabular-nums ${selected ? "text-primary-foreground" : "text-muted-foreground"}`}>
                     {count}
                   </span>
                 </button>
@@ -208,7 +206,6 @@ export function UseCaseGallery({
               type="button"
               aria-pressed={topic === "all"}
               onClick={() => {
-                playSound("tick")
                 setTopic("all")
               }}
               className={`relative inline-flex h-8 items-center rounded-full border px-3 text-xs font-medium transition-colors ${
@@ -235,7 +232,6 @@ export function UseCaseGallery({
                   type="button"
                   aria-pressed={active}
                   onClick={() => {
-                    playSound("tick")
                     setTopic(t.id)
                   }}
                   className={`relative inline-flex h-8 items-center rounded-full border px-3 text-xs font-medium transition-colors ${

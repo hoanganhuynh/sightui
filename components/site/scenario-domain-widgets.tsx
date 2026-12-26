@@ -1,33 +1,22 @@
 /* eslint-disable @next/next/no-img-element */
 "use client"
 
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import {
   Activity,
-  ArrowRight,
   Award,
   BadgeCheck,
-  Boxes,
   Bug,
-  Check,
   ChefHat,
-  Clock3,
   Coins,
   Dumbbell,
   FileWarning,
-  Flame,
   FlaskConical,
-  Gauge,
-  HardHat,
-  Leaf,
   Lock,
-  MapPin,
   Music,
   Plus,
   Receipt,
-  ScanLine,
   ShieldCheck,
-  ShoppingCart,
   TrendingUp,
   Trophy,
   Type,
@@ -35,9 +24,20 @@ import {
   Utensils,
   Wrench,
 } from "lucide-react"
+import {
+  ArrowRightIcon as ArrowRight,
+  PackageIcon as Boxes,
+  CheckIcon as Check,
+  FireIcon as Flame,
+  ConfidenceIcon as Gauge,
+  HelmetIcon as HardHat,
+  PlantIcon as Leaf,
+  ScanIcon as ScanLine,
+  CartIcon as ShoppingCart,
+} from "@/registry/sightui/icons"
 import { useLang } from "@/lib/i18n"
-import { playSound } from "@/lib/sound"
 import type { Detection } from "@/registry/sightui/lib/sightui"
+import { PersonCard } from "@/registry/sightui/ui/person-card"
 
 const DOMAIN_WIDGET_SLUGS = new Set([
   "hotel-room-inspection",
@@ -60,74 +60,11 @@ const DOMAIN_WIDGET_SLUGS = new Set([
   "music-instrument-tutor",
 ])
 
+/** Staff on shift, already confirmed by the workplace's own system. The faces are AI-generated stand-ins. */
+const STAFF_LABELS_VI = { verified: "Nhân viên đã xác nhận", unverified: "Chưa xác nhận" }
+
 export function hasScenarioDomainWidget(slug: string): boolean {
   return DOMAIN_WIDGET_SLUGS.has(slug)
-}
-
-/**
- * Vector-illustrated Face-ID portrait badge with corner optical reticle ticks.
- */
-function PortraitFaceBadge({
-  variant,
-  accent,
-  matchPct,
-}: {
-  variant: "welder" | "foreman" | "crane" | "warehouse" | "cashier"
-  accent: string
-  matchPct: string
-}) {
-  const helmetColor =
-    variant === "welder"
-      ? "#FBBF24"
-      : variant === "foreman"
-        ? "#FAFAFA"
-        : variant === "crane"
-          ? "#38BDF8"
-          : variant === "warehouse"
-            ? "#4ADE80"
-            : "#818CF8"
-  const vestColor =
-    variant === "cashier"
-      ? "#3B82F6"
-      : variant === "warehouse"
-        ? "#22C55E"
-        : "#EAB308"
-
-  return (
-    <div className="relative flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-[#121217]">
-      <svg viewBox="0 0 44 44" aria-hidden="true" className="size-11">
-        <rect width="44" height="44" fill="#121217" />
-        <path d="M8 42c1.5-8 6.5-12 14-12s12.5 4 14 12H8Z" fill="#27272A" />
-        <path d="M13 31.5 17.5 42h-4L11 33.5l2-2Zm18 0L26.5 42h4l2.5-8.5-2-2Z" fill={vestColor} opacity="0.88" />
-        <circle cx="22" cy="19.5" r="7" fill="#E4C3A8" />
-        {variant === "cashier" ? (
-          <>
-            <path d="M14.8 18.5c0-5 3.2-8.2 7.2-8.2s7.2 3.2 7.2 8.2c-1.5-2.2-3.8-3.2-7.2-3.2s-5.7 1-7.2 3.2Z" fill="#18181B" />
-            <path d="M14.5 19.5a7.5 7.5 0 0 1 15 0" fill="none" stroke={helmetColor} strokeWidth="1.6" />
-            <circle cx="14.5" cy="20" r="1.8" fill={helmetColor} />
-          </>
-        ) : (
-          <>
-            <path d="M14 17c.6-4.6 3.8-7.4 8-7.4s7.4 2.8 8 7.4H14Z" fill={helmetColor} />
-            <rect x="12.8" y="16.5" width="18.4" height="2" rx="1" fill={helmetColor} />
-          </>
-        )}
-        <path
-          d="M5 10V5h5M34 5h5v5M39 34v5h-5M10 39H5v-5"
-          fill="none"
-          stroke={accent}
-          strokeWidth="1.4"
-          strokeOpacity="0.9"
-        />
-      </svg>
-      <span
-        style={{ backgroundColor: "#09090b" }}
-        className="absolute bottom-0 right-0 rounded-tl px-1 font-mono text-[11px] font-semibold leading-tight text-zinc-100 tabular-nums"
-      >
-        {matchPct}
-      </span>
-    </div>
-  )
 }
 
 /**
@@ -183,313 +120,25 @@ function SynthesizedDishThumb({ mode }: { mode: "skillet" | "soup" }) {
   )
 }
 
-function sampleRobotPose(t: number): { x: number; y: number; angleDeg: number } {
-  const p0: [number, number] = [108, 121]
-  const p1: [number, number] = [110, 96]
-  const p2: [number, number] = [134, 72]
-  const p3: [number, number] = [114, 41]
-  const mt = 1 - t
-  const x =
-    mt * mt * mt * p0[0] +
-    3 * mt * mt * t * p1[0] +
-    3 * mt * t * t * p2[0] +
-    t * t * t * p3[0]
-  const y =
-    mt * mt * mt * p0[1] +
-    3 * mt * mt * t * p1[1] +
-    3 * mt * t * t * p2[1] +
-    t * t * t * p3[1]
-  const dx =
-    3 * mt * mt * (p1[0] - p0[0]) +
-    6 * mt * t * (p2[0] - p1[0]) +
-    3 * t * t * (p3[0] - p2[0])
-  const dy =
-    3 * mt * mt * (p1[1] - p0[1]) +
-    6 * mt * t * (p2[1] - p1[1]) +
-    3 * t * t * (p3[1] - p2[1])
-  const angleDeg = (Math.atan2(dx, -dy) * 180) / Math.PI
-  return { x, y, angleDeg }
-}
-
-/**
- * Floating Architectural 2D Top-View LiDAR SLAM Warehouse Floorplan Map
- * ("map dạng top view map á. tới đâu thì highlight lên chỗ đó").
- */
-export function WarehouseSlamMiniMapOverlay({
-  videoRef,
-  detections,
-}: {
-  videoRef?: React.RefObject<HTMLVideoElement | null>
-  detections?: Detection[]
-}) {
-  const lang = useLang()
-  const vi = lang === "vi"
-  const [videoProg, setVideoProg] = useState<number | null>(null)
-
-  useEffect(() => {
-    const el = videoRef?.current
-    if (!el) return
-    let raf = 0
-    const tick = () => {
-      if (el.duration > 0 && Number.isFinite(el.duration)) {
-        setVideoProg(Math.max(0, Math.min(1, el.currentTime / el.duration)))
-      }
-      if (!el.paused && !el.ended) raf = requestAnimationFrame(tick)
-    }
-    const onPlay = () => {
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(tick)
-    }
-    const onTime = () => {
-      if (el.duration > 0 && Number.isFinite(el.duration)) {
-        setVideoProg(Math.max(0, Math.min(1, el.currentTime / el.duration)))
-      }
-    }
-    onTime()
-    if (!el.paused) onPlay()
-    el.addEventListener("play", onPlay)
-    el.addEventListener("timeupdate", onTime)
-    el.addEventListener("seeked", onTime)
-    return () => {
-      cancelAnimationFrame(raf)
-      el.removeEventListener("play", onPlay)
-      el.removeEventListener("timeupdate", onTime)
-      el.removeEventListener("seeked", onTime)
-    }
-  }, [videoRef])
-
-  const detProg = (() => {
-    const pallet = detections?.find((d) => /pallet/i.test(d.label))
-    if (!pallet) return 0.52
-    return Math.max(0, Math.min(1, (pallet.box[1] - 0.39) / 0.3))
-  })()
-
-  const progress = videoProg ?? detProg
-  const robot = sampleRobotPose(progress)
-
-  const trailSteps = 14
-  const trailD = Array.from({ length: trailSteps + 1 }, (_, i) => {
-    const pt = sampleRobotPose((i / trailSteps) * Math.max(0.04, progress))
-    return `${i === 0 ? "M" : "L"} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`
-  }).join(" ")
-
-  const bayRows = [
-    { idx: 1, y: 99, h: 17, leftCode: "L12-1", rightCode: "R12-1", leftCnt: 12, rightCnt: 16 },
-    { idx: 2, y: 78, h: 17, leftCode: "L12-2", rightCode: "R12-2", leftCnt: 12, rightCnt: 16 },
-    { idx: 3, y: 57, h: 17, leftCode: "L12-3", rightCode: "R12-3", leftCnt: 12, rightCnt: 16 },
-    { idx: 4, y: 36, h: 17, leftCode: "L12-4", rightCode: "R12-4", leftCnt: 12, rightCnt: 16 },
-  ]
-
-  const lidarFrontY = robot.y - 20
-  const getBayState = (bayY: number, bayH: number): "unscanned" | "scanning" | "scanned" => {
-    const cy = bayY + bayH / 2
-    if (cy < lidarFrontY - 3) return "unscanned"
-    if (cy <= robot.y + 8) return "scanning"
-    return "scanned"
-  }
-
-  const activeBayNum = Math.min(4, Math.max(1, Math.ceil(progress * 4 + 0.2)))
-  const scannedCartons = bayRows.reduce((sum, b) => {
-    const st = getBayState(b.y, b.h)
-    return st === "unscanned" ? sum : sum + b.leftCnt + b.rightCnt
-  }, 0)
-
-  const palletActive = robot.y <= 98 && robot.y >= 52
-  const palletPassed = robot.y < 52
-  const staffHighlighted = lidarFrontY <= 44
-
-  return (
-    <div
-      data-warehouse-minimap=""
-      className="pointer-events-none absolute bottom-3 left-3 z-20 hidden w-[232px] overflow-hidden rounded-xl border border-white/20 bg-[#09090b]/92 p-2.5 text-zinc-100 shadow-lg backdrop-blur-md sm:block"
-    >
-      <div className="mb-1.5 flex items-center justify-between font-mono text-[11px]">
-        <span className="inline-flex items-center gap-1.5 font-semibold text-[#2DD4BF]">
-          <span className="sight-live-pulse size-1.5 rounded-full bg-[#2DD4BF]" />
-          {vi ? "Bản đồ kho SLAM" : "Top-View SLAM"}
-        </span>
-        <span className="font-semibold text-[#5EEAD4] tabular-nums">
-          {vi ? `Ô B${activeBayNum}/4` : `Bay ${activeBayNum}/4`}
-        </span>
-      </div>
-
-      <svg
-        viewBox="0 0 216 138"
-        aria-hidden="true"
-        className="h-[122px] w-full rounded-lg border border-white/10 bg-[#0b1017]"
-      >
-        <path
-          d="M0 18h216M0 36h216M0 57h216M0 78h216M0 99h216M0 120h216M36 0v138M72 0v138M108 0v138M144 0v138M180 0v138"
-          stroke="rgba(148,163,184,0.08)"
-          strokeWidth="0.8"
-        />
-        <rect x="2" y="36" width="6" height="80" rx="1.5" fill="rgba(51,65,85,0.3)" stroke="rgba(100,116,139,0.22)" strokeWidth="0.8" />
-        <rect x="208" y="36" width="6" height="80" rx="1.5" fill="rgba(51,65,85,0.3)" stroke="rgba(100,116,139,0.22)" strokeWidth="0.8" />
-        <line x1="14" y1="31" x2="202" y2="31" stroke="rgba(148,163,184,0.22)" strokeWidth="1" strokeDasharray="3 3" />
-        <line x1="108" y1="33" x2="108" y2="128" stroke="rgba(148,163,184,0.14)" strokeWidth="0.9" strokeDasharray="2 4" />
-
-        {bayRows.map((bay) => {
-          const state = getBayState(bay.y, bay.h)
-          const cy = bay.y + bay.h / 2
-          const fill =
-            state === "scanning"
-              ? "rgba(45,212,191,0.28)"
-              : state === "scanned"
-                ? "rgba(16,185,129,0.16)"
-                : "rgba(30,41,59,0.36)"
-          const stroke =
-            state === "scanning"
-              ? "#2DD4BF"
-              : state === "scanned"
-                ? "#34D399"
-                : "rgba(148,163,184,0.24)"
-          const textPrimary =
-            state === "scanning" ? "#F0FDFA" : state === "scanned" ? "#D1FAE5" : "#64748B"
-          const textCount =
-            state === "scanning" ? "#5EEAD4" : state === "scanned" ? "#6EE7B7" : "#475569"
-
-          return (
-            <g key={bay.idx}>
-              {state === "scanning" && (
-                <>
-                  <line x1={robot.x} y1={robot.y} x2={70} y2={cy} stroke="#2DD4BF" strokeOpacity="0.62" strokeWidth="1.1" strokeDasharray="2 2" />
-                  <line x1={robot.x} y1={robot.y} x2={146} y2={cy} stroke="#2DD4BF" strokeOpacity="0.62" strokeWidth="1.1" strokeDasharray="2 2" />
-                  <circle cx={70} cy={cy} r="2.2" fill="#5EEAD4" />
-                  <circle cx={146} cy={cy} r="2.2" fill="#5EEAD4" />
-                </>
-              )}
-              <rect x="14" y={bay.y} width="56" height={bay.h} rx="2.2" fill={fill} stroke={stroke} strokeWidth={state === "scanning" ? 1.6 : 1.05} />
-              <line x1="42" y1={bay.y} x2="42" y2={bay.y + bay.h} stroke={stroke} strokeOpacity="0.35" strokeWidth="0.8" />
-              <text x="17.5" y={bay.y + 11.5} fill={textPrimary} fontSize="7.2" fontWeight="600" fontFamily="monospace">
-                {bay.leftCode}
-              </text>
-              <text x="45.5" y={bay.y + 11.5} fill={textCount} fontSize="7" fontWeight="600" fontFamily="monospace">
-                {bay.leftCnt}b
-              </text>
-
-              <rect x="146" y={bay.y} width="56" height={bay.h} rx="2.2" fill={fill} stroke={stroke} strokeWidth={state === "scanning" ? 1.6 : 1.05} />
-              <line x1="174" y1={bay.y} x2="174" y2={bay.y + bay.h} stroke={stroke} strokeOpacity="0.35" strokeWidth="0.8" />
-              <text x="149.5" y={bay.y + 11.5} fill={textPrimary} fontSize="7.2" fontWeight="600" fontFamily="monospace">
-                {bay.rightCode}
-              </text>
-              <text x="177.5" y={bay.y + 11.5} fill={textCount} fontSize="7" fontWeight="600" fontFamily="monospace">
-                {bay.rightCnt}b
-              </text>
-            </g>
-          )
-        })}
-
-        {palletActive && (
-          <rect x="72" y="73" width="36" height="19" rx="3.5" fill="none" stroke="#FBBF24" strokeOpacity="0.45" strokeWidth="2.4" />
-        )}
-        <rect
-          x="74"
-          y="75"
-          width="32"
-          height="15"
-          rx="2.2"
-          fill={palletActive ? "rgba(251,191,36,0.34)" : palletPassed ? "rgba(251,191,36,0.18)" : "rgba(51,65,85,0.4)"}
-          stroke={palletActive || palletPassed ? "#FBBF24" : "rgba(148,163,184,0.35)"}
-          strokeWidth={palletActive ? 1.5 : 1}
-        />
-        <text x="90" y="84.8" textAnchor="middle" fill={palletActive || palletPassed ? "#FEF08A" : "#94A3B8"} fontSize="6.6" fontWeight="700" fontFamily="monospace">
-          PALLET
-        </text>
-
-        <circle
-          cx="112"
-          cy="21"
-          r={staffHighlighted ? 9.5 : 7}
-          fill={staffHighlighted ? "rgba(74,222,128,0.25)" : "rgba(74,222,128,0.08)"}
-          stroke={staffHighlighted ? "#4ADE80" : "rgba(74,222,128,0.35)"}
-          strokeWidth={staffHighlighted ? 1.2 : 0.8}
-          strokeDasharray={staffHighlighted ? undefined : "2 2"}
-        />
-        <circle cx="112" cy="21" r="3.4" fill={staffHighlighted ? "#4ADE80" : "#22C55E"} />
-        <text x="112" y="10" textAnchor="middle" fill={staffHighlighted ? "#BBF7D0" : "#86EFAC"} fontSize="7.2" fontWeight="600" fontFamily="monospace">
-          NV Huy #204
-        </text>
-
-        <path d="M 108 121 C 110 96, 134 72, 114 41" fill="none" stroke="rgba(45,212,191,0.28)" strokeWidth="1.4" strokeDasharray="3 3" />
-        <path d={trailD} fill="none" stroke="#2DD4BF" strokeWidth="2.3" strokeLinecap="round" />
-
-        <g transform={`translate(${robot.x.toFixed(1)} ${robot.y.toFixed(1)}) rotate(${robot.angleDeg.toFixed(1)})`}>
-          <path d="M 0 0 L -26 -26 A 36 36 0 0 1 26 -26 Z" fill="rgba(45,212,191,0.19)" />
-          <line x1="0" y1="0" x2="-24" y2="-25" stroke="#2DD4BF" strokeOpacity="0.45" strokeWidth="0.9" />
-          <line x1="0" y1="0" x2="24" y2="-25" stroke="#2DD4BF" strokeOpacity="0.45" strokeWidth="0.9" />
-          <rect x="-8.5" y="-5" width="2.2" height="10" rx="1" fill="#0F172A" stroke="#94A3B8" strokeWidth="0.6" />
-          <rect x="6.3" y="-5" width="2.2" height="10" rx="1" fill="#0F172A" stroke="#94A3B8" strokeWidth="0.6" />
-          <rect x="-6.8" y="-7.5" width="13.6" height="15" rx="3.5" fill="#2DD4BF" stroke="#09090B" strokeWidth="1" />
-          <circle cx="0" cy="-1.5" r="2.6" fill="#09090B" />
-          <circle cx="0" cy="-1.5" r="1.1" fill="#5EEAD4" />
-        </g>
-      </svg>
-
-      <div className="mt-1.5 flex items-center justify-between font-mono text-[11px] text-zinc-300">
-        <span className="text-zinc-400">{vi ? "Tới đâu sáng tới đó" : "Live bay sweep"}</span>
-        <span className="font-semibold text-[#4ADE80] tabular-nums">
-          {scannedCartons}/112 {vi ? "thùng" : "boxes"}
-        </span>
-      </div>
-    </div>
-  )
-}
-
 /**
  * Picture-in-Picture False-Color FLIR Thermal IR Monitor for `ev-parking-fire-watch`.
  */
 export function EvThermalPipOverlay({
-  videoRef,
   detections,
 }: {
-  videoRef?: React.RefObject<HTMLVideoElement | null>
   detections?: Detection[]
 }) {
   const lang = useLang()
   const vi = lang === "vi"
-  const [prog, setProg] = useState(0.35)
-
-  useEffect(() => {
-    const el = videoRef?.current
-    if (!el) return
-    let raf = 0
-    const tick = () => {
-      if (el.duration > 0 && Number.isFinite(el.duration)) {
-        setProg(Math.max(0, Math.min(1, el.currentTime / el.duration)))
-      }
-      if (!el.paused && !el.ended) raf = requestAnimationFrame(tick)
-    }
-    const onPlay = () => {
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(tick)
-    }
-    const onTime = () => {
-      if (el.duration > 0 && Number.isFinite(el.duration)) {
-        setProg(Math.max(0, Math.min(1, el.currentTime / el.duration)))
-      }
-    }
-    onTime()
-    if (!el.paused) onPlay()
-    el.addEventListener("play", onPlay)
-    el.addEventListener("timeupdate", onTime)
-    el.addEventListener("seeked", onTime)
-    return () => {
-      cancelAnimationFrame(raf)
-      el.removeEventListener("play", onPlay)
-      el.removeEventListener("timeupdate", onTime)
-      el.removeEventListener("seeked", onTime)
-    }
-  }, [videoRef])
-
   const hasSmoke = detections?.some((d) => /smoke|runaway|78/i.test(d.label)) ?? false
-  const liveTemp = hasSmoke
-    ? (74 + Math.min(5.2, prog * 5.2)).toFixed(1)
-    : (56.4 + prog * 18).toFixed(1)
-  const coreRadius = 7 + prog * 6
+  const hot = detections?.some((d) => /heat spike/i.test(d.label)) ?? false
+  const liveTemp = hasSmoke ? 78 : hot ? 62 : 44
+  const coreRadius = hasSmoke ? 13 : hot ? 10 : 7
 
   return (
     <div
       data-ev-thermal-pip=""
+      data-keep-out=""
       className={`pointer-events-none absolute bottom-3 left-3 z-20 hidden w-[236px] overflow-hidden rounded-xl border p-2.5 text-zinc-100 shadow-lg backdrop-blur-md sm:block ${
         hasSmoke ? "border-red-400/70 bg-[#14080a]/92" : "border-amber-400/45 bg-[#09090b]/92"
       }`}
@@ -639,7 +288,6 @@ export function ScenarioDomainWidgets({
           <button
             type="button"
             onClick={() => {
-              playSound("confirm")
               setGuestAlertSent((v) => !v)
             }}
             className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full border border-border bg-secondary px-3 text-xs font-medium text-foreground hover:border-foreground/35"
@@ -685,7 +333,6 @@ export function ScenarioDomainWidgets({
                 key={rc.nameEn}
                 type="button"
                 onClick={() => {
-                  playSound("tick")
                   setDishIdx(idx as 0 | 1)
                 }}
                 className={`rounded-full px-2.5 py-0.5 font-medium transition-colors ${
@@ -893,7 +540,6 @@ export function ScenarioDomainWidgets({
           <button
             type="button"
             onClick={() => {
-              playSound("confirm")
               setClaimApproved((v) => !v)
             }}
             className="inline-flex h-8 items-center gap-1.5 rounded-full bg-primary px-3.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
@@ -1098,29 +744,16 @@ export function ScenarioDomainWidgets({
   if (slug === "warehouse-robot-supervision") {
     return (
       <div className={shell} data-domain-widget="warehouse-robot">
-        <div className="flex items-center gap-3">
-          <PortraitFaceBadge variant="warehouse" accent="#4ADE80" matchPct="99%" />
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center justify-between gap-2">
-              <span className="truncate text-[14px] font-semibold text-foreground">
-                Trần Quốc Huy · <span className="font-mono text-[12px] text-muted-foreground">#WH-204</span>
-              </span>
-              <span className="shrink-0 font-mono text-[12px] font-medium text-[var(--sight-ok)] tabular-nums">
-                4.2 m
-              </span>
-            </div>
-            <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[12.5px] text-muted-foreground">
-              <span className="inline-flex items-center gap-1">
-                <Clock3 aria-hidden="true" className="size-3.5" />
-                {vi ? "Ca Sáng · 5g18p" : "Shift A · 5h18m"}
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <MapPin aria-hidden="true" className="size-3.5" />
-                {vi ? "Nhân viên kiểm kho · Lối 12" : "Inventory Picker · Aisle 12"}
-              </span>
-            </div>
-          </div>
-        </div>
+        <PersonCard
+          variant="row"
+          name={vi ? "Huỳnh Hoàng Ẩn" : "Anthony Huynh"}
+          role={vi ? "Kiểm kho, lối 12" : "Stock picker, aisle 12"}
+          photo="/demo/faces/huynh-hoang-an.png"
+          verified
+          labels={vi ? STAFF_LABELS_VI : undefined}
+          facts={[{ id: "shift", label: vi ? "Ca" : "Shift", value: vi ? "Ca sáng" : "Shift A" }]}
+          action={<span className="shrink-0 text-[13px] font-medium text-[var(--sight-ok)] tabular-nums">4.2 m</span>}
+        />
 
         <div className="grid grid-cols-2 divide-x divide-border/70 border-t border-border/70 pt-3">
           <div className="pr-3">
@@ -1155,34 +788,28 @@ export function ScenarioDomainWidgets({
   if (slug === "construction-safety-progress") {
     const workers = [
       {
-        id: "#CW-108",
-        name: "Lê Văn Hùng",
+        name: vi ? "Huỳnh Hoàng Ẩn" : "Anthony Huynh",
         roleVi: "Thợ hàn Khu B · 7g20p",
         roleEn: "Welder Zone B · 7h20m",
-        variant: "welder" as const,
-        match: "99%",
+        crew: "welder" as const,
         warn: true,
         statusVi: "Hàn cách phuy 1.8m · Dưới vùng cẩu",
         statusEn: "Hot-work 1.8m from drums · Crane zone",
       },
       {
-        id: "#CW-114",
-        name: "Nguyễn Minh Tuấn",
+        name: "CW-105",
         roleVi: "Tổ trưởng sắt T5 · 7g35p",
         roleEn: "Rebar Lead L5 · 7h35m",
-        variant: "foreman" as const,
-        match: "99%",
+        crew: "foreman" as const,
         warn: false,
         statusVi: "Đủ mũ + dây an toàn · 14.2 m²/giờ",
         statusEn: "Full PPE + harness · 14.2 m²/hr",
       },
       {
-        id: "#CW-129",
-        name: "Phạm Hoàng Nam",
+        name: "CW-102",
         roleVi: "Lái cẩu tháp #02 · 7g05p",
         roleEn: "Tower Crane #02 · 7h05m",
-        variant: "crane" as const,
-        match: "98%",
+        crew: "crane" as const,
         warn: false,
         statusVi: "Đã khóa quay ngang khi có người dưới tải",
         statusEn: "Slew-lock active while crew below hook",
@@ -1204,22 +831,18 @@ export function ScenarioDomainWidgets({
 
         <div className="flex flex-col divide-y divide-border/70 border-t border-border/70">
           {workers.map((w) => (
-            <div key={w.id} className="flex items-start gap-2.5 py-2.5 first:pt-2.5 last:pb-0">
-              <PortraitFaceBadge
-                variant={w.variant}
-                accent={w.warn ? "#FBBF24" : "#4ADE80"}
-                matchPct={w.match}
+            <div key={w.name} className="flex flex-col gap-1.5 py-3 first:pt-3 last:pb-0">
+              <PersonCard
+                variant="row"
+                name={w.name}
+                role={vi ? w.roleVi : w.roleEn}
+                photo={w.crew === "welder" ? "/demo/faces/huynh-hoang-an.png" : `/demo/faces/${w.crew}.webp`}
+                verified
+                labels={vi ? STAFF_LABELS_VI : undefined}
               />
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="truncate text-[13.5px] font-semibold text-foreground">{w.name}</span>
-                  <span className="shrink-0 font-mono text-[11.5px] text-muted-foreground">{w.id}</span>
-                </div>
-                <div className="text-[12px] text-muted-foreground">{vi ? w.roleVi : w.roleEn}</div>
-                <p className={`mt-0.5 text-[12.5px] font-medium ${w.warn ? "text-[var(--sight-warning)]" : "text-[var(--sight-ok)]"}`}>
-                  {vi ? w.statusVi : w.statusEn}
-                </p>
-              </div>
+              <p className={`text-pretty pl-14 text-[12.5px] font-medium ${w.warn ? "text-[var(--sight-warning)]" : "text-[var(--sight-ok)]"}`}>
+                {vi ? w.statusVi : w.statusEn}
+              </p>
             </div>
           ))}
         </div>
@@ -1231,20 +854,15 @@ export function ScenarioDomainWidgets({
   if (slug === "retail-store-operations") {
     return (
       <div className={shell} data-domain-widget="retail-smart-pos">
-        <div className="flex items-center gap-3">
-          <PortraitFaceBadge variant="cashier" accent="#818CF8" matchPct="99%" />
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center justify-between gap-2">
-              <span className="truncate text-[13.5px] font-semibold text-foreground">
-                {vi ? "Thu ngân Quầy 2: Nguyễn Thu Minh" : "Lane 2: Nguyen Thu Minh"}
-              </span>
-              <span className="font-mono text-[12px] text-[var(--sight-ok)]">#CS-04</span>
-            </div>
-            <div className="mt-0.5 text-[12.5px] text-muted-foreground">
-              {vi ? "Trực 3 giờ 42 phút · Tốc độ 24 món/phút" : "On duty 3h 42m · 24 items/min"}
-            </div>
-          </div>
-        </div>
+        <PersonCard
+          variant="row"
+          name={vi ? "Huỳnh Hoàng Ẩn" : "Anthony Huynh"}
+          role={vi ? "Thu ngân quầy 2" : "Cashier, checkout 2"}
+          photo="/demo/faces/huynh-hoang-an.png"
+          verified
+          labels={vi ? STAFF_LABELS_VI : undefined}
+          facts={[{ id: "time", label: vi ? "Thời gian trực" : "On duty", value: vi ? "đã trực 3 giờ 42 phút" : "on duty 3h 42m" }]}
+        />
 
         <div className="grid grid-cols-2 divide-x divide-border/70 border-t border-border/70 pt-3">
           <div className="pr-3">

@@ -76,6 +76,13 @@ export function renderComponentMarkdown(doc: ComponentDoc): string {
   return lines.join("\n")
 }
 
+/** llms.txt has to stay short: enough of the summary to choose by, the rest is one click away. */
+function firstWords(summary: string, limit = 74): string {
+  const sentence = summary.split(/[.:;](?:\s|$)/)[0]
+  if (sentence.length <= limit) return sentence
+  return `${sentence.slice(0, sentence.lastIndexOf(" ", limit)).replace(/[,\s]+$/, "")}…`
+}
+
 export function renderLlmsTxt(docs: ComponentDoc[]): string {
   const lines: string[] = []
   lines.push("# SightUI")
@@ -114,12 +121,21 @@ export function renderLlmsTxt(docs: ComponentDoc[]): string {
   lines.push(
     "- **YOLO / Supervision JSON Ingestion:** `@sightui/adapters`"
   )
+  lines.push(
+    "- **3D views from camera data:** `body-map-3d` (muscles, form), `heat-field-3d` (pitch, shop floor), `site-map-3d` (incidents, camera cover), `drive-view-3d` (road), `scene-3d` (your own three.js)"
+  )
+  lines.push(
+    "- **Labels and marks on the picture:** `ar-layer` holds `ar-callout`, `ar-marker`, `ar-path`, `ar-measure`, `ar-cuboid`, `ar-loupe`, `ar-pose`, `ar-heat`"
+  )
+  lines.push("- **Icons:** `@sightui/icons`, 151 camera-AI icons in linear, bulk, bold: [gallery](/icons)")
   lines.push("")
   lines.push("## Components")
   lines.push("")
+  lines.push("Links are relative to https://sightui.dev")
+  lines.push("")
   for (const doc of docs) {
     lines.push(
-      `- [${doc.title}](https://sightui.dev/components/${doc.slug}.md) (\`${doc.mode}\`): ${doc.summary}`
+      `- [${doc.title}](/components/${doc.slug}.md): ${firstWords(doc.summary)}`
     )
   }
   lines.push("")

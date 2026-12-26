@@ -66,6 +66,10 @@
         {
           "path": "registry/sightui/hooks/use-video-detections.ts",
           "type": "registry:hook"
+        },
+        {
+          "path": "registry/sightui/lib/label-layout.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -190,10 +194,532 @@
       ]
     },
     {
+      "name": "scene-3d",
+      "type": "registry:ui",
+      "title": "3D Stage",
+      "description": "The base for every 3D view: camera, drag to turn, labels pinned to points in space, and a render loop that rests when nobody is looking.",
+      "dependencies": [
+        "animejs",
+        "lucide-react",
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "files": [
+        {
+          "path": "registry/sightui/ui/scene-3d.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/sightui/lib/scene-kit.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "body-map-3d",
+      "type": "registry:ui",
+      "title": "3D Body Map",
+      "description": "A real 3D person that takes the pose your camera sees. Working muscles light up and joints can carry a short note.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "@sightui/core",
+        "@sightui/scene-3d",
+        "@sightui/ar-layer"
+      ],
+      "files": [
+        {
+          "path": "registry/sightui/ui/body-map-3d.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/sightui/lib/body-pose.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/sightui/lib/body-muscles.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/sightui/lib/body-model.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "public/sightui/body-mesh.json",
+          "type": "registry:file",
+          "target": "~/public/sightui/body-mesh.json"
+        }
+      ]
+    },
+    {
+      "name": "heat-field-3d",
+      "type": "registry:ui",
+      "title": "3D Heat Field",
+      "description": "Where things happen most, raised into glowing hills with contour lines on a pitch, a court or a floor plan.",
+      "dependencies": [
+        "animejs",
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "@sightui/scene-3d",
+        "@sightui/ar-layer"
+      ],
+      "files": [
+        {
+          "path": "registry/sightui/ui/heat-field-3d.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/sightui/lib/heat-surface.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "site-map-3d",
+      "type": "registry:ui",
+      "title": "3D Site Map",
+      "description": "The whole site as a dark 3D model: what each camera covers, what it has lost, and incidents as columns of light that grow with severity.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "@sightui/scene-3d",
+        "@sightui/ar-layer"
+      ],
+      "files": [
+        {
+          "path": "registry/sightui/ui/site-map-3d.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/sightui/lib/site-blocks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/sightui/lib/road-models.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "drive-view-3d",
+      "type": "registry:ui",
+      "title": "3D Drive View",
+      "description": "Your car from behind with everything its cameras see: cars, trucks, bikes and people as clean 3D figures, plus lanes, route and risk areas.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "@sightui/scene-3d",
+        "@sightui/ar-layer"
+      ],
+      "files": [
+        {
+          "path": "registry/sightui/ui/drive-view-3d.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/sightui/lib/road-models.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "ar-layer",
+      "type": "registry:ui",
+      "title": "AR Layer",
+      "description": "The see-through layer that keeps labels, paths and marks glued to the picture, whatever its size or crop.",
+      "registryDependencies": [
+        "@sightui/core"
+      ],
+      "files": [
+        {
+          "path": "registry/sightui/ui/ar-layer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ar-callout",
+      "type": "registry:ui",
+      "title": "AR Callout",
+      "description": "A small glass card tied to a point by a neat 45° line. It picks the side with room and never covers what it points to.",
+      "registryDependencies": [
+        "@sightui/core",
+        "@sightui/ar-layer"
+      ],
+      "files": [
+        {
+          "path": "registry/sightui/ui/ar-callout.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ar-marker",
+      "type": "registry:ui",
+      "title": "AR Marker",
+      "description": "Marks one spot: a ring around a part, a disc lying on the ground, or a pin standing on it.",
+      "registryDependencies": [
+        "@sightui/ar-layer"
+      ],
+      "files": [
+        {
+          "path": "registry/sightui/ui/ar-marker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ar-path",
+      "type": "registry:ui",
+      "title": "AR Path",
+      "description": "A lane of light lying on the ground in perspective, or a thin trail showing where something has been.",
+      "registryDependencies": [
+        "@sightui/core",
+        "@sightui/ar-layer"
+      ],
+      "files": [
+        {
+          "path": "registry/sightui/ui/ar-path.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ar-measure",
+      "type": "registry:ui",
+      "title": "AR Measure",
+      "description": "A measuring line between two points, with end ticks and the reading in the middle.",
+      "registryDependencies": [
+        "@sightui/ar-layer"
+      ],
+      "files": [
+        {
+          "path": "registry/sightui/ui/ar-measure.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ar-cuboid",
+      "type": "registry:ui",
+      "title": "AR Cuboid",
+      "description": "Turns a flat box into a see-through block that leans towards the vanishing point.",
+      "registryDependencies": [
+        "@sightui/core",
+        "@sightui/ar-layer"
+      ],
+      "files": [
+        {
+          "path": "registry/sightui/ui/ar-cuboid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ar-loupe",
+      "type": "registry:ui",
+      "title": "AR Loupe",
+      "description": "Enlarges a small detail from the same picture into a round lens in the corner, tied to its source by a line.",
+      "registryDependencies": [
+        "@sightui/core",
+        "@sightui/ar-layer"
+      ],
+      "files": [
+        {
+          "path": "registry/sightui/ui/ar-loupe.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ar-pose",
+      "type": "registry:ui",
+      "title": "AR Pose",
+      "description": "Draws a person's joints as a light skeleton, with angle arcs that turn amber outside the good range.",
+      "registryDependencies": [
+        "@sightui/core",
+        "@sightui/ar-layer"
+      ],
+      "files": [
+        {
+          "path": "registry/sightui/ui/ar-pose.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ar-heat",
+      "type": "registry:ui",
+      "title": "AR Heat",
+      "description": "A soft heat field painted on the picture for temperature, crowding, moisture or pressure.",
+      "registryDependencies": [
+        "@sightui/core",
+        "@sightui/ar-layer"
+      ],
+      "files": [
+        {
+          "path": "registry/sightui/ui/ar-heat.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "phase-steps",
+      "type": "registry:ui",
+      "title": "Phase Steps",
+      "description": "Shows where the camera is in its job: looking, found it, do this. As a full bar or a small pill.",
+      "files": [
+        {
+          "path": "registry/sightui/ui/phase-steps.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stat-strip",
+      "type": "registry:ui",
+      "title": "Stat Strip",
+      "description": "A row of large, easy numbers under a camera view, each with an optional tick scale. Wraps to two columns on phones.",
+      "files": [
+        {
+          "path": "registry/sightui/ui/stat-strip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "insight-card",
+      "type": "registry:ui",
+      "title": "Insight Card",
+      "description": "One helpful thing the AI noticed, in a glass card with a soft glow running round its edge.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/sightui/ui/insight-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "step-checklist",
+      "type": "registry:ui",
+      "title": "Step Checklist",
+      "description": "Steps that tick themselves off as the camera sees them done, with the current one clearly in front.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/sightui/ui/step-checklist.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "mini-map",
+      "type": "registry:ui",
+      "title": "Mini Map",
+      "description": "A small floor plan with zones, the path so far, the way ahead and markers that show where things look.",
+      "registryDependencies": [
+        "@sightui/core"
+      ],
+      "files": [
+        {
+          "path": "registry/sightui/ui/mini-map.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "person-card",
+      "type": "registry:ui",
+      "title": "Person Card",
+      "description": "Shows a staff member your own system has confirmed: photo, name, role, shift and a verified mark.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/sightui/ui/person-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "direction-dial",
+      "type": "registry:ui",
+      "title": "Direction Dial",
+      "description": "A half-circle dial that tells which way to look and how near it is.",
+      "files": [
+        {
+          "path": "registry/sightui/ui/direction-dial.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "icons",
+      "type": "registry:ui",
+      "title": "SightUI Icons",
+      "description": "151 free MIT icons for camera AI apps, each in linear, bulk and bold. Works in Server Components, no dependencies.",
+      "files": [
+        {
+          "path": "registry/sightui/icons/index.ts",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/index.ts"
+        },
+        {
+          "path": "registry/sightui/icons/types.ts",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/types.ts"
+        },
+        {
+          "path": "registry/sightui/icons/create-icon.tsx",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/create-icon.tsx"
+        },
+        {
+          "path": "registry/sightui/icons/to-svg.ts",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/to-svg.ts"
+        },
+        {
+          "path": "registry/sightui/icons/cameras.ts",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/cameras.ts"
+        },
+        {
+          "path": "registry/sightui/icons/detection.ts",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/detection.ts"
+        },
+        {
+          "path": "registry/sightui/icons/tracking.ts",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/tracking.ts"
+        },
+        {
+          "path": "registry/sightui/icons/privacy.ts",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/privacy.ts"
+        },
+        {
+          "path": "registry/sightui/icons/signal.ts",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/signal.ts"
+        },
+        {
+          "path": "registry/sightui/icons/events.ts",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/events.ts"
+        },
+        {
+          "path": "registry/sightui/icons/people.ts",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/people.ts"
+        },
+        {
+          "path": "registry/sightui/icons/vehicles.ts",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/vehicles.ts"
+        },
+        {
+          "path": "registry/sightui/icons/machines.ts",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/machines.ts"
+        },
+        {
+          "path": "registry/sightui/icons/places.ts",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/places.ts"
+        },
+        {
+          "path": "registry/sightui/icons/interface.ts",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/interface.ts"
+        },
+        {
+          "path": "registry/sightui/icons/data/cameras.ts",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/data/cameras.ts"
+        },
+        {
+          "path": "registry/sightui/icons/data/detection.ts",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/data/detection.ts"
+        },
+        {
+          "path": "registry/sightui/icons/data/tracking.ts",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/data/tracking.ts"
+        },
+        {
+          "path": "registry/sightui/icons/data/privacy.ts",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/data/privacy.ts"
+        },
+        {
+          "path": "registry/sightui/icons/data/signal.ts",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/data/signal.ts"
+        },
+        {
+          "path": "registry/sightui/icons/data/events.ts",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/data/events.ts"
+        },
+        {
+          "path": "registry/sightui/icons/data/people.ts",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/data/people.ts"
+        },
+        {
+          "path": "registry/sightui/icons/data/vehicles.ts",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/data/vehicles.ts"
+        },
+        {
+          "path": "registry/sightui/icons/data/machines.ts",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/data/machines.ts"
+        },
+        {
+          "path": "registry/sightui/icons/data/places.ts",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/data/places.ts"
+        },
+        {
+          "path": "registry/sightui/icons/data/interface.ts",
+          "type": "registry:ui",
+          "target": "components/sightui/icons/data/interface.ts"
+        }
+      ]
+    },
+    {
       "name": "all",
       "type": "registry:ui",
       "title": "SightUI All Free Components",
-      "description": "All 11 free MIT SightUI camera AI components, adapters, and core helpers.",
+      "description": "Every free MIT SightUI component: 3D scenes, labels on the picture, panels, camera walls, adapters and core helpers.",
       "registryDependencies": [
         "@sightui/core",
         "@sightui/adapters",
@@ -206,7 +732,29 @@
         "@sightui/vision-answer",
         "@sightui/capture-guide",
         "@sightui/machine-status",
-        "@sightui/glance-cue"
+        "@sightui/glance-cue",
+        "@sightui/scene-3d",
+        "@sightui/body-map-3d",
+        "@sightui/heat-field-3d",
+        "@sightui/site-map-3d",
+        "@sightui/drive-view-3d",
+        "@sightui/ar-layer",
+        "@sightui/ar-callout",
+        "@sightui/ar-marker",
+        "@sightui/ar-path",
+        "@sightui/ar-measure",
+        "@sightui/ar-cuboid",
+        "@sightui/ar-loupe",
+        "@sightui/ar-pose",
+        "@sightui/ar-heat",
+        "@sightui/phase-steps",
+        "@sightui/stat-strip",
+        "@sightui/insight-card",
+        "@sightui/step-checklist",
+        "@sightui/mini-map",
+        "@sightui/person-card",
+        "@sightui/direction-dial",
+        "@sightui/icons"
       ],
       "files": []
     }

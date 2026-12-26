@@ -1,16 +1,19 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { CheckCircle2 } from "lucide-react"
 import {
-  AlertTriangle,
-  CheckCircle2,
-  Cpu,
-  ScanLine,
-  Siren,
-} from "lucide-react"
+  WarningIcon as AlertTriangle,
+  EdgeDeviceIcon as Cpu,
+  ScanIcon as ScanLine,
+  AlertIcon as Siren,
+} from "@/registry/sightui/icons"
 import type { UseCase } from "@/content/use-cases"
 import type { Lang } from "@/lib/i18n"
-import { playSound } from "@/lib/sound"
+import { cn } from "@/lib/utils"
+import type { SiteIcon } from "@/components/site/sight-icons"
+import { AR_GLASS } from "@/registry/sightui/ui/ar-layer"
+import { PhaseSteps } from "@/registry/sightui/ui/phase-steps"
 
 export type PhaseStep = {
   phase: 1 | 2 | 3
@@ -96,10 +99,10 @@ const CURATED_PHASES: Record<string, CuratedPhaseTriple> = {
   "warehouse-robot-supervision": {
     p1En: ["2D LiDAR SLAM aisle sweep", "AMR-07 maps Aisle 12 bays L12-1..4 and R12-1..4"],
     p1Vi: ["Quét LiDAR dựng bản đồ kho Top-View", "Robot AMR-07 đi tới đâu quét sáng các ô kệ L-12 & R-12 tới đó"],
-    p2En: ["Count 112 cartons & ID staff Huy #204", "48× 24V boxes + 64× IoT boxes · Blocking pallet detected"],
-    p2Vi: ["Đếm 112 thùng hàng & nhận diện NV Huy", "Kệ trái 48 thùng, kệ phải 64 thùng · Phát hiện Pallet chắn lối"],
+    p2En: ["Count 112 cartons & ID staff Anthony #204", "48× 24V boxes + 64× IoT boxes · Blocking pallet detected"],
+    p2Vi: ["Đếm 112 thùng hàng & nhận diện NV Ẩn", "Kệ trái 48 thùng, kệ phải 64 thùng · Phát hiện Pallet chắn lối"],
     p3En: ["Auto-detour approved (0.6m clearance)", "Smooth S-curve around pallet while keeping 4.2m from staff"],
-    p3Vi: ["Kết luận: Duyệt lộ trình lách Pallet", "Lách phải cách Pallet 0.6m và giữ khoảng cách 4.2m với NV Huy"],
+    p3Vi: ["Kết luận: Duyệt lộ trình lách Pallet", "Lách phải cách Pallet 0.6m và giữ khoảng cách 4.2m với NV Ẩn"],
     p3Tone: "warn",
   },
   "hotel-room-inspection": {
@@ -501,7 +504,6 @@ export function useScenarioPhase({
   const activePhase: 1 | 2 | 3 = pinnedPhase ?? computedPhase
 
   const selectPhase = (target: 1 | 2 | 3) => {
-    playSound("tick")
     setPinnedPhase(target)
     const ratio = target === 1 ? 0.12 : target === 2 ? 0.48 : 0.84
     setProgress(ratio)
@@ -514,9 +516,25 @@ export function useScenarioPhase({
   return { activePhase, progress, selectPhase }
 }
 
-/**
- * Flat, single-depth 3-Phase Camera AI Progression Strip (zero nested cards inside card, >=11px type floor).
- */
+const PHASE_KICKER: Record<PhaseStep["tone"], [en: string, vi: string]> = {
+  scan: ["Looking", "Đang nhìn"],
+  analyze: ["Understanding", "Đang hiểu"],
+  ok: ["Result", "Kết quả"],
+  warn: ["Heads-up", "Cần chú ý"],
+  critical: ["Act now", "Xử lý ngay"],
+}
+
+const PHASE_ICON: Record<PhaseStep["tone"], SiteIcon> = {
+  scan: ScanLine,
+  analyze: Cpu,
+  ok: CheckCircle2,
+  warn: AlertTriangle,
+  critical: Siren,
+}
+
+const PHASE_TONE = { scan: "active", analyze: "active", ok: "ok", warn: "warn", critical: "critical" } as const
+
+/** What the camera is doing in this clip, built from the PhaseSteps component people can install. */
 export function ScenarioPhaseBar({
   phases,
   activePhase,
@@ -528,103 +546,25 @@ export function ScenarioPhaseBar({
   onSelectPhase: (p: 1 | 2 | 3) => void
   lang: Lang
 }) {
-  const vi = lang === "vi"
-
+  const word = lang === "vi" ? 1 : 0
   return (
-    <div
-      data-phase-pipeline=""
-      data-active-phase={activePhase}
-      className="grid grid-cols-1 divide-y divide-border overflow-hidden rounded-xl border border-border bg-card sm:grid-cols-3 sm:divide-x sm:divide-y-0"
-    >
-      {phases.map((step) => {
-        const isActive = step.phase === activePhase
-
-        const badgeColor =
-          step.phase === 1 || step.phase === 2
-            ? "text-[var(--sight-active)]"
-            : step.tone === "critical"
-              ? "text-[var(--sight-critical)]"
-              : step.tone === "warn"
-                ? "text-[var(--sight-warning)]"
-                : "text-[var(--sight-ok)]"
-
-        const activeTopBar =
-          step.phase === 1 || step.phase === 2
-            ? "bg-[var(--sight-active)]"
-            : step.tone === "critical"
-              ? "bg-[var(--sight-critical)]"
-              : step.tone === "warn"
-                ? "bg-[var(--sight-warning)]"
-                : "bg-[var(--sight-ok)]"
-
-        return (
-          <button
-            key={step.phase}
-            type="button"
-            onClick={() => onSelectPhase(step.phase)}
-            aria-pressed={isActive}
-            className={`relative flex items-start gap-2.5 px-3.5 py-2.5 text-left transition-colors ${
-              isActive ? "bg-background" : "bg-card hover:bg-secondary/60"
-            }`}
-          >
-            {isActive && (
-              <span
-                aria-hidden="true"
-                className={`absolute inset-x-0 top-0 h-[2px] ${activeTopBar}`}
-              />
-            )}
-            <span className={`mt-0.5 shrink-0 ${badgeColor}`}>
-              {step.phase === 1 ? (
-                <ScanLine aria-hidden="true" className="size-4" />
-              ) : step.phase === 2 ? (
-                <Cpu aria-hidden="true" className="size-4" />
-              ) : step.tone === "critical" ? (
-                <Siren aria-hidden="true" className="size-4" />
-              ) : step.tone === "warn" ? (
-                <AlertTriangle aria-hidden="true" className="size-4" />
-              ) : (
-                <CheckCircle2 aria-hidden="true" className="size-4" />
-              )}
-            </span>
-
-            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <div className="flex items-center justify-between gap-1.5">
-                <span className={`font-mono text-[11px] font-semibold ${badgeColor}`}>
-                  {`Phase ${step.phase}/3`} ·{" "}
-                  {step.phase === 1
-                    ? vi
-                      ? "Quét"
-                      : "Scan"
-                    : step.phase === 2
-                      ? vi
-                        ? "Phân tích"
-                        : "Analyze"
-                      : step.tone === "critical"
-                        ? vi
-                          ? "Báo động"
-                          : "Alert"
-                        : step.tone === "warn"
-                          ? vi
-                            ? "Cảnh báo"
-                            : "Warning"
-                          : vi
-                            ? "Kết luận"
-                            : "Verdict"}
-                </span>
-                {isActive && (
-                  <span className={`sight-live-pulse size-1.5 shrink-0 rounded-full bg-current ${badgeColor}`} />
-                )}
-              </div>
-              <span className="truncate text-[13px] font-semibold text-foreground">
-                {step.title}
-              </span>
-              <span className="line-clamp-1 text-[12px] text-muted-foreground">
-                {step.detail}
-              </span>
-            </div>
-          </button>
-        )
-      })}
+    <div data-phase-pipeline="" data-active-phase={activePhase}>
+      <PhaseSteps
+        label={lang === "vi" ? "Camera đang làm gì" : "What the camera is doing"}
+        current={String(activePhase)}
+        onSelect={(id) => onSelectPhase(Number(id) as 1 | 2 | 3)}
+        steps={phases.map((step) => {
+          const Icon = PHASE_ICON[step.tone]
+          return {
+            id: String(step.phase),
+            title: step.title,
+            detail: step.detail,
+            kicker: PHASE_KICKER[step.tone][word],
+            tone: PHASE_TONE[step.tone],
+            icon: <Icon className="size-4" />,
+          }
+        })}
+      />
     </div>
   )
 }
@@ -657,18 +597,8 @@ export function CameraPhaseViewportEffects({
     (slug === "ev-parking-fire-watch" && (hasCriticalFireNow || activePhase === 3)) ||
     (activePhase === 3 && current?.tone === "critical" && slug === "ev-parking-fire-watch")
 
-  const pillTone =
-    isFireEmergency
-      ? "border-red-400/70 bg-red-950/92 text-red-100"
-      : activePhase === 1
-        ? "border-sky-400/40 bg-[#09090b]/88 text-sky-200"
-        : activePhase === 2
-          ? "border-indigo-400/40 bg-[#09090b]/88 text-indigo-200"
-          : current?.tone === "critical"
-            ? "border-red-400/55 bg-[#09090b]/90 text-red-200"
-            : current?.tone === "warn"
-              ? "border-amber-400/45 bg-[#09090b]/88 text-amber-200"
-              : "border-emerald-400/45 bg-[#09090b]/88 text-emerald-200"
+  const dot =
+    activePhase === 1 ? "#7CC7FF" : activePhase === 2 ? "#B7A8FF" : current?.tone === "critical" ? "#FF7A6B" : current?.tone === "warn" ? "#FFB84D" : "#7BEDB0"
 
   return (
     <>
@@ -693,35 +623,32 @@ export function CameraPhaseViewportEffects({
 
       {/* Compact Live Phase Status Chip — placed at bottom-left on phone (top-left on glance) & top-center on widescreen */}
       <div
-        className={`pointer-events-none absolute z-20 inline-flex max-w-[74%] items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] font-medium shadow-md backdrop-blur-md ${pillTone} ${
-          isPhone
-            ? isGlance
-              ? "left-2.5 top-2.5"
-              : "bottom-3 left-2.5"
-            : "left-3 top-3 @lg:left-1/2 @lg:-translate-x-1/2"
-        }`}
+        data-keep-out=""
+        className={cn(
+          "pointer-events-none absolute z-20 inline-flex max-w-[74%] items-center gap-2 rounded-full px-3 py-1.5 text-[12px] font-medium leading-none tabular-nums",
+          isFireEmergency ? "bg-red-700 text-white shadow-[inset_0_1px_0_rgba(255,255,255,.3)]" : AR_GLASS,
+          isPhone ? (isGlance ? "left-2.5 top-2.5" : "bottom-3 left-2.5") : "left-3 top-3 @xl:left-1/2 @xl:max-w-[26%] @xl:-translate-x-1/2 @2xl:max-w-[42%]"
+        )}
       >
         {isFireEmergency ? (
-          <Siren aria-hidden="true" className="size-3.5 shrink-0 text-red-300" />
+          <Siren aria-hidden="true" className="size-3.5 shrink-0" />
         ) : (
-          <span
-            className={`sight-live-pulse size-1.5 shrink-0 rounded-full ${
-              activePhase === 1
-                ? "bg-sky-400"
-                : activePhase === 2
-                  ? "bg-indigo-400"
-                  : current?.tone === "warn"
-                    ? "bg-amber-400"
-                    : "bg-emerald-400"
-            }`}
-          />
+          <span aria-hidden="true" className="sight-live-pulse size-2 shrink-0 rounded-[2.5px]" style={{ backgroundColor: dot }} />
         )}
         <span className="truncate">
-          {isFireEmergency
-            ? vi
-              ? "Báo động cháy pin Scooter 78°C · Đã ngắt trụ sạc #12"
-              : "Fire alert · Scooter battery 78°C · Power cut"
-            : `P${activePhase}/3 · ${current?.title ?? ""}`}
+          {isFireEmergency ? (
+            vi ? (
+              "Pin xe điện cháy, 78 °C. Đã ngắt trụ sạc 12"
+            ) : (
+              "Scooter battery on fire, 78 °C. Power is off"
+            )
+          ) : (
+            <>
+              {`${activePhase}/3`}
+              {/* On a small screen the phase bar right below already spells out the title. */}
+              <span className={cn("ml-2", !isPhone && "hidden @2xl:inline")}>{current?.title}</span>
+            </>
+          )}
         </span>
       </div>
     </>

@@ -1,3 +1,4 @@
+import { withScreenParts } from "@/content/use-case-parts"
 import type { CameraEvent, Detection } from "@/registry/sightui/lib/sightui"
 import type { CaptureHint, CaptureState } from "@/registry/sightui/ui/capture-guide"
 import type { MachineMode } from "@/registry/sightui/ui/machine-status"
@@ -95,7 +96,7 @@ const ev = (
   snapshotUrl?: string
 ): CameraEvent => ({ id, cameraId, type, severity, status, startedAt, snapshotUrl, detections: [] })
 
-export const useCases: UseCase[] = [
+const SCREENS: UseCase[] = [
   /* ───────────────────────── Fixed cameras & CCTV ───────────────────────── */
   {
     slug: "smart-traffic-signals",
@@ -231,13 +232,13 @@ export const useCases: UseCase[] = [
     industry: "Construction & PPE",
     device: "Wide-angle site cameras + Face-ID attendance terminal + BIM 3D model",
     image: "/demo/construction-traffic-video.webp",
-    imageAlt: "Elevated construction camera overlooking Zone B concrete slab, yellow chemical drums, a suspended tower crane hook, and recognized worker Le Van Hung welding",
+    imageAlt: "Elevated construction camera overlooking Zone B concrete slab, yellow chemical drums, a suspended tower crane hook, and recognized worker Anthony Huynh welding",
     video: r2Video("construction-traffic", 2),
     aspect: "video",
     problem:
       "Supervisors can't track every crew member's shift hours, output rate, and contextual safety risk by hand. Real site intelligence pairs portrait attendance and productivity scoring with hot-work, crane-zone, and 3D BIM progress checks.",
     withoutAi: "A static camera shows a concrete deck with workers, yellow drums, and a crane hook — zero visibility into who is on shift, crew productivity, or proximity hazards.",
-    withAi: "“Welder Le Van Hung (#CW-108 · 7h20m · Prod 94%) sparks 1.8 m from drums under crane hook · Zone B Safety 84/100 · L5 Slab 78% BIM.”",
+    withAi: "“Welder Anthony Huynh (#CW-108 · 7h20m · Prod 94%) sparks 1.8 m from drums under crane hook · Zone B Safety 84/100 · L5 Slab 78% BIM.”",
     workflow: [
       { title: "Capture", detail: "Wide cameras cover slab decks, crane drop zones, and crew entry points." },
       { title: "Detect", detail: "Verifies worker portraits, shift clock-in, rebar/weld output, PPE, sparks, and crane hooks." },
@@ -308,7 +309,7 @@ export const useCases: UseCase[] = [
         },
         {
           level: "ok",
-          title: "Cashier #04 (Minh) on duty · 3h 42m shift",
+          title: "Cashier #04 (Anthony) on duty · 3h 42m shift",
           detail: "Cust A: 5/5 items verified · 24 items/min · break due in 18m",
         },
         {
@@ -400,8 +401,8 @@ export const useCases: UseCase[] = [
   },
   {
     slug: "ev-parking-fire-watch",
-    title: "Parking garage & EV charging fire watch",
-    tagline: "Spot overheating batteries minutes before smoke reaches the ceiling detector.",
+    title: "EV charging fire watch",
+    tagline: "Track battery temperature and locate the affected bay.",
     sector: "fixed",
     camera: "cctv",
     industry: "Security & Perimeter",
@@ -412,8 +413,8 @@ export const useCases: UseCase[] = [
     aspect: "video",
     problem:
       "By the time smoke reaches a ceiling detector, a battery fire is already large. Garages need an earlier signal and a pinpoint location.",
-    withoutAi: "Nobody watches the garage at 3 am until the smoke alarm sounds.",
-    withAi: "“Charger 12: battery at 78 °C and rising — power cut, guard notified.”",
+    withoutAi: "The camera shows smoke but no battery temperature.",
+    withAi: "Bay 12 reached 78°C. The charger shut off and security was notified.",
     workflow: [
       { title: "Capture", detail: "Thermal + standard cameras over each charging bay." },
       { title: "Detect", detail: "Model watches heat trends and sparks per battery pack." },
@@ -1126,8 +1127,8 @@ export const useCases: UseCase[] = [
   },
   {
     slug: "home-gym-coach",
-    title: "Real-time home gym & yoga form coach",
-    tagline: "Prop a phone on the floor to track joint angles, bar tempo, and left-right symmetry with instant voice/glance cues.",
+    title: "Home gym and yoga coach",
+    tagline: "Track joint angles and get form cues as you move.",
     sector: "phone",
     camera: "phone",
     industry: "Food, Plants & Healthcare",
@@ -1137,8 +1138,8 @@ export const useCases: UseCase[] = [
     video: r2Video("home-gym"),
     aspect: "photo",
     problem: "Solo lifters and yogis repeat subtle hip shifts or rounded backs for months without knowing until lower-back pain flares up.",
-    withoutAi: "Recording every set manually and watching it later when the fatigue habit already settled in.",
-    withAi: "Glance Cue calls out depth and knee cave on the active rep while counting tempo and range-of-motion consistency.",
+    withoutAi: "You have to replay the set to spot a form issue.",
+    withAi: "See knee angle and squat depth during each rep.",
     workflow: [
       { title: "Check full-body framing", detail: "Capture Guide confirms head-to-shoe visibility before rep 1 starts." },
       { title: "Track joint angles live", detail: "Measures knee flexion, lumbar neutral curve, and bar velocity per rep." },
@@ -1761,8 +1762,8 @@ export const useCases: UseCase[] = [
   },
   {
     slug: "glasses-sign-translation",
-    title: "Smart glasses translation",
-    tagline: "Translate the sign or menu you're looking at — only what matters.",
+    title: "Sign translation for smart glasses",
+    tagline: "Read a translation beside the original sign.",
     sector: "mobility",
     camera: "glasses",
     industry: "Automotive & Glasses",
@@ -1772,8 +1773,8 @@ export const useCases: UseCase[] = [
     video: r2Video("glasses-street"),
     aspect: "video",
     problem: "Travellers don't want subtitles everywhere. They need the one sign that changes what they should do.",
-    withoutAi: "Traveller sees a sign they can’t read.",
-    withAi: "“No entry ahead” appears briefly where they’re looking.",
+    withoutAi: "You need a phone to translate an unfamiliar sign.",
+    withAi: "The translation appears beside the sign, then fades.",
     workflow: [
       { title: "Capture", detail: "Glasses camera follows the wearer's view." },
       { title: "Detect", detail: "OCR and sign classifier read the sign." },
@@ -1801,18 +1802,18 @@ export const useCases: UseCase[] = [
   {
     slug: "warehouse-robot-supervision",
     title: "Warehouse robot supervision",
-    tagline: "Count rack inventory by SKU, map the aisle in 2D SLAM, verify staff identity & shift ahead, and approve detours.",
+    tagline: "Check stock, locate the robot and approve a detour.",
     sector: "mobility",
     camera: "robot",
     industry: "Robotics & Drones",
     device: "AMR forward RGB-D + mast inventory camera + 2D LiDAR SLAM",
     image: "/demo/warehouse-robot.webp",
-    imageAlt: "Forward camera of AMR-07 scanning left/right warehouse racks, verifying staff member Tran Quoc Huy ahead, and plotting a 2D SLAM detour around a pallet",
+    imageAlt: "Forward camera of AMR-07 scanning left/right warehouse racks, verifying staff member Anthony Huynh ahead, and plotting a 2D SLAM detour around a pallet",
     video: r2Video("warehouse-robot"),
     aspect: "video",
     problem: "A plain robot feed only shows an aisle. Operators need live rack carton counts by SKU, a 2D SLAM warehouse map, verification of whether the person ahead is authorized staff (name, shift, role), and 1-tap obstacle approval.",
-    withoutAi: "Operator sees a stopped robot in a warehouse aisle without knowing rack stock counts, map location, or who is walking ahead.",
-    withAi: "“Rack L12: 48× 24V Power · Rack R12: 64× IoT Case · Staff ahead: Tran Quoc Huy (#WH-204, Shift A, Aisle 12) · Approve pallet detour.”",
+    withoutAi: "The robot has stopped. The feed alone doesn’t show a way around the pallet.",
+    withAi: "The map shows the blocked aisle and a route you can approve.",
     workflow: [
       { title: "Capture", detail: "AMR forward RGB-D, mast barcode/carton scanner, and 2D LiDAR SLAM." },
       { title: "Detect", detail: "Counts cartons & SKUs on racks L12/R12, verifies staff badge/face ahead, and maps pallet obstacle." },
@@ -1833,13 +1834,13 @@ export const useCases: UseCase[] = [
       name: "AMR-07 · Zone B",
       mode: "awaiting",
       doing: "Holding 1.8 m before wood pallet in Aisle 12 (112 cartons scanned)",
-      next: "Right-hand detour around pallet · Staff Huy (#WH-204) clear at 4.2 m",
+      next: "Right-hand detour around pallet · Staff Anthony (#WH-204) clear at 4.2 m",
       battery: 76,
       latencyMs: 38,
       request: {
         id: "detour-12",
         title: "Approve right-side detour in Aisle 12",
-        detail: "Wood pallet blocks left 60% · Staff T.Q. Huy (#WH-204 · Shift A) verified 4.2 m ahead",
+        detail: "Wood pallet blocks left 60% · Staff Anthony Huynh (#WH-204 · Shift A) verified 4.2 m ahead",
       },
     },
   },
@@ -2221,8 +2222,8 @@ export const useCases: UseCase[] = [
   },
   {
     slug: "gesture-gaze-cabin-control",
-    title: "Touchless air-gesture & glance infotainment control",
-    tagline: "Answer calls, mute nav, or adjust volume with one small steering-wheel wave or quick glance — zero menu hunting.",
+    title: "Hands-free volume control",
+    tagline: "Adjust the volume with two fingers and a glance.",
     sector: "mobility",
     camera: "vehicle",
     industry: "Automotive & Glasses",
@@ -2232,8 +2233,8 @@ export const useCases: UseCase[] = [
     video: r2Video("cabin-gesture-wave"),
     aspect: "video",
     problem: "Modern cars buried AC temperature and call buttons inside flat glass touchscreens, forcing drivers to look down for dangerous two-second intervals.",
-    withoutAi: "Stabbing bumpy glass icons at highway speed while taking eyes cleanly off braking traffic ahead.",
-    withAi: "Hand + gaze lock pairs quick open-palm pinch or dismiss wave near the wheel with instant audible confirmation — keeping eyes high on the windshield.",
+    withoutAi: "Changing the volume takes a tap on the center screen.",
+    withAi: "Raise two fingers and glance at the display to enable volume control.",
     workflow: [
       { title: "Track glance + hand zone", detail: "Distinguishes natural steering shifts from intentional chest-height control gestures." },
       { title: "Gate false positives with gaze", detail: "Only arms control when brief gaze confirms target card, ignoring animated passenger hand talk." },
@@ -2758,6 +2759,8 @@ export const useCases: UseCase[] = [
     },
   },
 ]
+
+export const useCases: UseCase[] = SCREENS.map((u) => ({ ...u, components: withScreenParts(u.slug, u.components) }))
 
 export function getUseCase(slug: string): UseCase | undefined {
   return useCases.find((u) => u.slug === slug)

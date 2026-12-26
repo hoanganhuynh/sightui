@@ -3,21 +3,17 @@
 
 import { useState } from "react"
 import { motion } from "motion/react"
+import { CheckCircle2, PhoneCall, Volume2, Webhook } from "lucide-react"
 import {
-  BellRing,
-  Check,
-  CheckCircle2,
-  Code2,
-  PhoneCall,
-  Siren,
-  Sparkles,
-  Volume2,
-  Webhook,
-} from "lucide-react"
+  EventIcon as BellRing,
+  CheckIcon as Check,
+  CodeIcon as Code2,
+  AlertIcon as Siren,
+  VisionAiIcon as Sparkles,
+} from "@/registry/sightui/icons"
 import { DetectedObjectIcon } from "@/components/site/object-icon"
 import { FeedSafeFrame } from "@/components/site/camera-chrome"
 import { useLang } from "@/lib/i18n"
-import { playSound } from "@/lib/sound"
 
 type PipelineCaseId = "elder-fall" | "factory-qc" | "ecommerce-pack"
 
@@ -185,32 +181,32 @@ export function PostAlgorithmShowcase() {
   return (
     <section className="w-full border-b border-border/60 py-14">
       <div className="sight-container">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-6">
         <div className="max-w-3xl">
           <div className="mb-2.5 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 font-mono text-[11px] text-muted-foreground">
             <Code2 aria-hidden="true" className="size-3.5 text-[var(--sight-active)]" />
             <span>
               {vi
-                ? "Lớp UI chuyên biệt đứng sau thuật toán Vision / VLM"
-                : "Dedicated UI layer for your Vision / VLM backend"}
+                ? "Tích hợp mô hình AI"
+                : "Model integration"}
             </span>
           </div>
           <h2 className="text-balance text-2xl font-medium tracking-[-0.03em] text-foreground sm:text-[34px] sm:leading-[1.12]">
             {vi
-              ? "Thuật toán trả về JSON. SightUI biến nó thành giao diện sản phẩm."
-              : "Your model outputs JSON. SightUI turns it into product UI."}
+              ? "Từ JSON đến cảnh báo trên camera"
+              : "From model output to camera alerts"}
           </h2>
           <p className="mt-2 text-pretty text-[15px] text-muted-foreground">
             {vi
-              ? " SightUI không vẽ vời thuật toán giả. Khi YOLO, ONNX hay VLM (Moondream, Gemini, GPT-4o) phát hiện sự kiện, SightUI nhận đúng JSON đầu ra để dựng khung ngắm quang học, thẻ cảnh báo khẩn, trích xuất clip bằng chứng và nút điều phối tức thì."
-              : "SightUI doesn't run models or draw decorative guesswork. When YOLO, ONNX, or a multimodal LLM emits detections and event context, SightUI renders crisp optical targets, incident triage cards, evidence clips, and operator actions."}
+              ? "Chọn một tình huống để xem cách SightUI hiển thị vị trí, cảnh báo và thao tác xử lý từ dữ liệu JSON."
+              : "Select an example to see how SightUI turns JSON into on-screen markers, alerts and actions."}
           </p>
         </div>
 
         <div
           role="group"
           aria-label={vi ? "Chọn ví dụ đầu ra thuật toán" : "Choose algorithm output example"}
-          className="flex flex-wrap gap-1.5"
+          className="flex flex-wrap gap-2"
         >
           {PIPELINE_CASES.map((c) => {
             const selected = c.id === activeId
@@ -220,10 +216,9 @@ export function PostAlgorithmShowcase() {
                 type="button"
                 aria-pressed={selected}
                 onClick={() => {
-                  playSound("tick")
                   setActiveId(c.id)
                 }}
-                className={`relative inline-flex h-9 items-center rounded-full border px-3.5 text-[12.5px] font-medium transition-colors ${
+                className={`relative inline-flex h-10 items-center rounded-full border px-4 text-[13px] font-medium transition-colors ${
                   selected
                     ? "border-transparent text-primary-foreground"
                     : "border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground"
@@ -251,7 +246,7 @@ export function PostAlgorithmShowcase() {
             <div className="flex items-center gap-2">
               <span className="size-2 rounded-full bg-zinc-500" />
               <span className="font-mono text-[11px] font-medium text-zinc-200">
-                {vi ? "1. Đầu ra từ thuật toán (Backend JSON)" : "1. Algorithm Output (Backend JSON)"}
+                {vi ? "1. Dữ liệu JSON" : "1. Model output"}
               </span>
             </div>
             <span className="truncate font-mono text-[10.5px] text-zinc-400">{item.modelStack}</span>
@@ -282,7 +277,7 @@ export function PostAlgorithmShowcase() {
             <div className="inline-flex items-center gap-2">
               <Sparkles aria-hidden="true" className="size-3.5 text-[var(--sight-active)]" />
               <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-foreground">
-                {vi ? "2. Giao diện SightUI hiển thị tức thì" : "2. SightUI Product Surface"}
+                {vi ? "2. Giao diện SightUI" : "2. Operator view"}
               </span>
             </div>
             <span className="rounded-full border border-border bg-background px-2.5 py-0.5 font-mono text-[10.5px] text-muted-foreground">
@@ -327,7 +322,7 @@ export function PostAlgorithmShowcase() {
                   >
                     <span
                       style={{ color }}
-                      className="absolute -top-6 left-0 inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-white/15 bg-[#09090b]/95 px-2 py-0.5 font-mono text-[10px] font-medium shadow-sm"
+                      className="absolute -top-6 left-0 inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-white/15 bg-[#09090b]/95 px-2 py-0.5 font-mono text-[11px] font-medium shadow-sm"
                     >
                       <DetectedObjectIcon text={d.label} className="size-3 shrink-0" />
                       <span>{d.label}</span>
@@ -337,7 +332,7 @@ export function PostAlgorithmShowcase() {
                 )
               })}
 
-              <span className="pointer-events-none absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#09090b]/85 px-2.5 py-1 font-mono text-[10px] text-zinc-100 ring-1 ring-white/15 backdrop-blur-md">
+              <span className="pointer-events-none absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#09090b]/85 px-2.5 py-1 font-mono text-[11px] text-zinc-100 ring-1 ring-white/15 backdrop-blur-md">
                 <span className="sight-live-pulse size-1.5 rounded-full bg-[#4ADE80]" />
                 {item.detections.length} {vi ? "vật thể khớp JSON" : "JSON targets"}
               </span>
@@ -348,7 +343,7 @@ export function PostAlgorithmShowcase() {
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`inline-flex items-center gap-1.5 rounded-full border bg-card px-2.5 py-0.5 font-mono text-[10px] font-semibold ${
+                    className={`inline-flex items-center gap-1.5 rounded-full border bg-card px-2.5 py-0.5 font-mono text-[11px] font-semibold ${
                       isUrgent
                         ? "border-[var(--sight-critical)]/40 text-[var(--sight-critical)]"
                         : "border-[var(--sight-warning)]/45 text-[var(--sight-warning)]"
@@ -372,7 +367,7 @@ export function PostAlgorithmShowcase() {
               </div>
 
               <div className="flex flex-col gap-1.5 border-t border-border/70 pt-2.5">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
                   {vi ? "Hành động tự động & điều phối" : "Automated & operator actions"}
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -384,7 +379,6 @@ export function PostAlgorithmShowcase() {
                         key={act.label}
                         type="button"
                         onClick={() => {
-                          playSound("confirm")
                           setDispatched((prev) => ({ ...prev, [key]: !prev[key] }))
                         }}
                         className={`inline-flex h-7 items-center gap-1.5 rounded-lg border px-2.5 text-[11.5px] font-medium transition-colors ${

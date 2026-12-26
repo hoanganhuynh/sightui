@@ -86,8 +86,8 @@ describe("CameraTile & CameraGrid", () => {
     await userEvent.keyboard("{Escape}")
 
     await expect.poll(() => screen.container.querySelector('[data-expanded="true"]')).toBeNull()
-    const restoredBtn = screen.getByRole("button", { name: /expand gate b/i }).element()
-    expect(document.activeElement).toBe(restoredBtn)
+    const restoredBtn = screen.getByRole("button", { name: /expand gate b/i })
+    await expect.element(restoredBtn).toHaveFocus()
   })
 
   test("one throwing camera cell does not break sibling cells", async () => {

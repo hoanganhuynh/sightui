@@ -1,7 +1,8 @@
 "use client"
 
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react"
-import { Maximize2, RotateCcw, X } from "lucide-react"
+import { Maximize2, RotateCcw } from "lucide-react"
+import { CloseIcon as X } from "@/registry/sightui/icons"
 import { demos } from "@/demos"
 import { getDefaultValues, type DemoValues } from "@/demos/types"
 import { SITE_VI } from "@/content/i18n/site-vi"
@@ -9,7 +10,6 @@ import { CopyButton } from "@/components/site/copy-button"
 import { SegIndicator } from "@/components/site/motion"
 import { ViewfinderCorners } from "@/components/site/viewfinder-mark"
 import { useLang } from "@/lib/i18n"
-import { playSound } from "@/lib/sound"
 
 export function DemoFrame({
   slug,
@@ -74,7 +74,6 @@ export function DemoFrame({
   const openModal = () => {
     const dialog = dialogRef.current
     if (!dialog) return
-    playSound("tick")
     setExpanded(true)
     if (!dialog.open) {
       dialog.showModal()
@@ -90,7 +89,6 @@ export function DemoFrame({
         <button
           type="button"
           onClick={() => {
-            playSound("tick")
             setValues(getDefaultValues(demo.controls))
           }}
           className="rounded-full px-2 py-0.5 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
@@ -117,9 +115,10 @@ export function DemoFrame({
                 <select
                   id={id}
                   value={String(current ?? control.default)}
-                  onChange={(e) =>
-                    setValues((v) => ({ ...v, [control.name]: e.target.value }))
-                  }
+                  onChange={(e) => {
+                    const value = e.target.value
+                    setValues((v) => ({ ...v, [control.name]: value }))
+                  }}
                   className="h-9 w-full cursor-pointer appearance-none rounded-xl border border-input bg-secondary/70 pl-3 pr-8 text-[13px] text-foreground transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   {control.options.map((opt) => (
@@ -195,9 +194,10 @@ export function DemoFrame({
               id={id}
               type="checkbox"
               checked={Boolean(current)}
-              onChange={(e) =>
-                setValues((v) => ({ ...v, [control.name]: e.target.checked }))
-              }
+              onChange={(e) => {
+                const checked = e.target.checked
+                setValues((v) => ({ ...v, [control.name]: checked }))
+              }}
               className="sight-checkbox size-4 accent-[var(--sight-active,#60A5FA)]"
             />
           </label>
@@ -222,7 +222,6 @@ export function DemoFrame({
             data-seg-item=""
             aria-selected={tab === "live"}
             onClick={() => {
-              playSound("tick")
               setTab("live")
             }}
             className={`inline-flex h-7 items-center rounded-full px-3.5 text-xs font-medium transition-colors duration-[250ms] ${
@@ -239,7 +238,6 @@ export function DemoFrame({
             data-seg-item=""
             aria-selected={tab === "code"}
             onClick={() => {
-              playSound("tick")
               setTab("code")
             }}
             className={`inline-flex h-7 items-center rounded-full px-3.5 text-xs font-medium transition-colors duration-[250ms] ${
@@ -260,7 +258,6 @@ export function DemoFrame({
                 aria-label={replayLabel}
                 title={replayLabel}
                 onClick={() => {
-                  playSound("tick")
                   setReplayKey((k) => k + 1)
                 }}
                 className="inline-flex size-9 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -287,12 +284,12 @@ export function DemoFrame({
           data-demo-stage=""
           className="sight-surface relative min-w-0 rounded-2xl border border-border bg-card p-3 sm:p-3.5"
         >
-          <ViewfinderCorners size={12} className="text-[var(--optical-reticle)]" />
+          <ViewfinderCorners rounded className="text-[var(--optical-reticle)]" />
           {tab === "live" ? (
             <div className="sight-sensor-grid min-w-0 rounded-xl border border-border/70 bg-background p-3.5 sm:p-4">
               <div
                 aria-hidden="true"
-                className="mb-3 flex select-none items-center justify-between border-b border-border/60 pb-2 font-mono text-[10px] tracking-wider text-muted-foreground"
+                className="mb-3 flex select-none items-center justify-between border-b border-border/60 pb-2 font-mono text-[11px] tracking-wider text-muted-foreground"
               >
                 <span className="inline-flex items-center gap-1.5">
                   <span className="sight-live-pulse size-1.5 rounded-full bg-[var(--sight-ok)]" />
@@ -326,7 +323,9 @@ export function DemoFrame({
         ref={dialogRef}
         {...({ closedby: "any" } as Record<string, string>)}
         aria-labelledby={modalTitleId}
-        onClose={() => setExpanded(false)}
+        onClose={() => {
+          setExpanded(false)
+        }}
         className="sight-dialog m-auto max-h-[calc(100dvh-2rem)] w-[min(1080px,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-border bg-card p-0 text-foreground shadow-2xl"
       >
         {expanded && (
@@ -346,7 +345,6 @@ export function DemoFrame({
                   aria-label={replayLabel}
                   title={replayLabel}
                   onClick={() => {
-                    playSound("tick")
                     setReplayKey((k) => k + 1)
                   }}
                   className="inline-flex size-8 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"

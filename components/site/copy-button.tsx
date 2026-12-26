@@ -1,10 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import { Check, Copy } from "lucide-react"
+import { CheckIcon as Check, CopyIcon as Copy } from "@/registry/sightui/icons"
 import { SITE_VI } from "@/content/i18n/site-vi"
 import { useLang } from "@/lib/i18n"
-import { playSound } from "@/lib/sound"
 import { cn } from "@/lib/utils"
 
 export function CopyButton({
@@ -26,7 +25,6 @@ export function CopyButton({
   const resolvedCopied = copiedLabel ?? (lang === "vi" ? SITE_VI.copy.copied : "Copied")
 
   const handleCopy = async () => {
-    playSound("confirm")
     try {
       await navigator.clipboard.writeText(text)
     } catch {
@@ -37,8 +35,15 @@ export function CopyButton({
       area.style.opacity = "0"
       document.body.appendChild(area)
       area.select()
-      document.execCommand("copy")
-      document.body.removeChild(area)
+      try {
+        if (!document.execCommand("copy")) {
+          return
+        }
+      } catch {
+        return
+      } finally {
+        area.remove()
+      }
     }
     setCopied(true)
     setTimeout(() => setCopied(false), 1800)

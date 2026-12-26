@@ -158,6 +158,7 @@ export function GlanceCue({
   return (
     <div
       data-cue=""
+      data-keep-out=""
       data-level={activeCue.level}
       role={activeCue.level === "urgent" ? "alert" : "status"}
       className={cn(

@@ -77,7 +77,7 @@ test.describe("component pages", () => {
     await expect(page.locator('[data-components-groups] a[href="/components/detection-overlay"]')).toHaveCount(0)
 
     // Back to All
-    await page.getByRole("button", { name: /^All\s*11$/ }).click()
+    await page.getByRole("button", { name: new RegExp(`^All\\s*${components.length}$`) }).click()
     await expect(page.locator('[data-components-groups] a[href="/components/detection-overlay"]')).toBeVisible()
 
     // Navigate to detection-overlay detail and test Expand dialog + Escape close + Prev/Next

@@ -4,7 +4,7 @@ import { ComponentsIndexView } from "@/components/site/components-index-view"
 export const metadata: Metadata = {
   title: "Components",
   description:
-    "Browse 11 free MIT React components for real-time camera AI interfaces across Watch, Aim, Supervise, and Glance.",
+    "Free MIT React components for camera AI interfaces: 3D scenes, labels on the picture, panels, control rooms, phones, robots and cars.",
 }
 
 export default function ComponentsIndexPage() {

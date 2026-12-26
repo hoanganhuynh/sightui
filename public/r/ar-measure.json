@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ar-measure",
+  "title": "AR Measure",
+  "description": "A measuring line between two points, with end ticks and the reading in the middle.",
+  "registryDependencies": [
+    "@sightui/ar-layer"
+  ],
+  "files": [
+    {
+      "path": "registry/sightui/ui/ar-measure.tsx",
+      "content": "\"use client\"\n\nimport { cn } from \"@/lib/utils\"\nimport { AR_CHIP, AR_TONE, ArSheet, ArStroke, useArLayer, type ArAnchor, type ArTone } from \"@/registry/sightui/ui/ar-layer\"\n\nexport type ArMeasureProps = {\n  from: ArAnchor\n  to: ArAnchor\n  label: string\n  tone?: ArTone\n  className?: string\n}\n\nconst TICK_PX = 8\n\n/** A tape measure on the picture: two end marks, a line and the reading in the middle. */\nexport function ArMeasure({ from, to, label, tone = \"neutral\", className }: ArMeasureProps) {\n  const { locate } = useArLayer()\n  const a = locate(from)\n  const b = locate(to)\n  if (!a || !b) return null\n\n  const [ax, ay] = [a.x + a.width / 2, a.y + a.height / 2]\n  const [bx, by] = [b.x + b.width / 2, b.y + b.height / 2]\n  const length = Math.hypot(bx - ax, by - ay) || 1\n  const [nx, ny] = [(-(by - ay) / length) * TICK_PX, ((bx - ax) / length) * TICK_PX]\n  const tick = (x: number, y: number) => `M${x - nx} ${y - ny}L${x + nx} ${y + ny}`\n\n  return (\n    <div data-ar-measure=\"\" className=\"contents\">\n      <ArSheet>\n        <ArStroke d={`M${ax} ${ay}L${bx} ${by}${tick(ax, ay)}${tick(bx, by)}`} tone=\"neutral\" width={1.5} />\n      </ArSheet>\n      <span\n        data-reading=\"\"\n        className={cn(\"absolute left-0 top-0\", AR_CHIP, className)}\n        style={{ transform: `translate3d(${(ax + bx) / 2}px, ${(ay + by) / 2}px, 0) translate(-50%, -50%)` }}\n      >\n        {tone !== \"neutral\" && (\n          <span aria-hidden=\"true\" className=\"size-2 rounded-[2.5px]\" style={{ backgroundColor: AR_TONE[tone] }} />\n        )}\n        {label}\n      </span>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

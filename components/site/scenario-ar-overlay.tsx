@@ -1,33 +1,60 @@
 "use client"
 
-import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import {
-  ArrowUp,
   Baby,
   Ban,
-  Bike,
-  Camera,
-  Car,
   CircleParking,
   CloudUpload,
   DoorOpen,
-  Droplets,
-  Eye,
   Footprints,
   Hand,
   LogOut,
-  Moon,
-  PawPrint,
-  ScanLine,
   ShieldCheck,
-  Smartphone,
-  Sun,
-  TriangleAlert,
   Volume2,
   Wallet,
-  type LucideIcon,
 } from "lucide-react"
+import {
+  BicycleIcon as Bike,
+  CameraIcon as Camera,
+  CarIcon as Car,
+  EyeIcon as Eye,
+  MoonIcon as Moon,
+  AnimalIcon as PawPrint,
+  ScanIcon as ScanLine,
+  PhoneCameraIcon as Smartphone,
+  SunIcon as Sun,
+  WarningIcon as TriangleAlert,
+} from "@/registry/sightui/icons"
 import { useLang } from "@/lib/i18n"
+import { DRIVING_SCENES } from "@/components/site/ar-driving-scenes"
+import {
+  C,
+  Chip,
+  Dock,
+  DockTitle,
+  Dot,
+  GLASS,
+  Glow,
+  Grade,
+  Loupe,
+  Ribbon,
+  Ring,
+  Ripple,
+  Snapshot,
+  arc,
+  clamp,
+  curve,
+  line,
+  mix,
+  poly,
+  type Box,
+  type Ctx,
+  type Layers,
+  type Media,
+  type Pt,
+  type Tone,
+} from "@/components/site/ar-kit"
 import { fitRect, type Detection, type Fit, type Rect, type Size } from "@/registry/sightui/lib/sightui"
 
 /**
@@ -38,475 +65,10 @@ import { fitRect, type Detection, type Fit, type Rect, type Size } from "@/regis
  * instruments are HTML so their type never drops below 11px.
  */
 
-const C = {
-  ice: "#EAF7FF",
-  cyan: "#67E8F9",
-  mint: "#6EF3B5",
-  amber: "#FFCB66",
-  coral: "#FF8073",
-  violet: "#C0B2FF",
-} as const
-type Tone = keyof typeof C
-
-type Media = RefObject<HTMLVideoElement | HTMLImageElement | null>
-type Box = { x: number; y: number; w: number; h: number; x2: number; y2: number; cx: number; cy: number; label: string }
-type Pt = readonly [number, number]
-
-type Ctx = {
-  VW: number
-  VH: number
-  /** Seconds into the clip. */
-  t: number
-  phase: 1 | 2 | 3
-  vi: boolean
-  /** Unique prefix for SVG ids. */
-  uid: string
-  media: Media
-  /** Tracked object in video units, undefined while off screen. */
-  r: (id: string) => Box | undefined
-  tr: (en: string, vi: string) => string
-  /** Part of the clip left visible after cropping, 0 to 1 from its top. */
-  top: number
-  bottom: number
-  /** Video-unit y at a fraction of the visible height. */
-  seen: (u: number) => number
-  /** Rendered height of the whole clip in CSS pixels. */
-  ph: number
-}
-type Layers = { under?: ReactNode; svg?: ReactNode; ui?: ReactNode }
-
-const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v))
-const mix = (a: number, b: number, t: number) => a + (b - a) * t
-const poly = (pts: readonly Pt[]) => pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ")
-const line = (pts: readonly Pt[]) => pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join("")
-
-/** Smooth path through points (quadratic through midpoints). */
-function curve(pts: readonly Pt[]) {
-  if (pts.length < 3) return line(pts)
-  let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`
-  for (let i = 1; i < pts.length - 1; i++) {
-    const end = i === pts.length - 2 ? pts[i + 1] : [(pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2]
-    d += `Q${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)} ${end[0].toFixed(1)} ${end[1].toFixed(1)}`
-  }
-  return d
-}
-
-function along(pts: readonly Pt[], u: number): Pt {
-  const s = clamp(u) * (pts.length - 1)
-  const i = Math.min(pts.length - 2, Math.floor(s))
-  return [mix(pts[i][0], pts[i + 1][0], s - i), mix(pts[i][1], pts[i + 1][1], s - i)]
-}
-
-function arc(cx: number, cy: number, rx: number, ry: number, a0: number, a1: number) {
-  const p = (a: number) => {
-    const k = (a * Math.PI) / 180
-    return `${(cx + Math.cos(k) * rx).toFixed(1)} ${(cy + Math.sin(k) * ry).toFixed(1)}`
-  }
-  return `M${p(a0)}A${rx.toFixed(1)} ${ry.toFixed(1)} 0 ${Math.abs(a1 - a0) > 180 ? 1 : 0} ${a1 > a0 ? 1 : 0} ${p(a1)}`
-}
-
-/* ---------- drawn primitives ---------- */
-
-/** Bright core over a wide soft stroke: reads on both snow and night. */
-function Glow({ d, tone, w = 5, dash, o = 1 }: { d: string; tone: Tone; w?: number; dash?: string; o?: number }) {
-  return (
-    <g fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={o}>
-      <path d={d} stroke="#04121b" strokeOpacity={0.32} strokeWidth={w + 5} strokeDasharray={dash} />
-      <path d={d} stroke={C[tone]} strokeOpacity={0.24} strokeWidth={w * 3.2} strokeDasharray={dash} />
-      <path d={d} stroke={C[tone]} strokeWidth={w} strokeDasharray={dash} />
-    </g>
-  )
-}
-
-/** Light carpet laid on the ground, with chevrons travelling away from the viewer. */
-function Ribbon({ g, id, l, r, tone, chevrons = true }: { g: Ctx; id: string; l: Pt[]; r: Pt[]; tone: Tone; chevrons?: boolean }) {
-  const top = Math.min(l[l.length - 1][1], r[r.length - 1][1])
-  const bottom = Math.max(l[0][1], r[0][1])
-  const gid = `${g.uid}-${id}`
-  return (
-    <g>
-      <defs>
-        <linearGradient id={gid} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={bottom} y2={top}>
-          <stop offset="0" stopColor={C[tone]} stopOpacity="0.1" />
-          <stop offset="0.45" stopColor={C[tone]} stopOpacity="0.42" />
-          <stop offset="1" stopColor={C[tone]} stopOpacity="0.04" />
-        </linearGradient>
-      </defs>
-      <path d={`${curve(l)}L${r[r.length - 1].join(" ")}${curve([...r].reverse()).replace("M", "L")}Z`} fill={`url(#${gid})`} />
-      <Glow d={curve(l)} tone={tone} w={4} o={0.85} />
-      <Glow d={curve(r)} tone={tone} w={4} o={0.85} />
-      {chevrons &&
-        [0, 1, 2, 3].map((k) => {
-          const u = ((k + g.t * 1.1) % 4) / 4
-          const s = 1 - Math.pow(1 - u, 1.7)
-          const a = along(l, s)
-          const b = along(r, s)
-          const tip = [(along(l, s + 0.09)[0] + along(r, s + 0.09)[0]) / 2, along(l, s + 0.09)[1]] as Pt
-          return (
-            <path
-              key={k}
-              d={line([[mix(a[0], b[0], 0.24), mix(a[1], b[1], 0.24)], tip, [mix(a[0], b[0], 0.76), mix(a[1], b[1], 0.76)]])}
-              fill="none"
-              stroke={C.ice}
-              strokeWidth={mix(11, 2.5, s)}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              opacity={Math.sin(u * Math.PI) * 0.95}
-            />
-          )
-        })}
-    </g>
-  )
-}
-
-/** Ground ripples spreading out of a point. */
-function Ripple({ g, x, y, rx, ry, tone, n = 3 }: { g: Ctx; x: number; y: number; rx: number; ry: number; tone: Tone; n?: number }) {
-  return (
-    <g fill="none" stroke={C[tone]}>
-      {Array.from({ length: n }, (_, k) => {
-        const u = ((k / n + g.t * 0.45) % 1 + 1) % 1
-        return <ellipse key={k} cx={x} cy={y} rx={rx * (0.35 + u * 0.65)} ry={ry * (0.35 + u * 0.65)} strokeWidth={6 - u * 3} opacity={(1 - u) * 0.95} />
-      })}
-    </g>
-  )
-}
-
-const Dot = ({ x, y, tone, s = 8 }: { x: number; y: number; tone: Tone; s?: number }) => (
-  <g>
-    <circle cx={x} cy={y} r={s * 2.2} fill={C[tone]} opacity={0.22} />
-    <circle cx={x} cy={y} r={s} fill={C.ice} stroke={C[tone]} strokeWidth={s * 0.55} />
-  </g>
-)
-
-/* ---------- HTML instruments ---------- */
-
-const GLASS = "bg-[#06131c]/72 text-white shadow-[0_8px_28px_rgba(0,0,0,0.35)] ring-1 ring-white/20 backdrop-blur-md"
-
-/** Chip pinned to a video point. `main` chips survive on small screens. */
-function Chip({
-  g,
-  x,
-  y,
-  side = "r",
-  icon: Icon,
-  tone,
-  title,
-  sub,
-  main = false,
-}: {
-  g: Ctx
-  x: number
-  y: number
-  side?: "l" | "r" | "c"
-  icon: LucideIcon
-  tone: Tone
-  title: string
-  sub?: string
-  main?: boolean
-}) {
-  const shift = side === "r" ? 0 : side === "l" ? -100 : -50
-  const at = clamp(x / g.VW, 0.02, 0.98)
-  // Keep clear of the phase chip (top) and the Pause button / glance cue (bottom),
-  // which take fixed pixels and would cover chips on short stages.
-  const px = g.ph > 0 ? 1 / g.ph : 0
-  const lo = Math.max(mix(g.top, g.bottom, 0.13), g.top + 58 * px)
-  const hi = Math.min(mix(g.top, g.bottom, 0.84), g.bottom - 64 * px)
-  const ty = lo <= hi ? clamp(y / g.VH, lo, hi) : (lo + hi) / 2
-  // On narrow stages the chip slides by its own position, so it always fits
-  // inside the frame (left edge at*(W-cw) >= 0, right edge <= W) wherever it lands.
-  return (
-    <div
-      data-ar-chip=""
-      className={`absolute w-max max-w-[250px] [transform:translate(var(--chip-narrow),-50%)] @lg:[transform:translate(var(--chip-wide),-50%)] items-center gap-2 rounded-[14px] py-1.5 pl-2 pr-3 ${GLASS} ${main ? "flex" : "hidden @lg:flex"}`}
-      style={{
-        left: `${at * 100}%`,
-        top: `${ty * 100}%`,
-        ["--chip-wide" as string]: `${shift}%`,
-        ["--chip-narrow" as string]: `${-at * 100}%`,
-      }}
-    >
-      <Icon aria-hidden="true" className="size-4 shrink-0" style={{ color: C[tone] }} />
-      <span className="flex min-w-0 flex-col">
-        <span className="text-[12.5px] font-semibold leading-tight tabular-nums">{title}</span>
-        {sub && <span className="hidden text-[11px] leading-snug text-white/80 tabular-nums @lg:block">{sub}</span>}
-      </span>
-    </div>
-  )
-}
-
-/** Instrument docked in a corner of the frame; wide stages only. */
-function Dock({ at = "bl", w = 148, children }: { at?: "bl" | "br" | "tr" | "l" | "r"; w?: number; children: ReactNode }) {
-  const pos = { bl: "bottom-3 left-3", br: "bottom-14 right-3", tr: "right-3 top-14", l: "left-3 top-1/2 -translate-y-1/2", r: "right-3 top-1/2 -translate-y-1/2" }[at]
-  return (
-    <div data-ar-dock="" className={`absolute hidden flex-col gap-1.5 rounded-[18px] p-2.5 @lg:flex ${pos} ${GLASS}`} style={{ width: w }}>
-      {children}
-    </div>
-  )
-}
-const DockTitle = ({ children, tone = "ice" }: { children: ReactNode; tone?: Tone }) => (
-  <span className="text-[11px] font-medium leading-tight" style={{ color: C[tone] }}>
-    {children}
-  </span>
-)
-
-/** Live zoom of a region of the running video. */
-function Loupe({ g, box, className, zoomPad = 0.15 }: { g: Ctx; box: Box | undefined; className?: string; zoomPad?: number }) {
-  const ref = useRef<HTMLCanvasElement | null>(null)
-  const { media, VW, VH, t } = g
-  useEffect(() => {
-    const el = media.current
-    const cv = ref.current
-    const c = cv?.getContext("2d")
-    if (!el || !cv || !c || !box) return
-    const mw = "videoWidth" in el ? el.videoWidth : el.naturalWidth
-    const mh = "videoHeight" in el ? el.videoHeight : el.naturalHeight
-    if (!mw || ("readyState" in el && el.readyState < 2)) return
-    // Grow the shorter side so the crop matches the lens and never stretches.
-    const k = mw / VW
-    const ratio = cv.width / cv.height
-    let w = box.w * (1 + zoomPad * 2) * k
-    let h = box.h * (1 + zoomPad * 2) * k
-    if (w / h > ratio) h = w / ratio
-    else w = h * ratio
-    const x = clamp(box.cx * k - w / 2, 0, Math.max(0, mw - w))
-    const y = clamp((box.cy / VH) * mh - h / 2, 0, Math.max(0, mh - h))
-    c.drawImage(el, x, y, w, h, 0, 0, cv.width, cv.height)
-  }, [media, VW, VH, t, box, zoomPad])
-  return <canvas ref={ref} width={240} height={240} aria-hidden="true" className={className} />
-}
-
-/** Freezes a frame of the video the first time `on` turns true. */
-function Snapshot({ g, on }: { g: Ctx; on: boolean }) {
-  const ref = useRef<HTMLCanvasElement | null>(null)
-  const { media } = g
-  useEffect(() => {
-    const c = ref.current?.getContext("2d")
-    const el = media.current
-    if (!c || !el) return
-    if (on) c.drawImage(el, 0, 0, 160, 90)
-    else c.clearRect(0, 0, 160, 90)
-  }, [on, media])
-  return <canvas ref={ref} width={160} height={90} aria-hidden="true" className={`aspect-video w-full rounded-md ring-1 ${on ? "ring-white/60" : "bg-white/10 ring-white/15"}`} />
-}
-
-function Ring({ value, tone, children, size = 46 }: { value: number; tone: Tone; children: ReactNode; size?: number }) {
-  return (
-    <span className="relative inline-flex shrink-0 items-center justify-center" style={{ width: size, height: size }}>
-      <svg viewBox="0 0 40 40" className="absolute inset-0 -rotate-90" aria-hidden="true">
-        <circle cx="20" cy="20" r="17" fill="none" stroke="rgba(255,255,255,.16)" strokeWidth="4" />
-        <circle cx="20" cy="20" r="17" fill="none" stroke={C[tone]} strokeWidth="4" strokeLinecap="round" strokeDasharray={`${clamp(value) * 106.8} 107`} />
-      </svg>
-      <span className="text-[13px] font-semibold tabular-nums">{children}</span>
-    </span>
-  )
-}
-
 /* ---------- scenes ---------- */
 
 const SCENES: Record<string, (g: Ctx) => Layers> = {
-  /* Safe path bends around the area the door will sweep. */
-  "predictive-cutin-blindspot": (g) => {
-    const door = g.r("open-door")
-    const wheel = g.r("front-wheel")
-    if (!door) return {}
-    const hy = door.y2
-    const near = clamp((hy - 240) / 420)
-    const reach = door.w * 1.15
-    const swing: Pt = [door.x2 - door.w * 0.15, hy]
-    const edge = door.x - reach * 0.75
-    return {
-      svg: (
-        <>
-          <Ribbon
-            g={g}
-            id="path"
-            tone="mint"
-            l={[[mix(480, 360, near), 760], [mix(560, 500, near), 330], [592, 80]]}
-            r={[[mix(960, 880, near), 760], [Math.min(edge, 780), Math.max(hy, 330)], [622, 80]]}
-          />
-          <path d={`${arc(swing[0], swing[1], reach * 1.25, door.h * 0.2 + 14, 180, 60)}L${swing[0]} ${swing[1]}Z`} fill={C.amber} opacity={0.3} />
-          {[0.4, 0.7, 1].map((k) => (
-            <Glow key={k} d={arc(swing[0], swing[1], reach * 1.25 * k, (door.h * 0.2 + 14) * k, 180, 62)} tone="amber" w={k === 1 ? 5 : 2.5} o={k === 1 ? 1 : 0.6} />
-          ))}
-          <Glow d={line([[door.x, door.y + 10], [door.x, hy]])} tone="amber" w={6} />
-          {wheel && wheel.w > 46 && (
-            <>
-              <ellipse cx={wheel.cx} cy={wheel.cy} rx={wheel.w * 0.46} ry={wheel.h * 0.47} fill="none" stroke={C.cyan} strokeWidth={4} strokeDasharray="16 10" />
-              <Glow d={line([[wheel.x - 6, wheel.y2], [wheel.x - wheel.w * 0.9, wheel.y2 + wheel.h * 0.34]])} tone="cyan" w={4} />
-            </>
-          )}
-        </>
-      ),
-      ui: (
-        <>
-          <Chip g={g} main x={door.x - 16} y={door.y + door.h * 0.45} side="l" icon={DoorOpen} tone="amber" title={g.tr("Door opening", "Cửa đang mở")} sub={g.tr("An arm is pushing it out", "Có tay đang đẩy cửa ra")} />
-          <Chip g={g} x={mix(660, 560, near)} y={650} side="c" icon={ArrowUp} tone="mint" title={g.tr("Keep slightly left", "Đi lệch trái một chút")} />
-        </>
-      ),
-    }
-  },
-
-  /* The sign's time window becomes a clock that stays after the sign is gone. */
-  "time-gated-traffic-signs": (g) => {
-    const sign = g.r("turn-sign") ?? g.r("turn-sign-far")
-    const arrow = g.r("left-arrow-near") ?? g.r("left-arrow")
-    const cones = ["cone-1", "cone-2", "cone-3", "cone-4"].map(g.r).filter((b): b is Box => Boolean(b))
-    return {
-      svg: (
-        <>
-          <Ribbon g={g} id="straight" tone="mint" l={[[500, 740], [620, 500], [742, 280]]} r={[[1050, 740], [960, 500], [872, 280]]} />
-          {arrow && (
-            <g>
-              <ellipse cx={arrow.cx} cy={arrow.cy} rx={arrow.w * 0.66} ry={arrow.h * 0.95 + 8} fill={C.coral} fillOpacity={0.32} stroke={C.coral} strokeWidth={5} />
-              <Glow d={line([[arrow.x + arrow.w * 0.08, arrow.y - arrow.h * 0.2], [arrow.x2 - arrow.w * 0.08, arrow.y2 + arrow.h * 0.2]])} tone="coral" w={7} />
-            </g>
-          )}
-          {cones.map((c, i) => (
-            <g key={i}>
-              <Glow d={line([[c.cx, c.y + c.h * 0.45], [900, 262]])} tone="amber" w={3} dash="4 14" />
-              <ellipse cx={c.cx} cy={c.y2 - 4} rx={c.w * 0.85} ry={c.w * 0.26} fill="none" stroke={C.amber} strokeWidth={5} />
-            </g>
-          ))}
-          {sign && <circle cx={sign.cx} cy={sign.y + sign.h * 0.34} r={Math.max(24, sign.w * 0.66)} fill="none" stroke={C.coral} strokeWidth={6} strokeDasharray="20 10" />}
-        </>
-      ),
-      ui: (
-        <>
-          <Dock at="bl" w={138}>
-            <svg viewBox="0 0 120 120" aria-hidden="true">
-              <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,.14)" strokeWidth="9" />
-              {Array.from({ length: 24 }, (_, h) => (
-                <line key={h} x1="60" y1="18" x2="60" y2={h % 6 ? 21 : 25} stroke="#fff" strokeOpacity={h % 6 ? 0.35 : 0.9} strokeWidth="1.6" transform={`rotate(${h * 15} 60 60)`} />
-              ))}
-              <path d={arc(60, 60, 48, 48, 0, 45)} stroke={C.coral} strokeWidth="9" strokeLinecap="round" fill="none" />
-              <line x1="60" y1="60" x2="60" y2="24" stroke={C.ice} strokeWidth="3" strokeLinecap="round" transform={`rotate(${123 + g.t * 0.6} 60 60)`} />
-              <circle cx="60" cy="60" r="4.5" fill={C.ice} />
-              <text x="60" y="88" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="600">08:12</text>
-            </svg>
-            <DockTitle tone="coral">{g.tr("No left turn 06:00 to 09:00", "Cấm rẽ trái 06:00 đến 09:00")}</DockTitle>
-            <span className="text-[11px] leading-snug text-white/80">{g.tr("Lifts in 48 minutes", "Hết hiệu lực sau 48 phút")}</span>
-          </Dock>
-          {arrow && <Chip g={g} main x={arrow.cx} y={arrow.y - 60} side="c" icon={Ban} tone="coral" title={g.tr("No left turn now", "Giờ này cấm rẽ trái")} />}
-          <Chip g={g} x={775} y={640} side="c" icon={ArrowUp} tone="mint" title={g.tr("Go straight", "Đi thẳng")} />
-        </>
-      ),
-    }
-  },
-
-  /* The road surface gets depth: a carved bowl and a waterline. */
-  "pothole-flood-depth": (g) => {
-    const p = g.r("pothole")
-    const suv = g.r("lead-suv")
-    const wave = (y: number, amp: number) =>
-      curve(Array.from({ length: 11 }, (_, i) => [900 + i * 72, y + Math.sin(i * 1.3 + g.t * 3 + y) * amp] as Pt))
-    return {
-      svg: (
-        <>
-          <defs>
-            <clipPath id={`${g.uid}-water`}>
-              <polygon points="850,125 1210,125 1600,270 1600,655 1330,655" />
-            </clipPath>
-          </defs>
-          <g clipPath={`url(#${g.uid}-water)`}>
-            <rect x="830" y="120" width="780" height="540" fill={C.cyan} opacity={0.14} />
-            {[190, 270, 360, 460, 570].map((y, i) => (
-              <path key={y} d={wave(y, 5 + i * 2)} fill="none" stroke={C.cyan} strokeWidth={2.5 + i} opacity={0.8} />
-            ))}
-          </g>
-          {p && (
-            <Ribbon
-              g={g}
-              id="around"
-              tone="mint"
-              l={[[430, 650], [360, Math.min(620, p.cy + 40)], [500, 150], [560, 60]]}
-              r={[[900, 650], [Math.max(560, p.x - 24), Math.min(620, p.cy + 40)], [600, 150], [600, 60]]}
-            />
-          )}
-          {p && (
-            <g>
-              {[0, 1, 2, 3].map((k) => (
-                <ellipse key={k} cx={p.cx} cy={p.cy + k * p.h * 0.09} rx={(p.w / 2) * (1.08 - k * 0.22)} ry={(p.h / 2) * (1.08 - k * 0.22)} fill={k === 3 ? C.coral : "none"} fillOpacity={0.35} stroke={C.coral} strokeWidth={Math.max(2, 6 - k * 1.4)} opacity={1 - k * 0.16} />
-              ))}
-              {[-0.8, -0.3, 0.3, 0.8].map((k) => (
-                <line key={k} x1={p.cx + k * p.w * 0.52} y1={p.cy + Math.sqrt(1 - k * k) * p.h * 0.5} x2={p.cx + k * p.w * 0.2} y2={p.cy + p.h * 0.36} stroke={C.coral} strokeWidth={2} opacity={0.7} />
-              ))}
-            </g>
-          )}
-          {suv && <Glow d={wave(suv.y2 - 8, 4).replace(/^M/, "M")} tone="cyan" w={4} />}
-          <g transform="translate(1470 300)">
-            <line x1="0" y1="0" x2="0" y2="300" stroke={C.ice} strokeWidth="5" strokeLinecap="round" />
-            {Array.from({ length: 7 }, (_, i) => (
-              <line key={i} x1="0" y1={i * 50} x2={i % 2 ? 16 : 30} y2={i * 50} stroke={C.ice} strokeWidth="4" strokeLinecap="round" />
-            ))}
-            <rect x="-9" y={300 - 200 * clamp(g.t / 2.2)} width="18" height={200 * clamp(g.t / 2.2)} rx="9" fill={C.cyan} />
-          </g>
-        </>
-      ),
-      ui: (
-        <>
-          {p && <Chip g={g} main x={p.x - 20} y={p.cy - 10} side="l" icon={TriangleAlert} tone="coral" title={g.tr("Pothole, pass left", "Ổ gà, lách trái")} sub={g.tr("Edge under your right wheel", "Mép hố ngay bánh phải")} />}
-          <Chip g={g} main={!p} x={1440} y={430} side="l" icon={Droplets} tone="cyan" title={g.tr("Water about 28 cm", "Nước khoảng 28 cm")} sub={g.tr("Too deep for a low car", "Quá sâu với xe gầm thấp")} />
-        </>
-      ),
-    }
-  },
-
-  /* Parking-sensor arcs on the bonnet plus a live top view of the squeeze. */
-  "parking-360-narrow-alley": (g) => {
-    const pillar = g.r("pillar")
-    const right = pillar ? clamp((pillar.y2 - 400) / 300) : 0
-    const left = clamp((g.t - 2.9) / 1.4)
-    const toneOf = (v: number): Tone => (v > 0.66 ? "coral" : v > 0.3 ? "amber" : "mint")
-    const side = (cx: number, dir: 1 | -1, v: number) =>
-      [0, 1, 2].map((k) => (
-        <Glow
-          key={k}
-          d={arc(cx, 640, 120 + k * 66, 92 + k * 52, dir > 0 ? -78 : 258, dir > 0 ? 6 : 174)}
-          tone={toneOf(v)}
-          w={k <= 2 - Math.round(v * 2) ? 11 : 4}
-          o={k <= 2 - Math.round(v * 2) ? 1 : 0.35}
-        />
-      ))
-    const tight = Math.max(left, right)
-    return {
-      svg: (
-        <>
-          <Glow d={curve([[160, 735], [330, 560], [560, 492]])} tone="ice" w={3} o={0.7} />
-          <Glow d={curve([[1440, 735], [1270, 560], [1040, 492]])} tone="ice" w={3} o={0.7} />
-          {side(330, -1, left)}
-          {side(1270, 1, right)}
-        </>
-      ),
-      ui: (
-        <>
-          <Dock at="bl" w={128}>
-            <svg viewBox="0 0 110 120" aria-hidden="true">
-              <rect x="0" y="0" width="10" height="120" rx="3" fill={C[toneOf(left)]} opacity={0.35 + left * 0.6} />
-              <rect x="100" y={mix(-10, 62, clamp(g.t / 3.4))} width="10" height="44" rx="3" fill={C[toneOf(right)]} opacity={0.45 + right * 0.55} />
-              <g transform={`translate(${mix(34, 28, left) + right * 3} 26) rotate(${mix(3, -8, left)} 22 40)`}>
-                <rect width="44" height="82" rx="13" fill="rgba(255,255,255,.14)" stroke="#fff" strokeWidth="2" />
-                <path d="M8 22q14-9 28 0l-3 12H11zM11 62h22l3 8q-14 6-28 0z" fill="#fff" opacity=".55" />
-              </g>
-            </svg>
-            <DockTitle>{g.tr("Seen from above", "Nhìn từ trên xuống")}</DockTitle>
-          </Dock>
-          {tight > 0.3 && (
-            <Chip
-              g={g}
-              main
-              x={left > right ? 400 : 1200}
-              y={390}
-              side={left > right ? "r" : "l"}
-              icon={left > right ? ScanLine : ScanLine}
-              tone={toneOf(tight)}
-              title={left > right ? g.tr("Wall close on the left", "Sát tường bên trái") : g.tr("Pillar on the right, 10 cm", "Cột bên phải, còn 10 cm")}
-              sub={left > right ? g.tr("Ease the wheel right", "Trả lái sang phải") : g.tr("Keep the wheel steady", "Giữ thẳng lái")}
-            />
-          )}
-        </>
-      ),
-    }
-  },
+  ...DRIVING_SCENES,
 
   /* The picture itself is relit: dark rider lifted, headlight glare dimmed. */
   "night-fog-vision-boost": (g) => {
@@ -900,6 +462,7 @@ const SCENES: Record<string, (g: Ctx) => Layers> = {
     const all = P.map((p) => [p[1], p[2]] as Pt)
     const u = clamp((g.t - 1.6) / 3.2)
     return {
+      under: <Grade g={g} focus={car ? { x: car.cx, y: car.cy, rx: car.w * 0.95, ry: car.h * 1.3 } : undefined} />,
       svg: (
         <>
           <g opacity={1 - clamp((g.t - 2.9) * 3)}>
@@ -1247,7 +810,7 @@ const SCENES: Record<string, (g: Ctx) => Layers> = {
           {m && (
             <>
               <Glow d={`M${m.x} ${m.y + 24}V${m.y}H${m.x + 24}M${m.x2 - 24} ${m.y2}H${m.x2}V${m.y2 - 24}`} tone="cyan" w={5} />
-              {big && <Glow d={curve([[m.x - 6, m.cy], [m.x - 90, m.cy - 20], [560, 430]])} tone="cyan" w={3} />}
+              {big && <Glow d={curve([[m.x - 6, m.cy], [m.x - 90, m.cy - 20], [430, 440]])} tone="cyan" w={3} />}
             </>
           )}
         </>

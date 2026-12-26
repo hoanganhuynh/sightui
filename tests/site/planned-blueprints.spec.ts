@@ -53,9 +53,9 @@ test.describe("use case blueprint directory", () => {
     expect(cgBox?.width).toBeCloseTo(375, 1)
     expect(cgBox?.height).toBeCloseTo(812, 1)
 
-    // 3. Homepage Hero Aim · Phone context
+    // 3. Homepage hero, phone camera tab
     await page.goto("/")
-    await page.getByRole("tab", { name: "Aim · Phone" }).click()
+    await page.getByRole("tab", { name: "Phone camera" }).click()
     const heroFrame = page.locator('[data-phone-frame="375x812"]')
     await expect(heroFrame).toBeVisible()
     const heroBox = await heroFrame.boundingBox()

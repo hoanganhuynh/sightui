@@ -1,4 +1,8 @@
-export type Mode = "shared" | "watch" | "aim" | "supervise" | "glance"
+import { SCENE_COMPONENTS } from "./components-3d.ts"
+import { OVERLAY_COMPONENTS } from "./components-overlay.ts"
+import { PANEL_COMPONENTS } from "./components-panel.ts"
+
+export type Mode = "shared" | "watch" | "aim" | "supervise" | "glance" | "scene" | "overlay" | "panel"
 
 export type PropDoc = {
   name: string
@@ -39,6 +43,7 @@ export const components: ComponentDoc[] = [
       "Rendering real-time YOLO, RT-DETR, or Supervision detections over a video or image stream.",
       "Supporting responsive containers or object-fit contain/cover without box drift.",
       "Letting operators pick a tracked object by keyboard or click.",
+      "Busy scenes: labels step aside for each other and for anything beside the overlay marked data-keep-out; alerts keep their place first.",
     ],
     whenNotToUse: [
       "When you only need a static thumbnail without interactive boxes or live stream sync.",
@@ -850,6 +855,9 @@ const frames = fromSupervision(svRows, { width: 1920, height: 1080, fps: 25 })`,
       "Always pairs directional arrows with screen-reader text and warns in dev when cues exceed five words.",
     ],
   },
+  ...SCENE_COMPONENTS,
+  ...OVERLAY_COMPONENTS,
+  ...PANEL_COMPONENTS,
 ]
 
 export function getComponentBySlug(slug: string): ComponentDoc | undefined {

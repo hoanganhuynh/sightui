@@ -6,7 +6,6 @@ import { useId, useState } from "react"
 import { motion } from "motion/react"
 import { ArrowUpRight, Box, Compass, ScanFace, Sparkles } from "lucide-react"
 import { useLang } from "@/lib/i18n"
-import { playSound } from "@/lib/sound"
 
 type ScanFxTab = "meal-mesh" | "face-pose" | "spatial-map"
 
@@ -130,7 +129,6 @@ export function Scan3dShowcase() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => {
-                    playSound("tick")
                     setTab(item.id)
                   }}
                   className={`relative inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-[12.5px] font-medium transition-colors ${

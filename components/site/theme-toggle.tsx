@@ -3,7 +3,6 @@
 import { useSyncExternalStore } from "react"
 import { SITE_VI } from "@/content/i18n/site-vi"
 import { useLang } from "@/lib/i18n"
-import { playSound } from "@/lib/sound"
 
 const THEME_EVENT = "sightui-theme-change"
 
@@ -29,7 +28,6 @@ export function ThemeToggle() {
   const lang = useLang()
 
   const toggle = () => {
-    playSound("toggle")
     const next = theme === "dark" ? "light" : "dark"
     document.documentElement.classList.toggle("dark", next === "dark")
     const meta = document.querySelector('meta[name="color-scheme"]')

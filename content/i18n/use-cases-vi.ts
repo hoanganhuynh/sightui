@@ -126,7 +126,7 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     problem:
       "Ban chỉ huy không thể chấm công thủ công, đo năng suất từng tổ đội hay canh chừng mọi rủi ro ngữ cảnh (hàn cắt gần hóa chất, đứng dưới móc cẩu). Công trường cần bảng trực quan gộp cả chân dung nhân sự, giờ vào ca, hiệu suất, điểm an toàn và tiến độ BIM.",
     withoutAi: "Camera thường chỉ thấy mặt sàn bê tông, công nhân và cần cẩu — không biết ai đang làm ở khu nào, vào ca bao lâu, hiệu suất bao nhiêu hay sắp xảy ra mất an toàn.",
-    withAi: "“Thợ hàn Lê Văn Hùng (#CW-108 · đã làm 7g20p · Hiệu suất 94%) bắn tia lửa cách phuy 1.8m · Điểm an toàn Khu B 84/100 · Sàn T5 đạt 78% BIM.”",
+    withAi: "“Thợ hàn Huỳnh Hoàng Ẩn (#CW-108 · đã làm 7g20p · Hiệu suất 94%) bắn tia lửa cách phuy 1.8m · Điểm an toàn Khu B 84/100 · Sàn T5 đạt 78% BIM.”",
     workflow: [
       { title: "Thu nhận", detail: "Camera góc cao bao quát mặt sàn, vùng cẩu tháp và cổng phân khu." },
       { title: "Nhận diện", detail: "Nhận diện chân dung công nhân, giờ làm, sản lượng thi công, PPE, tia lửa hàn và móc cẩu." },
@@ -156,7 +156,7 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     problem:
       "Camera thường chỉ thấy cảnh đông người. Quản lý siêu thị cần biết chính xác món hàng trên băng chuyền thuộc khách nào, số lượng bao nhiêu, có sót hàng dưới giỏ chưa quét không, ai đang trực quầy bao lâu và lúc nào phải mở thêm quầy.",
     withoutAi: "Quản lý nhìn màn hình thấy quầy đông nhưng không biết khách nào mua bao nhiêu món, có bỏ quên hàng dưới xe đẩy hay thu ngân đã ngồi trực quá lâu chưa.",
-    withAi: "“Thu ngân #04 Minh (đã trực 3g42p) · Khách A: đủ 5/5 món · Xe đẩy Khách B: sót 1 món chưa quét · Quầy 2 đông (4 khách) → mở Quầy 3.”",
+    withAi: "“Thu ngân #04 Ẩn (đã trực 3g42p) · Khách A: đủ 5/5 món · Xe đẩy Khách B: sót 1 món chưa quét · Quầy 2 đông (4 khách) → mở Quầy 3.”",
     workflow: [
       { title: "Thu nhận", detail: "Camera trần bao quát băng chuyền Quầy 2, máy POS, xe đẩy, dãy kệ trái và Quầy 3." },
       { title: "Nhận diện", detail: "Gắn từng món hàng theo đúng khách, theo dõi ca trực thu ngân, đếm mật độ chờ và ô kệ trống." },
@@ -182,7 +182,7 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
           detail: "Quầy 3 kế bên đang đóng — điều nhân viên mở thêm Quầy 3 ngay",
         },
         {
-          title: "Thu ngân #04 (Minh) đang trực · Ca 3 giờ 42 phút",
+          title: "Thu ngân #04 (Ẩn) đang trực · Ca 3 giờ 42 phút",
           detail: "Khách A: khớp 5/5 món · tốc độ 24 món/phút · còn 18 phút tới giờ giải lao",
         },
         {
@@ -252,13 +252,13 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     },
   },
   "ev-parking-fire-watch": {
-    title: "Hầm xe & trạm sạc điện phòng cháy sớm",
-    tagline: "Phát hiện cụm pin quá nhiệt trước khi khói bốc tới đầu báo cháy trên trần.",
+    title: "Cảnh báo cháy sớm tại trạm sạc trong hầm xe",
+    tagline: "Theo dõi nhiệt độ pin và xác định vị trí trụ sạc bất thường.",
     device: "Camera thường kết hợp camera nhiệt giá rẻ tại từng khoang sạc xe điện",
     problem:
       "Chờ đến khi khói lên tới đầu báo cháy thì lửa pin xe điện đã bùng lớn. Hầm xe cần tín hiệu sớm hơn vài phút kèm đúng vị trí trụ sạc.",
-    withoutAi: "3 giờ sáng không ai kịp nhìn góc khuất hầm xe cho đến khi còi báo cháy hú.",
-    withAi: "“Trụ sạc 12: pin nóng 78 °C đang tăng nhanh — đã ngắt điện, báo bảo vệ.”",
+    withoutAi: "Camera ghi được khói nhưng không hiển thị nhiệt độ pin.",
+    withAi: "Pin tại khoang 12 đạt 78°C. Hệ thống đã ngắt sạc và báo bảo vệ.",
     workflow: [
       { title: "Thu nhận", detail: "Camera nhiệt + thường theo dõi từng trụ sạc xe máy/ô tô điện." },
       { title: "Nhận diện", detail: "Model bám nhiệt độ bất thường và tia lửa điện ở cụm pin." },
@@ -753,11 +753,11 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
   },
   "home-gym-coach": {
     title: "Huấn luyện viên Gym / Yoga tại nhà",
-    tagline: "Dựng điện thoại trên sàn khi tập để AI đo góc khớp, tốc độ tạ và cân bằng hai bên, nhắc chỉnh tư thế tức thì.",
+    tagline: "Theo dõi góc khớp và nhận gợi ý chỉnh tư thế ngay khi tập.",
     device: "Camera điện thoại · Bắt khung xương 3D",
     problem: "Tự tập ở nhà rất dễ lặp lại thói quen chụm gối hoặc võng lưng hàng tháng trời đến khi đau thắt lưng mới phát hiện.",
-    withoutAi: "Tự quay video rồi hết buổi mới xem lại lúc bài tập sai đã hoàn tất.",
-    withAi: "Glance Cue phát một nhắc nhở chữ to kết hợp giọng nói ngay giữa nhịp tập để kịp chỉnh độ sâu và trục đầu gối.",
+    withoutAi: "Bạn phải xem lại video sau buổi tập để tìm lỗi tư thế.",
+    withAi: "Xem góc gối và độ sâu squat trong từng lần tập.",
     workflow: [
       { title: "Canh toàn thân vào khung", detail: "Capture Guide xác nhận thấy từ đỉnh đầu tới mũi giày trước khi đếm rep." },
       { title: "Đo góc khớp theo thời gian thực", detail: "Theo dõi độ gập gối, đường lưng thẳng và tốc độ hạ xuống từng nhịp." },
@@ -1172,12 +1172,12 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     },
   },
   "glasses-sign-translation": {
-    title: "Kính thông minh dịch biển báo rảnh tay",
-    tagline: "Dịch đúng biển báo hoặc thực đơn ngay tầm mắt bạn — không phủ chữ rác lên cả khung cảnh.",
+    title: "Dịch biển báo trên kính thông minh",
+    tagline: "Xem bản dịch ngay cạnh biển báo.",
     device: "Kính thông minh + app đồng bộ trên điện thoại",
     problem: "Người đi du lịch không cần phụ đề ngập tràn khắp màn hình; họ chỉ cần biết biển nào đang ảnh hưởng hướng đi.",
-    withoutAi: "Khách du lịch nhìn thấy biển báo chữ lạ và phải rút điện thoại ra dịch.",
-    withAi: "Dòng chữ “Cấm đi ngược chiều” hiện thoáng qua ngay hướng nhìn rồi tự biến mất.",
+    withoutAi: "Bạn cần lấy điện thoại ra để dịch biển báo.",
+    withAi: "Bản dịch hiện cạnh biển báo rồi tự ẩn.",
     workflow: [
       { title: "Thu nhận", detail: "Camera trên gọng kính theo hướng nhìn người đeo." },
       { title: "Nhận diện", detail: "OCR và phân loại biển báo đọc ý nghĩa biển trước mặt." },
@@ -1198,12 +1198,12 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     },
   },
   "warehouse-robot-supervision": {
-    title: "Robot tự hành kiểm kê kho, vẽ bản đồ & điều phối từ xa",
-    tagline: "Đếm số thùng & mặt hàng trên từng kệ, vẽ bản đồ kho 2D SLAM, xác thực nhân viên phía trước và xin duyệt lách vật cản.",
+    title: "Giám sát robot kho hàng",
+    tagline: "Kiểm kê hàng, xác định vị trí robot và duyệt đường vòng.",
     device: "Camera mũi RGB-D + camera cột quét kệ + LiDAR SLAM 2D trên robot AMR",
     problem: "Xem camera mũi robot đơn thuần không biết kệ còn bao nhiêu hàng, robot đang ở đâu trên sơ đồ kho, hay người đi phía trước là khách lạ hay nhân viên ca nào.",
-    withoutAi: "Màn hình chỉ báo robot dừng giữa lối kho kèm video thô — không có số liệu tồn kệ, không có bản đồ kho hay danh tính người phía trước.",
-    withAi: "“Kệ L12: 48 thùng Nguồn 24V · Kệ R12: 64 thùng Vỏ IoT · Phía trước 4.2m: NV Trần Quốc Huy (#WH-204, Ca Sáng, Kiểm kho Lối 12) · Xin duyệt lách phải qua pallet.”",
+    withoutAi: "Robot dừng trước pallet. Video chưa cho thấy lối đi thay thế.",
+    withAi: "Bản đồ chỉ rõ lối bị chặn và đề xuất đường vòng để bạn duyệt.",
     workflow: [
       { title: "Thu nhận", detail: "Camera mũi robot, camera quét kệ trên cao và cảm biến LiDAR 2D SLAM." },
       { title: "Nhận diện", detail: "Đếm số thùng & mã SKU hai bên kệ, xác thực thẻ/chân dung nhân viên phía trước và định vị pallet chắn." },
@@ -1220,10 +1220,10 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     scene: {
       type: "machine",
       doing: "Đang dừng cách pallet gỗ 1.8 m tại Lối 12 (vừa quét 112 thùng kệ L12/R12)",
-      next: "Lách sang phải qua pallet · Đã xác thực NV Huy (#WH-204) an toàn cách 4.2 m",
+      next: "Lách sang phải qua pallet · Đã xác thực NV Ẩn (#WH-204) an toàn cách 4.2 m",
       request: {
         title: "Duyệt lộ trình lách phải tại Lối 12",
-        detail: "Pallet gỗ chắn 60% lối trái · NV Trần Quốc Huy (#WH-204 · Ca Sáng) cách 4.2 m",
+        detail: "Pallet gỗ chắn 60% lối trái · NV Huỳnh Hoàng Ẩn (#WH-204 · Ca Sáng) cách 4.2 m",
       },
     },
   },
@@ -1466,12 +1466,12 @@ export const USE_CASES_VI: Record<string, UseCaseTranslation> = {
     },
   },
   "gesture-gaze-cabin-control": {
-    title: "Điều khiển không chạm bằng cử chỉ tay & Ánh mắt",
-    tagline: "Vẫy nhẹ nhận/từ chối cuộc gọi hay xoay âm lượng kết hợp kiểm ánh mắt xác nhận — không rời mắt dò nút cảm ứng.",
+    title: "Điều khiển không chạm bằng cử chỉ tay và ánh mắt",
+    tagline: "Điều chỉnh âm lượng bằng hai ngón tay và ánh mắt.",
     device: "Cảm biến hồng ngoại bảng điều khiển + HUD",
     problem: "Xe đời mới dồn hết nút quạt gió, nghe gọi vào màn hình kính phẳng làm tài xế phải rời mắt xuống đường để chạm trúng icon nhỏ xíu lúc xe rung xóc.",
-    withoutAi: "Chạm hụt nút trên màn hình khi xe qua gờ giảm tốc gây mất tập trung kéo dài 2–3 giây cực nguy hiểm.",
-    withAi: "Ghép cử chỉ tay nhẹ vùng vô-lăng với liếc mắt xác nhận chớp nhoáng, phản hồi tiếng bíp gọn để tay đặt thẳng vô-lăng và mắt giữ cao trên kính lái.",
+    withoutAi: "Người lái phải chạm vào màn hình để chỉnh âm lượng.",
+    withAi: "Giơ hai ngón tay và nhìn vào màn hình để bật điều khiển âm lượng.",
     workflow: [
       { title: "Khóa vùng tay & ánh mắt", detail: "Phân biệt thao tác vẫy tay có chủ đích với động tác vặn vô-lăng thông thường." },
       { title: "Lọc nhiễu tay người ngồi cạnh", detail: "Chỉ kích hoạt khi hướng nhìn người lái khớp thẻ điều khiển, bỏ qua vung tay hành khách." },

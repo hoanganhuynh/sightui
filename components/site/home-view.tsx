@@ -7,7 +7,7 @@ import type { UseCase } from "@/content/use-cases"
 import { DOMAIN_VI, SITE_VI } from "@/content/i18n/site-vi"
 import { HeroSection } from "@/components/site/hero"
 import { PostAlgorithmShowcase } from "@/components/site/post-algorithm-showcase"
-import { Scan3dShowcase } from "@/components/site/scan-3d-showcase"
+import { Views3DShowcase } from "@/components/site/views-3d-showcase"
 import { FourModesSection } from "@/components/site/four-modes"
 import { PrivacyShowcase } from "@/components/site/privacy-showcase"
 import { ComponentCard } from "@/components/site/component-card"
@@ -16,24 +16,30 @@ import { IndustryIcon } from "@/components/site/sight-icons"
 import { UseCaseGallery } from "@/components/site/use-case-gallery"
 import { useLang } from "@/lib/i18n"
 
+/** A first look at the set: every 3D scene, then the pieces people reach for most. */
+const HOME_COMPONENTS = [
+  "body-map-3d", "site-map-3d", "drive-view-3d", "heat-field-3d", "scene-3d",
+  "ar-callout", "ar-pose", "insight-card", "phase-steps", "detection-overlay", "camera-grid",
+].flatMap((slug) => components.filter((c) => c.slug === slug))
+
 export function HomeView({ published }: { published: UseCase[] }) {
   const lang = useLang()
   const vi = lang === "vi" ? SITE_VI.home : null
 
   return (
     <div className="w-full">
-      <HeroSection />
+      <HeroSection useCases={published} />
 
       <PostAlgorithmShowcase />
 
-      <Scan3dShowcase />
+      <Views3DShowcase />
 
       <section className="w-full pb-8 pt-14">
         <div className="sight-container">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-3xl">
               <h2 className="text-balance text-2xl font-medium tracking-[-0.03em] text-foreground sm:text-[32px]">
-                {vi ? vi.useCasesTitle : "Not just a camera. Decisions."}
+                {vi ? vi.useCasesTitle : "Camera AI use cases"}
                 <sup className="ml-1.5 font-mono text-[14px] font-medium text-muted-foreground">
                   {published.length}
                 </sup>
@@ -41,7 +47,7 @@ export function HomeView({ published }: { published: UseCase[] }) {
               <p className="mt-1.5 text-pretty text-[15px] text-muted-foreground">
                 {vi
                   ? vi.useCasesSubtitle
-                  : "Any camera shows a picture. Each blueprint shows what AI adds on top, and which SightUI components build it."}
+                  : "Compare the raw feed with the AI view and explore the components behind it."}
               </p>
             </div>
             <Link
@@ -64,15 +70,15 @@ export function HomeView({ published }: { published: UseCase[] }) {
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="text-2xl font-medium tracking-[-0.03em] text-foreground sm:text-[32px]">
-                {vi ? vi.blocksTitle : "11 free MIT building blocks"}
+                {vi ? vi.blocksTitle : "React components"}
                 <sup className="ml-1.5 font-mono text-[14px] font-medium text-muted-foreground">
-                  11
+                  {components.length}
                 </sup>
               </h2>
               <p className="mt-1.5 text-[15px] text-muted-foreground">
                 {vi
                   ? vi.blocksSubtitle
-                  : "Copy source directly via shadcn CLI across surveillance, phone capture, robotics, and glance HUDs."}
+                  : "Install the components you need with the shadcn CLI."}
               </p>
             </div>
             <Link
@@ -84,7 +90,7 @@ export function HomeView({ published }: { published: UseCase[] }) {
           </div>
 
           <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {components.map((item, idx) => (
+            {HOME_COMPONENTS.map((item, idx) => (
               <ComponentCard
                 key={item.slug}
                 item={item}
@@ -104,7 +110,7 @@ export function HomeView({ published }: { published: UseCase[] }) {
             <div className="flex flex-col justify-between gap-4 p-6 sm:p-7">
               <div className="flex flex-col gap-3">
                 <span className="w-fit rounded-full border border-border bg-secondary px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
-                  {vi ? vi.boundaryBadge : "Clear Architecture Boundary"}
+                  {vi ? vi.boundaryBadge : "Integration"}
                 </span>
                 <h2 className="text-balance text-2xl font-medium tracking-[-0.02em] text-foreground sm:text-[28px] sm:leading-[1.15]">
                   {vi ? vi.boundaryTitle : siteConfig.boundary.title}
@@ -130,7 +136,7 @@ export function HomeView({ published }: { published: UseCase[] }) {
             <div className="flex flex-col divide-y divide-border/70 bg-background/40 font-mono text-xs">
               <div className="flex flex-1 flex-col justify-center gap-2.5 p-6">
                 <div className="flex items-center justify-between text-[11px] text-[var(--sight-ok)]">
-                  <span>{vi ? vi.sightuiOwns : "SightUI owns · Real-time outcome"}</span>
+                  <span>{vi ? vi.sightuiOwns : "SightUI"}</span>
                   <span>{vi ? vi.included : "Included"}</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5 text-[11.5px] text-foreground">
@@ -146,7 +152,7 @@ export function HomeView({ published }: { published: UseCase[] }) {
 
               <div className="flex flex-1 flex-col justify-center gap-2.5 p-6">
                 <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-                  <span>{vi ? vi.yourStack : "Your backend & analytics stack"}</span>
+                  <span>{vi ? vi.yourStack : "Your backend and analytics"}</span>
                   <span>{vi ? vi.anyLanguage : "Any language"}</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5 text-[11.5px] text-muted-foreground">

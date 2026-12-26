@@ -13,10 +13,16 @@ test.describe("use case blueprints", () => {
     await expect(page.locator("[data-use-case]")).toHaveCount(published.length)
     await expect(page.locator("[data-topic-group]")).toHaveCount(6)
 
-    // Topic filtering works cleanly
-    await page.getByRole("button", { name: /^Factory & Field/ }).click()
+    // Topics are a checkbox list: ticking several adds up, and "All topics" clears them
+    const allTopics = page.getByRole("checkbox", { name: /^All topics/ })
+    await expect(allTopics).toBeChecked()
+    await page.getByRole("checkbox", { name: /^Factory & Field/ }).check()
+    await expect(allTopics).not.toBeChecked()
+    await expect(page.locator("[data-topic-group]")).toHaveCount(1)
     await expect(page.locator('[data-use-case="factory-quality-control"]')).toBeVisible()
-    await page.getByRole("button", { name: /^All topics/ }).click()
+    await page.getByRole("checkbox", { name: /^Retail/ }).check()
+    await expect(page.locator("[data-topic-group]")).toHaveCount(2)
+    await allTopics.check()
     await expect(page.locator("[data-use-case]")).toHaveCount(published.length)
 
     const phoneCount = published.filter((u) => u.sector === "phone").length
@@ -24,14 +30,14 @@ test.describe("use case blueprints", () => {
     await expect(page.locator("[data-use-case]")).toHaveCount(phoneCount)
   })
 
-  test("clicking any use case opens a 50%-width right slide-over panel with live UI and JSON tab", async ({
+  test("clicking any use case opens a two-thirds-width right slide-over panel with live UI and JSON tab", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.goto("/use-cases")
     await page.locator('[data-use-case="factory-quality-control"]').click()
 
-    const drawer = page.locator('dialog[data-right-panel="50%"][open]')
+    const drawer = page.locator('dialog[data-right-panel="2/3"][open]')
     await expect(drawer).toBeVisible()
     await expect(drawer).toHaveAttribute("data-active-slug", "factory-quality-control")
     expect(page.url()).toContain("case=factory-quality-control")
@@ -43,7 +49,7 @@ test.describe("use case blueprints", () => {
           return { width: Math.round(r.width), right: Math.round(r.right) }
         })
       )
-      .toEqual({ width: 640, right: 1280 })
+      .toEqual({ width: 853, right: 1280 })
 
     await drawer.getByRole("button", { name: /AI Agent · JSON/i }).click()
     await expect(drawer.locator("pre code")).toContainText("factory-quality-control")
@@ -56,6 +62,99 @@ test.describe("use case blueprints", () => {
     await expect(drawer).toBeHidden()
   })
 
+  for (const { slug, frame } of [
+    { slug: "construction-safety-progress", frame: "imac" },
+    { slug: "auto-crash-reconstruction", frame: "imac" },
+    { slug: "predictive-cutin-blindspot", frame: "car" },
+  ]) {
+    test(`${slug} is demoed on its own device (${frame}), with the 16:9 feed filling the screen`, async ({ page }) => {
+      await page.goto(`/use-cases/${slug}`)
+      const device = page.locator("main [data-device-frame]")
+      await expect(device).toHaveAttribute("data-device-frame", frame)
+      const ratio = await device.locator("video").evaluate((el) => {
+        const r = el.getBoundingClientRect()
+        return r.width / r.height
+      })
+      expect(ratio).toBeGreaterThan(1.75)
+      expect(ratio).toBeLessThan(1.8)
+
+      // The agent tab shows the bare feed, no device around it
+      await page.getByRole("button", { name: /AI Agent · JSON/i }).click()
+      await expect(device).toHaveCount(0)
+    })
+  }
+
+  test("smart-glasses scenes have no device around them", async ({ page }) => {
+    await page.goto("/use-cases/glasses-sign-translation")
+    await expect(page.locator("main video")).toBeVisible()
+    await expect(page.locator("main [data-device-frame]")).toHaveCount(0)
+  })
+
+  for (const slug of ["retail-store-operations", "ev-parking-fire-watch"]) {
+    test(`${slug} keeps its camera labels apart on a phone-width screen`, async ({ page }) => {
+      await page.setViewportSize({ width: 375, height: 812 })
+      await page.goto(`/use-cases/${slug}`)
+      const stage = page.locator("[data-badge]").first()
+      await expect(stage).toBeAttached()
+      await page.getByRole("button", { name: "Pause" }).click()
+
+      const clashes = await page.evaluate(() => {
+        const shown = [...document.querySelectorAll<SVGGElement>("[data-badge]")].filter(
+          (el) => getComputedStyle(el).visibility !== "hidden"
+        )
+        const fixed = [...document.querySelectorAll("[data-keep-out]")]
+        const boxes = [...shown.map((el) => el.querySelector("rect")!), ...fixed]
+          .map((el) => el.getBoundingClientRect())
+          .filter((r) => r.width > 0)
+        const clash = (a: DOMRect, b: DOMRect) =>
+          Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1
+        const pairs = shown.flatMap((_, i) => boxes.slice(i + 1).filter((other) => clash(boxes[i], other)))
+        return { shown: shown.length, clashes: pairs.length }
+      })
+      expect(clashes.shown).toBeGreaterThan(0)
+      expect(clashes.clashes).toBe(0)
+    })
+  }
+
+  test("crew roster shows a loaded face photo for every worker", async ({ page }) => {
+    await page.goto("/use-cases/construction-safety-progress")
+    const faces = page.locator("[data-domain-widget] [data-person-card] img")
+    await expect(faces).toHaveCount(3)
+    await faces.first().scrollIntoViewIfNeeded()
+    await expect
+      .poll(() => faces.evaluateAll((els) => els.every((el) => (el as HTMLImageElement).naturalWidth > 0)))
+      .toBe(true)
+  })
+
+  test("a scene with a 3D view fills it in as the camera understands more", async ({ page }) => {
+    await page.goto("/use-cases/ev-parking-fire-watch")
+    const view = page.locator('main [data-scene-view="site"]')
+    await view.scrollIntoViewIfNeeded()
+    await expect(view.locator("[data-scene-3d] canvas")).toBeVisible()
+    await page.locator("main [data-phase-pipeline] button").nth(2).click()
+    await view.scrollIntoViewIfNeeded()
+    await expect(view.getByText(/Battery fire/)).toBeVisible({ timeout: 15000 })
+  })
+
+  test("phone mockup layers stay inside the mockup, under the sticky header", async ({ page }) => {
+    await page.goto("/use-cases/ai-photo-director")
+    const mockup = page.locator('[data-phone-frame="375x812"]').locator("..")
+    await expect(mockup).toHaveCSS("isolation", "isolate")
+  })
+
+  test("stats and phase text is never cut off inside the detail panel", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await page.goto("/use-cases?case=predictive-cutin-blindspot")
+    const drawer = page.locator('dialog[data-right-panel="2/3"][open]')
+    await expect(drawer.locator("[data-bottom-stats]")).toBeVisible()
+    const cut = await drawer.evaluate((el) =>
+      [...el.querySelectorAll("[data-bottom-stats] span, [data-phase-pipeline] span")]
+        .filter((n) => getComputedStyle(n).overflow !== "visible" && n.scrollWidth > n.clientWidth + 1)
+        .map((n) => n.textContent)
+    )
+    expect(cut).toEqual([])
+  })
+
   test("ecommerce packing check renders semantic item icons in video badges, live strip, and checklist", async ({
     page,
   }) => {
@@ -65,7 +164,7 @@ test.describe("use case blueprints", () => {
     await expect(page.locator('g[data-badge-icon="phone"]')).toBeVisible()
     await expect(page.locator('g[data-badge-icon="bag"]')).toBeVisible()
     await expect(page.locator("[data-detected-items] [data-detected-chip]")).toHaveCount(4)
-    await expect(page.locator("[data-capture-checklist] [data-checklist-item] svg").first()).toBeVisible()
+    await expect(page.locator("[data-capture-checklist] li svg").first()).toBeVisible()
   })
 
   test("detail page compares plain camera with AI and links components", async ({ page, context }) => {
@@ -73,7 +172,8 @@ test.describe("use case blueprints", () => {
     const uc = published[0]
     await page.goto(`/use-cases/${uc.slug}`)
     await expect(page.locator("h1")).toHaveText(uc.title)
-    await expect(page.getByText("How it works")).toBeVisible()
+    // SightUI ships the interface, not the model: no algorithm walkthrough on the page.
+    await expect(page.getByText("How it works")).toHaveCount(0)
 
     await page.getByRole("button", { name: "Plain camera" }).click()
     await expect(page.getByText("Raw feed")).toBeVisible()
@@ -122,11 +222,13 @@ test.describe("use case blueprints", () => {
     expect(sliderBounds.thumbLeft).toBeGreaterThanOrEqual(sliderBounds.cardLeft)
     expect(sliderBounds.thumbRight).toBeLessThanOrEqual(sliderBounds.cardRight)
 
-    // 2. Sound toggle works with zero console errors
-    const soundBtn = page.getByRole("button", { name: /UI sound/ })
-    await expect(soundBtn).toHaveAttribute("aria-pressed", "true")
-    await soundBtn.click()
+    // Camera audio is opt-in and belongs to the camera demo only.
+    await expect(page.getByRole("button", { name: "Camera alerts" })).toHaveCount(0)
+    await page.goto("/")
+    const soundBtn = page.getByRole("button", { name: "Camera alerts" })
     await expect(soundBtn).toHaveAttribute("aria-pressed", "false")
+    await soundBtn.click()
+    await expect(soundBtn).toHaveAttribute("aria-pressed", "true")
 
     // 3. Detection label pills do not collide on smart-traffic-signals & detection-overlay demo
     for (const route of ["/use-cases/smart-traffic-signals", "/components/detection-overlay"]) {
@@ -152,7 +254,7 @@ test.describe("use case blueprints", () => {
       expect(overlaps, `Overlapping detection labels on ${route}`).toBe(0)
     }
 
-    // 4. Card opens 50% right panel smoothly, and "Full page" navigates via SPA + ViewTransition
+    // 4. Card opens the right panel smoothly, and "Full page" navigates via SPA + ViewTransition
     await page.goto("/use-cases")
     await page.evaluate(() => {
       const orig = document.startViewTransition?.bind(document)
@@ -167,7 +269,7 @@ test.describe("use case blueprints", () => {
       }
     })
     await page.locator('[data-use-case="smart-traffic-signals"]').click()
-    const drawer = page.locator('dialog[data-right-panel="50%"][open]')
+    const drawer = page.locator('dialog[data-right-panel="2/3"][open]')
     await expect(drawer).toBeVisible()
     await drawer.getByRole("link", { name: /Full page/ }).click()
     await page.waitForURL("**/use-cases/smart-traffic-signals")

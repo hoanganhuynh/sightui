@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowRight, ChevronRight } from "lucide-react"
+import { ArrowRightIcon as ArrowRight, ChevronRightIcon as ChevronRight } from "@/registry/sightui/icons"
 import { siteConfig } from "@/content/site"
 import { SITE_VI } from "@/content/i18n/site-vi"
 import { CopyButton } from "@/components/site/copy-button"
@@ -51,7 +51,7 @@ export function DocsView() {
   const vi = lang === "vi" ? SITE_VI.docs : null
 
   return (
-    <div className="sight-container py-8">
+    <div className="sight-container-wide py-8">
       <div className="grid grid-cols-1 gap-8 md:grid-cols-[240px_minmax(0,1fr)]">
         <aside className="hidden min-w-0 md:block md:border-r md:border-border/70 md:pr-5">
           <DocsSidebar current="/docs" />
@@ -250,7 +250,7 @@ export function HowToUseView() {
   const pageOrder = vi ? vi.orderItems : PAGE_ORDER_EN
 
   return (
-    <div className="sight-container py-8">
+    <div className="sight-container-wide py-8">
       <div className="grid grid-cols-1 gap-8 md:grid-cols-[240px_minmax(0,1fr)]">
         <aside className="hidden min-w-0 md:block md:border-r md:border-border/70 md:pr-5">
           <DocsSidebar current="/docs/how-to-use" />

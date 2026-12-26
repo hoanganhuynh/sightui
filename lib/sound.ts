@@ -1,13 +1,27 @@
 "use client"
 
-import { useSyncExternalStore } from "react"
+import { useEffect, useRef, useSyncExternalStore, type RefObject } from "react"
+import type { Detection } from "@/registry/sightui/lib/sightui"
 
-export type SoundCue = "tick" | "toggle" | "confirm" | "alert"
+const cameraEvents = {
+  "ev-parking-fire-watch": (labels: string) =>
+    /battery smoke|thermal runaway/.test(labels) ? "warning" : labels.includes("heat spike") ? "lock" : null,
+  "home-gym-coach": (labels: string) => labels.includes("squat") ? "click-soft" : null,
+  "gesture-gaze-cabin-control": (labels: string) =>
+    labels.includes("two-finger gesture") && labels.includes("driver glance") ? "success" : null,
+  "warehouse-robot-supervision": (labels: string, phase: number) =>
+    phase === 2 && labels.includes("blocked pallet") ? "warning" : null,
+  "glasses-sign-translation": (labels: string, phase: number) =>
+    phase === 2 && labels.includes("no entry sign") ? "lock" : null,
+}
 
-const SOUND_STORAGE_KEY = "sightui-sound"
+export function hasCameraSound(slug: string): slug is keyof typeof cameraEvents {
+  return Object.hasOwn(cameraEvents, slug)
+}
+
+const SOUND_STORAGE_KEY = "sightui-camera-sound"
 const SOUND_EVENT = "sightui-sound-change"
-
-let sharedCtx: AudioContext | null = null
+let preference = false
 
 function subscribe(callback: () => void) {
   window.addEventListener(SOUND_EVENT, callback)
@@ -21,14 +35,14 @@ function subscribe(callback: () => void) {
 export function isSoundEnabled(): boolean {
   if (typeof window === "undefined") return false
   try {
-    return localStorage.getItem(SOUND_STORAGE_KEY) !== "off"
+    return localStorage.getItem(SOUND_STORAGE_KEY) === "on"
   } catch {
-    return true
+    return preference
   }
 }
 
 function getServerSnapshot(): boolean {
-  return true
+  return false
 }
 
 export function useSoundEnabled(): boolean {
@@ -38,6 +52,7 @@ export function useSoundEnabled(): boolean {
 export function setSoundEnabled(enabled: boolean): void {
   if (typeof window === "undefined") return
   try {
+    preference = enabled
     localStorage.setItem(SOUND_STORAGE_KEY, enabled ? "on" : "off")
   } catch {
     // Ignore storage failures in sandboxed contexts.
@@ -45,72 +60,32 @@ export function setSoundEnabled(enabled: boolean): void {
   window.dispatchEvent(new Event(SOUND_EVENT))
 }
 
-function getAudioContext(): AudioContext | null {
-  if (typeof window === "undefined") return null
-  const Ctor =
-    window.AudioContext ||
-    (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
-  if (!Ctor) return null
-  if (!sharedCtx) {
-    sharedCtx = new Ctor()
-  }
-  if (sharedCtx.state === "suspended") {
-    sharedCtx.resume().catch(() => {})
-  }
-  return sharedCtx
-}
-
-function tone(
-  ctx: AudioContext,
-  startOffset: number,
-  duration: number,
-  startFreq: number,
-  endFreq: number,
-  type: OscillatorType,
-  peakGain: number
+/** One cue per detected event per visit, even when the recorded clip loops. */
+export function useCameraSound(
+  slug: string,
+  detections: Detection[],
+  playing: boolean,
+  video: RefObject<HTMLVideoElement | null>,
+  phase: number
 ) {
-  const now = ctx.currentTime + startOffset
-  const osc = ctx.createOscillator()
-  const gain = ctx.createGain()
+  const enabled = useSoundEnabled()
+  const heard = useRef(new Set<string>())
+  const cue = hasCameraSound(slug)
+    ? cameraEvents[slug](detections.map((d) => d.label).join(" "), phase)
+    : null
 
-  osc.type = type
-  osc.frequency.setValueAtTime(startFreq, now)
-  if (endFreq !== startFreq) {
-    osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration)
-  }
+  useEffect(() => {
+    heard.current.clear()
+  }, [slug])
 
-  gain.gain.setValueAtTime(0.0001, now)
-  gain.gain.exponentialRampToValueAtTime(peakGain, now + Math.min(0.004, duration * 0.25))
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration)
-
-  osc.connect(gain)
-  gain.connect(ctx.destination)
-  osc.start(now)
-  osc.stop(now + duration + 0.005)
-}
-
-/** Play a subtle Web Audio UI cue when sound is enabled and triggered by user gesture. */
-export function playSound(cue: SoundCue, force = false): void {
-  if (!force && !isSoundEnabled()) return
-  try {
-    const ctx = getAudioContext()
-    if (!ctx) return
-    switch (cue) {
-      case "tick":
-        tone(ctx, 0, 0.018, 1180, 620, "sine", 0.022)
-        break
-      case "toggle":
-        tone(ctx, 0, 0.028, 560, 820, "triangle", 0.02)
-        break
-      case "confirm":
-        tone(ctx, 0, 0.045, 880, 880, "sine", 0.018)
-        tone(ctx, 0.036, 0.07, 1320, 1320, "sine", 0.02)
-        break
-      case "alert":
-        tone(ctx, 0, 0.055, 520, 420, "triangle", 0.024)
-        break
-    }
-  } catch {
-    // Headless or policy-restricted audio environments silently skip.
-  }
+  useEffect(() => {
+    if (!enabled || !playing || !cue || heard.current.has(cue)) return
+    const el = video.current
+    if (!el || el.paused || el.seeking || document.hidden || el.closest("dialog") !== document.querySelector("dialog[open]")) return
+    const clip = new Audio(`/sfx/${cue}.mp3`)
+    clip.volume = cue === "warning" ? 0.4 : 0.3
+    heard.current.add(cue)
+    void clip.play().catch(() => heard.current.delete(cue))
+    return () => clip.pause()
+  }, [cue, enabled, playing, slug, video])
 }

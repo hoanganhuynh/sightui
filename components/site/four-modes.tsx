@@ -10,7 +10,6 @@ import { ComponentPreview } from "@/components/site/component-preview"
 import { ComponentDomainIcon, ContextIcon } from "@/components/site/sight-icons"
 import { SegIndicator } from "@/components/site/motion"
 import { useLang } from "@/lib/i18n"
-import { playSound } from "@/lib/sound"
 
 const MODE_SPOTLIGHT: Record<(typeof siteConfig.modes)[number]["id"], string> = {
   watch: "camera-grid",
@@ -34,7 +33,6 @@ export function FourModesSection() {
 
   const moveFocus = (nextIdx: number) => {
     const mode = siteConfig.modes[nextIdx]
-    playSound("tick")
     setActiveId(mode.id)
     tabRefs.current[nextIdx]?.focus()
   }
@@ -75,7 +73,6 @@ export function FourModesSection() {
                 aria-controls={`panel-${mode.id}`}
                 tabIndex={selected ? 0 : -1}
                 onClick={() => {
-                  playSound("tick")
                   setActiveId(mode.id)
                 }}
                 onKeyDown={(e) => {

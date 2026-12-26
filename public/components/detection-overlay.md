@@ -54,6 +54,7 @@ export function IntersectionFeed() {
 - Rendering real-time YOLO, RT-DETR, or Supervision detections over a video or image stream.
 - Supporting responsive containers or object-fit contain/cover without box drift.
 - Letting operators pick a tracked object by keyboard or click.
+- Busy scenes: labels step aside for each other and for anything beside the overlay marked data-keep-out; alerts keep their place first.
 
 ## When not to use
 

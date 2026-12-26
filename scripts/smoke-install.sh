@@ -165,5 +165,8 @@ export default function SmokePage() {
 fs.writeFileSync("app/page.tsx", code);
 '
 
+# The documented examples have to compile too
+node "$ROOT_DIR/scripts/write-example-pages.ts" "$PWD"
+
 npm run build
 echo "Smoke install passed for: ${ITEMS[*]}"

@@ -1,7 +1,8 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
+import { arrangeLabels, textWidth } from "@/registry/sightui/lib/label-layout"
 import {
   boxToView,
   fitRect,
@@ -373,6 +374,9 @@ export function DetectionOverlay({
     }
   }, [media])
 
+  // Boxes move with every frame, so labels are laid out again after each render.
+  useLayoutEffect(() => arrangeLabels(svgRef.current, sizes.view))
+
   const frame = fitRect(sizes.media, sizes.view, fit)
 
   return (
@@ -426,7 +430,7 @@ export function DetectionOverlay({
           const badgeText = labelParts.join(" ")
           const hasIcon = showIcon && badgeText.length > 0
           const iconLead = hasIcon ? 15 : 0
-          const badgeWidth = Math.max(26, badgeText.length * 6.8 + 15 + iconLead)
+          const badgeWidth = Math.max(26, textWidth(badgeText, 11) + 17 + iconLead)
           const badgeHeight = 21
           const badgeX = Math.max(0, Math.min(r.x, Math.max(0, sizes.view.width - badgeWidth)))
           const badgeY = r.y >= badgeHeight + 3 ? r.y - badgeHeight - 3 : r.y + 3
@@ -505,7 +509,11 @@ export function DetectionOverlay({
                 strokeLinecap="square"
               />
               {badgeText.length > 0 && (
-                <g data-badge="" className="pointer-events-none">
+                <g
+                  data-badge=""
+                  data-priority={isSelected ? 3 : isLow || isAnomaly ? 2 : 0}
+                  className="pointer-events-none"
+                >
                   <rect
                     x={badgeX}
                     y={badgeY}

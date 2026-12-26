@@ -2,18 +2,13 @@
 
 import { useEffect, useRef } from "react"
 import Link from "next/link"
+import { ArrowUpRight, CheckCircle2 } from "lucide-react"
 import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  BellRing,
-  BrainCircuit,
-  Camera,
-  CheckCircle2,
-  Clock3,
-  ScanEye,
-  X,
-} from "lucide-react"
+  ArrowLeftIcon as ArrowLeft,
+  ArrowRightIcon as ArrowRight,
+  ClockIcon as Clock3,
+  CloseIcon as X,
+} from "@/registry/sightui/icons"
 import { CAMERA_LABELS, type UseCase } from "@/content/use-cases"
 import { getComponentBySlug } from "@/content/components"
 import { localizeComponent } from "@/content/i18n/components-vi"
@@ -30,9 +25,6 @@ import {
   getUseCaseUiPattern,
 } from "@/lib/use-case-taxonomy"
 import { useLang } from "@/lib/i18n"
-import { playSound } from "@/lib/sound"
-
-const STEP_ICONS = [Camera, ScanEye, BrainCircuit, BellRing]
 
 export function buildUseCasePrompt(uc: Pick<UseCase, "title" | "components">): string {
   return `Build a "${uc.title}" screen with SightUI.
@@ -50,7 +42,7 @@ export type UseCaseRightPanelProps = {
 }
 
 /**
- * 50%-width right slide-over inspector drawer (native top-layer <dialog>).
+ * Two-thirds-width right slide-over inspector drawer (native top-layer <dialog>).
  * Opens immediately when clicking any use case card so operators and developers
  * can inspect live Camera AI output UI side-by-side with the directory.
  */
@@ -83,7 +75,9 @@ export function UseCaseRightPanel({
   useEffect(() => {
     const dialog = dialogRef.current
     if (!dialog) return
-    const handleClose = () => onClose()
+    const handleClose = () => {
+      onClose()
+    }
     dialog.addEventListener("close", handleClose)
     return () => dialog.removeEventListener("close", handleClose)
   }, [onClose])
@@ -92,7 +86,7 @@ export function UseCaseRightPanel({
     return (
       <dialog
         ref={dialogRef}
-        data-right-panel="50%"
+        data-right-panel="2/3"
         aria-label={isVi ? "Chi tiết tình huống" : "Use case inspector"}
         className="sight-right-drawer"
       />
@@ -118,19 +112,18 @@ export function UseCaseRightPanel({
   return (
     <dialog
       ref={dialogRef}
-      data-right-panel="50%"
+      data-right-panel="2/3"
       data-active-slug={useCase.slug}
       aria-label={uc.title}
       onClick={(e) => {
         if (e.target === dialogRef.current) {
-          playSound("toggle")
           dialogRef.current?.close()
         }
       }}
       className="sight-right-drawer"
     >
       <div className="flex h-full w-full flex-col border-l border-border bg-background text-foreground shadow-2xl">
-        {/* Sticky 50% Inspector Header */}
+        {/* Sticky Inspector Header */}
         <header className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-border/80 bg-background/95 px-4 py-3 backdrop-blur-md sm:px-6">
           <div className="flex min-w-0 items-center gap-1.5">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-[11px] font-medium text-foreground">
@@ -155,7 +148,6 @@ export function UseCaseRightPanel({
                 <button
                   type="button"
                   onClick={() => {
-                    playSound("tick")
                     onSelect(prevItem)
                   }}
                   aria-label={isVi ? "Tình huống trước" : "Previous blueprint"}
@@ -169,7 +161,6 @@ export function UseCaseRightPanel({
                 <button
                   type="button"
                   onClick={() => {
-                    playSound("tick")
                     onSelect(nextItem)
                   }}
                   aria-label={isVi ? "Tình huống tiếp theo" : "Next blueprint"}
@@ -199,7 +190,6 @@ export function UseCaseRightPanel({
             <button
               type="button"
               onClick={() => {
-                playSound("toggle")
                 dialogRef.current?.close()
               }}
               aria-label={isVi ? "Đóng bảng chi tiết" : "Close panel"}
@@ -304,35 +294,6 @@ export function UseCaseRightPanel({
                 )
               })}
             </div>
-          </div>
-
-          {/* 4-Step Signal-to-UI Flow */}
-          <div className="space-y-2.5">
-            <h3 className="text-[14px] font-semibold tracking-[-0.015em] text-foreground">
-              {vi ? vi.howItWorks : "How it works"}
-            </h3>
-            <ol className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              {uc.workflow.map((step, i) => {
-                const Icon = STEP_ICONS[i] ?? Camera
-                return (
-                  <li
-                    key={step.title}
-                    className="flex flex-col gap-1.5 rounded-xl border border-border bg-card p-3.5"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="inline-flex size-7 items-center justify-center rounded-lg border border-border bg-secondary text-foreground">
-                        <Icon aria-hidden="true" className="size-3.5" />
-                      </span>
-                      <span className="font-mono text-[11px] text-muted-foreground">0{i + 1}</span>
-                    </div>
-                    <span className="text-[13px] font-medium text-foreground">{step.title}</span>
-                    <span className="text-[12px] leading-relaxed text-muted-foreground">
-                      {step.detail}
-                    </span>
-                  </li>
-                )
-              })}
-            </ol>
           </div>
 
           {/* Problem & Measurable Team Outcomes */}

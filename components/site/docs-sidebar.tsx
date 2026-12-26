@@ -1,26 +1,20 @@
 "use client"
 
 import Link from "next/link"
-import { BookOpen, LayoutGrid, Library, Rocket } from "lucide-react"
-import { components, type Mode } from "@/content/components"
+import { BookOpen, LayoutGrid, Library, Rocket, Shapes } from "lucide-react"
+import { COMPONENT_GROUPS } from "@/content/component-groups"
+import { components } from "@/content/components"
 import { localizeComponent } from "@/content/i18n/components-vi"
 import { MODE_LABELS_VI, SITE_VI } from "@/content/i18n/site-vi"
 import { ComponentDomainIcon } from "@/components/site/sight-icons"
 import { useLang } from "@/lib/i18n"
-
-const MODE_GROUPS: { mode: Mode; label: string }[] = [
-  { mode: "shared", label: "Shared" },
-  { mode: "watch", label: "Watch" },
-  { mode: "aim", label: "Aim" },
-  { mode: "supervise", label: "Supervise" },
-  { mode: "glance", label: "Glance" },
-]
 
 const GUIDES = [
   { href: "/docs/how-to-use", label: "How to use", icon: Rocket },
   { href: "/docs", label: "Reference", icon: BookOpen },
   { href: "/use-cases", label: "Use cases", icon: LayoutGrid },
   { href: "/components", label: "All components", icon: Library },
+  { href: "/icons", label: "Icons", icon: Shapes },
 ] as const
 
 function itemClass(active: boolean) {
@@ -52,12 +46,12 @@ export function DocsSidebar({ current }: { current: string }) {
           )
         })}
       </div>
-      {MODE_GROUPS.map((g) => {
+      {COMPONENT_GROUPS.map((g) => {
         const items = components.filter((c) => c.mode === g.mode).map((c) => localizeComponent(c, lang))
         return (
           <div key={g.mode} className="flex flex-col gap-0.5">
             <span className="flex items-center justify-between px-2.5 pb-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-              {lang === "vi" ? MODE_LABELS_VI[g.mode] : g.label}
+              {lang === "vi" ? MODE_LABELS_VI[g.mode] : g.short}
               <span className="tabular-nums">{items.length}</span>
             </span>
             {items.map((item) => {

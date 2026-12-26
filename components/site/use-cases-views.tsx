@@ -1,21 +1,16 @@
 "use client"
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
-import { motion } from "motion/react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
+import { CheckCircle2, PanelRightOpen } from "lucide-react"
 import {
-  ArrowLeft,
-  ArrowRight,
-  BellRing,
-  BrainCircuit,
-  Camera,
-  CheckCircle2,
-  Clock3,
-  PanelRightOpen,
-  ScanEye,
-  Search,
-  Sparkles,
-} from "lucide-react"
+  ArrowLeftIcon as ArrowLeft,
+  ArrowRightIcon as ArrowRight,
+  CheckIcon as Check,
+  ClockIcon as Clock3,
+  SearchIcon as Search,
+  VisionAiIcon as Sparkles,
+} from "@/registry/sightui/icons"
 import { CAMERA_LABELS, SECTOR_LABELS, useCases, type Sector, type UseCase } from "@/content/use-cases"
 import { getComponentBySlug } from "@/content/components"
 import { localizeComponent } from "@/content/i18n/components-vi"
@@ -39,9 +34,6 @@ import {
   type UiPatternId,
 } from "@/lib/use-case-taxonomy"
 import { useLang } from "@/lib/i18n"
-import { playSound } from "@/lib/sound"
-
-const STEP_ICONS = [Camera, ScanEye, BrainCircuit, BellRing]
 
 const LIVE_SECTOR_FILTERS: { id: "all" | Sector; labelEn: string; labelVi: string; icon?: string }[] = [
   { id: "all", labelEn: "All devices", labelVi: SITE_VI.useCases.filterAll },
@@ -57,6 +49,51 @@ const PLANNED_FILTERS: { id: "all" | Sector; labelEn: string; icon?: string }[] 
   { id: "mobility", labelEn: "Fleet & Wearables", icon: "vehicle" },
 ]
 
+/** No ticked topic means "show every topic". */
+function matchesTopic(selected: readonly TopicId[], uc: UseCase): boolean {
+  return selected.length === 0 || selected.includes(getUseCaseTopic(uc))
+}
+
+/** Ticking the last remaining topic is the same as "every topic", so it collapses back to that. */
+function toggleTopic(selected: readonly TopicId[], id: TopicId): readonly TopicId[] {
+  const next = selected.includes(id) ? selected.filter((t) => t !== id) : [...selected, id]
+  return next.length === TOPICS.length ? [] : next
+}
+
+function FilterCheckbox({
+  label,
+  count,
+  checked,
+  onChange,
+}: {
+  label: string
+  count: number
+  checked: boolean
+  onChange: () => void
+}) {
+  return (
+    <label className="group -mx-2 flex h-9 cursor-pointer items-center gap-3 rounded-lg px-2 text-[13.5px] transition-colors hover:bg-card has-focus-visible:outline-2 has-focus-visible:outline-ring">
+      <span className="relative flex size-[18px] shrink-0">
+        <input
+          type="checkbox"
+          checked={checked}
+          onChange={onChange}
+          className="peer size-[18px] cursor-pointer appearance-none rounded-[6px] border border-foreground/30 bg-card outline-none transition-colors checked:border-primary checked:bg-primary group-hover:border-foreground/55"
+        />
+        <Check
+          aria-hidden="true"
+          strokeWidth={3}
+          className="pointer-events-none absolute inset-0 m-auto size-3 scale-50 text-primary-foreground opacity-0 transition duration-150 peer-checked:scale-100 peer-checked:opacity-100"
+        />
+      </span>
+      <span className={`min-w-0 flex-1 ${checked ? "font-medium text-foreground" : "text-muted-foreground group-hover:text-foreground"}`}>
+        {label}
+      </span>
+      <span className="font-mono text-[12px] tabular-nums text-muted-foreground">{count}</span>
+    </label>
+  )
+}
+
 function PlannedBlueprintDirectory({
   planned,
   topicFilter,
@@ -66,7 +103,7 @@ function PlannedBlueprintDirectory({
   onOpenPlanned,
 }: {
   planned: UseCase[]
-  topicFilter: "all" | TopicId
+  topicFilter: readonly TopicId[]
   patternFilter: "all" | UiPatternId
   searchQuery: string
   activeSlug?: string | null
@@ -80,7 +117,7 @@ function PlannedBlueprintDirectory({
   const basePlanned = useMemo(() => {
     const q = searchQuery.trim().toLowerCase()
     return planned.filter((u) => {
-      if (topicFilter !== "all" && getUseCaseTopic(u) !== topicFilter) return false
+      if (!matchesTopic(topicFilter, u)) return false
       if (patternFilter !== "all" && getUseCaseUiPattern(u) !== patternFilter) return false
       if (q) {
         const loc = localizeUseCase(u, lang)
@@ -152,7 +189,6 @@ function PlannedBlueprintDirectory({
                 data-seg-item=""
                 aria-pressed={selected}
                 onClick={() => {
-                  playSound("tick")
                   setSector(f.id)
                 }}
                 className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors duration-[200ms] active:scale-[0.97] ${
@@ -185,7 +221,6 @@ function PlannedBlueprintDirectory({
               data-planned-use-case={uc.slug}
               onClick={(e) => {
                 if ((e.target as HTMLElement).closest("a")) return
-                playSound("tick")
                 onOpenPlanned(rawUc, filtered)
               }}
               className={`group flex cursor-pointer flex-col gap-3 rounded-2xl border p-4 transition-colors ${
@@ -275,9 +310,8 @@ export function UseCasesIndexView({
   const lang = useLang()
   const isVi = lang === "vi"
   const vi = isVi ? SITE_VI.useCases : null
-  const dirUid = useId()
   const [sectorFilter, setSectorFilter] = useState<"all" | Sector>("all")
-  const [topicFilter, setTopicFilter] = useState<"all" | TopicId>("all")
+  const [topicFilter, setTopicFilter] = useState<readonly TopicId[]>([])
   const [patternFilter, setPatternFilter] = useState<"all" | UiPatternId>("all")
   const [searchQuery, setSearchQuery] = useState("")
   const [drawerState, setDrawerState] = useState<{
@@ -297,7 +331,7 @@ export function UseCasesIndexView({
     const q = searchQuery.trim().toLowerCase()
     return published.filter((u) => {
       if (sectorFilter !== "all" && u.sector !== sectorFilter) return false
-      if (topicFilter !== "all" && getUseCaseTopic(u) !== topicFilter) return false
+      if (!matchesTopic(topicFilter, u)) return false
       if (patternFilter !== "all" && getUseCaseUiPattern(u) !== patternFilter) return false
       if (q) {
         const loc = localizeUseCase(u, lang)
@@ -308,7 +342,7 @@ export function UseCasesIndexView({
     })
   }, [published, sectorFilter, topicFilter, patternFilter, searchQuery, lang])
 
-  // Sync `?case=<slug>` query parameter so deep links & browser Back/Forward control the 50% right panel
+  // Sync `?case=<slug>` query parameter so deep links & browser Back/Forward control the right panel
   useEffect(() => {
     const syncFromUrl = () => {
       const sp = new URLSearchParams(window.location.search)
@@ -365,14 +399,13 @@ export function UseCasesIndexView({
 
   const hasActiveFilter =
     sectorFilter !== "all" ||
-    topicFilter !== "all" ||
+    topicFilter.length > 0 ||
     patternFilter !== "all" ||
     searchQuery.trim().length > 0
 
   const resetAll = () => {
-    playSound("tick")
     setSectorFilter("all")
-    setTopicFilter("all")
+    setTopicFilter([])
     setPatternFilter("all")
     setSearchQuery("")
   }
@@ -398,31 +431,24 @@ export function UseCasesIndexView({
           </h1>
           <p className="mt-2.5 text-pretty text-[15px] text-muted-foreground">
             {isVi
-              ? "Thuật toán trả về kết quả nhận diện — SightUI lo phần giao diện quyết định cho người vận hành. Bấm vào bất kỳ tình huống nào để mở bảng chi tiết 50% bên phải."
-              : "Your vision model emits detections and context — SightUI renders the operator UI. Click any scenario to open the 50% right inspector panel."}
+              ? "Thuật toán trả về kết quả nhận diện — SightUI lo phần giao diện quyết định cho người vận hành. Bấm vào bất kỳ tình huống nào để mở bảng chi tiết bên phải."
+              : "Your vision model emits detections and context — SightUI renders the operator UI. Click any scenario to open the right inspector panel."}
           </p>
         </div>
 
-        <div className="flex w-full flex-col gap-2 sm:w-auto sm:items-end">
-          <div className="relative w-full sm:w-80">
-            <Search
-              aria-hidden="true"
-              className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-            />
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              aria-label={isVi ? "Tìm tình huống camera AI" : "Search camera AI blueprints"}
-              placeholder={isVi ? "Tìm tình huống, chủ đề..." : "Search blueprints, topics..."}
-              className="h-10 w-full rounded-full border border-border bg-card pl-10 pr-4 text-[13px] text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            />
-          </div>
-          <p className="text-[12px] text-muted-foreground">
-            {vi
-              ? vi.disclaimer
-              : "Reference blueprints with staged footage — not customer deployments."}
-          </p>
+        <div className="relative w-full shrink-0 sm:w-80">
+          <Search
+            aria-hidden="true"
+            className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+          />
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            aria-label={isVi ? "Tìm tình huống camera AI" : "Search camera AI blueprints"}
+            placeholder={isVi ? "Tìm tình huống, chủ đề..." : "Search blueprints, topics..."}
+            className="h-10 w-full rounded-full border border-border bg-card pl-10 pr-4 text-[13px] text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          />
         </div>
       </div>
 
@@ -447,75 +473,33 @@ export function UseCasesIndexView({
             )}
           </div>
 
-          {/* 1. Topic (Chủ đề) filter pills */}
-          <div className="flex flex-col gap-2.5">
-            <span className="text-[12.5px] font-medium text-muted-foreground">
+          {/* 1. Topic (Chủ đề) checkbox list: tick one or more, nothing ticked means every topic */}
+          <fieldset className="flex flex-col gap-1.5">
+            <legend className="mb-1.5 text-[12.5px] font-medium text-muted-foreground">
               {isVi ? "Chủ đề ứng dụng" : "Topic"}
-            </span>
-            <div
-              role="group"
-              aria-label={isVi ? "Lọc tình huống theo chủ đề" : "Filter blueprints by topic"}
-              className="flex flex-wrap gap-1.5"
-            >
-              <button
-                type="button"
-                aria-pressed={topicFilter === "all"}
-                onClick={() => {
-                  playSound("tick")
-                  setTopicFilter("all")
+            </legend>
+            <div className="grid grid-cols-1 gap-0.5 sm:grid-cols-2 lg:grid-cols-1">
+              <FilterCheckbox
+                label={isVi ? "Mọi chủ đề" : "All topics"}
+                count={published.length}
+                checked={topicFilter.length === 0}
+                onChange={() => {
+                  setTopicFilter([])
                 }}
-                className={`relative inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12.5px] font-medium transition-colors ${
-                  topicFilter === "all"
-                    ? "border-transparent text-primary-foreground"
-                    : "border-border bg-card text-foreground hover:border-foreground/35"
-                }`}
-              >
-                {topicFilter === "all" && (
-                  <motion.span
-                    layoutId={`${dirUid}-sidebar-topic`}
-                    aria-hidden="true"
-                    transition={{ type: "spring", stiffness: 440, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-primary"
-                  />
-                )}
-                <span className="relative z-10">{isVi ? "Mọi chủ đề" : "All topics"}</span>
-                <span className="relative z-10 font-mono text-[11px] tabular-nums">{published.length}</span>
-              </button>
-              {TOPICS.map((t) => {
-                const count = published.filter((u) => getUseCaseTopic(u) === t.id).length
-                const active = topicFilter === t.id
-                return (
-                  <button
-                    key={t.id}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => {
-                      playSound("tick")
-                      setTopicFilter(t.id)
-                    }}
-                    className={`relative inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12.5px] font-medium transition-colors ${
-                      active
-                        ? "border-transparent text-primary-foreground"
-                        : "border-border bg-card text-foreground hover:border-foreground/35"
-                    }`}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId={`${dirUid}-sidebar-topic`}
-                        aria-hidden="true"
-                        transition={{ type: "spring", stiffness: 440, damping: 32 }}
-                        className="absolute inset-0 rounded-full bg-primary"
-                      />
-                    )}
-                    <span className="relative z-10">{isVi ? t.shortVi : t.shortEn}</span>
-                    <span className={`relative z-10 font-mono text-[11px] tabular-nums ${active ? "text-primary-foreground" : "text-muted-foreground"}`}>
-                      {count}
-                    </span>
-                  </button>
-                )
-              })}
+              />
+              {TOPICS.map((t) => (
+                <FilterCheckbox
+                  key={t.id}
+                  label={isVi ? t.shortVi : t.shortEn}
+                  count={published.filter((u) => getUseCaseTopic(u) === t.id).length}
+                  checked={topicFilter.includes(t.id)}
+                  onChange={() => {
+                    setTopicFilter((prev) => toggleTopic(prev, t.id))
+                  }}
+                />
+              ))}
             </div>
-          </div>
+          </fieldset>
 
           {/* 2. Camera device filter pills */}
           <div className="flex flex-col gap-2.5">
@@ -539,7 +523,6 @@ export function UseCasesIndexView({
                     type="button"
                     aria-pressed={active}
                     onClick={() => {
-                      playSound("tick")
                       setSectorFilter(f.id)
                     }}
                     className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12.5px] font-medium transition-colors ${
@@ -573,7 +556,6 @@ export function UseCasesIndexView({
                 type="button"
                 aria-pressed={patternFilter === "all"}
                 onClick={() => {
-                  playSound("tick")
                   setPatternFilter("all")
                 }}
                 className={`inline-flex h-8 items-center rounded-full border px-3 text-[12.5px] font-medium transition-colors ${
@@ -593,7 +575,6 @@ export function UseCasesIndexView({
                     type="button"
                     aria-pressed={active}
                     onClick={() => {
-                      playSound("tick")
                       setPatternFilter(p.id)
                     }}
                     className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12.5px] font-medium transition-colors ${
@@ -665,7 +646,7 @@ export function UseCasesIndexView({
         </div>
       </div>
 
-      {/* 50%-width right slide-over inspector drawer */}
+      {/* Two-thirds-width right slide-over inspector drawer */}
       <UseCaseRightPanel
         useCase={drawerState?.uc ?? null}
         items={drawerState?.pool ?? filteredLive}
@@ -779,27 +760,6 @@ export function UseCaseDetailView({
             <span className="font-medium">{vi ? vi.whyItMatters : "Why it matters:"}</span> {uc.value}
           </p>
         </div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="text-xl font-medium tracking-[-0.02em] text-foreground">{vi ? vi.howItWorks : "How it works"}</h2>
-        <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {uc.workflow.map((step, i) => {
-            const Icon = STEP_ICONS[i] ?? Camera
-            return (
-              <li key={step.title} className="sight-surface relative flex flex-col gap-2 rounded-2xl border border-border bg-card p-4">
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex size-8 items-center justify-center rounded-lg border border-border bg-secondary text-foreground">
-                    <Icon aria-hidden="true" className="size-4" />
-                  </span>
-                  <span className="font-mono text-[11px] text-muted-foreground">0{i + 1}</span>
-                </div>
-                <h3 className="text-[14px] font-medium text-foreground">{step.title}</h3>
-                <p className="text-[13px] leading-relaxed text-muted-foreground">{step.detail}</p>
-              </li>
-            )
-          })}
-        </ol>
       </section>
 
       <section className="mt-10">

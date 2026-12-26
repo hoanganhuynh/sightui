@@ -1,7 +1,13 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowLeft, ArrowRight, ChevronRight, FileText } from "lucide-react"
+import { FileText } from "lucide-react"
+import {
+  ArrowLeftIcon as ArrowLeft,
+  ArrowRightIcon as ArrowRight,
+  ChevronRightIcon as ChevronRight,
+} from "@/registry/sightui/icons"
+import { MODE_LABELS } from "@/content/component-groups"
 import { components, type ComponentDoc } from "@/content/components"
 import { localizeComponent } from "@/content/i18n/components-vi"
 import { MODE_LABELS_VI, SITE_VI } from "@/content/i18n/site-vi"
@@ -13,14 +19,6 @@ import { CommandTabs, CodeFile } from "@/components/site/code-blocks"
 import { DocsMobileNav, DocsSidebar } from "@/components/site/docs-sidebar"
 import { ComponentDomainIcon, IndustryIcon } from "@/components/site/sight-icons"
 import { useLang } from "@/lib/i18n"
-
-const MODE_LABELS: Record<ComponentDoc["mode"], string> = {
-  shared: "Shared",
-  watch: "Watch",
-  aim: "Aim",
-  supervise: "Supervise",
-  glance: "Glance",
-}
 
 function Section({
   id,
@@ -90,7 +88,7 @@ export function ComponentDetailView({
         ]
 
   return (
-    <div className="sight-container py-8">
+    <div className="sight-container-wide py-8">
       <div className="grid grid-cols-1 gap-8 md:grid-cols-[240px_minmax(0,1fr)]">
         <aside className="hidden min-w-0 md:block md:border-r md:border-border/70 md:pr-5">
           <DocsSidebar current={`/components/${doc.slug}`} />

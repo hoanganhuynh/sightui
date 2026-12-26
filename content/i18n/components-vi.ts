@@ -1,8 +1,11 @@
 import type { ComponentDoc } from "@/content/components"
+import { SCENE_COMPONENTS_VI } from "@/content/i18n/components-3d-vi"
+import { OVERLAY_COMPONENTS_VI } from "@/content/i18n/components-overlay-vi"
+import { PANEL_COMPONENTS_VI } from "@/content/i18n/components-panel-vi"
 import { DOMAIN_VI } from "@/content/i18n/site-vi"
 import type { Lang } from "@/lib/i18n"
 
-type ComponentTranslation = {
+export type ComponentTranslation = {
   title: string
   summary: string
   whenToUse: string[]
@@ -21,6 +24,7 @@ export const COMPONENTS_VI: Record<string, ComponentTranslation> = {
       "Hiển thị kết quả nhận diện YOLO, RT-DETR hoặc Supervision thời gian thực lên luồng video hoặc ảnh.",
       "Giữ khung bám chính xác khi container co giãn hoặc đổi object-fit contain/cover mà không bị lệch toạ độ.",
       "Cho phép người vận hành chọn đối tượng đang bám bằng chuột hoặc bàn phím.",
+      "Cảnh đông vật thể: nhãn tự né nhau và né các phần tử có data-keep-out đặt cạnh lớp vẽ; nhãn cảnh báo được giữ chỗ trước.",
     ],
     whenNotToUse: [
       "Khi chỉ cần ảnh thu nhỏ tĩnh không cần tương tác hay đồng bộ luồng live.",
@@ -315,6 +319,9 @@ export const COMPONENTS_VI: Record<string, ComponentTranslation> = {
       "Luôn kết hợp mũi tên chỉ hướng với chữ đọc màn hình và cảnh báo khi chuỗi vượt quá 5 từ.",
     ],
   },
+  ...SCENE_COMPONENTS_VI,
+  ...OVERLAY_COMPONENTS_VI,
+  ...PANEL_COMPONENTS_VI,
 }
 
 export function localizeComponent(doc: ComponentDoc, lang: Lang): ComponentDoc {
@@ -324,6 +331,7 @@ export function localizeComponent(doc: ComponentDoc, lang: Lang): ComponentDoc {
   return {
     ...doc,
     title: tr.title,
+    usage: doc.slug === "person-card" ? doc.usage.replace("Anthony Huynh", "Huỳnh Hoàng Ẩn") : doc.usage,
     summary: tr.summary,
     domains: doc.domains.map((d) => DOMAIN_VI[d] ?? d),
     whenToUse: tr.whenToUse,

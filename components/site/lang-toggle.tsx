@@ -1,7 +1,6 @@
 "use client"
 
 import { getLang, setLang, useLang } from "@/lib/i18n"
-import { playSound } from "@/lib/sound"
 import { cn } from "@/lib/utils"
 
 export function SkipLink() {
@@ -20,7 +19,6 @@ export function LangToggle({ className }: { className?: string }) {
   const lang = useLang()
 
   const toggle = () => {
-    playSound("toggle")
     const current = getLang()
     setLang(current === "en" ? "vi" : "en")
   }

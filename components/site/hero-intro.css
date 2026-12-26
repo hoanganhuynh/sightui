@@ -1,0 +1,261 @@
+/* Home hero: a quiet centre between two tilted walls of real SightUI output. The viewfinder locks onto
+   whatever reaches the middle of a wall. Everything moves with transform or opacity only. */
+
+.sight-hero-intro {
+  --lens-x: 0px;
+  --lens-y: 0px;
+  --dots-x: 0px;
+  --dots-y: 0px;
+  --look-x: 0;
+  --look-y: 0;
+  --lens-dot: rgba(37, 99, 235, 0.55);
+  --lens-light: rgba(37, 99, 235, 0.06);
+  --lock-line: #2563eb;
+  position: relative;
+  isolation: isolate;
+}
+
+.dark .sight-hero-intro {
+  --lens-dot: rgba(147, 197, 253, 0.6);
+  --lens-light: rgba(59, 130, 246, 0.12);
+  --lock-line: #7dd3fc;
+}
+
+/* ---------- Backdrop ---------- */
+
+.sight-hero-backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sight-hero-lens {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 620px;
+  height: 620px;
+  margin: -310px 0 0 -310px;
+  background: radial-gradient(circle, var(--lens-light), transparent 70%);
+  mask-image: radial-gradient(circle, #000 8%, transparent 66%);
+  transform: translate3d(var(--lens-x), var(--lens-y), 0);
+}
+
+/* Dots repeat every 24px, so shifting back by the remainder keeps them locked to the grid beneath. */
+.sight-hero-lens > span {
+  position: absolute;
+  inset: -24px;
+  background-image: radial-gradient(circle at 1px 1px, var(--lens-dot) 1.1px, transparent 1.6px);
+  background-size: 24px 24px;
+  transform: translate3d(var(--dots-x), var(--dots-y), 0);
+}
+
+/* ---------- Copy ---------- */
+
+.sight-hero-copy {
+  position: relative;
+  z-index: 10;
+  padding-block: 56px 28px;
+}
+
+.sight-hero-title {
+  font-size: clamp(2.35rem, 1.5rem + 3.1vw, 4rem);
+  line-height: 1.14;
+  letter-spacing: -0.04em;
+}
+
+.sight-focus {
+  position: relative;
+  display: inline-block;
+  padding-inline: 0.16em;
+  white-space: nowrap;
+}
+
+.sight-hero-cta {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+    inset 0 -10px 18px -10px rgba(120, 130, 160, 0.45),
+    0 10px 26px -12px rgba(9, 9, 11, 0.55);
+}
+
+/* ---------- Viewfinder lock ---------- */
+
+.sight-lock {
+  --size: 15px;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sight-lock i {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  border: 0 solid var(--lock-line);
+}
+.sight-lock i:nth-child(1) {
+  left: 0;
+  top: 0;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: var(--lock-radius, 5px);
+  --from: -10px, -10px;
+}
+.sight-lock i:nth-child(2) {
+  right: 0;
+  top: 0;
+  border-width: 2px 2px 0 0;
+  border-top-right-radius: var(--lock-radius, 5px);
+  --from: 10px, -10px;
+}
+.sight-lock i:nth-child(3) {
+  left: 0;
+  bottom: 0;
+  border-width: 0 0 2px 2px;
+  border-bottom-left-radius: var(--lock-radius, 5px);
+  --from: -10px, 10px;
+}
+.sight-lock i:nth-child(4) {
+  right: 0;
+  bottom: 0;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: var(--lock-radius, 5px);
+  --from: 10px, 10px;
+}
+
+/* ---------- Swipe row (small screens) ---------- */
+
+.sight-hero-row {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 4px 20px 28px;
+}
+
+.sight-walls {
+  display: none;
+}
+
+/* ---------- Tilted walls (from 1080px) ---------- */
+
+@media (min-width: 1080px) {
+  .sight-hero-row {
+    display: none;
+  }
+
+  .sight-hero-copy {
+    padding-block: 118px 74px;
+    pointer-events: none;
+  }
+  .sight-hero-copy :is(a, button, code) {
+    pointer-events: auto;
+  }
+
+  .sight-walls {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    display: block;
+    max-width: 1760px;
+    mask-image: linear-gradient(to bottom, transparent 3%, #000 27%, #000 61%, transparent 89%);
+    margin-inline: auto;
+    overflow: hidden;
+  }
+
+  .sight-wall {
+    position: absolute;
+    inset-block: 0 60px;
+    width: clamp(290px, 26vw, 420px);
+    perspective: 900px;
+  }
+  .sight-wall[data-side="left"] {
+    left: 26px;
+    perspective-origin: 100% 50%;
+    --hinge: 0% 50%;
+    --tilt: 24deg;
+    --roll: -3deg;
+  }
+  .sight-wall[data-side="right"] {
+    right: 26px;
+    perspective-origin: 0% 50%;
+    --hinge: 100% 50%;
+    --tilt: -24deg;
+    --roll: 3deg;
+  }
+
+  .sight-wall-tilt {
+    height: 100%;
+    transform-origin: var(--hinge);
+    transform: rotateX(calc(5deg - var(--look-y) * 3deg)) rotateY(calc(var(--tilt) + var(--look-x) * 4deg))
+      rotateZ(var(--roll));
+  }
+
+  .sight-wall-window {
+    position: relative;
+    height: 100%;
+  }
+
+  .sight-wall-list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    will-change: transform;
+  }
+
+  .sight-wall-item {
+    position: relative;
+    opacity: 0.42;
+    border-radius: 15px;
+    box-shadow:
+      0 0 0 1px var(--border),
+      0 26px 46px -28px rgba(9, 9, 11, 0.5);
+  }
+  .sight-wall-item[data-active="true"] {
+    opacity: 1;
+  }
+
+  .sight-wall-item .sight-lock {
+    --size: 34px;
+    --lock-radius: 24px;
+    inset: -9px;
+  }
+  .sight-wall-item .sight-lock i {
+    opacity: 0;
+    transform: translate(var(--from));
+  }
+  .sight-wall-item[data-active="true"] .sight-lock i {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .sight-wall-list[data-jump="false"] {
+    transition: transform 950ms cubic-bezier(0.65, 0, 0.2, 1);
+  }
+  .sight-wall-list[data-jump="false"] .sight-wall-item {
+    transition: opacity 600ms 250ms ease-out;
+  }
+  .sight-wall-list[data-jump="false"] .sight-lock i {
+    transition:
+      transform 420ms 700ms var(--ease-bounce),
+      opacity 200ms 700ms linear;
+  }
+  .sight-focus .sight-lock i {
+    animation: sight-hero-lock 700ms 350ms var(--ease-bounce) both;
+  }
+}
+
+@keyframes sight-hero-lock {
+  from {
+    opacity: 0;
+    transform: translate(var(--from)) scale(1.4);
+  }
+}

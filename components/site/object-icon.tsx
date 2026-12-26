@@ -2,33 +2,36 @@
 
 import {
   Activity,
-  Bike,
   Blocks,
-  Bot,
-  Box,
   Bug,
-  Camera,
-  Car,
   Cat,
   Coffee,
+  DoorOpen,
   Dumbbell,
   FileText,
-  Flame,
   Gift,
-  HardHat,
-  Leaf,
   Music,
-  Ruler,
-  Scan,
   Shirt,
   ShoppingBag,
-  Smartphone,
   Soup,
   Trophy,
-  Truck,
   UserCheck,
   Wrench,
 } from "lucide-react"
+import {
+  BicycleIcon as Bike,
+  RobotIcon as Bot,
+  BoundingCuboidIcon as Box,
+  CameraIcon as Camera,
+  CarIcon as Car,
+  FireIcon as Flame,
+  HelmetIcon as HardHat,
+  PlantIcon as Leaf,
+  MeasureIcon as Ruler,
+  DetectionFrameIcon as Scan,
+  PhoneCameraIcon as Smartphone,
+  TruckIcon as Truck,
+} from "@/registry/sightui/icons"
 
 const ANOMALY_TEXT_RE =
   /(missing|missed|unscanned|low stock|bỏ sót|chưa quét|chưa bỏ|thiếu|uncapped|no cap|defect|lỗi|fault|crack|nứt|dent|móp|scratch|scuff|pothole|eyes closed|nodding|cutting in|leaning in|touching handle|left-behind|smudged|restricted now|xước|leak|rò|sparks|tia lửa|hot-work|fire|cháy|alert|bare hand|damp|ẩm|ố|peanut|allergen|18g sugar|680mg|cook in 24h|use today|forgotten|OUT )/i
@@ -57,6 +60,7 @@ export type DetectedItemKind =
   | "bug"
   | "leaf"
   | "doc"
+  | "door"
   | "ruler"
   | "dumbbell"
   | "music"
@@ -140,7 +144,10 @@ export function resolveDetectedItemKind(text: string): DetectedItemKind {
   if (/(skin|da\b|pore|lỗ chân lông|pigment|mole|nốt ruồi|nail|móng|medicine|thuốc|pill|gối|khớp|knee|angle|góc)/.test(s)) {
     return "activity"
   }
-  if (/(ppe|mũ|hardhat|helmet|slab|sàn|bim|wall|tường|door|cửa|room|phòng|bed|giường|gate|cổng)/.test(s)) {
+  if (/(door|cửa|room|phòng|gate|cổng)/.test(s)) {
+    return "door"
+  }
+  if (/(ppe|mũ|hardhat|helmet|slab|sàn|bim|wall|tường|bed|giường)/.test(s)) {
     return "hardhat"
   }
   if (/(person|passenger|passer-by|driver|attendant|baby|eyes|người|face|khuôn mặt|resident|cư dân|worker|công nhân|shopper|khách|cashier|barista|lifter|player|student|học viên|hand|tay|posture|tư thế)/.test(s)) {
@@ -201,6 +208,8 @@ export function DetectedObjectIcon({
       return <Leaf {...props} />
     case "doc":
       return <FileText {...props} />
+    case "door":
+      return <DoorOpen {...props} />
     case "ruler":
       return <Ruler {...props} />
     case "dumbbell":

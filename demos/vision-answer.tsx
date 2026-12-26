@@ -87,7 +87,7 @@ export function Demo({ values }: { values: DemoValues }) {
           alt="Referenced camera evidence frame"
           className="h-full w-full object-cover opacity-85"
         />
-        <div className="pointer-events-none absolute left-2.5 top-2.5 rounded-full bg-[#09090b]/85 px-2.5 py-0.5 font-mono text-[10px] text-zinc-100 backdrop-blur-sm">
+        <div className="pointer-events-none absolute left-2.5 top-2.5 rounded-full bg-[#09090b]/85 px-2.5 py-0.5 font-mono text-[11px] text-zinc-100 backdrop-blur-sm">
           {jumpedTo ?? config.label}
         </div>
       </div>

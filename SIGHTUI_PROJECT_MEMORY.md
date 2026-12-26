@@ -1,6 +1,6 @@
 # SightUI — Hồ sơ Tổng hợp Dự án, Quy tắc Thiết kế & Tài nguyên
 
-> **Cập nhật lần cuối:** `2026-12-25` · **Trạng thái:** **64/64 tình huống đã có video Cloudflare R2 & đồ họa tương tác 12 FPS**  
+> **Cập nhật lần cuối:** `2026-12-26` · **Trạng thái:** **64/64 tình huống đã có video Cloudflare R2 & đồ họa tương tác 12 FPS**  
 > **Mục đích tài liệu:** Lưu trữ toàn bộ kiến thức cốt lõi về dự án **SightUI**, các nguyên tắc sản phẩm & thẩm mỹ anh đã chỉ đạo, danh sách tài nguyên (GitHub, Cloudflare R2, nguồn tham khảo UI/Motion/3D), kiến trúc kỹ thuật và danh mục đầy đủ **64/64 tình huống Camera AI**.
 
 ---
@@ -12,6 +12,7 @@
 - **Ranh giới kiến trúc sống còn (Core Boundary):**
   - **SightUI KHÔNG phải công ty làm thuật toán AI** và không chạy model nhận diện trong thư viện UI.
   - **SightUI chuyên trách 100% lớp Giao diện Sản phẩm Hậu Thuật Toán (Post-Algorithm Product UI):** Sau khi backend hoặc edge runtime (Golang, Rust, Python, YOLO, ONNX, MediaPipe, InsightFace, ROS 2, hoặc VLM như Gemini / GPT-4o / Moondream) trả về JSON tọa độ chuẩn hóa `[0..1]`, điểm mốc (landmarks), OCR và ngữ cảnh sự kiện, SightUI biến dữ liệu thô đó thành giao diện trực quan, giàu chuyển động và ra quyết định tức thì.
+  - **Không trình bày quy trình thuật toán:** Trang chi tiết và ngăn kéo không có mục "Quy trình hoạt động" (đã gỡ 2026-12-26 theo ý anh) — SightUI chỉ cung cấp UI, mô tả cách thuật toán chạy có thể không đúng với backend của khách.
   - **Không làm lại Dashboard BI truyền thống:** Biểu đồ báo cáo lịch sử thuộc về Recharts / Tremor / BI có sẵn của khách hàng; SightUI tập trung vào trải nghiệm ngay trên luồng ống kính thời gian thực (*Ống kính → Tín hiệu AI → Hành động → Bằng chứng*).
 
 ---
@@ -22,7 +23,7 @@
 1. **Kim chỉ nam (North Star):** SightUI chuyên sâu về **UI nhìn qua camera có AI**. Đầu ra phải **đẹp, hiện đại, mang hơi thở tương lai (ý tưởng viễn tưởng / sci-fi hoàn toàn được chào đón)**, đồng thời **trực quan, dễ hiểu ngay trong một ánh nhìn và thiết thực** — vì AI ngày càng mạnh sẽ nhận diện được mọi thứ, nên chất lượng và sự rõ ràng của lớp UI chính là lý do khách hàng chọn SightUI.
 2. **Kho thư viện UI phong phú, không trùng lặp kiểu:** Giá trị cốt lõi nằm ở sự đa dạng các mẫu giao diện thật sự khác nhau; những tình huống có kiểu hiển thị trùng lặp (ví dụ chỉ detect rồi khoanh khung vuông) chỉ cần giữ 1 đại diện, nhưng **luôn liệt kê để anh duyệt chọn trước khi xóa bất kỳ tình huống nào**.
 3. **Không tự ý push GitHub:** Tuyệt đối **chỉ chạy `git push`** lên `origin/master` khi anh yêu cầu rõ ràng (*"nào anh kêu push github ha push"*). Mọi chỉnh sửa mặc định build ra `./out` để kiểm tra trước tại `http://localhost:4322`.
-4. **Kiểm chứng trực quan & tự động trước khi báo cáo:** Luôn đảm bảo `tsc --noEmit`, `eslint`, `vitest` (`78` bài), `playwright` (`39` bài E2E + WCAG AA Sáng/Tối) và `smoke-install` xanh sạch.
+4. **Kiểm chứng trực quan & tự động trước khi báo cáo:** Luôn đảm bảo `tsc --noEmit`, `eslint`, `vitest` (`299` bài), `playwright` (`103` bài E2E + WCAG AA Sáng/Tối) và `smoke-install` xanh sạch.
 
 ### 2.2. Triết lý Đồ họa Camera AI (Vượt qua kiểu "Khoanh khung vuông" bình thường)
 1. **Cấm lạm dụng khung chữ nhật (bounding box) đơn điệu:** Chỉ khoanh khung vuông như OpenCV thì quá bình thường, khách hàng không cần tới UI riêng của mình. Mỗi bài toán phải có **đồ họa hậu thuật toán thích ứng đúng chuyên môn**, trực quan, sống động nhưng khó bắt chước:
@@ -60,14 +61,20 @@
    - **Typography rõ nét:** Dùng `Google Sans` và `Google Sans Code` (hỗ trợ đầy đủ tiếng Việt), cỡ chữ nhãn chức năng tối thiểu `11px`, văn bản mô tả `13px–15px` dễ đọc, không dính chữ tiêu đề.
 2. **Bố cục trang cân đối (Responsive Containers):**
    - Đường phân tầng ngang trải rộng toàn màn hình (full-bleed), nhưng nội dung bên trong đặt trong khung chuẩn **`.sight-container` (`1312px`)** và **`.sight-container-wide` (`1440px`)** để trên màn hình rộng `1920px–2560px` bố cục luôn cân đối, chặt chẽ, không bị tràn ngang trống rỗng.
-3. **Ngăn kéo chi tiết 50% bên phải (`UseCaseRightPanel`):**
-   - Bấm vào bất kỳ thẻ tình huống nào sẽ mở panel trượt bên phải rộng đúng **50% màn hình** để xem trực tiếp luồng AI, chuyển đổi User/JSON và điều hướng tình huống kế tiếp.
+3. **Ngăn kéo chi tiết 2/3 màn hình bên phải (`UseCaseRightPanel`):**
+   - Bấm vào bất kỳ thẻ tình huống nào sẽ mở panel trượt bên phải rộng đúng **2/3 màn hình** (mobile: toàn màn hình) để xem trực tiếp luồng AI, chuyển đổi User/JSON và điều hướng tình huống kế tiếp.
 4. **Khung điện thoại iPhone `375×812` (`PhoneFrame`):**
+   - **Mockup theo đúng thiết bị người dùng nhìn (`lib/device-mockup.ts` + `device-frames.tsx`, theo ý anh 2026-12-26):** điện thoại → iPhone; tình huống tài xế xem trong xe → màn hình trung tâm xe (`car-screen-frame.webp`); UI xem trên máy tính (camera cố định, robot, drone, hồ sơ bảo hiểm/thuê xe) → iMac xóa nền (`imac-frame.webp`); kính AR → không khung. Tab "Cho AI Agent · Code" luôn hiện khung hình trần.
+   - Avatar nhân sự dùng ảnh mặt người do AI tạo từ uifaces.co (`public/demo/faces/`), không vẽ hoạt hình.
    - Toàn bộ tình huống di động (`sector: "phone"`) đặt trong khung mockup phần cứng iPhone tỉ lệ `375×812` (Dynamic Island, nút sườn titan, vùng ngắm trên + bottom sheet vùng ngón cái dưới).
    - **Lưu ý:** Không ghi câu giải thích thừa *"Thiết kế đúng tỷ lệ 375×812 cho thao tác một tay"* ra giao diện.
 5. **Thanh thống kê số liệu dưới đáy (`ScenarioBottomStatsBar`) & Icon ngữ nghĩa:**
    - Ngay dưới mỗi khung camera có thanh 4 chỉ số thống kê gọn gàng kèm icon riêng cho từng chỉ số; các thẻ đối tượng, checklist và thương hiệu SightUI đều có điểm nhấn icon sắc nét.
-6. **Favicon & App Icon:**
+6. **Phong cách anh chọn (2026-12-26): clean, modern, future, 3D thật:**
+   - Hình 2D vài nét vẽ là quá bình thường. Tình huống nào có không gian, cơ thể hoặc bề mặt thì dùng cảnh 3D (three.js, WebGL shader, anime.js); nét AR 2D chỉ là lớp nhãn đi kèm.
+   - Kính xám trung tính, viền mảnh có ánh sáng ở cạnh trên, bo góc lớn, màu chỉ dùng làm điểm nhấn nhỏ, số liệu đặt trên nền đọc rõ. Cảnh 3D luôn nền tối ở cả hai giao diện.
+   - Chữ gọn, gọi đúng tên thứ người xem thấy ("Camera điện thoại", không phải "Soi").
+7. **Favicon & App Icon:**
    - Đã trang bị trọn bộ nhận diện ống kính ngắm + vòng cảm biến AI + đèn REC tại `app/icon.svg`, `app/favicon.ico` (đa kích thước 16/32/48) và `app/apple-icon.png` (`180×180`).
 
 ---
@@ -106,26 +113,35 @@
 ## 4. Kiến trúc Mã nguồn & Ràng buộc Kỹ thuật
 
 ### 4.1. Cấu trúc Thư mục Chính
-- `registry/sightui/`: **11 thành phần UI độc lập (MIT)** được đóng gói ra `public/r/*.json`:
+- `registry/sightui/`: **32 thành phần UI độc lập (MIT)** được đóng gói ra `public/r/*.json` (11 bản đầu + 21 bản dựng lại từ 64 tình huống, 2026-12-26):
   - `lib/sightui.ts` (toán học `fitRect`, `boxToView`, lọc nhãn, chuẩn hóa `[0..1]` không phụ thuộc DOM)
   - `lib/sightui-adapters.ts` (`fromUltralytics`, `fromSupervision`)
   - `hooks/use-video-detections.ts` (đồng bộ frame theo `HTMLVideoElement` 60 FPS + kiểm tra dữ liệu trễ `staleAfterMs`)
   - `ui/detection-overlay.tsx`, `ui/privacy-mask.tsx`, `ui/class-filter.tsx`, `ui/camera-tile.tsx`, `ui/camera-grid.tsx`, `ui/event-list.tsx`, `ui/vision-answer.tsx`, `ui/capture-guide.tsx`, `ui/machine-status.tsx`, `ui/glance-cue.tsx`
+  - **Lớp AR trên hình thật (2D):** `ui/ar-layer.tsx` (khung chứa, khớp đúng vùng ảnh/video), `ar-callout`, `ar-marker`, `ar-path`, `ar-measure`, `ar-cuboid`, `ar-loupe`, `ar-pose`, `ar-heat`
+  - **Cảnh 3D thật (three.js + shader riêng):** `ui/scene-3d.tsx` (sân khấu: kéo để xoay, phím mũi tên, nhãn bám điểm 3D, tự ngủ khi ra khỏi màn hình, có bản thay thế khi máy không có WebGL), `body-map-3d` (cơ thể sáng đúng nhóm cơ), `heat-field-3d` (sân bóng/sàn nhiệt), `site-map-3d` (bản đồ sự cố), `drive-view-3d` (đường nhìn từ xe)
+  - **Bảng thông tin:** `phase-steps`, `stat-strip`, `insight-card`, `step-checklist`, `mini-map`, `person-card`, `direction-dial`
+  - `lib/`: `scene-kit`, `body-model`, `body-pose`, `body-muscles`, `heat-surface`, `site-blocks`, `road-models`
+  - `lib/label-layout.ts`: nhãn trên hình tự né nhau. Phần tử cố định trên khung hình (nút, bản đồ nhỏ, ảnh nhiệt) gắn `data-keep-out` thì nhãn cũng tránh. Màn hẹp giữ tối đa 3 nhãn, ưu tiên cảnh báo.
+  - **Bộ icon SightUI (`icons/`, MIT, 2026-12-26):** 151 icon vẽ mới, mỗi icon 3 kiểu `linear` / `bulk` / `bold`, cài bằng `@sightui/icons`, xem tại `/icons`. File SVG ở `public/icons/sightui/`, tạo lại bằng `npm run icons:build`. Bộ Vuesax chỉ là chuẩn phong cách (lưới 24, nét 1.5, bo tròn), không chép nét vẽ nào. Trang web dùng bộ này trước, thiếu icon nào mới lấy `lucide-react`.
 - `components/site/`: Giao diện ứng dụng web showcase:
   - `scenario-ar-overlay.tsx`: **23 giao diện AR riêng biệt** cho 23 cảnh mới (thảm sáng dẫn làn, quạt mở cửa xe, thước đo mực nước ngập, nâng sáng ban đêm & giảm chói đèn pha, vòng đồng hồ mí mắt DMS, kính lúp canvas trực tiếp soi chữ nhòe mực & vết xước cản xe, đạo diễn ánh sáng chụp ảnh, bản đồ va chạm 2D...).
   - `scenario-surface-overlay.tsx`: **16 chế độ đồ họa hậu thuật toán & quét 3D** chuyên biệt theo từng tình huống (`facial-contour`, `pose-stick`, `sports-hawk-eye`, `object-highlight`, `grocery-ar`, `surface-scan`, `defect-trace`, `pcb-solder`, `guitar-chord`, `hand-kinematics`, `thermal-isotherm`, `macro-grain`, `volume-mesh`, `spatial-3d-map`, `ar-pin`, `surgical-hud`) + `PrivacyIdentificationOverlay`.
-  - `hero-live-tabs.tsx`: 4 tab tương tác đầu trang (`Soi · Điện thoại`, `Điều phối · Robot`, `Nhìn nhanh · Ô tô`, `Nhìn nhanh · Kính`) phát video R2 thật + đồ họa chuyên biệt, tải lười khi người dùng bấm chọn tab.
+  - `hero-live-tabs.tsx`: 4 tab tương tác đầu trang (`Camera điện thoại`, `Điều phối · Robot`, `Nhìn nhanh · Ô tô`, `Nhìn nhanh · Kính`) phát video R2 thật + đồ họa chuyên biệt, tải lười khi người dùng bấm chọn tab.
   - `scenario-domain-widgets.tsx`: Bảng nghiệp vụ chuyên sâu cho từng ngành (Hóa đơn minibar, Công thức nấu ăn `A+B+C`, Bảng soi chất lượng thực phẩm, Định giá thiệt hại bảo hiểm, Chấm điểm công trường BIM, Bản đồ kho Top-View SLAM, Màn hình nhiệt FLIR PIP, Khám phá song ngữ cho bé, Giám định thương hiệu `SOHN`...).
+  - `scene-view-3d.tsx` + `content/scene-3d.ts`: khung "Góc nhìn 3D" của các tình huống có 3D, nội dung đổi theo 3 Phase. Thêm cảnh mới chỉ cần thêm dữ liệu vào `SCENE_VIEWS_3D`.
+  - `hero-intro.tsx`, `hero-scene-walls.tsx`, `hero-scene-art.tsx`, `hero-watch-tab.tsx`: phần đầu trang chủ. `lazy-3d.tsx`: chỉ tải three.js khi người xem cuộn tới gần.
   - `scenario-phase-bar.tsx`: Thanh tiến trình 3 Phase + tia quét quang học Phase 1.
   - `scenario-stats-bar.tsx`: Thanh 4 KPI gọn dưới đáy camera kèm icon.
-  - `scan-3d-showcase.tsx`: Khối tương tác 3 chế độ Quét 3D trên trang chủ.
+  - `views-3d-showcase.tsx`: sân khấu 3D trên trang chủ (cơ thể, bản đồ sự cố, bản đồ nhiệt, đường phía trước). `scan-3d-showcase.tsx` là bản cũ, hiện không dùng.
+  - `content/use-case-parts.ts`: mỗi tình huống được ghép từ component nào (danh sách hiện ở trang chi tiết và trong prompt dựng màn).
   - `post-algorithm-showcase.tsx`: Minh họa trực tiếp luồng `Backend JSON → SightUI Product Surface`.
-  - `use-case-drawer.tsx`: Ngăn kéo trượt phải 50% màn hình.
+  - `use-case-drawer.tsx`: Ngăn kéo trượt phải 2/3 màn hình.
   - `phone-frame.tsx`: Khung phần cứng iPhone `375×812`.
 - `content/`:
   - `use-cases.ts` & `i18n/use-cases-vi.ts`: Định nghĩa song ngữ cho **toàn bộ 64/64 tình huống live** (0 còn ở trạng thái chờ).
   - `tracks.ts` & `*-tracks.ts`: **64 bộ dữ liệu tracking 12 FPS** được tách chunk tải lười theo yêu cầu qua `lib/use-tracks.ts` để giảm dung lượng HTML trang chủ.
-  - `components.ts` & `i18n/components-vi.ts`: Tài liệu API & hướng dẫn cho 11 component.
+  - `components.ts` & `i18n/components-vi.ts`: Tài liệu API & hướng dẫn cho 32 component (21 bản mới nằm ở `components-{overlay,3d,panel}.ts`, nhóm hiển thị ở `component-groups.ts`).
 - `lib/`:
   - `humanize-detection.ts`: Bộ chuyển đổi nhãn kỹ thuật sang tiếng Việt / tiếng Anh thân thiện cho người dùng + sinh mã MCP/TSX cho AI Agent.
   - `use-ola-detections.ts`: Hook nội suy mượt tọa độ bằng `ola`.
@@ -133,10 +149,12 @@
   - `media.ts`: Helper `r2Video()` trỏ tới Cloudflare R2.
 
 ### 4.2. Các Ràng buộc Kỹ thuật Không Được Phá Vỡ
-1. **Độc lập gói `registry/sightui/*`:** Không import `motion` hoặc `ola` vào bên trong `registry/sightui/*` (chỉ dùng trong `components/site/*` và `lib/*` của trang showcase) để người dùng cài `@sightui/*` qua `shadcn` không bị kéo theo thư viện ngoài ý muốn.
+1. **Độc lập gói `registry/sightui/*`:** Chỉ nhóm 3D được dùng `three` và `animejs` (khai báo trong `registry.json`). Không import `motion` hoặc `ola` vào bên trong `registry/sightui/*` (chỉ dùng trong `components/site/*` và `lib/*` của trang showcase) để người dùng cài `@sightui/*` qua `shadcn` không bị kéo theo thư viện ngoài ý muốn.
 2. **Đồng bộ 1–1 Props Registry (`tests/unit/agent-docs.test.ts`):** Mọi prop trong `export type *Props` của `registry/sightui/ui/*.tsx` phải khớp chính xác với bảng `props` trong `content/components.ts`. Khi sửa file trong `registry/sightui/*`, luôn chạy `npm run registry:build` để cập nhật `public/r/*.json`.
 3. **Kích thước mặc định `GlanceCue` (`tests/browser/glance-cue.test.tsx`):** `<GlanceCue>` độc lập phải giữ `fontSize >= 32px` (mặc định `--sight-cue-size: 32px`; khi nhúng thu gọn trong khung preview mới truyền biến CSS `--sight-cue-size`).
-4. **Static Export (`next.config.ts`):** Dự án chạy `output: "export"`, không dùng API động phía server lúc runtime.
+4. **Cơ thể 3D:** `public/sightui/body-mesh.json` tạo từ mô hình MakeHuman (giấy phép CC0) bằng `scripts/build-body-mesh.mjs`; `BodyMap3D` tải tệp này qua `meshUrl`.
+5. **Kiểm tra cài đặt:** `scripts/write-example-pages.ts` đưa ví dụ trong tài liệu của từng component vào dự án thử, nên ví dụ sai là `npm run smoke` báo lỗi.
+6. **Static Export (`next.config.ts`):** Dự án chạy `output: "export"`, không dùng API động phía server lúc runtime.
 
 ---
 
@@ -229,14 +247,14 @@ npm run dev
 # 2. Đồng bộ gói shadcn registry (bắt buộc chạy khi sửa registry/sightui/*)
 npm run registry:build
 
-# 3. Kiểm tra TypeScript, ESLint, Unit + Browser Tests (76 tests)
+# 3. Kiểm tra TypeScript, ESLint, Unit + Browser Tests (299 tests)
 npx tsc --noEmit && npm run lint && npm test
 
 # 4. Xuất bản build tĩnh (./out) & mở server xem trước tại cổng 4322
 npm run build
 ./node_modules/.bin/serve out -l 4322
 
-# 5. Chạy trọn bộ 38 bài Playwright E2E + kiểm tra tương phản WCAG AA Sáng/Tối
+# 5. Chạy trọn bộ 103 bài Playwright E2E + kiểm tra tương phản WCAG AA Sáng/Tối
 npx playwright test
 
 # 6. Quét kiểm tra chất lượng thẩm mỹ Impeccable trên URL live
@@ -250,5 +268,5 @@ npm run smoke -- all
 1. Chuẩn hóa video sang `.mp4` (H.264, `faststart`, không âm thanh nếu là cam giám sát) + `.webm` (VP9) và trích khung đầu làm ảnh poster `public/demo/<file>.webp`.
 2. Đẩy `.mp4` và `.webm` lên bucket R2 `sightui-media` tại khóa `demo/<file>.mp4` và `demo/<file>.webm` (qua Wrangler / Cloudflare R2).
 3. Trích xuất hoặc căn khớp tọa độ đối tượng 12 FPS vào `content/<file>-tracks.ts`, bổ sung nhãn tiếng Việt/Anh thân thiện trong `lib/humanize-detection.ts`.
-4. Gắn `video: r2Video("<file>")`, `frames` và `image: "/demo/<file>.webp"` trong `content/use-cases.ts`, chọn chế độ đồ họa phù hợp trong `components/site/scenario-surface-overlay.tsx` và widget chuyên môn trong `components/site/scenario-domain-widgets.tsx`.
+4. Gắn `video: r2Video("<file>")` và `image: "/demo/<file>.webp"` trong `content/use-cases.ts`, khai báo track tải lười trong `content/tracks.ts` (không import track thẳng vào `use-cases.ts`, sẽ làm nặng trang chủ), vẽ giao diện riêng trong `components/site/scenario-ar-overlay.tsx` và khai báo ở `AR_SCENES` (`use-case-scene.tsx`), hoặc chọn chế độ có sẵn trong `components/site/scenario-surface-overlay.tsx` và widget chuyên môn trong `components/site/scenario-domain-widgets.tsx`.
 5. Build tĩnh, kiểm tra trực quan trên `http://localhost:4322` và chạy test trước khi chờ lệnh push từ anh.

@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test"
 const VI_ROUTES = [
   "/",
   "/components",
+  "/icons",
   "/components/detection-overlay",
   "/use-cases",
   "/use-cases/smart-traffic-signals",
@@ -29,8 +30,8 @@ test.describe("bilingual EN / VI site", () => {
     await langBtn.click()
 
     await expect(page.locator("html")).toHaveAttribute("lang", "vi")
-    await expect(page.locator("h1")).toContainText("Kho UI cho ứng dụng biết nhìn")
-    await expect(page.getByText("Không chỉ là camera xem cho vui. Phải ra quyết định.")).toBeVisible()
+    await expect(page.locator("h1")).toContainText("Thư viện UI cho camera AI")
+    await expect(page.getByRole("heading", { name: /Ứng dụng camera AI/ })).toBeVisible()
 
     // Persists across route changes
     await page.goto("/use-cases")

@@ -1,11 +1,13 @@
 /* eslint-disable @next/next/no-img-element */
 "use client"
 
+import { NewComponentPreview, NEW_PREVIEW_SLUGS } from "@/components/site/preview-new"
 import { useLang } from "@/lib/i18n"
 
 export function ComponentPreview({ slug }: { slug: string }) {
   const lang = useLang()
   const vi = lang === "vi"
+  if (NEW_PREVIEW_SLUGS.has(slug)) return <NewComponentPreview slug={slug} />
   switch (slug) {
     case "detection-overlay":
       return (
@@ -67,10 +69,10 @@ export function ComponentPreview({ slug }: { slug: string }) {
             </text>
           </svg>
           <div className="pointer-events-none absolute bottom-2.5 left-2.5 flex items-center gap-1.5">
-            <span className="rounded-full bg-[#09090b]/85 px-2 py-0.5 font-mono text-[10px] text-zinc-200 backdrop-blur-sm">
+            <span className="rounded-full bg-[#09090b]/85 px-2 py-0.5 font-mono text-[11px] text-zinc-200 backdrop-blur-sm">
               fit: contain
             </span>
-            <span className="rounded-full bg-[#09090b]/85 px-2 py-0.5 font-mono text-[10px] text-zinc-200 backdrop-blur-sm">
+            <span className="rounded-full bg-[#09090b]/85 px-2 py-0.5 font-mono text-[11px] text-zinc-200 backdrop-blur-sm">
               SVG 0–1
             </span>
           </div>
@@ -98,10 +100,10 @@ export function ComponentPreview({ slug }: { slug: string }) {
             style={{ left: "79.4%", top: "66.0%", width: "9.8%", height: "9.2%" }}
           />
           <div className="pointer-events-none absolute bottom-2.5 left-2.5 flex items-center gap-1.5">
-            <span className="rounded-full bg-[#09090b]/90 px-2 py-0.5 font-mono text-[10px] text-zinc-100">
+            <span className="rounded-full bg-[#09090b]/90 px-2 py-0.5 font-mono text-[11px] text-zinc-100">
               face · solid
             </span>
-            <span className="rounded-full bg-[#09090b]/90 px-2 py-0.5 font-mono text-[10px] text-amber-300">
+            <span className="rounded-full bg-[#09090b]/90 px-2 py-0.5 font-mono text-[11px] text-amber-300">
               plate · blur
             </span>
           </div>
@@ -118,7 +120,7 @@ export function ComponentPreview({ slug }: { slug: string }) {
             <span className="font-mono uppercase tracking-wider">
               {vi ? "Bộ lọc nhãn" : "Filter rules"}
             </span>
-            <span className="rounded-full border border-white/10 bg-zinc-900 px-2 py-0.5 font-mono text-[10px] text-zinc-300">
+            <span className="rounded-full border border-white/10 bg-zinc-900 px-2 py-0.5 font-mono text-[11px] text-zinc-300">
               deny-list
             </span>
           </div>
@@ -156,10 +158,10 @@ export function ComponentPreview({ slug }: { slug: string }) {
       return (
         <div
           aria-hidden="true"
-          className="flex h-48 w-full flex-col justify-between rounded-xl border border-white/10 bg-[#09090b] p-3.5 font-mono text-[10px]"
+          className="flex h-48 w-full flex-col justify-between rounded-xl border border-white/10 bg-[#09090b] p-3.5 font-mono text-[11px]"
         >
           <div className="rounded-lg border border-white/10 bg-zinc-900/90 p-2 text-zinc-300">
-            <div className="mb-1 flex items-center justify-between text-[9px] text-zinc-400">
+            <div className="mb-1 flex items-center justify-between text-[11px] text-zinc-400">
               <span>ULTRALYTICS / SUPERVISION</span>
               <span>1920×1080</span>
             </div>
@@ -168,7 +170,7 @@ export function ComponentPreview({ slug }: { slug: string }) {
             </div>
           </div>
 
-          <div className="flex items-center justify-center gap-2 text-[10px] text-zinc-400">
+          <div className="flex items-center justify-center gap-2 text-[11px] text-zinc-400">
             <span className="h-px flex-1 bg-white/10" />
             <span className="rounded-full border border-white/15 bg-zinc-900 px-2.5 py-0.5 text-zinc-200">
               fromUltralytics()
@@ -177,7 +179,7 @@ export function ComponentPreview({ slug }: { slug: string }) {
           </div>
 
           <div className="rounded-lg border border-emerald-400/25 bg-emerald-950/20 p-2 text-emerald-300">
-            <div className="mb-1 flex items-center justify-between text-[9px] text-emerald-400/70">
+            <div className="mb-1 flex items-center justify-between text-[11px] text-emerald-400/70">
               <span>SIGHTUI NORMALIZED</span>
               <span>0–1</span>
             </div>
@@ -207,10 +209,10 @@ export function ComponentPreview({ slug }: { slug: string }) {
               className="h-10 w-16 shrink-0 rounded object-cover"
             />
             <div className="min-w-0 flex-1">
-              <div className="font-mono text-[10px] text-emerald-400">
+              <div className="font-mono text-[11px] text-emerald-400">
                 {vi ? "Chắc chắn · Bằng chứng" : "Sure · Evidence"}
               </div>
-              <div className="truncate font-mono text-[10px] text-zinc-300">
+              <div className="truncate font-mono text-[11px] text-zinc-300">
                 00:04.20 · lot-north
               </div>
             </div>
@@ -233,12 +235,12 @@ export function ComponentPreview({ slug }: { slug: string }) {
             <span className="text-[11px] font-medium text-white">
               Wing B · Cam 04
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-black/80 px-2 py-0.5 font-mono text-[10px] text-emerald-400">
+            <span className="inline-flex items-center gap-1 rounded-full bg-black/80 px-2 py-0.5 font-mono text-[11px] text-emerald-400">
               <span className="sight-live-pulse size-1.5 rounded-full bg-emerald-400" />
               Live
             </span>
           </div>
-          <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/75 to-transparent px-3 py-2 font-mono text-[10px] text-zinc-200">
+          <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/75 to-transparent px-3 py-2 font-mono text-[11px] text-zinc-200">
             <span>Asia/Ho_Chi_Minh</span>
             <span className="tabular-nums">09:00:14</span>
           </div>
@@ -253,25 +255,25 @@ export function ComponentPreview({ slug }: { slug: string }) {
         >
           <div className="relative overflow-hidden rounded-lg bg-zinc-900">
             <img src="/demo/hero-intersection.webp" alt="" className="h-full w-full object-cover" />
-            <span className="absolute left-1.5 top-1.5 rounded bg-black/80 px-1.5 py-0.5 font-mono text-[9px] text-emerald-400">
+            <span className="absolute left-1.5 top-1.5 rounded bg-black/80 px-1.5 py-0.5 font-mono text-[11px] text-emerald-400">
               CAM 1 · LIVE
             </span>
           </div>
           <div className="relative overflow-hidden rounded-lg bg-zinc-900">
             <img src="/demo/cam-retail.webp" alt="" className="h-full w-full object-cover" />
-            <span className="absolute left-1.5 top-1.5 rounded bg-black/80 px-1.5 py-0.5 font-mono text-[9px] text-zinc-200">
+            <span className="absolute left-1.5 top-1.5 rounded bg-black/80 px-1.5 py-0.5 font-mono text-[11px] text-zinc-200">
               CAM 2 · REC
             </span>
           </div>
           <div className="relative overflow-hidden rounded-lg bg-zinc-900">
             <img src="/demo/cam-nursing.webp" alt="" className="h-full w-full object-cover" />
-            <span className="absolute left-1.5 top-1.5 rounded bg-black/80 px-1.5 py-0.5 font-mono text-[9px] text-amber-300">
+            <span className="absolute left-1.5 top-1.5 rounded bg-black/80 px-1.5 py-0.5 font-mono text-[11px] text-amber-300">
               CAM 3 · 3s LAG
             </span>
           </div>
           <div className="flex flex-col items-center justify-center gap-1 rounded-lg border border-red-400/25 bg-zinc-900/90 px-2 text-center">
-            <span className="font-mono text-[9px] text-red-400">Cell isolated</span>
-            <span className="rounded-full border border-white/15 px-2 py-0.5 text-[9px] text-zinc-200">
+            <span className="font-mono text-[11px] text-red-400">Cell isolated</span>
+            <span className="rounded-full border border-white/15 px-2 py-0.5 text-[11px] text-zinc-200">
               Retry stream
             </span>
           </div>
@@ -290,7 +292,7 @@ export function ComponentPreview({ slug }: { slug: string }) {
               <div className="truncate text-[11px] font-medium text-zinc-100">
                 {vi ? "Nghi phát hiện té ngã" : "Possible fall detected"}
               </div>
-              <div className="font-mono text-[9px] text-red-400">
+              <div className="font-mono text-[11px] text-red-400">
                 {vi ? "KHẨN CẤP · Khu B" : "CRITICAL · Wing B"}
               </div>
             </div>
@@ -301,7 +303,7 @@ export function ComponentPreview({ slug }: { slug: string }) {
               <div className="truncate text-[11px] font-medium text-zinc-200">
                 {vi ? "Vượt đèn đỏ" : "Red light crossing"}
               </div>
-              <div className="font-mono text-[9px] text-amber-300">
+              <div className="font-mono text-[11px] text-amber-300">
                 {vi ? "CẢNH BÁO · Cổng 1" : "WARNING · Gate 1"}
               </div>
             </div>
@@ -309,7 +311,7 @@ export function ComponentPreview({ slug }: { slug: string }) {
           <div className="flex items-center gap-2.5 rounded-lg border border-white/5 bg-zinc-900/30 p-1.5 opacity-80">
             <img src="/demo/cam-retail.webp" alt="" className="h-7 w-10 shrink-0 rounded object-cover" />
             <div className="min-w-0 flex-1">
-              <div className="truncate text-[10px] text-zinc-300">
+              <div className="truncate text-[11px] text-zinc-300">
                 {vi ? "Hàng chờ thu ngân > 4" : "Checkout queue > 4"}
               </div>
             </div>
@@ -329,7 +331,7 @@ export function ComponentPreview({ slug }: { slug: string }) {
             className="h-full w-full object-cover opacity-85"
           />
           <div className="absolute inset-x-0 top-2.5 flex justify-center">
-            <span className="rounded-full bg-black/85 px-2.5 py-0.5 text-[10px] font-medium text-zinc-100">
+            <span className="rounded-full bg-black/85 px-2.5 py-0.5 text-[11px] font-medium text-zinc-100">
               {vi ? "Đưa van đồng vào giữa" : "Center brass valve"}
             </span>
           </div>
@@ -344,7 +346,7 @@ export function ComponentPreview({ slug }: { slug: string }) {
             <div className="h-1.5 flex-1 rounded-full bg-black/60">
               <div className="sight-play-fill h-full w-4/5 origin-left rounded-full bg-emerald-400" />
             </div>
-            <span className="rounded bg-black/80 px-1.5 py-0.5 font-mono text-[9px] text-emerald-400">
+            <span className="rounded bg-black/80 px-1.5 py-0.5 font-mono text-[11px] text-emerald-400">
               80%
             </span>
           </div>
@@ -359,7 +361,7 @@ export function ComponentPreview({ slug }: { slug: string }) {
         >
           <div className="flex items-center justify-between">
             <span className="text-[12px] font-medium text-zinc-100">Rover-02</span>
-            <span className="rounded-full bg-amber-400/15 px-2 py-0.5 font-mono text-[10px] text-amber-300">
+            <span className="rounded-full bg-amber-400/15 px-2 py-0.5 font-mono text-[11px] text-amber-300">
               {vi ? "Đang xin duyệt" : "Awaiting approval"}
             </span>
           </div>
@@ -367,18 +369,18 @@ export function ComponentPreview({ slug }: { slug: string }) {
             <div className="text-[11px] font-medium text-zinc-200">
               {vi ? "Xác nhận đi vòng qua pallet" : "Confirm path around pallet"}
             </div>
-            <div className="mt-0.5 font-mono text-[10px] text-zinc-400 tabular-nums">
+            <div className="mt-0.5 font-mono text-[11px] text-zinc-400 tabular-nums">
               {vi ? "84% pin · 38 ms · lối 3" : "84% bat · 38 ms · aisle 3"}
             </div>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-medium text-black">
+            <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-black">
               {vi ? "Duyệt" : "Approve"}
             </span>
-            <span className="rounded-full border border-white/15 px-2.5 py-1 text-[10px] text-zinc-300">
+            <span className="rounded-full border border-white/15 px-2.5 py-1 text-[11px] text-zinc-300">
               {vi ? "Từ chối" : "Deny"}
             </span>
-            <span className="ml-auto rounded-full bg-red-500/20 px-2.5 py-1 font-mono text-[10px] text-red-400">
+            <span className="ml-auto rounded-full bg-red-500/20 px-2.5 py-1 font-mono text-[11px] text-red-400">
               {vi ? "Dừng" : "Stop"}
             </span>
           </div>
@@ -395,14 +397,14 @@ export function ComponentPreview({ slug }: { slug: string }) {
           <img
             src="/demo/car-dashcam.webp"
             alt=""
-            className="h-full w-full object-cover opacity-55"
+            className="absolute inset-0 h-full w-full object-cover opacity-55"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/45 to-black/55" />
           <div className="sight-play-cue relative flex flex-col items-center gap-1.5 rounded-2xl border border-red-400/50 bg-[#09090b]/90 px-4 py-2.5 shadow-lg">
             <span className="text-[18px] font-semibold tracking-tight text-white">
               {vi ? "Điểm mù bên phải →" : "Blind spot right →"}
             </span>
-            <span className="font-mono text-[9px] uppercase tracking-wider text-red-400">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-red-400">
               {vi ? "Khẩn cấp · tối đa 5 từ" : "Urgent · 5 words max"}
             </span>
           </div>

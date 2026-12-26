@@ -37,7 +37,8 @@ export function PhoneFrame({
   className,
 }: PhoneFrameProps) {
   return (
-    <div className={cn("relative mx-auto my-3 w-[88%] max-w-[375px] sm:my-4 sm:w-[375px]", className)}>
+    // `isolate` keeps the bezel's z-index inside the mockup, so it never paints over the sticky header.
+    <div className={cn("relative isolate mx-auto my-3 w-[88%] max-w-[375px] sm:my-4 sm:w-[375px]", className)}>
       {/* Inner 375x812 screen surface */}
       <div
         data-phone-frame="375x812"
